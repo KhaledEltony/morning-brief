@@ -139,6 +139,31 @@ footer{font-size:11px;color:var(--grey);border-top:1px solid var(--line);padding
 .cd{font-size:11.5px;font-weight:700;padding:5px 0;border-radius:8px;color:var(--ink)}
 .cd.e{color:transparent}
 .cd.today{background:var(--blue);color:#fff}
+
+/* currency table: fits 360px, stacked on narrow screens */
+.cur{width:100%;max-width:100%;border-collapse:collapse;font-size:12.5px}
+.cur th{text-align:start;font-size:11px;color:var(--grey);font-weight:700;padding:0 4px 6px;white-space:nowrap}
+.cur td{padding:10px 4px;border-top:1px solid var(--line);vertical-align:middle}
+.cur td:first-child{padding-inline-start:0}
+.cur .nm{display:block;font-weight:700;font-size:12.5px;line-height:1.35}
+.cur .sg{display:block;font-size:10.5px;color:var(--grey);margin-top:1px}
+.cur .n{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:13.5px}
+.cur td:nth-child(5){text-align:end}
+@media(max-width:430px){
+ .cur thead{display:none}
+ .cur,.cur tbody{display:block;width:100%}
+ .cur tr{display:grid;grid-template-columns:auto auto 1fr auto;grid-template-areas:"nm nm nm nm" "sell buy chg sp";align-items:baseline;gap:3px 8px;padding:11px 0;border-top:1px solid var(--line)}
+ .cur tr:first-child{border-top:0}
+ .cur td{display:block;border:0;padding:0}
+ .cur td:nth-child(1){grid-area:nm}
+ .cur td:nth-child(2){grid-area:buy}
+ .cur td:nth-child(3){grid-area:sell}
+ .cur td:nth-child(4){grid-area:chg;text-align:start}
+ .cur td:nth-child(5){grid-area:sp;text-align:end}
+ .cur td:nth-child(2)::before{content:"شراء ";font-size:10.5px;color:var(--grey);font-weight:600}
+ .cur td:nth-child(3)::before{content:"بيع ";font-size:10.5px;color:var(--grey);font-weight:600}
+ .cur td:nth-child(5) svg{width:46px;height:16px;vertical-align:middle}
+}
 </style></head><body>
 <header class="hd"><div class="inner wrap">
   <h1 class="brand">خالد بورتال</h1>
@@ -158,4 +183,4 @@ footer{font-size:11px;color:var(--grey);border-top:1px solid var(--line);padding
   <main id="view"></main>
   <footer><span id="fdate"></span> · <span id="fgen"></span><br>خالد بورتال · مفيش توصية، أرقام بس.</footer>
 </div>
-<script src="app3.js?v=20261212-2240"></script></body></html>
+<script src="app3.js?v=20261212-2243"></script></body></html>
