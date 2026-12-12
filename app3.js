@@ -85,30 +85,32 @@ function stampRates(){ const r=D.rates||{};
 function link(k,t){ return '<a class="more" href="#'+k+'">'+(t||'عرض الكافة')+' →</a>'; }
 
 // ---------- الاقتصاد
-function curRow(x){
-  return '<tr><td><span class="nm">'+x.nm+'</span><span class="sg">'+x.sg+'</span></td>'+
-   '<td class="n">'+(x.buy!==null&&x.buy!==undefined?num(x.buy,x.dec):'—')+'</td>'+
-   '<td class="n">'+(x.sell!==null&&x.sell!==undefined?num(x.sell,x.dec):'—')+'</td>'+
-   '<td>'+(x.p===null||x.p===undefined?'<span class="c" style="color:var(--grey)">—</span>':pctHtml(x.p))+'</td>'+
-   '<td>'+(x.ser&&x.ser.length>1?chart7(x.ser,92,26):'<span style="color:var(--grey);font-size:11px">—</span>')+'</td></tr>';
-}
-function prevFrom(arr,cur){ if(!arr||arr.length<2) return null;
-  for(let i=arr.length-1;i>=0;i--){ const v=arr[i]&&arr[i].v; if(typeof v==='number'&&Math.abs(v-cur)>1e-9) return v; } return null; }
-function yClose(arr){ if(!arr||!arr.length) return null; const last=arr[arr.length-1]; return (last&&typeof last.v==='number')?last.v:null; }
-function dayChange(cur, arr){ const pv=yClose(arr); if(pv===null) return prevFrom(arr,cur)===null?null:pct(cur,prevFrom(arr,cur)); return pct(cur,pv); }
+function mxCell(v,cur,dec){ if(v===null||v===undefined) return '<span class="unk">غير معروف</span>';
+  return '<b>'+num(v,dec)+'</b> <span class="cu">'+(cur==='IQD'?'دينار':cur==='EGP'?'جنيه':cur==='USD'?'دولار':'')+'</span>'; }
 function ratesTable(full){
-  const r=D.rates||{},h=D.hist||{};
-  const eg=[{nm:'دولار أمريكي / جنيه مصري', sg:'سعر السوق · open.er-api', buy:null, sell:r.eg, p:dayChange(r.eg,(D.hist7||{}).eg), ser:(D.hist7||{}).eg, dec:2},
-            {nm:'دهب عيار ٢١ (جرام)', sg:'محسوب من سعر الأونصة العالمي', buy:null, sell:r.gold, p:dayChange(r.gold,(D.hist7||{}).gold), ser:(D.hist7||{}).gold, dec:0}];
-  const iq=[{nm:'دولار / دينار عراقي · موازي بغداد', sg:'xeiqd · سوق', buy:r.iqBuy||null, sell:r.iq, p:dayChange(r.iq,h.iq), ser:null, dec:0},
-            {nm:'دولار / دينار عراقي · رسمي', sg:'البنك المركزي العراقي · cbi.iq'+(r.cbiUpd?(' · '+hm(new Date(r.cbiUpd))):''), buy:null, sell:r.cbiUsd||1510, p:null, ser:null, dec:0},
-            {nm:'دولار / دينار عراقي · متوسط مجمعات', sg:'open.er-api · متوسط مش رسمي'+(r.iqAggUpd?(' · '+hm(new Date(r.iqAggUpd))):''), buy:null, sell:r.iqAgg||null, p:null, ser:null, dec:0}];
-  const us=[{nm:'الأونصة الذهب (دولار)', sg:'gold-api · السعر العالمي', buy:null, sell:r.goldOz, p:null, ser:null, dec:0}];
-  const grp=function(title,rows){ return '<div class="cgrp"><div class="cgh">'+title+'</div><table class="cur"><thead><tr><th>البند</th><th>شراء</th><th>بيع</th><th>التغير</th><th></th></tr></thead><tbody>'+rows.map(curRow).join('')+'</tbody></table></div>'; };
-  return grp('مصر',eg)+grp('العراق',iq)+grp('أمريكا',us)+
-   (full?'<div class="note">الرسمي العراقي من البنك المركزي، والموازي من xeiqd — كل رقم بمصدره. دولار مصر سعر سوق واحد (المصدر مابينشرش شراء وبيع منفصلين)، وعشان كده خانة الشراء فاضية عليه. الدهب محسوب من الأونصة العالمية × سعر الدولار، مش سعر تاجر. '+'</div>'
-        :'<div class="note">الأسعار بتتحدث كل ساعة · '+chartNote()+'</div>');
+  const r=D.rates||{};
+  const t=function(ts){ return ts?hm(new Date(ts)):'—'; };
+  const rows=[
+    {k:'دولار أمريكي',
+     eg:[mxCell(r.eg,'EGP',2)+'<div class="src">سوق · open.er-api · '+t(r.egUpd)+'</div>', mxCell(null)],
+     iq:[mxCell(r.cbiUsd,'IQD',0)+'<div class="src">رسمي · cbi.iq · '+t(r.cbiUpd)+'</div>', mxCell(r.iqUsd,'IQD',0)+'<div class="src">موازي · xeiqd · '+t(r.iqUpd)+'</div>'],
+     us:[mxCell(1,'USD',0)+'<div class="src">الأساس</div>']},
+    {k:'دهب عيار ٢١',
+     eg:[mxCell(r.gold,'EGP',0)+'<div class="src">محسوب من الأونصة × سعر الدولار · gold-api · '+t(r.goldUpd)+'</div>'],
+     iq:[mxCell(null)],
+     us:[mxCell(r.goldOz,'USD',0)+'<div class="src">الأونصة · gold-api · '+t(r.goldUpd)+'</div>']},
+    {k:'جنيه مصري / دينار',
+     eg:[mxCell(r.iqUsd&&r.eg?r.eg/r.iqUsd:null,'',4)+'<div class="src">محسوب من سعرين سوق</div>']}
+  ];
+  const head='<div class="mx"><div class="mxh"><span class="mxc0">البند</span><span>مصر</span><span>العراق</span><span>أمريكا</span></div>'+
+   rows.map(function(x){ return '<div class="mxr"><div class="mck">'+x.k+'</div>'+
+     '<div class="mcc">'+(x.eg?x.eg.join(''):'<span class="unk">غير معروف</span>')+'</div>'+
+     '<div class="mcc">'+(x.iq?x.iq.join(''):'<span class="unk">غير معروف</span>')+'</div>'+
+     '<div class="mcc">'+(x.us?x.us.join(''):'<span class="unk">غير معروف</span>')+'</div></div>'; }).join('')+'</div>';
+  return head+(full?'<div class="note">كل رقم بمصدره ووقته. مفيش تحويل سعر من سوق لسوق: سعر مصر من مصدر مصري، والعراق من مصدرين عراقيين، والأونصة عالمية. خانة الذهب بالعراق «غير معروف» لأن مفيش مصدر عراقي منشور للجرام عندنا.</div>'
+    :'<div class="note">الأسعار بتتحدث كل ساعة · '+chartNote()+'</div>');
 }
+
 
 function econCard(){
   return '<div class="card"><div class="ch"><h2>أسعار العملات والدهب</h2><span class="sub">التحديثات اللحظية · بغداد</span></div>'+
