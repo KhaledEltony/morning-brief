@@ -276,7 +276,7 @@ function cinemaGroup(label,arr){
         const sg=on?suggestFor(f,all,c.n):null;
         const pm=(window.__posters||{})[f.u];
         const wd=(window.__works||{})[f.u]||{};
-        return '<div class="crow">'+(pm?'<img class="bigposter" src="'+pm+'" alt="" loading="lazy">':'')+'<div class="cbody"><div class="ft">'+f.t+' <button class="like'+(on?' on':'')+'" data-id="'+f.u+'" aria-pressed="'+on+'">'+(on?'♥':'♡')+' عجبني</button></div>'+
+        return '<div class="crow">'+(pm?'<img class="bigposter" src="'+pm+'" alt="" loading="lazy">':'<div class="bigposter ph">'+f.t.slice(0,1)+'</div>')+'<div class="cbody"><div class="ft">'+f.t+' <button class="like'+(on?' on':'')+'" data-id="'+f.u+'" aria-pressed="'+on+'">'+(on?'♥':'♡')+' عجبني</button></div>'+
           (wd.r?'<div class="jrate">★ '+ar(wd.r)+'</div>':'')+
           (wd.cast&&wd.cast.length?'<div class="jcast">'+wd.cast.slice(0,3).join(' · ')+'</div>':'')+
           '<div class="jm">'+f.times.map(t12).join(' · ')+'</div>'+
