@@ -2,37 +2,97 @@
  "hist": {
   "eg": [
    {
-    "t": "2026-12-12T21:56:58+03:00",
-    "v": 54.24
-   },
-   {
-    "t": "2026-12-12T22:26:00+03:00",
+    "t": "2026-12-12T23:10:47+03:00",
     "v": 54.24
    }
   ],
   "iq": [
    {
-    "t": "2026-12-12T21:56:58+03:00",
-    "v": 167850
-   },
-   {
-    "t": "2026-12-12T22:26:00+03:00",
+    "t": "2026-12-12T23:10:47+03:00",
     "v": 167850
    }
   ],
   "gold": [
    {
-    "t": "2026-12-12T21:56:58+03:00",
-    "v": 5694
-   },
-   {
-    "t": "2026-12-12T22:26:00+03:00",
+    "t": "2026-12-12T23:10:47+03:00",
     "v": 5694
    }
   ]
  },
- "gen": "2026-12-12T22:26:00+03:00",
- "genAr": "٢٢:٢٦",
+ "hist7": {
+  "eg": [
+   {
+    "d": "2026-12-02",
+    "v": 53.92
+   },
+   {
+    "d": "2026-12-03",
+    "v": 53.78
+   },
+   {
+    "d": "2026-12-04",
+    "v": 53.78
+   },
+   {
+    "d": "2026-12-07",
+    "v": 53.93
+   },
+   {
+    "d": "2026-12-08",
+    "v": 53.97
+   },
+   {
+    "d": "2026-12-09",
+    "v": 53.87
+   },
+   {
+    "d": "2026-12-10",
+    "v": 53.98
+   },
+   {
+    "d": "2026-12-11",
+    "v": 54.22
+   }
+  ],
+  "gold": [
+   {
+    "d": "2026-12-02",
+    "v": 5581
+   },
+   {
+    "d": "2026-12-03",
+    "v": 5705
+   },
+   {
+    "d": "2026-12-04",
+    "v": 5724
+   },
+   {
+    "d": "2026-12-07",
+    "v": 5742
+   },
+   {
+    "d": "2026-12-08",
+    "v": 5766
+   },
+   {
+    "d": "2026-12-09",
+    "v": 5762
+   },
+   {
+    "d": "2026-12-10",
+    "v": 5689
+   },
+   {
+    "d": "2026-12-11",
+    "v": 5710
+   }
+  ],
+  "src": "ياهو فاينانس · إغلاق يومي",
+  "asof": "2026-12-11"
+ },
+ "gen": "2026-12-12T23:10:47+03:00",
+ "genAr": "٢٣:١٠",
  "date": "السبت ١٢ ديسمبر ٢٠٢٦",
  "rates": {
   "eg": 54.24,
@@ -41,11 +101,11 @@
   "egUpd": "2026-12-12T03:02:32+03:00",
   "gold": 5694,
   "goldOz": 3731.42,
-  "goldUpd": "2026-12-12T22:26:01+03:00",
+  "goldUpd": "2026-12-12T23:10:48+03:00",
   "iqBuy": 167650,
   "iq": 167850,
   "iqUsd": 1678.5,
-  "iqUpd": "2026-12-12T22:26:02+03:00",
+  "iqUpd": "2026-12-12T23:10:49+03:00",
   "prev_eg": 54.24,
   "prev_gold": 5694,
   "prev_iq": 167850
@@ -58,12 +118,12 @@
    "min": 6
   },
   "cai": {
-   "t": 13,
+   "t": 12,
    "code": 0,
    "max": 21,
    "min": 10
   },
-  "upd": "2026-12-12T22:26:02+03:00",
+  "upd": "2026-12-12T23:10:49+03:00",
   "src": "open-meteo"
  },
  "sal": {
@@ -75,75 +135,96 @@
  },
  "sections": {
   "news": {
-   "upd": "2026-12-12T22:26:09+03:00",
+   "upd": "2026-12-12T23:10:52+03:00",
    "src": "BBC عربي · CNN عربي · RT عربي · أخبار جوجل",
    "items": [
     {
-     "t": "إنقاذ 48 شخصا من تحت الأنقاض عقب الانفجارات بمصنع باريتش في صربيا",
-     "u": "https://rtarabic.com/world/1863094-%D8%A5%D9%86%D9%82%D8%A7%D8%B0-48-%D8%B4%D8%AE%D8%B5%D8%A7-%D9%85%D9%86-%D8%AA%D8%AD%D8%AA-%D8%A7%D9%84%D8%A3%D9%86%D9%82%D8%A7%D8%B6-%D8%B9%D9%82%D8%A8-%D8%A7%D9%84%D8%A7%D9%86%D9%81%D8%AC%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A8%D9%85%D8%B5%D9%86%D8%B9-%D8%A8%D8%A7%D8%B1%D9%8A%D8%AA%D8%B4-%D9%81%D9%8A-%D8%B5%D8%B1%D8%A8%D9%8A%D8%A7/",
+     "t": "تل أبيب.. مظاهرة داعمة وأخرى معارضة لحكومة آيزنكوت",
+     "u": "https://rtarabic.com/world/1863104-%D8%AA%D9%84-%D8%A3%D8%A8%D9%8A%D8%A8-%D9%85%D8%B8%D8%A7%D9%87%D8%B1%D8%A9-%D8%AF%D8%A7%D8%B9%D9%85%D8%A9-%D9%88%D8%A3%D8%AE%D8%B1%D9%89-%D9%85%D8%B9%D8%A7%D8%B1%D8%B6%D8%A9-%D9%84%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A2%D9%8A%D8%B2%D9%86%D9%83%D9%88%D8%AA/",
      "m": "RT عربي",
      "scl": "عالمي",
      "sc": "wd",
-     "ts": "2026-12-12T22:24:49+03:00",
-     "q": "أعلن نائب رئيس الوزراء وزير الداخلية الصربي إيفيتسا داتشيتش، اليوم السبت، انتشال 48 شخصا من تحت الأنقاض إثر انفجارات في مصنع للصناعات الدفاعية قرب بلغراد.",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b1d9a4a4c59b76dbe386297.webp"
+     "ts": "2026-12-12T23:06:33+03:00",
+     "q": "بعد يومين من تنصيب حكومة آيزنكوت، احتشد مساء السبت في تل أبيب، مؤيدو الحكومة الإسرائيلية الجديدة ومعارضوها بدعوة من بنيامين نتنياهو.",
+     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b1da70a4236040f590cc3c4.jpg"
     },
     {
-     "t": "لبنان.. مناصرو حزب الله يحرقون العلم الإسرائيلي وصورة السفير الأمريكي",
-     "u": "https://rtarabic.com/middle_east/1863096-%D9%84%D8%A8%D9%86%D8%A7%D9%86-%D9%85%D9%86%D8%A7%D8%B5%D8%B1%D9%88-%D8%AD%D8%B2%D8%A8-%D8%A7%D9%84%D9%84%D9%87-%D9%8A%D8%AD%D8%B1%D9%82%D9%88%D9%86-%D8%A7%D9%84%D8%B9%D9%84%D9%85-%D8%A7%D9%84%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84%D9%8A-%D9%88%D8%B5%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%B3%D9%81%D9%8A%D8%B1-%D8%A7%D9%84%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A/",
+     "t": "إصابة 12 شخصا بهجوم مسيرات أوكرانية في مقاطعة بيلغورود",
+     "u": "https://rtarabic.com/world/1863103-%D8%A5%D8%B5%D8%A7%D8%A8%D8%A9-12-%D8%B4%D8%AE%D8%B5%D8%A7-%D8%A8%D9%87%D8%AC%D9%88%D9%85-%D9%85%D8%B3%D9%8A%D8%B1%D8%A7%D8%AA-%D8%A3%D9%88%D9%83%D8%B1%D8%A7%D9%86%D9%8A%D8%A9-%D9%81%D9%8A-%D9%85%D9%82%D8%A7%D8%B7%D8%B9%D8%A9-%D8%A8%D9%8A%D9%84%D8%BA%D9%88%D8%B1%D9%88%D8%AF/",
      "m": "RT عربي",
      "scl": "عالمي",
      "sc": "wd",
-     "ts": "2026-12-12T22:22:16+03:00",
-     "q": "شهدت مدينة صور جنوبي لبنان وقفة احتجاجية شارك فيها عدد من مناصري حزب الله، رفعوا خلالها شعارات مناهضة لإسرائيل والولايات المتحدة.",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b1d9d414236040923719413.png"
+     "ts": "2026-12-12T23:03:28+03:00",
+     "q": "أعلن حاكم مقاطعة بيلغورود ألكسندر شوفايف عن إصابة 12 من سكان منطقة فالويكي جراء تعرضها لقصف مكثف بالطائرات المسيّرة، مشيرا إلى أن اثنين من المصابين نقلا للمشفى في حالة حر",
+     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b1da6294236040b06189e7a.jpg"
     },
     {
-     "t": "ماذا تتضمن مسودة مبادرة \"سيادة لبنان\"؟",
-     "u": "https://rtarabic.com/middle_east/1863092-%D9%85%D8%A7%D8%B0%D8%A7-%D8%AA%D8%AA%D8%B6%D9%85%D9%86-%D9%85%D8%B3%D9%88%D8%AF%D8%A9-%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9-%D8%B3%D9%8A%D8%A7%D8%AF%D8%A9-%D9%84%D8%A8%D9%86%D8%A7%D9%86/",
+     "t": "وثيقة بأفكار نازية وعنصرية.. ماذا نعرف عن منفذ هجوم مسجد ميلووكي؟",
+     "u": "https://arabic.cnn.com/world/video/2026/12/13/v206982-milwaukee-mosque-targeted-attack-shooting-digvid",
+     "m": "CNN عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-12T23:02:57+03:00",
+     "q": "الشاب البالغ من العمر 19 عامًا، المشتبه به في إطلاق النار الدامي الذي وقع يوم الجمعة في مسجد بمدينة ميلووكي، يُزعم أنه نشر آراءً تدعو إلى تفوق العرق الأبيض، وبثّ الكراهية",
+     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/12/images/352580.jpg"
+    },
+    {
+     "t": "هدف عكسي وصدمة ألونسو.. أبرز 5 لقطات من تعادل درامي بين مانشستر سيتي وتشيلسي",
+     "u": "https://arabic.cnn.com/sport/article/2026/12/12/manchester-city-chelsea-match",
+     "m": "CNN عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-12T22:57:38+03:00",
+     "q": "حسم التعادل بثلاثة أهداف لمثلها وبسيناريو دراماتيكي نتيجة مواجهة مانشستر سيتي وتشيلسي، على أرض استاد الاتحاد، السبت، ضمن منافسات الجولة الـ15 من الدوري الإنجليزي الممتاز ",
+     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/x_0,y_191,w_5944,h_3343,c_crop/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/12/images/352579.jpg"
+    },
+    {
+     "t": "السنغال.. انهيار مبنى في داكار يحصد أرواح 7 أشخاص",
+     "u": "https://rtarabic.com/world/1863100-%D8%A7%D9%84%D8%B3%D9%86%D8%BA%D8%A7%D9%84-%D8%A7%D9%86%D9%87%D9%8A%D8%A7%D8%B1-%D9%85%D8%A8%D9%86%D9%89-%D9%81%D9%8A-%D8%AF%D8%A7%D9%83%D8%A7%D8%B1-%D9%8A%D8%AD%D8%B5%D8%AF-%D8%A3%D8%B1%D9%88%D8%A7%D8%AD-7-%D8%A3%D8%B4%D8%AE%D8%A7%D8%B5/",
      "m": "RT عربي",
      "scl": "عالمي",
      "sc": "wd",
-     "ts": "2026-12-12T22:14:47+03:00",
-     "q": "وزعت الإدارة الأمريكية مسودة \"مبادرة سيادة لبنان\" على نحو 15 دولة تمهيدا لإطلاقها رسميا، بهدف حشد دعم دولي لحصر السلاح بيد الدولة اللبنانية ودعم الجيش والتعافي الاقتصادي.",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b1d985d4236040dac43c964.jpg"
+     "ts": "2026-12-12T22:56:02+03:00",
+     "q": "أسفر انهيار مبنى سكني مكون من أربعة طوابق في العاصمة السنغالية داكار، عن مقتل 7 أشخاص على الأقل، فيما لا تزال عمليات إزالة الأنقاض جارية.",
+     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b1da1474236040f590cc3bb.png"
     },
     {
-     "t": "تونس.. احتجاجات في عدد من الولايات تطالب بتحسين ظروف العيش والتشغيل والحريات",
-     "u": "https://rtarabic.com/middle_east/1863091-%D8%AA%D9%88%D9%86%D8%B3-%D8%A7%D8%AD%D8%AA%D8%AC%D8%A7%D8%AC%D8%A7%D8%AA-%D9%81%D9%8A-%D8%B9%D8%AF%D8%AF-%D9%85%D9%86-%D8%A7%D9%84%D9%88%D9%84%D8%A7%D9%8A%D8%A7%D8%AA-%D8%AA%D8%B7%D8%A7%D9%84%D8%A8-%D8%A8%D8%AA%D8%AD%D8%B3%D9%8A%D9%86-%D8%B8%D8%B1%D9%88%D9%81-%D8%A7%D9%84%D8%B9%D9%8A%D8%B4-%D9%88%D8%A7%D9%84%D8%AA%D8%B4%D8%BA%D9%8A%D9%84-%D9%88%D8%A7%D9%84%D8%AD%D8%B1%D9%8A%D8%A7%D8%AA/",
+     "t": "مطلوب للإنتربول لصالح دولة خليجية في قبضة الأمن اللبناني بمطار بيروت",
+     "u": "https://rtarabic.com/middle_east/1863101-%D9%85%D8%B7%D9%84%D9%88%D8%A8-%D9%84%D9%84%D8%A5%D9%86%D8%AA%D8%B1%D8%A8%D9%88%D9%84-%D9%84%D8%B5%D8%A7%D9%84%D8%AD-%D8%AF%D9%88%D9%84%D8%A9-%D8%AE%D9%84%D9%8A%D8%AC%D9%8A%D8%A9-%D9%81%D9%8A-%D9%82%D8%A8%D8%B6%D8%A9-%D8%A7%D9%84%D8%A3%D9%85%D9%86-%D8%A7%D9%84%D9%84%D8%A8%D9%86%D8%A7%D9%86%D9%8A-%D8%A8%D9%85%D8%B7%D8%A7%D8%B1-%D8%A8%D9%8A%D8%B1%D9%88%D8%AA/",
      "m": "RT عربي",
      "scl": "عالمي",
      "sc": "wd",
-     "ts": "2026-12-12T22:13:41+03:00",
-     "q": "خرجت، اليوم السبت، مسيرات احتجاجية في عدد من الولايات التونسية تطالب بتحسين ظروف العيش وتفعيل قانون تشغيل من طالت فترات بطالتهم.",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b1d98824236040b06189e6c.jpg"
+     "ts": "2026-12-12T22:54:42+03:00",
+     "q": "أوقفت قوى الأمن الداخلي اللبناني، السبت، مواطنا عراقيا يدعى سلمان محمد، داخل مطار رفيق الحريري الدولي في بيروت، بموجب نشرة صادرة عن منظمة الإنتربول بناء على طلب السلطات ا",
+     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b1da25b4236040c987177bf.jpg"
     },
     {
-     "t": "الشرطة النمساوية تقتل شابا بعد اعتدائه على 4 أشخاص في شوارع فيينا",
-     "u": "https://rtarabic.com/world/1863090-%D8%A7%D9%84%D8%B4%D8%B1%D8%B7%D8%A9-%D8%A7%D9%84%D9%86%D9%85%D8%B3%D8%A7%D9%88%D9%8A%D8%A9-%D8%AA%D9%82%D8%AA%D9%84-%D8%B4%D8%A7%D8%A8%D8%A7-%D8%A8%D8%B9%D8%AF-%D8%A7%D8%B9%D8%AA%D8%AF%D8%A7%D8%A6%D9%87-%D8%B9%D9%84%D9%89-4-%D8%A3%D8%B4%D8%AE%D8%A7%D8%B5-%D9%81%D9%8A-%D8%B4%D9%88%D8%A7%D8%B1%D8%B9-%D9%81%D9%8A%D9%8A%D9%86%D8%A7/",
+     "t": "أطباء غزة ينجحون في إنقاذ رضيع من رحم أمه بعد مقتلها بقصف إسرائيلي",
+     "u": "https://rtarabic.com/news/1863098/",
      "m": "RT عربي",
      "scl": "عالمي",
      "sc": "wd",
-     "ts": "2026-12-12T22:12:26+03:00",
-     "q": "قتل شاب نمساوي يبلغ من العمر 22 عاما برصاص الشرطة في العاصمة فيينا، اليوم السبت، بعدما اعتدى على عدد من المارة، ما أسفر عن إصابة أربعة أشخاص، بينهم أحد أفراد الشرطة.",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b1d97544c59b75a392f7654.jpg"
+     "ts": "2026-12-12T22:46:56+03:00",
+     "q": "أعلن طبيب في مستشفى ناصر جنوب قطاع غزة، اليوم السبت، ولادة طفل بعملية قيصرية طارئة بعد مقتل والديه في غارة جوية إسرائيلية على مخيم للنازحين في المواصي.",
+     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b1da061423604092d0b6924.jpg"
     },
     {
-     "t": "الرياض والحوثيون.. تثبيت معادلة الردع",
-     "u": "https://rtarabic.com/prg/%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6-%D9%88%D8%A7%D9%84%D8%AD%D9%88%D8%AB%D9%8A%D9%88%D9%86-%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA-%D9%85%D8%B9%D8%A7%D8%AF%D9%84%D8%A9-%D8%A7%D9%84%D8%B1%D8%AF%D8%B9-1863079/%D8%A7%D8%B3%D8%A3%D9%84-%D8%A3%D9%83%D8%AB%D8%B1/",
+     "t": "فرنسيون يطالبون بوقف تأجيج الحرب",
+     "u": "https://rtarabic.com/features/1863082-%D9%81%D8%B1%D9%86%D8%B3%D9%8A%D9%88%D9%86-%D9%8A%D8%B7%D8%A7%D9%84%D8%A8%D9%88%D9%86-%D8%A8%D9%88%D9%82%D9%81-%D8%AA%D8%A3%D8%AC%D9%8A%D8%AC-%D8%A7%D9%84%D8%AD%D8%B1%D8%A8/",
      "m": "RT عربي",
      "scl": "عالمي",
      "sc": "wd",
-     "ts": "2026-12-12T22:02:24+03:00",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b1d8fee4c59b76d7376dba4.png"
+     "ts": "2026-12-12T22:46:42+03:00",
+     "q": "نظم حزب \"الوطنيون\" وقفة احتجاجية في باريس دعا خلالها السلطات الفرنسية إلى تبني خيار السلام والتخلي عن نهج التصعيد المرتبط بدعم المجهود الحربي في أوكرانيا.",
+     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b1da4884c59b76c030ee09c.png"
     },
     {
-     "t": "أطباق الشرق الأوسط تغزو أوروبا وأميركا",
-     "u": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE44ZEpHTkNUTUt1cVZuTUVISVViSU5XREFuRVBCc2pYdnhERDE3Rk9TbkRYcWI1YmJJbHUyU2w3VURIMVJNOWsyVFVSSlpTTDVpU1VR?oc=5",
-     "m": "شبكة تواصل الإخبارية",
-     "scl": "الشرق الأوسط",
-     "sc": "me",
-     "ts": "2026-12-12T22:00:32+03:00"
+     "t": "مطلق النار على مسجد ميلووكي يوثق إطلاقه النار في مقطع مباشر... ويقتل الحارس",
+     "u": "https://news.google.com/rss/articles/CBMitwVBVV95cUxQYW5ENVZQTHJnTzhLV211M3FObFItYXVvUWxSVjhXeU1TUjhsSlFMNGM5emlzYUpjazhUOE1VZjV1T1lNMmRLZUVxWjlzYUx4LVBJblRUX0RwOEt6ZzFoOHFLQ0VwRUVZODd0WjE3Mzl1bHFaalFWWmp5TWYxWHB5UjhUNDFFa0I3UHRaNDg5cUFvQ3h2X05aR1VNb1JveXY3dzZvcVlBbXdNY0dUU0hHcWtjdnZJbzlTVjRqVG5UQ2kyVHlXVTJGcTJkV05KMzBmWS1ZUGdTSzhGV2xTRkJrM0k1ZG9VMWVDMktxeVFfZU0tWncxYWllb1UwSzY3Yl9FZWh1eDBweURFTWZqb19JYTdrR0wwZDAxX281TkdVTzV1akxIbE9JYm83Y0tyTDBfdDlfYTk1OGhISUpSamFZbWNKTXdqU1laUXh0ckplNzVwZ1JJUTFDN1ctYXI5NUVIcXRQSVlxUGo1NTNSbVFZRmUwdXJFcUUxWi1YWGJ6SHJENGI1WTFiVXF0NmxJVE5YdkFwQVNqRlJSUjdVWTEzWW11MDRJUTlWU0hSYXpIQ1ZVVk0wZ3ZXaWxDQ3BtenRPdWZsckVZZ1lnNjhHV3pFNzVVamJKYkM4a2hpNmYyaWpqUlFjVVR6YlVndWU4MVpCOUpKZjBjWTJQbmVtbUhRa192QWZ3blNlREZkZXBDTmxWbkVkOXQzY1JtMUc2TDY1MkppTVZsS29aWWtPdkF4ODRmemNvalNRZzJScFl0TTJ1U2JDWHA4MmI1Z0tDaVcwTXpDVjRSVGpPZ3FpckJmUzVpc2JUQUdNcU9sTmppZWVVV09wdXFtY0F0Mlh4VllsOU42dzJjMWxPM2NyakFvX3ZRaXh3YTBrS3UzcEFKVS0tM3o5WVQxV2lPVVluLXg1TGpYSWl0NA?oc=5",
+     "m": "الشرق الأوسط",
+     "scl": "مصر",
+     "sc": "eg",
+     "ts": "2026-12-12T22:03:15+03:00"
     },
     {
      "t": "أول تعليق لترامب على حادث إطلاق النار في مسجد بمدينة ميلووكي",
@@ -156,6 +237,22 @@
      "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/x_0,y_0,w_8245,h_4638,c_crop/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/12/images/352578.jpg"
     },
     {
+     "t": "الطقس غدا.. تقلبات جوية وأمطار ونشاط رياح قوى والصغرى بالقاهرة 11 درجة",
+     "u": "https://news.google.com/rss/articles/CBMi_wNBVV95cUxPZ1lUYnZSSmFvSUVfckpMaWE3VW5DeDYxclh5aDFRRklMNU1FMUpjUGZCSTA0ekwwQ283VHpDV21tNHJERC00WHlEMFJYdFRWMUJMRmk1MlFTTGlfbElPWUFtNEpKbjRnMFlsTTZZQ2dtV1FUYk1aTEIwV0l2ZWE5UEdkaWxacVpzR3AxZnVnX2FxWGtSTnZ3S0I1dUY2Y3VlRXNHYnN1U0l2Snd1SmJUWEpTVGpWWFludFBpaUZ3V2FkSkh0VkFjNzJ1Zk9ldzRkaU5JMFQzUnNWWEFyOV90b2dYOU81VkF5ajBBaVVlc2FSWi1tY1ZsbkRKMW9zSGZmUnZvOUJ1N0tWN3JMdnMwM0ZGUGNZejNodEhRb0l6aUM5MHFYZDQ4MXhKZHh3RUtPaDltQnUtblJsRl9DSV96amJOd1N3ZTFMOU5hTGxHai1LZno4T3lSVkZHYS1VOTdPbWxZZVRGVUctN25NWE4ya2FIbjREWTdrRWNyZjFpNzFSeU04RU9xYTV4QURvVnBkelphcENqWDc3U0ZTQ3c0T1BSZ0RuYUZ0Tzk0ZGNOYUUzV2ZQN1p4MWtid3JhdnZLTUpreHRuT2JMTk4tVVpSWmpWZjFhLXl2MUVrZFlubk5Zd0Z6TE1YZWdBREZCVXQtWXl1Ynh5V0dSeGlTV0k40gH6A0FVX3lxTE9vZDRURVZWU2ZKdC1Fa0I1MUc3NlBtTGFaaDd4RVMtVHlKbXZRQnpaUk9sTjh6bG1GOVlWTE5seUZqZ1JqaFN4QWhUWGxBQUlJU21QMzQ2SXZpcnNJV3RqM1lFajhmVHo1OEZJOWZLamNEcEV5QV9SSTBWMHczZFQ3V2J0bVd6S3FFVUdxQ0dSNzY2djREV25mUWk2N2l4RXlHbWxDUE1zVDFudlltOERJdDNPQW5FNEt5ek8tUUluTnk0YmhCSEo0U1ktNmR1VUcxMEFkY2xHNVlVaFFZNWRKNkR4aFNLWmpCeFpwYXVXRmVQcURISVZrWjBTeDRpbGtJYWtwV2JnakdSS2tjMVNyR0xuemM3VmRFNGkyMDJzSmpnaXh4Rkc5VWZNSWIwb19QTU5IaDZnVXoyc25RSHRTbzlwaGFoZnRXUnNlcmlaMnJUVThJSExHQjhuX0JUVjl3cWtnaGJQQ2xrMmpZV1JraFRTSVduX3R0Wl9mV0c4Z2ZCNEYyUHF4VEFkb2RJNDBjeXctdDNETl81UmRoMnlHLVFTOFFpUkpRR0JKdGJFM2ExMVJqekotSnBuRXVWQU5jOXNlMHFDOURYSWFnS2JnMndrdExKdmx5VUl1XzJZT29yVFFEdVVoQU5ZU1hSN19pSEtYbXRGQUhR?oc=5",
+     "m": "اليوم السابع",
+     "scl": "مصر",
+     "sc": "eg",
+     "ts": "2026-12-12T21:31:00+03:00"
+    },
+    {
+     "t": "تظاهرات في تل أبيب.. مؤيدة لآيزنكوت وأخرى لنتنياهو",
+     "u": "https://news.google.com/rss/articles/CBMilwNBVV95cUxNQmRyTHRra1ZKSzY4Q3pTdzdWVExVdmVDUXZFY3RYV1B0enJhc29POEk0cHpPX0YydGdaSTZ1eWN3ZTFXbTl1ZDM3WE9kVFV2ckRpUE1Zd0RyRXBfWWZRWFdKWTRzc290eXNZdkhJVnVmTzg0ckgtbTJmMmkwcG9iWUlNN0dHRl91anhaQmVaZFVFQkpKVFpFbUlUSmM1WGhqVm9Sd3NqVHV2Z1cyODJPRDN2VEdXdFZDcFRoSmFRR0VhS3RKRlZoSzl5YWxIZlJRczlFMDMwelNhVXAzZVZuaG9TMHlMRkpOOGJfSlh2V0lheThLZ0g5VTJXMTdkeXBrendUbmVzVFBrTk5JOTBOX3NLRktoTzVONnByaWlSVzgtNGZKcElYNmZzYW9RS25JNF9EQWNNQTh0YnFidjZpZU90eXppNHRDZVlqYlpvVVBjdUhPMVJMQ3lYWjVkVUQ2ak5VSG5DbUFTNG5rTnd6QW54R3JzNG03c3pieUlWNkoyV3lqQUJyc2x6MV9SWUZXZGVZZVEzc9IBnANBVV95cUxNUVpQX1JVdlo4M3NjdnluR1RQdFRYa0tocEQ1ajBQb3hUVnBFczRBYnFoTmFfVDRnTDVmSVBFclpWZmc4cEZPM1Zxa1FjSlJuR0llZE5UY1ZVUXNjNEhtSlZvY3lhdDJYdmpxSXRLUTloUWFxTHVlZUVsS21ETmRMZFNJRk1vQ2NKQnRQSUx2N1d2clNOVC1tNW9YWWNET0EteGlHdzIzSTgxa05NUGdnR2FWUjRLYnRsNDVWVHZWcEZhdnF2WmdNUjNSWHkzSU1jR01SS0cwQmluOUVtV3lFbFRCYUFJWUZrTVJISVpaSmxXNWRIcDI2TDQzcDFFVmlnLWhqcDM5MnlsR1NRZS1TUk1vdHJaOU45Rno1TjZxeDd6VktuY2tTVjIyMDdybDBwMGJrZmMya2FUSVRjOXRrOGhnNlRqUkI2aVQtaG4xSk1iMHVlTG5jcWZxV2VFZGJjR3RiR0tOb01ranJIdVFJSGNteE1KeThCUWxoNDNiSjBuVnZrb1Y0SG1BZ0k4OTFKVzByRVpibVZyRVp4?oc=5",
+     "m": "سكاي نيوز عربية",
+     "scl": "مصر",
+     "sc": "eg",
+     "ts": "2026-12-12T21:26:21+03:00"
+    },
+    {
      "t": "السيسي يعلق على أحكام الأنهار العابرة للحدود وسط سجال كلامي بين مصر وإثيوبيا",
      "u": "https://arabic.cnn.com/middle-east/article/2026/12/12/sisi-makes-statement-regarding-transboundary-rivers-egypt-ethiopia-dispute",
      "m": "CNN عربي",
@@ -164,6 +261,14 @@
      "ts": "2026-12-12T21:12:51+03:00",
      "q": "أكد الرئيس عبد الفتاح السيسي أهمية الالتزام بأحكام القانون الدولي ذات الصلة بالأنهار العابرة للحدود، في وقت تتبادل مصر وإثيوبيا سجالات كلامية مستمرة حول وضع سد النهضة.",
      "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/x_0,y_0,w_5992,h_3370,c_crop/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/12/images/352577.jpg"
+    },
+    {
+     "t": "الأرصاد: فرص لسقوط أمطار خفيفة على الصعيد والبحر الأحمر والإسكندرية",
+     "u": "https://news.google.com/rss/articles/CBMirwRBVV95cUxNTHR5MklYOUFLX0lzOVhjSDhOUWFWbXN0aXpFaDVCTnBvQWN2M0R1cTN6MVlyMHgya245S2hqX0NscHJrVkdLTXlhSkhjR25zb0Z2N2N5VXBIZHZfSzhFUW03Qzh1M2x5UDlJeUFVYnViRHFKUDRldmkwaVM1R0dQdkZFQVp6X2dlTFlwT1Q3VVU5YXpWUjYycnJoMHNYR215a3FHUTdfcjJCRXh1eHEyVlZVY0dOV0RsYmltWklwQTBDc0p0NmZvamtSREZPWjZWX2d3cUZnZl90bXpmS1RGYnRPWjVTSlZaX1h6bHQ1Y3RPYmlDSTJhdnRMTVlZYXNTaEFhY3VGa0p6WE5langweEloUTBiRmFkT1NDVGJOdGZqTUpEUk9xUkp6T2pUSkoybWFlWmVDeWJxR2dodktwRzN6cklEZGpnZTFzYXd1U2JMLWp5QXM3UkdCYmVUNVZnZkMzb00wNFBHU1NOUWJnNDdlWmZMMnRpN21kSUt6U05lMm1OTC1VcGthSWJQa0VxM0RITFM4YjFGZl9nQlZkRGtaU2VhdWVEenVhSFVpNU93eTVOMWlESmU4WjhrcXZKdHRITHhNM2JXNWtyYTdPUFJ5YjI4UmF6dS1rRkRPNzg2TkxndFkySXAzUmhGOWxTdUNYUkd6OVlQX2Z3dHFkYVhpYS1aZU9JVUxmQ1NpLUFVM3lXVEVYeGhKNHJ6WDFrVnYzZUFkYklKdE9hUC1V0gGqBEFVX3lxTE1iNG5keUJmNXl6b1pVaTc3T1NSdTM5a1hURFlUelVuYXFkVTFsVlItc1JHRTBfSUdDZ2NIcGljaEdPR0JPYXBQUUh5VVNKOFJScDl4NTZJYmhXdll6c3hHblA3NXBZVUVlMFdlQzlZZjRGRjBMa2xiX2M4MTVlRUNPck5pQ2VTWTRqNjRiMjJqQmE2dUdzOTdFSmZFZDRwZUhobHlUaUpoa2RaRm8zREVXclZqdHlTODFGM3lJUE9wNFZmcVVYblJxZ3dvQWNkWUJpcFNxZm9rcmxVejNaUmFMaGpHMXZIcFRxb2J0cVVYVjRjNkhCT0FOVlR3MjJsWlg0V0Zxd0xBWjBRRVY0WkVEdnBqRGxtbmhaZmxxaGh2R016REJoNGZaR1hvS0hwTFg2RmhZOUpXN2pfLWVDaGNmYURkV3VuUXRpVjZSbllUM19HR1hpOVBiaXhsMFdNTGZ2ckwyTVN4NVJ5UFRMVWR5Z2c5U2R5MFpCTTFXdzF4Y3ZTM3hJcG5DYndpeE4ydmpaSEhqSjM4YllXdTBBVmd3UU4tRmlNTHY4TUF4VjFtRjh3T0wxbDNvdW41dnlwcllvYklrWXBnV2lhTGVzSUtfQXFIVFFmMng1bkgzMkg3M1RrNGozdjZxNXJCRk13ZXY2N0M0VGZldHNIdkROSlZFX3hHc1Nzb1MxdWRkMk5JX3ZiZEdVdlNOUVphZ3pzRGtoSVVaUWhDc3l3?oc=5",
+     "m": "اليوم السابع",
+     "scl": "مصر",
+     "sc": "eg",
+     "ts": "2026-12-12T20:54:00+03:00"
     },
     {
      "t": "\"انظر إلي\".. لقطة مشحونة بين رونالدو وعلي البليهي في مباراة النصر والشباب",
@@ -186,6 +291,14 @@
      "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/12/images/352575.jpg"
     },
     {
+     "t": "مصر.. أول تواصل مع حكومة إسرائيل الجديدة بعد الإطاحة بنتنياهو",
+     "u": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOSXBpR2tIekQ2N19mSldMR3VHbTlVTHpZczlCTk9DZWJfZ2RVOWd4VTlWTlJXRkE4QzhCWXI5X21MVHpka1ZDRER2cTc0czZ2TlFQOGRDWEUtVXdyZS1WaWdBUjI3M1NkREJvdnppUGdLazloRjhUVktUN1hDN19TQUFxNEdINkZsb1k2ai1yTHViRHFiQTJuVllHNTBUd2dhNjdOSHFQUFUwT2RMSjlyUzdYclEtcVNy?oc=5",
+     "m": "CNN Arabic",
+     "scl": "مصر",
+     "sc": "eg",
+     "ts": "2026-12-12T20:27:59+03:00"
+    },
+    {
      "t": "ما سرّ اللونين الأحمر والأخضر في زينة الاحتفالات بميلاد المسيح؟",
      "u": "https://www.bbc.com/arabic/articles/c6d01xdlrg23o?at_medium=RSS&at_campaign=rss",
      "m": "BBC عربي",
@@ -196,60 +309,12 @@
      "img": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/916e/live/7c474070-f610-11f1-ac2e-9fa8463112f4.jpg"
     },
     {
-     "t": "قتلى ومئات الجرحى في انفجار بمصنع للمتفجرات قرب بلغراد، والسلطات لا تستبعد \"عملاً تخريبياً\"",
-     "u": "https://www.bbc.com/arabic/articles/c6742gzq857lo?at_medium=RSS&at_campaign=rss",
-     "m": "BBC عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-12T19:42:02+03:00",
-     "q": "تواصل فرق الطوارئ جهودها لإخماد الحريق وإجلاء السكان، وسط مخاوف من انفجارات إضافية بسبب وجود مواد متفجرة داخل المصنع.",
-     "img": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/7a21/live/73549c90-f644-11f1-833f-a5afe60d6389.jpg"
-    },
-    {
-     "t": "مجتبى خامنئي يرفض تولي المرجعية الدينية للإفتاء في إيران.. ما السبب؟",
-     "u": "https://arabic.cnn.com/middle-east/article/2026/12/12/mojtaba-khamenei-declines-position-religious-authority-marja-fatwa-iran",
-     "m": "CNN عربي",
-     "scl": "الشرق الأوسط",
-     "sc": "me",
-     "ts": "2026-12-12T19:36:53+03:00",
-     "q": "أصدر المرشد الإيراني، مجتبى خامنئي، رسالة بشأن تولي مرجعية الإفتاء في البلاد، مُعلناً موقفه من مطالبة البعض له بتولي مهامها.",
-     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/x_0,y_0,w_3595,h_2022,c_crop/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/12/images/352574.jpg"
-    },
-    {
-     "t": "السعودية.. الداخلية تعلن إعدام 3 أشخاص وتكشف عن جنسيتهم وجريمتهم",
-     "u": "https://arabic.cnn.com/middle-east/article/2026/12/12/ksa-moi-execution-of-3-individuals-drug",
-     "m": "CNN عربي",
-     "scl": "الشرق الأوسط",
-     "sc": "me",
-     "ts": "2026-12-12T19:04:25+03:00",
-     "q": "أعلنت وزارة الداخلية السعودية، السبت، تنفيذ حكم القتل \"تعزيرًا\"، بثلاثة أشخاص في منطقة عسير، بعد ثبوت إدانتهم بتهريب الحشيش المخدر إلى المملكة، بحسب بيان نشرته وكالة الأن",
-     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/12/images/352573.jpg"
-    },
-    {
-     "t": "قتلى في هجوم على مقر خفر السواحل في عدن، والسعودية تعترض صاروخين باتجاه الرياض",
-     "u": "https://www.bbc.com/arabic/articles/cmlyw5gjq1glo?at_medium=RSS&at_campaign=rss",
-     "m": "BBC عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-12T19:03:37+03:00",
-     "q": "أعلنت السعودية اعتراض صاروخين ومسيّرتين حوثيتين، فيما أفادت جماعة أنصار الله بمقتل العشرات في غارات سعودية على اليمن.",
-     "img": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/6ad2/live/a9186a20-f642-11f1-833f-a5afe60d6389.jpg"
-    },
-    {
      "t": "سماع دوي انفجار في صنعاء، واعتراض صاروخين باتجاه الرياض",
      "u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1MaFl0aDJ2VnNzaGJXcnVfc084ZnUwTGY5WHdhT3JWXzZSM09BbkZTZ2N6TFRFdmhLVzZidFU0VzNPb2NCN3RmbmNPWXI2cnp1c2F1YWE1ZW5yeDNkYUHSAWNBVV95cUxOREk4TEU0ZTJrdkJfUGNPaEdwaVVzdURSVU1OYXVIZGJxZmlmcXZYamw1Qkg1d2hTS1g0RGxPSXQtczBlVUFBdmpad09KcG5wbk1lY29xS09wdG9HbUR4cmNGZWM?oc=5",
      "m": "BBC",
      "scl": "مصر",
      "sc": "eg",
      "ts": "2026-12-12T18:28:47+03:00"
-    },
-    {
-     "t": "أستاذ دراسات سياسية: استقرار الشرق الأوسط يرتبط بالمصالح الاستراتيجية الأمريكية",
-     "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE8ybXJ4NVVfMWpINFFMUjg1cmE0bVJxUk9FZHR6Q3VtM0E4MkpuYmhocTdrdUFnSlh1ZXRudzk4VndxQTB6MmZJV3RhaXNLSG90TWZMV0pVWEgwa1FQ?oc=5",
-     "m": "الوطن",
-     "scl": "الشرق الأوسط",
-     "sc": "me",
-     "ts": "2026-12-12T18:21:35+03:00"
     },
     {
      "t": "خيوط جديدة في فضيحة \"إنفيديا\".. تفاصيل مثيرة عن أليس هوانغ",
@@ -276,76 +341,12 @@
      "ts": "2026-12-12T15:44:00+03:00"
     },
     {
-     "t": "من سجون الأسد إلى جهود السلام.. أربعة من الشرق الأوسط يفوزون بجائزة حقوقية",
-     "u": "https://news.google.com/rss/articles/CBMi7ANBVV95cUxNM09xVEwtTWNRU09CcjJPMzZZOWhtTXd1LUdjdzBmSnVrdFVqNXVudGtXdjJ3VjJndTFleGVRQzM4M0o1SXBHX2VoM0xxRTFxM2ZubUlZTTV5MTVydURKSHU0OHgwaTNLN0tnUlNVWHE4WmxPVEhmQ2c5NXVZOVN4clAybFQ0U283WUVFRHFsdjYwOWNmLVZLV2ZvNjhVTUNHQjMxMWN4OFlDNFBQYjdlaEZNZllueThZTmR0NVlmSHZuM3pldGs1RWRqYS12R2RQRENXMnEyZHdtdUkwR2xFX3hzbXVodGlUVVQ4R1ZNU0VMODVRSTZZczMySkwyVTl3NFVVSmZuU2M1OFZCdkdZZl9CeDV3dDVwVi1BUFY3R29ZTGxNWXRwVm05azg3cjdaU0hPNGZueE5OQmpmQ0huWjlzNG90Ul9DWVRXMVR5RUlCamJGLVFkREVvNUd1cERNbEx2M2NvZUhVYlhSSGR0bjlnSzRrbzYxeklPTUVPZ181Z3ZiTGhiel96N1h2aU80X3FNdkh1bmdTamJLSHFOWS1NdW9IZUdMMWNOT25hZUNPYmlUY2w5QjJ6ekpGdzZYRGpjTWhxNS0xREVjdmRvYk01TFhIV0lZQ2ljNTYtTng1SDZzN3ZqN040MGLSAewDQVVfeXFMUERYU3NZSExvRkRwMnNTcFhTWEhmcFRneDdHeU84OGRmUkZFUE0wanJPVjhEYnJ3Q05Bb3Rid3N1ZFhjdW5kS1gtZ2VBdkdyLVJDVDBpcnlSSDBIZW5YOHZaYXlYQ2xmNTZIclRxbmNta3dKUzFFX1ZfaEJFdEFHclhRNUdsbUI3OWFRR0ttMVJsU2hXZ1R6N0hvUklWYVlfQ1ZnZ0x4QWJYTW5GMzR4czNCR0t4UnVxN0tpck5WY0JOeHdTS29lY2VfNUpMd0dXRWkydTExMG5pQ2FWclZfM0xaSmYwWTFBVmx6d2FQa0xraHg4YVo4ekgtX1VZSHhYRUZWa1dXTnhOTjk1SDZ1SnBKU3dfazlEZ2JPMDlEalh4bVRtNk4tNl85TXkycUZ1UTBONGJadVJOekVJRlhFa3FWX2VjTUFfUmpyUDN2dWRBblZkRlQwUmJNTnJhZGhMOEdzUXhUMmRVd2pIYXpqSTgtS29jUUxGMUdnMVphNmxNVjYzcXVDNnNEZnhYdER4OTFCN015UFNteV9fWlBlQjd6ODR1XzdsamY5M040NVI0WVgwa2xDUzlZMWJfZng4dnNDQWdiRjVRV3k4WkVnOXNNYkVORk1OMjR4eE1jOE56YXJSandDd2FsTVZE?oc=5",
-     "m": "DW.com",
-     "scl": "الشرق الأوسط",
-     "sc": "me",
-     "ts": "2026-12-12T14:15:55+03:00"
-    },
-    {
      "t": "صندوق النقد يحدد 7 توصيات لمصر بعد انتهاء البرنامج منها مرونة سعر الصرف وخفض الدين",
      "u": "https://news.google.com/rss/articles/CBMipgVBVV95cUxQc0tmU0Fza0pKckRPV002M0lYRmJIRHZzQ2RhTEpETEVyMENIUGNkZ2pOd1RsWUVrUno4ZTBqa1VTek5oLUR1OTZtODJ6bEp2cG03RTY3OVFyVS1OX1J5dVFvaThKem0ta09xNkptYm9VZGpmZ2p4MzBJbG11Nldvd1hOcTRjV0RzM1UyV01KSlpBemV2LVd4Q2tUbGVJd2d0RTRjVnIzcm5PSE54OVhNS3hhWDdDREFGNC1ySDFqbVJPb2JfemMwbGlBM3BGQlNiSXUwOG84WHpJZTJkUnVzTm8tRy1qNUpNcUN4QnpteW91YVBTRGJ4eW9lNm9Hd01oVVd6RkdxaS1RWnQ3RmZBYUdRTk1qWnkxRTRkRkZWc0FTTElkSUhFcUVxOVhLMW5wU1hHYUFHeUN4cGxqWFJzbl92UlZYY3doajNxUVpOMmU2M1B0eWFVNHhWbW5Pb05RSzR5bXoxQlpRaVpnRXhROEsxTldIeHF5UWt1VnpjbmJTS2gwcGw3Q295eWhUMmN4a0MwX3Y5SjVSWlo2T20zclRwcnRnaENMODlTTE45NkFWVm1xMHVoQ3h3Vzl5enJCMDg2REdjRWJrNUdoTkZRWlZHRnFlTG1DTnctdUwyX25XNWxCN1ktei1ZclhBeV9xYk4wS1Q4T3JfekFIQ2xHTFNtOFNpenFMNHVmMTJVMTdfZTNZbDRDZXhCZXRDRlhOczNLalFYQy1JMHFfaVRPaTMzcmQ1MGxGQWQyckVrOFZOQXZBRmxUQTFTaEpERWZxZkoyTS1UOFM3d29ZMHU4V19mcm0xcV9CNkU1Q3FiWmdta2pNbUZkRE9qVUFsdXNWYlJEOS1MWEgtYjBrX2hDaVpSazRVbXl0bVdNd2VIMDdmWHJFLVHSAasFQVVfeXFMTk1IZUZFNXNGdG9IbFkyYmJpc3dGRF9jaEFqak1TS1QwMEtHZkdpOXVFeU4zX2g5NjVuTTlGVXhvenFkRkJXZ21HRFU4dUlBUE9mY2x1eWxoQTV0YVJRell0VmNpYjhkWTNDUkQ2U1ZlZVplQ2Y3b3VYU3lER2FPS2ZualJlMnNKM0FEWXpINHkzWTZMVXFCNlZRTTl0TnlHOW1fLW9iOS1pdHUwa0ZoLUxaNGNaZ0h3d0NaVzQ3RGdlbHRFTzI4QUpFdkR1UXIxZkgzd0xhTW94R1UtMGhMR2tYUnk1TFEzbHU0LTYtbUZ5aVJ1bVl0YmpiXzEzLW1OWE04dk5XblZ3cE5ZSHJBTHB4MVh1a1lxTmh2M3pDT3ZMaGxtejhnZ0Rtb0M5Tm9tMENFekJEOEIxSDRsYlpYaWtrMFcweWFydEo0dkVwcGlJYzZHaTdnd01vSVhMZjNlaExnVGdiZ2pma1J5YnoyWS1pdU5GUXRtQWhBdzlFNUZsbTJUcXVVWUJ3UkdTTF85TXpFXzdpUEFuZ3RlS3lDQkgwNmFFVVBVSXJyQWtORHhncEdLN2NTTGRnZF9yWDVRRG1lcHFMU1IyWWRFVmdRb0VTU1MyVEpwU1B1UjRfNlktZ1J4bm5EQld5TDJ4UVZwT25rZzZmLTlJM1p4cFcxcThDSjJnSWdjY3Y1WXBGd1owRTB2LWZnbHg1SWk3cVpFRUIxaEUwWDF2RnlPd1NXamVkNkNoMXJlU0s1dG9fX0p6b3RLd1VMeW1uVmtUaVpxczlfZnNqX0hGWE1Gank1MTBVbUhzVVh3V2JQN0ttdXlnT05BNzhaU0VNTzlQTDVLZUNmaThhY0M3dTFBaEgzbkFFZTlCa0d5bEZmNnItUlN4Rl82QkxnZm05RU0?oc=5",
      "m": "Masrawy",
      "scl": "مصر",
      "sc": "eg",
      "ts": "2026-12-12T14:10:48+03:00"
-    },
-    {
-     "t": "الصغرى تصل لـ6.. الأرصاد تكشف درجات الحرارة اليوم بالقاهرة والصعيد",
-     "u": "https://news.google.com/rss/articles/CBMimARBVV95cUxNeEkyQV9nUEM0Q0FQWm8tUW1VN1IzakFlZ0RUbkExYkZyb0piOHFrSWpvRFFsVWtHQkhOSzVBRGFELXZfYnFUbEE5YVlYTm54TDlyTkV1b0pmVEQtOHcwdm9hNllCUVJ6VWdZNnBkRzhUelJhbWx6NGVZODNJT1B6SWc1Vk9zRElKeXd1bndKRWRhMXdEdGhJUldxUV9XNnJ2WTN3WGJsOWdQMWwyTWlabkgyTGg2cm9mdXZINnhKV1FIZzBsaEpnbkRWNkJSUHdiX0ZkMEZaWjRXdlNSUmVZNE9ubTFBSTlWRVpQRFlvSHNOMzJ6VkNvWUlDNXdCbEM2Tzh0ZkVlOGhfMVNITnhzLTlYV2lid1pxbGNZd014dVN3NzU2cE5mZEhrdGF3VTdjSmd2Qy1nVnN2a09KN0Vsd002T3VZTzFXdHBWSFBFY2VURnNXX0hSNHpWTEE0S1NiampBUk5zNmZlQnd3MmRINWRINTdjWFhoNHdDTVpMazJqNDdYV2RVUGc3TTlaM3JCdU5qYzJiWHNaNWRQSG9NU2g2YmhyZlBmZkdtX1RoWWNPOEJxcU1Hb29DaHpBNnR4eXlrR2ZpVEhFQ01BUXlGekhpUjF5cERPc0N0eTNhXzU4T09aU2k1V0RXMDRDY20tUE1zOWt0cW5hMXJZcU9Sc1lBM0RmTHhnbDd6bDlYUnZhZkU0b0JjYtIBkwRBVV95cUxQaFNfTzMxcFN2bHBLY2pmZ0FKdllEX09sZW5xVnZabmxrczRhOVVZX3pZbmUzMUlKcWdPTE1Dak9Db09tSjJoVlZhQ3ZRUWVCLVV1WnpDMU8wSlJSWWNHaUtvUHVkQVpCeW1QUXM2UTlucS1uV2s3dVAzZGJScFg2aDBWZ3FZVy1xMENZZDBzUkIxSE81REk0UnBPMGp4VTRuVE5HVDRrWmJWMFc1bmk1RE5BUFBBTlMyb1BnT2VibUJ5RHBmZFd0aXFVN3lLaGJwOFNpeWxMRU1kaWZQMGhmN3ZmLXZYOURXV01HaXZGU2J2U0xNVFRzU1d6UVhNanBNZHoxSnNaTl9USmdyNWhHYU5FWWM0eDBLR2UxMVNSd3hwRXlHb2pIWTIyLWwwVmV4OEhpSXNkeWE0enpQQmhScWNCX0IwYWJQSUlMajQwejdFODVYbHpkNUxsUEU5NVpBQjJwaU8xQjhvdUU4dVh2ZmxHcDA5S2xKWHZaSlp0TUVGYm1rcERzLUM0eHNlSHhYM2xxMzc5SXRwQVRGOW9Xajk4dUJVMFF2ZnN1R3ltQ2t5UjRxcUg3ZkNUSWNKYWo1dktzdGlrcHBxXzhENmhrQWpxUW40T0tJZFl3MzRwZks4dllBM2xsZG85VDJSQ2dNaV9nbnZCWVR0eG5kbGhJWEVuRkRtQ190LXhWT2FXdnppY2M?oc=5",
-     "m": "اليوم السابع",
-     "scl": "مصر",
-     "sc": "eg",
-     "ts": "2026-12-12T14:01:00+03:00"
-    },
-    {
-     "t": "الرئيس السيسي يؤكد التزام مصر بتحقيق السلام والاستقرار في الشرق الأوسط",
-     "u": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE96ejIxVGFIV3lCQUlnNXVRN0ZZdFNnLXhDRUg5WkZqUVA0Z3Z3ek82LUJhLVJOQ19qclBEVEVGdXBwcldsWkNJ?oc=5",
-     "m": "صدى البلد",
-     "scl": "الشرق الأوسط",
-     "sc": "me",
-     "ts": "2026-12-12T13:48:00+03:00"
-    },
-    {
-     "t": "سوق خدمات ما بعد البيع للسيارات في الشرق الأوسط وأفريقيا يتجاوز 50 مليار دولار: كواليس نجاح أوتوميكانيكا دبي 2026 وملامح الطريق نحو 2027",
-     "u": "https://news.google.com/rss/articles/CBMirwdBVV95cUxOME9vSXg1MjRFSVl6dmczcEVRWXY5RElVaVo4eTNaa3BkdUpiOTNKYjJ6V1RrY3NfQUFINkJHTlgzWndoVlJJT3hqZEJCZnlZdWxlNzVlNVdQM1pJTmZPbWNfTkh2bGVOanhSV0ZIbVVkXzRrTERYQmx5dThJdUdkSnY4d3gxYVItNFZzZjV0WWwxREJBLW9SV2JHRjc5WUFmSXM1eHlHYkFYOFVucEVZdEFid09QU0syeEZKS2FYdU1QcFZTdmcxcTI0bXFpTzV3MUxVb0lqMDFlTC1ERmZqSWpmVUlnZ1pQTlptVmY0RzA5V0FKVXFkcU1sRDZJdWNFd0dZUnNfa3BvMmpyZ2Rha3JaYjNad1BPVzc3cVJ1bC1YVFNjNllHSHdlRWRJWk9hbUNDZ25hLW9JaVdzS19aRENRR1RzUHR6RXZmaUxsU0M0b3liXzRjamt5OHVCYU84VENLUEE4eGlZLUhjR2tkaDRuWEwxcW5uanR2Vmo4by1LeDk2OG5WMVkwRFp3NDUxVGNlalkxTzhEQVAweVVZSzFfdE40V24yUG9adlFHWm43N2Utdkh2bXNLOTFFOVVLTGJTT1I3VTVaNVNJRENFMHhqZXRlU3FyS3E1bkZCSC1IbEhjT0NuZ3NySFdhS0hqV2RUYmlHdXdOaFM2Y1hyUXNTb21OeUFNSDN1SkZBVWc4TkIxWkFvVEtnUFoyY0VjUzB0REtUNDF4SzU2M0FsbDdCcVE0bEQ0WGl1bHVJaC1xdGFSLURjRk1tNlJUOU1JQTVZLXRZQndld09KbFkxQzV0WmJ6X2hxcXdKaEY2YUp5cnY4SEp6V2ZkQ01LQUlReGpSNVN3Wkl4S2RFdHVQR0lsYzMwWjVFdmlhdlJaSEQyUlQyazU1clVqWDloemljUC1VSkVORmxuWjRfS19mbmxJNHFVaGlvdktkY3lRdHlpSGN5RVR0bmtxTEtlN1NaN1VtQmo1NUJ6TkNJdWw5YVlyOEpadGZiaVAwb0hYbDFSTnhkcENXdXZCRVl4TFY2clQ5OHRFSmtUZmhqekhpMW16SnVkRVBvVmotQmxVZVZlUFhLR3VjNGp2ZS14THFqOTJ6WTNZdTR3S0RPM0ZXNFZLcWl2akk2eUJZbmdtNlVzZm9xUUk2WGRJUmNOLUhaVE9xTEZ4QVphNEY1Nzk3cGlNZUE1WmRpOTlkY05hU1Q3Rlc1YzVIY2pyWTUyNk53UVNPbUV6aENTU3dpN2pZ?oc=5",
-     "m": "autozone-mag.com",
-     "scl": "الشرق الأوسط",
-     "sc": "me",
-     "ts": "2026-12-12T13:46:07+03:00"
-    },
-    {
-     "t": "السيسي: حريصون على تحقيق السلام مع إسرائيل وفقاً لمعاهدة السلام",
-     "u": "https://news.google.com/rss/articles/CBMiygVBVV95cUxQdDgtaVdBbUo1NnBySlJYMFZ4OFpxRFNBaG1iQVVCSkJLR0t1U1ZVRy1JaU52S2ROdVZpSmFGYm5URmZRNlJZTHpSenp4X1BlNHhXaXFGamFkX0ZRb0RaR3NmM2hDdWNqV0llWDB2SUhwS1FkdnNKeWFlOFh2UVE1NVlmZFVqNjJqY2JNYksydVZXdFBkZnZkS3haOTY3WlZ6aldYZ0VFQk8xT1ExNklaQjhaVEgwemJXSDh0UGZMRDktZ0taMFE5MW1xT21rNmk1cVM4cTE1RzJ4Q28xTWlVbXV0SmxkRERCM0lmSnRLQU9WakxUUkZhTng5ZWtJQTdhZnMwa2pleFRMcXAtMUl6dmJkajdTQVpLUzFocFgyRVhYTjBjLUpEa1pFN3RCV2lwYXhJRFFxNzNnUW1pNlNVdTh6dDFXS2ZBUW94NlN0d0xXZG5sd2NEbTVlTHo2WjJCX1RuNEt0UW5mcXdGTkhzaG9BYm10SzV5OXBqcUFreG5SbDZac05GRzdwVVlmX3NTcDd1TE52M1pOaFVQY1lybDk2QkZFOVRDSFBxd3ZnS1N3Vk5NZ0RFSFdWSXBKdkVtQjhSM3lNNXhfVThhT3RIcFRJSk80TEFaaDh1a0ZiMFo2U3o4elg3THdJUlQzYUpMMy0wTjRwTkxCSnVHZlE3dkpqU2tPanNhN2J1NlF0MHlyLWlxalRyMjJSeFg2UjVtZklMa2NNOWpDanUyaThFTS11SXVWbjlfbjV4MzBTeGY1b1RfbmkxdkUtaEhiUWVMZ2xxNWtXcDh0T3dpZUVfNTdjRGhnSVlwRXZqQ1VTMkk5bEdKcG41YzRua3hXZkk0T1lLRGx3WWlSRlB5V1N4WlhSamZTUmhhU1pGMWNjeFhSUzU5enRvY1BBVDZ1ck9GM2NHUVdsYWROTlhKVFZYMHRxZlRLcjZCRUHSAc8FQVVfeXFMT1RXN25HZDVEU3ZzMFJVNTRNUVpmaUtWeVJLeXlUWF9pNElDTm8yUXppenB0c3VJd1lpUlQ5YXdWYWtGaTB1NEVxZXdIclVsNnZjU3hLdlk5ZHZRLW12RTRHWTROUmxqWGhEWGFMWDNjelhQY3BGUTZRVFNPNFFQeFVobXpqVWFRbE43OTNKU054STF3bkpqSmg5eXRhWVRwVE5XdzE2bWxoYjV4N3hvdUtERHh4MElmbXhEbmZnOVdzeHNuX29DLWFZbmctUThKNTdHR2JwT2pVbW9ndXl5VkNxUzVKSnNseThBU09VVFNJRVFKTnhOSV9aQWN0eWxXSmpKQVZwLTQyYlBMVG82R0huYmU2MzdvTnhlamVUMUhJSFk1UXB1OVhyTGxBcjhJSHpjTHNjTnp6STVCTGo0eXh3RnJDczZsV3NNNXRXU1IwVm9GdmdmRlMyTUQ4cTV3dGV0aUcwa1dDZDZpc3ZaUk5uSEZnUlVaZDlfVm1WdUp2WDlpRzdsMkN1YjlRVEN0RUxIczBZLUN0R2ItdWwwcFl2TU5qNVZ3NmtvZThITmxSN2k2aE9Sb3ExTl9Za29sczEzS1JycGd1TUR3ZVdoeF9rUElIQzRGM2ljcWQ4bS0yRkE0ZzVqanBVeV9ORmt0SUNVdXZJRWFCMmV0eEVGdTdITnlVZmRma19oSzUzTjlPZE81azh0MjliY2pWM29mN0JyYWp0WjdpN1NEbkhHaWRQOV9haWQ0UDkwYjdSTDlZTm9nd1BXOWtaT19UdVhPNzJsa0k3Ym5QU3E5YzNWb1E3ZEw2RmxLc1FKV3NRVHB4Z1J3S1VTNG55ejRjWkVoWWZhZkdHUXR0dkZDcVROR3Fib24wVVJmSFVMNGh1WmxEUDNkY2pTbjRsbnlVNXlPd3FISTRhSnB1X2o4OTlhZlctYnVYNXNCbjZkcjc0bGc?oc=5",
-     "m": "العربية",
-     "scl": "مصر",
-     "sc": "eg",
-     "ts": "2026-12-12T13:31:00+03:00"
-    },
-    {
-     "t": "هل تصل الأمطار إلى القاهرة اليوم؟.. الأرصاد تكشف خريطة سقوطها بالمحافظات",
-     "u": "https://news.google.com/rss/articles/CBMi7wNBVV95cUxQaWp3eXlEanJ6dTg1SWtaV2lneHM2bzlHLUIzdEQzMU9SZFZxT3lHS29zZDFTVzN6RzVpbjdPUXVhR3o3S0xyRFJZWWhIRVZPY1Y4bUdnY3NZU29oTjNiNFJhMFVqVGxROHhzQlRYcG9MaWhSUHp5dFZtMEhXU2V3bU5XYWVvSW1MY0cwV3A5UXN0a2JoNHBDLUFodHlJUzNUaXBsR256S1p2Nl9fdVVTTlRVVnItV2xsbzFTU0hycHJOYm90b0drd2JaSkJSNVNrTGpsVGJUTTA1VVJtaGNXMDRjdFhFRWVrbGJpSzJPSUQ5R1lMcnJMMHpDWG9qVmFXdjJYaWNTcFNubnZYOVRFRWw2Ykp6TncwNDhpZUNOcXNjY3FwYVBXQXJOc2pzbkVoTjI0Ny1maDV1M3BiN3pDRWpzejF6Rm1NanRuZ2FfbnVYaU00UWJHNHJYM0lrOC1DbW95YXg3aEp6ZktIc20xY2lyVU1JbXdTZ1BzMk9UdGc3YkxqeXUwWW1mVXl3bEdwZ2M5akJGTTZWa2wyVjlBU2dDazhydFBZd0RlZWRQWlpzWE1WUkpmT3NBblpLcXpkM0FZajVxaHhQRjJLNHZxUkFSaUdocU4tOFZ0aWg2Qjl2bGxTMTR4bTJtZlpudVnSAeoDQVVfeXFMUFFjZ21sV0pLNEk1dnQtT3JpQ1BORnJLeG1heWZpRzczNTBTWUxscmxjdmlYSU9odWF6djlPX1ZNa0EybFo1cmdkV0VGMGZKMlVjdy00LVFrSUp0ZG9IaEJleDlXQ0luLU9iSld6NUZGeVRocEVubFRLRWQ5Y0pKQUdLcTNRSTFfRmliRjBkRllua0FlcXdDelJCbEZoVnZnRHlJVHpZeU1TNEdyNVhhYzI2ZEVqOVliS2FXZi1MR1ZCaGlET0U1RzRpblZYbzZlUFdiMWJyWS1mTDJGYkhaYlhlQ3lWQUZoR0VOQkl4d0RmM2ZIM3FHbjh0RUk4dlZqX0Zzd1hrZy12QnlRaHBFaVc1UVVLdTZXOFNqUGU3UE5PNzZMNEc0QjVia2ZlS2ZHNmdUbEFpbjczYk41SDYtclpxNWdjeXdIdzFDTC15cFhPdHJWV0tTZ0xZeHlFbTVqRmZaeW1GeFdCdWoteEZZQ0JOQUw4NUxqRGNpWktudFZnTHdnXzBEWjRJS1doNEc2Nmd4NlJHMlBhVEtvSVN1OUZkTEk4anhzMy0tZ0pPWW80SGplLWYxbkZxdDBTNVMycjV5eHQyZng2WFp2UnBMbEFOOGdyQmpFdEZCbU00NHh0a3NLZldua3pSdw?oc=5",
-     "m": "اليوم السابع",
-     "scl": "مصر",
-     "sc": "eg",
-     "ts": "2026-12-12T12:34:00+03:00"
-    },
-    {
-     "t": "\"كي لا نكرر الخطأ الذي وقع قبل ألفي عام\".. آيزنكوت يبين من الحائط الغربي ما يتوجب فعله",
-     "u": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQV1JjRHY2NUF5NG5aakF6bXZCdm5YTnRaZmV4aEU5N1otY2JqQlcwNkhfbFkycHNPemZMWW5DVXZuQmJJUHRjQkF1RG5wemFoZzVLNHpoSnlaSmRRSlFDRkUtOUtDRzNoWElVbWdmNmY2VFM4TmgzdXZFQU84UjMxMlJyMnpxNjhRTUl6QUZn?oc=5",
-     "m": "CNN Arabic",
-     "scl": "مصر",
-     "sc": "eg",
-     "ts": "2026-12-12T11:28:19+03:00"
-    },
-    {
-     "t": "هجوم مسجد ميلووكي.. \"كاميرا المسلح\" تكشف لحظات الرعب",
-     "u": "https://news.google.com/rss/articles/CBMiqANBVV95cUxPeHVmQ0M3akR4bS1sa1o3YmMxTVBRdWpEVjEtMTI3aTZiU2VBUHZsYmlMUTBTVVhyelFqRDN1RW14U1VvTzFaenpiS1ByaUxxcVExazQxU0IybnFhOWN1UU1kNUoxbU9yQ0VZa25NNDU2aUFrMHB4NDNObmxpNzdGdTZLcmw5WDNyZ3RnR3A5LUpJZDZrWkpWZVduVnRqWWE3NjRrSGFjTGJibHJyb0tHUUlEXzNxYmp5SUd6ZC1WN0VIT1JZMHBTVzNxUTFnWGhmZ0J4NTFuWUVsNnV3ZjI3SEZHQUxWb0poSUVaMnd2cndHS3FNbUJUS3BrM2lvbzhERXdtdHVWXzN2U01sd0pYM0JWaG05ZG1xWEkxb1BWdHVranNOSTczOTc2R0l2MnFfeU53TnVQWGt5cm5wQklFWFE5c19NZTM2VGlDRzQzTXNfc3dBa1YzX0otcHMzU2xYNzBRUzVrdTU3bUVGVnp5NTlkU1B6SE1PTjdQWFNlYUd6RjRiNm1TUXpRZlJ1TmFVdXgtM181SzZremk1LXdGQUJYM0RvbFVf0gGuA0FVX3lxTFA0OUxBbzVQYkFRV0FTVmwzOEQtTElWRU1pWG45cGszdkY2RTd6S2JManFoM2Q5bmpFSnlJRWtTSVV3d29laVV3RlFxNmtETXc3S0FBUnBvVWk2QVJ4OEc4dnZkTHVHa3dpcFVoNV96cW54RXZxV1Y4U2ViOVdWRDN6dTdQaVp2QUQ0US1URjZaN0E3Y2g5LTZpLWo2dEN0VEZZNFdWMDhMOVh0c09ESEhqTV9wN0Y3SFpNakh0cDdIc3l5c0N3a1RFTUJ0bDdkd29SLXVfUDZ0YXoxYkNhTFl1bEd3MDBGVnVQSFhueElZRUxkWEthYVhsOHFTVWduQVhoOGtxdXBuTzEtZ2JOUzRMZDNlOEZ5dXhsaDJpUGFLSTFpY2pQdl9OOUJWN1hfMVF2WDNRaFNKd1FqUGVNT3hWNkFyZHo0NFpqbUNtOWJKMjk4T2ZRNlRiRDIwdXNpOE1tUE9vUFhBU2xPbkRRYkIwUXd4U2pOQTBSTUNVblpNelE1b2FIR3JVYWpONWZLTDlvRFVONFlLQXJBVlN3dHRNQV9lZExRdmFobzVaaFE?oc=5",
-     "m": "سكاي نيوز عربية",
-     "scl": "مصر",
-     "sc": "eg",
-     "ts": "2026-12-12T11:08:08+03:00"
     },
     {
      "t": "رغم تصريحات غولسبي.. الذهب يعود فوق 3705 دولارات بدعم تراجع النفط والعوائد",
@@ -380,36 +381,12 @@
      "ts": "2026-12-12T01:36:03+03:00"
     },
     {
-     "t": "مِن السعودية إلى إيران.. تحذيرات أمريكية عاجلة لـ\"رعايا واشنطن\" في 6 دول بالشرق الأوسط",
-     "u": "https://news.google.com/rss/articles/CBMirgVBVV95cUxPNVhNMTdXTE9hZWx5QVBrc1hPWndPYm01OXYyeHhkVmt3d0xEdlZkQjRRd1gyNl9SXzExa0RUNy1vWktiNU9RdkNuTFdsRmpXTWVfYVNBQ24zakgyOF9VVEp3UEdXdEMyNmlrSjB2Z01KRW43c0M2dnRiaDlPRjd6RHdWXzNVSzFQdl9kWjhXY0FTU1FST0tjcWlSSXpHU0JsX1Q0YTJ2VF92SG81WjBfRnVPNjJRWWxEdDJUWXpaR1BVdDZPdGpUQ1JHRkhuUDhPOHE5LXVEbS1GVjdTYkpNQXA4X0hnak1oNHJtYUpnWTlZZzczNG1WeG5ZS1NtYzlELVB3VzF1V09QZ01EdGdfYU40MFVGYzktZXpDeGE3bWxrZFBMdi1Ec3c2UXBCeEVkeUNRUTdZOGp5cXJTRnBDdUItSmU5UHlJUDFvWGxZSlluUzFDdmJ3SksxNDFOS1lXTXVWSXg0WDZiOVBxcnVTVDJtVDlOZVloZ0UwMzk2STRLdnhCM2xpOVhjdS0zeF9wbVdRbHRQQmw1SFVzX1hpOHFyaktkaGh0d2M4SjM1NHd5SWk0QTVFSnphRDF2d1pzUzFSeVpqM0Z6ZkhCOFN3VGNvZmVFamdXcHNkWFhuYm1OcUxtdnVZc3gxSWxmRXgzeWY3eFpYaEJJWEhlYlhwSU9QY21yQlJ6SHZFTGlKLXhmMGdIRDJMSW04bHMxeU5VbVNHZmhFNUlDN0pNTDB3Vmd5bC1JS2tSclE2aFIzTkJMZWN0bnpOWVVvUVE0Y0h3UGtEUTRRdW5JMkk1RGN5R3ZWdXMxUmN5UkF3WGlBTGdQYzRnTDRicE8xMW53NnBVdWRReXg1djl1UGtKdGtiX0RRNE0zNUpfOHZ4TGQxVUlzcUxOWjRUcFhuOUUwUdIBswVBVV95cUxOX0VKWGNieU9KMDV3eWJkWlBqajBocFFwRGp1Tnh5TjdXcS1JWUZyT19BWmF4cEdGUWNDQmNZb0FnMG8xN1I4S0doOU5zM0Y3aHJmYjN5UWpUTlZYT0lkVTQ5Zm1VOVExT1gySm9WekJ2M1hDMHZNeC1CWWQyOUlaRXJ5RWRaQ0lTTlQwX05DLTVaNzhWdHUxSGRaQXBZUmdXYllhWF9zaG5XbEJxSW9YTkdVVEpLTkV5aDJuTk03Q0Z4aXhabHVvT1FNczh2VmlHaTJvVU84bmt1cEZ6OTFHVGxZSWpXSkpsSmFlN18yMFR3cmtRakQ1R2pvVTNlNVBIdDZxOHA0Rkp6UUVNc2NTT1lkakNpU2NjYVgtYVhOX1NmQk0zT3RyOHVjNHFVcEMyR0JhOTVCS2RyMHk3WkNBRUctZXRtTExUUXdTSHd3bWRwMmM1RW1JLUhuYVpkZ2hFeWJlUWJ1NzhnY2VIYnQ5b0M5a01PWVdmRGFIeEpOeWdPNjdOcDRyajNLaWZGcGxaUWkzX3E5VU1DYVVWeDgtbHJjbUgwU09aSF9CUnI2Q1VyWEE0WDVfNXl3bDFSY05NLTZTanR4RWtpWW1wRVRnakZZSGp2MUQ5ZmNFUzZZSWJDVzdYN3phREJ3MTdUbEJOZHk0TWVKYllsX3dDQWExUzVYR0ZBODVPQkdqUkJmN0ZYQnIzM184eGJtR216QUU5OEhQcC1ubVZqU2x5aEZsRjhDVVk4VHN4OFJyX1g3cnd4WFZtVzEwQVVOVloycE50dDFSOXFRaTczQ3p3eFg5MXp1XzUwYlNWenNRNHh3V2RBZF9HNkZpN1VxVnFSQkxXR2VlSU9SaXRSUXZKU3ZzSF9NaG5ScFNlNUtQQUROLWZSWWkxbkxVWVpHZklBaUVMaUNB?oc=5",
-     "m": "Masrawy",
-     "scl": "الشرق الأوسط",
-     "sc": "me",
-     "ts": "2026-12-11T23:16:09+03:00"
-    },
-    {
      "t": "حولت طلبات المنزل إلى مهام في GTA 6.. فتاة تبتكر تطبيقا لحث حبيبها على مساعدتها",
      "u": "https://news.google.com/rss/articles/CBMi8ARBVV95cUxQUk4tSGg1TENOTnpFUzI5VGduOXp1Um5KaGhNYVBXNTNiOVpwUkRhQndZVWdpYUdRaUJrVG44VTNTTEgyM0x3Q0VKLWhzTzNjUGlJRmVEVWhsbDkteDN3bGlKUDJNeXZtWFJ5MFhrY2k5b1NIRDdvVGh5RDY1bWZfZXNJU3JxVXZKbTBka1lmTXlrZDBOOU9PQl9MVnpBMnVLblBkdS1IdjBkYzdvZnJOa0YzR3hyT2JLNXNlWmxmQW9aNjkyeEUxZ2NjUlBVZTBKWUxZbGFrWmZPWGJtRXg2Y01fRWZJOUEzN3JQVDJaZ3ppN3o5Vkpsdmc0WER3YlFySno4djR1R0NOY2ZSR2VldmdvY2N5bjZKeFRVbTZlOFhDa1R2elN6cDhvWlR3Y1BFMnJJTDBtNnN1M1otbW51ZG1BRnVyVmxKUTNEb1BKSWNUaUlVVFJwUFMwTXVqc3dJbWx3a3QyYU1RS3RRWTJyM1J0Y0JOY3lOQXVWbzNVTjJIY290VzVyMjdlTm1vcnc2cWhRcGpXcVprZW1tZnd4SnBtbTRYcGwwdXY1b1lVZk9YZTFvdlN2VmpsWWpuTU1TRnJDdFlIU3R5dUVnTV9KT0laSzVJYlgyX3RuTno2Wjdlend0NmpCVnBnTVlxVHFhcWZwdHR0R19lcHloWkJlT0hXZ3dIZ210bW5RM1dCMDJ6Zl8xbGpITWJYa25nbDAyS0tEdFhFT3VXa3dISVZBVVpXdy1RV3B2NEtBR1hWVWJaYVc2MzFqOGJHczFiUEdFYW5oZ1N5blBLSk02amNMWl9sdFNMTGpxQkF6bEhsNlHSAfYEQVVfeXFMTlZUeTNlcWRxZE9UbnNKZ0M3VzA4Q0Flb1RIY2RmYS1Wem5tNGJKZHkxd2hQRXBhWkx1b2ExaWZhSjE0UGExV0R0VjRDM1hUV21yMll1bkJSLUt1ZHZwMkxmbkE1VXhFTDJpUG54THRnNnVFY21XOS1NNU1JUXlKVVJYcWhzb3ZaWVRnYVZhbUF3QTh6alRYSk1CdjVUOGdjSTNhVGZuVkh4eUhFVmdub3hmRU9zVXlCc2xPNWNGbU8xMkx6UjF2eFZ2OW5OVkVUZmpWbXpaR1RWVnBrcXB4MV9hcjA3QVNrZUlGbi1HX0c3SDFFalR2RTZUSzA5Y1JpQjZCa3hYSTdyZXJ3REswZEtsUjB4RXBUblZPdTJ6RlhES200c250ZjZ0YmY4S3VtTVpZOXFrYkpBSzBuT0dNTERjTG5oeFlIbkpBQjJKV2hNU0hVYzNFYlZ5QVBKcDRzOWhOY3ZVLWFSTXJxZE9FS2hRaEo2dkdkbjRUcXJPbDZES3NTMmQxd3gyVmFqTGtFdTFkSTA2MHg4UDB6cU52SFBsQk5wN0J0V09pXzNlT0NvX0k4NjNyMVA4NVl4bG9rSUpnT09MOE4xNDZSSHN4MXc2SUJZYWFfb0NBb3dDU0tsMEhqdTUxY1M1Q2RyYVZmS2d4WVM3S2M0VmdCS2lDSmo0TERiUEhtT3J4ck5Ia0JCY2lxVFlsYmVYcDQwbTBkT2VQTVdPVkhGZWlEcWpQZlJBUFpnTXhza0Q1OGtlaGd5UFVRVUVvc2ZvbHByQ1UydDFKdFZJd3FtblcyUEh6ZlBhakh4UTh2RXRnbDFHNlZZSXFoQzdn?oc=5",
      "m": "Masrawy",
      "scl": "العراق",
      "sc": "iq",
      "ts": "2026-12-11T21:00:00+03:00"
-    },
-    {
-     "t": "طيران الشرق الأوسط تتسلم أول طائرة إيرباص A330-900 ضمن برنامج تحديث أسطولها",
-     "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5KT1hRSV9XWk9SdHE4RzhqempnUnVDMVNhRGlndGZtdmhSeGNYUG05MmFLYVBpMl8wWlZKbEp0X2RHUUFYdjlGa29WZG1RTXlEbi0tQjRB?oc=5",
-     "m": "بوابة الأهرام",
-     "scl": "الشرق الأوسط",
-     "sc": "me",
-     "ts": "2026-12-11T19:25:00+03:00"
-    },
-    {
-     "t": "افتتاح أكبر متاحف \"غوغنهايم\" في أبوظبي للاحتفاء بالفن المعاصر من الشرق الأوسط",
-     "u": "https://news.google.com/rss/articles/CBMi8wRBVV95cUxQSEszTGZFWUVqa3AxY2hQYWZTVWl5T0pMTzh3aTVsc2p5d0g2dGNVSXo2QVM1OXVGU2JIVGdmdUxmNVQ5ZWdHQzhxZ2pCNHdvbmtvTTQ5OFVGR2hJQXJreWo3QzBUQXk3LXNVWVZlcVlZSkx0S1NpQ2E0dU0tZFhkQWJVUUJXaUdVYVNOUkJmNFZfTUtRSXlLRGNaRm9qLXBvLWZBajZBNlN0NlZxbGl1eUhjeVZHX0VDUnJQRl8tLWU5eFFhaWFmbHl5MnEyUmZhOUhBc3JqSUV1dndDRU9fa3BvVTVzejlNN1JwZW16QVZtZy1wS3JHY04tbktBTkJST2twZDAtV09SNFhRdkVXOXdya1l5QnFXZmt2VjQyUm5XdFJDX2o0ZXZfNmpNa0MyNnBvNDZtaV9JMUtiaFpZOHdHRldXQ1U5VGZSUWJ1Uk9FQ3RybGVrOEwtMFZTZ0NScS1OVkVLcl85a25wRjM1bVdPLUljS1RIUXdMZnhkdEtuQU50M2J6NWYxb3pSMnllSTA3RVI3bVh5MmFwREF6bmZIN29VNkUtR3o4NmEtVGpha0lWNklGVS1mMFhaX29ZRUZ1eHZhRzJsbGdUM0duRm5uaFAtX0kzM1RiUVBKZ0N5OGtKQXVhUXZXWXM5MTJQR0twSksyZURxLUFGSS1jWWVuYnlBX09Ga0RMRVZoQUczQnJfdlpyWk9MQUozRHk5WVkzM05YdVJkcW4zSFhjenc4a1pFMHZGLWk2S1dxalFVM21ubHQ5dTRBRkY3Zm1wcmdqSGlKd0hIQm0tZEx0MGZEYkxPdkVMdTdmMEdGY0JadnPSAfgEQVVfeXFMTk1LUnpUcno2a2o2VVJPWXk5RExMX2NlSmNGZ2drV2RLM053NDZPM0toaTJ4VGdtVmNSSHl4TzBBWGgtamU2ckRSUWpva1R3LTA0d3VWSjMyaVFnZ2M4clZManFJQnhtX2ZtVzdfNkVYaF9JQmpxTWFiWThGbjliT3NfYTdTRkpqMnF1Rm5iWkcyUVJGMFRYbXR3d2VuQkYzNXByR216VXFaNk9TQlpIRm9yTDFRSDZJaExROVZsTFlTeHFnNlctZDdsVko1N0ZTUTVwZEVfckhHTUFWXzlDYTBnZGhTZUZBSF9CazZHUEdWUGRGRGNkbHctTVRjc1R5TEhhZzFySDhFZUlhVlZ5SDNxNzRqMTU4Um1GUUh6b0dLM05nSlZRZDNmT1pIcFpDV1c0WE9vUG5EMjJGRGp5ZkpUTjZOTW9mN1pzZEh1QmVtWklaODhOVjRVRXRmbjk0Q01sSWZkOGpLQ1I2MVNCbGJpSmVlV1Z5amVvQ0NaS0JiYUtQQU0xRERIUGdGVGx4bGl3bXllVEJvSGpyTjZ0MmpHUS1JdnVmal9wMGdSSG15cWppMlh0VnFlMk1vUXNDME9kNktKQm5JUzJybGVaTEJuNEdSY3FXaVh1U0hCc0dxbzNjQWV1RFVvX0Zkc3dVVUNEbkRFUWVUSHZKc05zdFdveGRYU3lzTXVONTlJZmh0QVBOQkh5dU5meHhYVU9VRXdCYXpyZHpPRVBZWWVYYlJQWW9FRXZwWmtHckJPTXZ0UW5laEJOTmo0TTFmbkFfbGFFN2lLdlRRRUtFbW9NWUNRVEJRZ2dEX3NxV25QZldWOGVGWDhPVk0?oc=5",
-     "m": "العربية",
-     "scl": "الشرق الأوسط",
-     "sc": "me",
-     "ts": "2026-12-11T15:51:00+03:00"
     },
     {
      "t": "مصر ترد على تصريحات إثيوبيا بشأن هدر مياه النيل والسد العالي \"والعقلية الاستعمارية\"",
@@ -428,22 +405,6 @@
      "ts": "2026-12-11T15:41:14+03:00"
     },
     {
-     "t": "الشرق الأوسط على صفيح ملتهب: صراع الإرادات ومفاتيح التهدئة",
-     "u": "https://news.google.com/rss/articles/CBMixwJBVV95cUxNYWFnbEVwYTdkUUplYS1NMk1NVUtPWlYtLWUxRjNVWGc0eXJtY2Rkak5OeVRfbGIyRTR6RC1CMTdHTWNnWmlDWV9UTExTQXo5RHdEb05vRExDRjBKSUlmaU9Cc1ZMc2NxbThGQl9tbmpWRy1QSTVqSnFHN2w0SjdrV1FKMGFXZVhIMEN6MFBES2NLUlFsTURyanI3MDRNMGx5UEo1WnlxT2hYbEdlZUUwZDJTVkVjTlRPWWk4ZFFYYW5lYlJSa2dseTR1bnVrR25PRzRXblVZcDNmT3VYQlU5X19uZWJoWUFDeDB1R3o5c3J6UUpYbXlqRHpIQkNXYkU0cVdQWi02TW03WFF1NkhiNjYxS2tBVU0xV2Y2TGJtanZOXzVsVU1nZ3c0MEE5OG03ZzM4bkEyTnlmZ2dQamZSRGNjY1BFdHM?oc=5",
-     "m": "القدس العربي",
-     "scl": "الشرق الأوسط",
-     "sc": "me",
-     "ts": "2026-12-11T00:13:33+03:00"
-    },
-    {
-     "t": "‏«نزيه العطار» تستهدف التوسع محليًا وتعزيز صادراتها لأسواق الشرق الأوسط وأفريقيا",
-     "u": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxPblhrX0R3UU55Z25GRFV1LUVJRHpBa081LVJndGhqcTZNaldJa0t4VEhwZW1Pa1doY1BMbUk0WllyTmd2bkZwYUhoWk12QjV0aXVpMkpVa2dyM2JMV0lobVNNeHc2NUpKYU9raGNWMW9BUUhSU1ZIRzdOYUEzclFOTGFrMnlMTV9TSjlLVmNpWU5oLUdTRTlkY2NWYkFPQ01fci1ZUHRXVlItRlZFbkVXRjFKNDhVYlVFTWg0cWlSZDE4SkVjVldfSUdpQmF6QnJoVTZUVkxXRW13WDROYmppNkRhZUxGQ0FFVVV4WjR3Vm5MbzlnQXd4VVg4cFZfcEs5Qzc4Nzducnd3b245VF9wb3RjR2pIQkRmajJoVlNyejU4RmRESDJyTS00b2FBVFgwY20zOEFjVmUwaHc?oc=5",
-     "m": "أموال الغد",
-     "scl": "الشرق الأوسط",
-     "sc": "me",
-     "ts": "2026-12-10T19:57:46+03:00"
-    },
-    {
      "t": "خيط غامض\" عند حافة النظام الشمسي.. اكتشفته مركبة فضائية تابعة لـ\"ناسا\"",
      "u": "https://news.google.com/rss/articles/CBMingRBVV95cUxQX2EySGtmSU1nVkh0VDhIbXlYbDA0YWEyWmxsZVZaZ0V0bHBGTHRqc1RGb0pJRWdKZDc3UVRZZHJoRnY5WElrV213TW80aHZldzd2NWZGQm1yLW5NZ1JtNUNvS2FmQVdRMFhCaEdGYldrMnpWVTdRcDZPYjJrV3RtS0hibGhMSmo4U0pSYnZ1QmJMS0RRRHRuNWRsR2ExRWdpcnM4ZG56MVFjaFhPQ1dmeE9fWnA4bUs5WFdqZ19hWjhkd1dIaERfRkFDdVZfMS1ER2VrLXp2Y1c5Q29oUEFZbURneXRHRmF1bTFoQ3RzUUpSd2dXUGRSckxBMUxrTTQ4dVlIMFFXQzdZdDllQ3J5NFI3R1dKdzFyZllIeHkzS1V5dC1qSS1hbVhIWHExSExCQ3piT09KUmU4SWdGNHBRS041ZjNMSDdwbDZyTFNfX1NEZkZVUFBmRzczR1h0cGluVGRjVkJyOWMtdThQSDBwNVJmUmpWNGVEWEswa1EyX0xrZTJDak0tMWdaOTdsLVZHRWZHVDl0VmlyV1cyUUgwWEF2ZWtEMnVFREVhTTNyXzQxazg2dTMwNnVuMnI2aVp1dVhqVmx1UnZVY3VaUFIyanFydG5yMC1GRU1qdWJDMmVjMS0yLXhrSG5QaXlhSEg3Smp3NkwtTWxqOXBFSHk1SGlObUpac0MyNEJsRFVSSjJDRzVURVF3d2VLZjBtQdIBowRBVV95cUxNM1AzTDhPM1dPUHEya2d6S2dCTU9saVZBQXJVcUlJVjRtc3QxZmlqR01Ddkh2RS1FLTMzbnV6LTYxc01hRmJab2NxUmlOLTRSRzhQdDZTOU5WWFVubDNxNmhWVG5Pb2ExUExkNngxTllneFRjOFdvMTJCSjQwZGtyNXJmYVpKaVhDVG14WE5ha09PdFRndldqTWFQVWpxRjROMERzYTEwNGJPWlZPM2NmN1dBcWpIbmhnTGU1X3VUN1pfMC1fWGI2U0IzcVBpbFRmSURoNGJjc3BkU1hXTlRCZnFjNnlRUTkwMkliNlFXSlE0ajNZUjgtNTdYUWVpTGctVTZIaGV4TUxDMDJrM2ZuekRRWlFmRjRWZXctTzk2Q0hwMS0ybW9laTZhTjNRY0dvTVFHNndjcUNhVEZhcTcxVUY0ZTFxTmNmV2xlWF9mVTB3aXVEQ0Voc2hBZnFqV3lxTlBMaDdEaW12Wi1XTmdvMS02NENpaVBkVFB2MDFjaTV0dXdVRXJMeEZVdDFFN0JNZmk1TGFCMlFjMUp6WVVSN1lKNWtxbVBucWtIS1diRkJXWGVGSmJycW5EMXJ3Y3JpajJKOXMtUFVOSms2VG1Xd2t2bWh0bHVJU2NWOTE4bmpJZDhTQkR1SVFGY29zZndtUGdNT3R0RWtxdVNOZG04Z2JJcTNYcndKbmUxQTlzU0JpVzJiMGNLQlZmUEplbWZTblpj?oc=5",
      "m": "العربية",
@@ -458,17 +419,25 @@
      "scl": "العراق",
      "sc": "iq",
      "ts": "2026-12-09T13:40:00+03:00"
+    },
+    {
+     "t": "عمليات \"فجر اليمن\" مستمرة.. مواقع وتحشيدات الحوثي بمرمى نيران القوات الحكومية",
+     "u": "https://news.google.com/rss/articles/CBMizgNBVV95cUxONm1Oa2NDY200N2tKYXJod21Xb2dIX3RlTkZZTk5YVmlPSXVHU3Y3b1pHNm1SSlRNZmhVX3N1YTYtNF9jSGhIcjE0dEUyUlB1RDN1VWdQYW5yNE8zYlZLUE9haWNBekJHUEJPZHREY2RWUUIwc04wUVlWUlZtMVc4SXB6UEVRZmZ5bW1tYWE2c0pCNkhzQ2dRV29oVHBQcUFNRnpSeGFNUmRCWlpZeERFbDdwYzJOMUljZW1uUWZpTVBwdkE4WXpaMk8yR3ZKNmtSb243b09vYW8zQWFKRGg3UGNWVzV1WElzSm5nSW14am1ERmt0VzI1bGpCWXlSOWxaX2JsSXpINk5CLUxJQTZyTkxhQkRjRXl3ZkZtempwM08xOFFsdFo1TFZXWDB5ODZZcVBEY0xaSU5SVjZSeV95QWpCZ0g3Q0NLUkJZNHl1c3JiekMxaEhxZFREdncwczRoZm1GWUVHV3FKeGxwZGZ2aUp3Q2x1aUJZVGtfRGFjc0VZdVloSkZra3dfWjctWFhxT3N0TkM5Sy0wZ0RESDkydzZTLUVzeGRrdENzTXM1WTQwRS1KbTY4b0tkbUdCTVZ6TGRaZHpnYXEwa051T1E?oc=5",
+     "m": "العربية",
+     "scl": "مصر",
+     "sc": "eg",
+     "ts": "2026-12-09T06:28:00+03:00"
     }
    ]
   },
   "cinema": {
-   "upd": "2026-12-12T22:26:24+03:00",
+   "upd": "2026-12-12T23:11:15+03:00",
    "src": "elcinema · السينمات ومواعيد العرض في العراق ومصر",
    "items": [
     {
-     "t": "The Odyssey",
-     "u": "https://elcinema.com/en/work/2095329/",
-     "img": "https://media0110.elcinema.com/uploads/_315x420_493f09666e4a60c0491ea9bc9b2e2eb441f05518cf77ca20d0485d2c72b7403c.jpg"
+     "t": "Dune",
+     "u": "https://elcinema.com/en/work/2056979/",
+     "img": "https://media0110.elcinema.com/uploads/_315x420_a768e2c9730252ab169f73c4d044c14e5051be6c78dc3ccb001eef3c6fe0d80e.jpg"
     },
     {
      "t": "Dune: Part Two",
@@ -476,29 +445,14 @@
      "img": "https://media0110.elcinema.com/uploads/_315x420_16666645286a4d9b62427987861b80e2733f8bd8967b89aae8729e9fbb38c540.jpg"
     },
     {
+     "t": "The Odyssey",
+     "u": "https://elcinema.com/en/work/2095329/",
+     "img": "https://media0110.elcinema.com/uploads/_315x420_493f09666e4a60c0491ea9bc9b2e2eb441f05518cf77ca20d0485d2c72b7403c.jpg"
+    },
+    {
      "t": "Hadoota",
      "u": "https://elcinema.com/en/work/2100998/",
      "img": "https://media0110.elcinema.com/uploads/_315x420_596701d14c53a993b3ad19eb5314a0dda6731e4a586a36f279ba4638b89a5095.jpg"
-    },
-    {
-     "t": "Dune",
-     "u": "https://elcinema.com/en/work/2056979/",
-     "img": "https://media0110.elcinema.com/uploads/_315x420_a768e2c9730252ab169f73c4d044c14e5051be6c78dc3ccb001eef3c6fe0d80e.jpg"
-    },
-    {
-     "t": "Maserati: The Brothers",
-     "u": "https://elcinema.com/en/work/2095523/",
-     "img": "https://media0110.elcinema.com/uploads/_315x420_bd42c10ee669baaff50a64d8482c0030bf29d09754e110f034b3f9c293cb7fb1.jpg"
-    },
-    {
-     "t": "Sophia",
-     "u": "https://elcinema.com/en/work/2097637/",
-     "img": "https://media0110.elcinema.com/uploads/_315x420_45b9fc913599fcec1d1758eb8deb2d11ac1e9bcab9ab90958b7b49432f2b796e.jpg"
-    },
-    {
-     "t": "Lela Bazit Khalis",
-     "u": "https://elcinema.com/en/work/2100835/",
-     "img": "https://media0110.elcinema.com/uploads/_315x420_96933f6883f235c3bafd444b42123319e9e2fb3b4efdd783bc0cfd9f366c9d72.jpg"
     },
     {
      "t": "Crypto",
@@ -506,19 +460,34 @@
      "img": "https://media0110.elcinema.com/uploads/_315x420_736eda839f9a3a87338695f79eed955f4e6d53980684cf5bf9f472a9b39a6b33.jpg"
     },
     {
+     "t": "Sophia",
+     "u": "https://elcinema.com/en/work/2097637/",
+     "img": "https://media0110.elcinema.com/uploads/_315x420_45b9fc913599fcec1d1758eb8deb2d11ac1e9bcab9ab90958b7b49432f2b796e.jpg"
+    },
+    {
+     "t": "Focker In-Law",
+     "u": "https://elcinema.com/en/work/2097394/",
+     "img": "https://media0110.elcinema.com/uploads/_315x420_c00cfba519505cd5d313f725608072ce02c357aab5d0d720f91ecedc7a85dbfa.jpg"
+    },
+    {
+     "t": "The Hunger Games: Sunrise on the Reaping",
+     "u": "https://elcinema.com/en/work/2095116/",
+     "img": "https://media0110.elcinema.com/uploads/_315x420_a4c693a0a968c378a3a0bcafec28b847d9d95031378dded71391acf503af3efd.jpg"
+    },
+    {
+     "t": "Lela Bazit Khalis",
+     "u": "https://elcinema.com/en/work/2100835/",
+     "img": "https://media0110.elcinema.com/uploads/_315x420_96933f6883f235c3bafd444b42123319e9e2fb3b4efdd783bc0cfd9f366c9d72.jpg"
+    },
+    {
      "t": "Clayface",
      "u": "https://elcinema.com/en/work/2098155/",
      "img": "https://media0110.elcinema.com/uploads/_315x420_0b7bbc4c6fa9f71f6958b4bd14da95e2ce4bef6dfb0ff1c01915e5255a152b68.jpg"
     },
     {
-     "t": "The Cat in the Hat",
-     "u": "https://elcinema.com/en/work/2095318/",
-     "img": "https://media0110.elcinema.com/uploads/_315x420_d97980457cc225355373602a2dc24093878799b87bfee2acb83135a583f1e3c2.jpg"
-    },
-    {
-     "t": "Wala Kan Ala El-Bal",
-     "u": "https://elcinema.com/en/work/2099773/",
-     "img": "https://media0110.elcinema.com/uploads/_315x420_c2259345b6e390e156fad302be44c8ed805265cd00474c3d17f0fbb603652c6c.jpg"
+     "t": "Hexed",
+     "u": "https://elcinema.com/en/work/2099110/",
+     "img": "https://media0110.elcinema.com/uploads/_315x420_9f288bc6e4200501a2a0eedbc2b1196371446fbb46a866ccf1a91451562d23ab.jpg"
     },
     {
      "t": "Violent Night 2",
@@ -1604,10 +1573,260 @@
       ]
      }
     ]
+   },
+   "tabs": {
+    "series": [
+     {
+      "t": "Different Lives",
+      "u": "https://elcinema.com/en/work/2101766/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_7845c8b5102108b3161ee3de5f9cfec558bf45a0352032359124080b72ec44e6.jpg"
+     },
+     {
+      "t": "Playing for Keeps",
+      "u": "https://elcinema.com/en/work/2017541/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_5a1fbe5fa4ebcbdf061d775f2b73616268d49113da076a03c2f6bd52ecd06ada.jpg"
+     },
+     {
+      "t": "Aldatmak",
+      "u": "https://elcinema.com/en/work/2096678/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_4cf13f9108307cdacc7052985e83e01431b5d0e89888c23881a6a621ada17bbf.jpg"
+     },
+     {
+      "t": "Kingsman: The Golden Circle",
+      "u": "https://elcinema.com/en/work/2042522/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_128ac01e0785f237cd35f14015732ffb4efe22b8afec166e878ec63089a526a7.jpg"
+     },
+     {
+      "t": "Al Serb",
+      "u": "https://elcinema.com/en/work/2067013/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_a8b9597a423aba97ef2f9b7af93cff16b11853192a5d9d9e6c75b683edac65fc.jpg"
+     },
+     {
+      "t": "Roll No. 21",
+      "u": "https://elcinema.com/en/work/2073714/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_9ce5e2222158026bfe0031ec8d82bb0dd4aaf3d242d98c0f33c6198b1c3440ea.jpg"
+     },
+     {
+      "t": "Dear John",
+      "u": "https://elcinema.com/en/work/2010893/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_28358120af5369fd238ea05badc27081b5af2b27a829c51d7100c812d5ede793.jpg"
+     },
+     {
+      "t": "Anaconda",
+      "u": "https://elcinema.com/en/work/2093043/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_8ad17d9ec7d517015d1185779220d74105ffb6126e6bbd5cc6835b64555eb2fa.jpg"
+     },
+     {
+      "t": "Shalaby",
+      "u": "https://elcinema.com/en/work/2075589/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_218663f45f83ced8fc0eb838a74517f262464978777e69d801c7e50c06c2970f.jpg"
+     },
+     {
+      "t": "Hats Off to Love",
+      "u": "https://elcinema.com/en/work/2103526/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_a3e1e0ec133a2d23ca0950901b607370fc22fcf8be1d0f3f557893ec6ab991a2.jpg"
+     },
+     {
+      "t": "El Ansaa Farah 2",
+      "u": "https://elcinema.com/en/work/2066923/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_60d0746c6169455b1f5e482242f265b93bff3c82b5c32622a08ed0625480061b.jpg"
+     },
+     {
+      "t": "The Phoenix",
+      "u": "https://elcinema.com/en/work/2099398/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_c3e3dcf0eddf07de7706b9869ee23df66492480179b7b9a211fb67e4ff2ddc81.jpg"
+     }
+    ],
+    "now": [
+     {
+      "t": "Grin",
+      "u": "https://elcinema.com/en/work/2103599/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_07aa010b24c28b3bc8264e2c1ea9012c4fee417eac5eb7fa89a072356cbc8b65.jpg"
+     },
+     {
+      "t": "Above the Below",
+      "u": "https://elcinema.com/en/work/2099962/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_4d70ae8148a72a8305285f21ee1cdfda80c33147aeaddad17f12af8316716d4b.jpg"
+     },
+     {
+      "t": "Jumbo",
+      "u": "https://elcinema.com/en/work/2096705/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_87ee6ebf1017023678a6060c0f0b000ae79b19d935622626e921433659b39591.jpg"
+     },
+     {
+      "t": "Bury the Devil",
+      "u": "https://elcinema.com/en/work/2101205/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_6f6651bb9054319faa0d2894f805973befee7a60f986f854591f0f5323750d75.jpg"
+     },
+     {
+      "t": "Maserati: The Brothers",
+      "u": "https://elcinema.com/en/work/2095523/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_bd42c10ee669baaff50a64d8482c0030bf29d09754e110f034b3f9c293cb7fb1.jpg"
+     },
+     {
+      "t": "Violent Night 2",
+      "u": "https://elcinema.com/en/work/2099776/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_7fe61bfd27800e3572f5e13804a0ef78c870655b201968cd4660ec84ed2fcbb6.jpg"
+     },
+     {
+      "t": "Hexed",
+      "u": "https://elcinema.com/en/work/2099110/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_9f288bc6e4200501a2a0eedbc2b1196371446fbb46a866ccf1a91451562d23ab.jpg"
+     },
+     {
+      "t": "You Can See Everything",
+      "u": "https://elcinema.com/en/work/2101718/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_f4a8610f212ebb3a8d6c5119178682afbad55632b69a3614d6aa58be13b082bf.jpg"
+     },
+     {
+      "t": "Paper Tiger",
+      "u": "https://elcinema.com/en/work/2096575/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_806cf32cda4ee9e9a988debd706e79d227f7157761763866c497fbe5011bf72f.jpg"
+     },
+     {
+      "t": "Focker In-Law",
+      "u": "https://elcinema.com/en/work/2097394/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_c00cfba519505cd5d313f725608072ce02c357aab5d0d720f91ecedc7a85dbfa.jpg"
+     },
+     {
+      "t": "Lela Bazit Khalis",
+      "u": "https://elcinema.com/en/work/2100835/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_96933f6883f235c3bafd444b42123319e9e2fb3b4efdd783bc0cfd9f366c9d72.jpg"
+     },
+     {
+      "t": "The Hunger Games: Sunrise on the Reaping",
+      "u": "https://elcinema.com/en/work/2095116/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_a4c693a0a968c378a3a0bcafec28b847d9d95031378dded71391acf503af3efd.jpg"
+     }
+    ],
+    "soon": [
+     {
+      "t": "Mamsos",
+      "u": "https://elcinema.com/en/work/2100677/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_c91e40a5555158867ec141fe27849428345e8db754e88217037c3005420f23af.jpg"
+     },
+     {
+      "t": "Lords of War",
+      "u": "https://elcinema.com/en/work/2079268/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_73cbd6a8c7b1bc7f208cc81c333c96364864d7c77305873b55813b20b4696160.jpg"
+     },
+     {
+      "t": "Day Drinker",
+      "u": "https://elcinema.com/en/work/2095119/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_ecd6985e70727e5be4f778282c252514ab3b2c2414bf5f44d5461800bb954b4d.jpg"
+     },
+     {
+      "t": "Remain",
+      "u": "https://elcinema.com/en/work/2095520/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_082b47ef2508ab6699e496a6f0a56f1ce691d09f832f2871471481bc6ecc8a6f.jpg"
+     },
+     {
+      "t": "Narnia: The Magician's Nephew",
+      "u": "https://elcinema.com/en/work/2096022/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_4e5b5a170a211ab814d80095130e93e8052cd1569823b80039ba896325395d69.jpg"
+     },
+     {
+      "t": "Chickenhare and the Secret of the Groundhog",
+      "u": "https://elcinema.com/en/work/2096915/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_1ee06d8a9574b21856130136575238f13db0987fa58f9dc7d41fbe60d5902392.jpg"
+     },
+     {
+      "t": "Artificial",
+      "u": "https://elcinema.com/en/work/2097507/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_aa807c4b318d5d18e154ec6885e4f151c6e9269ee0de42ed5475ccb8abb68053.jpg"
+     },
+     {
+      "t": "The Beekeeper 2",
+      "u": "https://elcinema.com/en/work/2097666/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_f552e085c6bac7791b5a6860c8572bfd8991c915edd80bdef5e8fd2691c54c12.jpg"
+     },
+     {
+      "t": "Jumanji: Open World",
+      "u": "https://elcinema.com/en/work/2098162/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_d940479225bad88ae434182cfd955a4b2e386437ea832d86701c07c8bf038c2a.jpg"
+     },
+     {
+      "t": "Children of Blood and Bone",
+      "u": "https://elcinema.com/en/work/2098169/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_f36695be28690b50d1686adfd16f74e3ae99fbbf49453bed09a220728e270a0c.jpg"
+     },
+     {
+      "t": "The Angry Birds Movie 3",
+      "u": "https://elcinema.com/en/work/2098170/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_862b0cb42222b98f8ac3609dbafa8cb94cdcd94e07637b1a875bd67f520d634d.jpg"
+     },
+     {
+      "t": "Taha Al Ghareeb",
+      "u": "https://elcinema.com/en/work/2098610/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_c03e38dffee1660ea538f387444db91cebd35009dcd65175362bdb739ac709b0.jpg"
+     }
+    ],
+    "box": [
+     {
+      "t": "Hadoota",
+      "u": "https://elcinema.com/en/work/2100998/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_596701d14c53a993b3ad19eb5314a0dda6731e4a586a36f279ba4638b89a5095.jpg"
+     },
+     {
+      "t": "Lela Bazit Khalis",
+      "u": "https://elcinema.com/en/work/2100835/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_96933f6883f235c3bafd444b42123319e9e2fb3b4efdd783bc0cfd9f366c9d72.jpg"
+     },
+     {
+      "t": "Wala Kan Ala El-Bal",
+      "u": "https://elcinema.com/en/work/2099773/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_c2259345b6e390e156fad302be44c8ed805265cd00474c3d17f0fbb603652c6c.jpg"
+     },
+     {
+      "t": "Matloub Aaeleyan",
+      "u": "https://elcinema.com/en/work/2099520/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_ee4bc4c0eb9fadf422be6a8aeb9f85808bac76797d1aba6b86eed76af4ae848f.jpg"
+     },
+     {
+      "t": "The Hunger Games: Sunrise on the Reaping",
+      "u": "https://elcinema.com/en/work/2095116/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_a4c693a0a968c378a3a0bcafec28b847d9d95031378dded71391acf503af3efd.jpg"
+     },
+     {
+      "t": "Focker In-Law",
+      "u": "https://elcinema.com/en/work/2097394/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_c00cfba519505cd5d313f725608072ce02c357aab5d0d720f91ecedc7a85dbfa.jpg"
+     },
+     {
+      "t": "Ebenezer",
+      "u": "https://elcinema.com/en/work/2099108/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_57acc8985d757fa495dd5a19a638022f4db3df940abad4565343bed221deca02.jpg"
+     },
+     {
+      "t": "Crypto",
+      "u": "https://elcinema.com/en/work/2101989/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_736eda839f9a3a87338695f79eed955f4e6d53980684cf5bf9f472a9b39a6b33.jpg"
+     },
+     {
+      "t": "Spider-Man: Brand New Day - Extended Footage",
+      "u": "https://elcinema.com/en/work/2095765/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_1e5fffc24a4c4853406e624aa899adb11f4fb52f97ca26ccc6bf853ec82d2cc8.jpg"
+     },
+     {
+      "t": "Maserati: The Brothers",
+      "u": "https://elcinema.com/en/work/2095523/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_bd42c10ee669baaff50a64d8482c0030bf29d09754e110f034b3f9c293cb7fb1.jpg"
+     },
+     {
+      "t": "Hexed",
+      "u": "https://elcinema.com/en/work/2099110/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_9f288bc6e4200501a2a0eedbc2b1196371446fbb46a866ccf1a91451562d23ab.jpg"
+     },
+     {
+      "t": "Violent Night 2",
+      "u": "https://elcinema.com/en/work/2099776/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_7fe61bfd27800e3572f5e13804a0ef78c870655b201968cd4660ec84ed2fcbb6.jpg"
+     }
+    ]
    }
   },
   "shop": {
-   "upd": "2026-12-12T22:26:32+03:00",
+   "upd": "2026-12-12T23:11:26+03:00",
    "src": "Miswag · أسعار المنتجات اللي بتشتريها",
    "items": [
     {
@@ -1656,44 +1875,11 @@
   },
   "flights": {
    "upd": null,
-   "src": "Duffel · آخر فحص مع تقرير الصباح",
-   "items": [
-    {
-     "d": "بغداد ← القاهرة · السبت ١٢ ديسمبر",
-     "p": "٣١٤٫٣٩",
-     "l": "الملكية الأردنية RJ0815+0507 · ترانزيت عمّان",
-     "c": "زاد ٩٥٫٩٠ دولار",
-     "k": "up",
-     "prev": "٢١٨٫٤٩"
-    },
-    {
-     "d": "القاهرة ← بغداد · السبت ١٢ ديسمبر",
-     "p": "٣٦٧٫٠٩",
-     "l": "الملكية الأردنية RJ0508+0812 · ترانزيت عمّان",
-     "c": "نزل ٧٧٫٣٠ دولار",
-     "k": "dn",
-     "prev": "٤٤٤٫٣٩"
-    },
-    {
-     "d": "بغداد ← القاهرة · الخميس ١٧ ديسمبر",
-     "p": "١٥٤٫٩٩",
-     "l": "طيران النيل NP0156 · مباشر",
-     "c": "نزل ١٥ دولار",
-     "k": "dn",
-     "prev": "١٦٩٫٩٩"
-    },
-    {
-     "d": "القاهرة ← بغداد · الخميس ١٧ ديسمبر",
-     "p": "٢٨٩٫١٩",
-     "l": "طيران النيل NP0155 · مباشر",
-     "c": "نزل ١٦٫٢٠ دولار",
-     "k": "dn",
-     "prev": "٣٠٥٫٣٩"
-    }
-   ]
+   "src": "أسعار الطيران بتتحدث مع تقرير الصباح",
+   "items": []
   },
   "jobs": {
-   "upd": "2026-12-12T22:27:06+03:00",
+   "upd": "2026-12-12T23:11:32+03:00",
    "src": "LinkedIn · وظايف مفتوحة دلوقتي (مصر والعراق)",
    "items": [
     {
@@ -1702,8 +1888,7 @@
      "m": "القاهرة القاهرة الجديدة مصر",
      "d": "2026-11-19",
      "u": "https://www.linkedin.com/jobs/view/4492421646/",
-     "q": "operations manager",
-     "req": "Bachelor's degree in Operations Management, Hospitality, Business Administration, or a related field • 3-5 years of leadership experience in Property Management, Hospitality Operations, or Short-Term Rental Management • Proven experience managing housekeeping, logistics, vendor relationships, and field operations teams • Strong financial "
+     "q": "operations manager"
     },
     {
      "t": "Operations Manager",
@@ -1711,8 +1896,7 @@
      "m": "القاهرة مصر",
      "d": "2026-12-08",
      "u": "https://www.linkedin.com/jobs/view/4499855624/",
-     "q": "operations manager",
-     "req": "Required * Bachelor’s degree in Business Administration, Operations Management, Logistics, or a related field. MBA is highly desirable. * Minimum of 2-4 years of experience in operations management, with at least 2 years in a leadership role. * Proven experience in e-commerce, automotive, logistics, or fintech sectors. * Proficiency in CR"
+     "q": "operations manager"
     },
     {
      "t": "Operation Manager - (Flight Reservation - BPO)",
@@ -1720,8 +1904,7 @@
      "m": "القاهرة مصر",
      "d": "2026-11-30",
      "u": "https://www.linkedin.com/jobs/view/4495967645/",
-     "q": "operations manager",
-     "req": "Bachelor's degree in Business Administration or a relevant field. • 3–5+ years of experience in Operations Management within the BPO industry. • Previous experience managing large-scale customer service operations. • Flight Reservation / Travel Account experience is highly a must. • Proven experience leading multiple teams and managing Te"
+     "q": "operations manager"
     },
     {
      "t": "Operations Manager - Artificial Lift",
@@ -1729,8 +1912,7 @@
      "m": "القاهرة القاهرة مصر",
      "d": "2026-12-08",
      "u": "https://www.linkedin.com/jobs/view/4489749489/",
-     "q": "operations manager",
-     "req": "(demand); crew utilisation, asset utilisation and inventory management to positively affect EBITDA • Ensure that the Artificial Lift Product Line maintains its strategic focus on the provision of a quality service to customers • Ensures the organisation is optimally suited to deliver the best job execution with outstanding Service Quality"
+     "q": "operations manager"
     },
     {
      "t": "Operations Manager",
@@ -1738,8 +1920,7 @@
      "m": "القاهرة القاهرة مصر",
      "d": "2026-09-17",
      "u": "https://www.linkedin.com/jobs/view/4467803528/",
-     "q": "operations manager",
-     "req": "About IntouchCX IntouchCX is a global leader in digital customer experience management, back office processing, trust &amp; safety solutions, and AI services. For over 25 years, we’ve scaled with soul, building trusted long-term partnerships and empowering our people to drive positive change. About The Job We’re searching for an Operation"
+     "q": "operations manager"
     },
     {
      "t": "Operations Manager, Fulfilment Center Operations",
