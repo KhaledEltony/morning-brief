@@ -7,7 +7,8 @@ const SECTIONS=[
  {k:'shop',   t:'المشتريات',r:renderShop},
  {k:'flights',t:'الطيران',  r:renderFlights},
  {k:'jobs',   t:'الوظايف',  r:renderJobs},
- {k:'salary', t:'المرتب',   r:renderSalary}
+ {k:'salary', t:'المرتب',   r:renderSalary},
+ {k:'calendar',t:'التقويم',  r:renderCalendar}
 ];
 const AR='٠١٢٣٤٥٦٧٨٩';
 const ar=s=>String(s).replace(/[0-9]/g,d=>AR[+d]);
@@ -79,7 +80,7 @@ function renderEcon(){
 function newsRow(x){ return '<a class="row" href="'+x.u+'" target="_blank" rel="noopener">'+
   (x.img?'<img src="'+x.img+'" alt="" loading="lazy">':'')+
   '<div><div class="t"><span class="tagn">'+x.scl+'</span>'+x.t+'</div>'+
-  '<div class="m">'+x.m+' · '+age(x.ts)+'</div></div></a>';}
+  '<div class="m">'+x.m+' · '+age(x.ts)+'</div>'+(x.y?'<div class="why">ليه يهمك: '+x.y+'</div>':'')+'</div></a>';}
 function newsCard(){
   const s=sec('news'), L=s.items.filter(match);
   const lead=L.find(x=>x.img)||L[0];
@@ -98,7 +99,7 @@ function renderNews(){
    '<div class="chips" id="chips">'+scopes.map(x=>'<button class="chip" data-v="'+x+'" aria-pressed="'+(x===SCOPE)+'">'+x+'</button>').join('')+'</div>'+
    '<div class="card">'+(L.length?L.map(x=>'<a class="row" href="'+x.u+'" target="_blank" rel="noopener">'+(x.img?'<img src="'+x.img+'" alt="" loading="lazy">':'')+
      '<div><div class="t"><span class="tagn">'+x.scl+'</span>'+x.t+'</div><div class="m">'+x.m+' · '+age(x.ts)+'</div>'+
-     (x.q?'<div class="m" style="color:#86868b">'+x.q+'</div>':'')+'</div></a>').join(''):'<div class="empty">مفيش نتايج.</div>')+'</div>';
+     (x.y?'<div class="why">ليه يهمك: '+x.y+'</div>':'')+(x.q?'<div class="m" style="color:#86868b">'+x.q+'</div>':'')+'</div></a>').join(''):'<div class="empty">مفيش نتايج.</div>')+'</div>';
 }
 
 // ---------- الوظايف
@@ -197,6 +198,20 @@ function calcSalary(){
   inp.oninput=calcSalary;
 }
 
+// ---------- التقويم
+function renderCalendar(){
+  const now=new Date();
+  let greg='—',hij='—';
+  try{ greg=new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);}catch(e){}
+  try{ hij=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(now);}catch(e){}
+  return '<h1 class="sec">التقويم</h1><div class="sub2">الساعة والتاريخ · بيتحدث لوحده مع كل فتحة للصفحة</div>'+
+   '<div class="card" style="text-align:center;padding:30px 16px">'+
+   '<div id="bigclk" style="font-size:46px;font-weight:800;letter-spacing:-1.5px">'+hm(now)+'</div>'+
+   '<div style="font-size:11.5px;color:var(--grey);margin-top:2px">بتوقيت بغداد</div>'+
+   '<div style="font-size:17px;font-weight:800;margin-top:20px">'+greg+'</div>'+
+   '<div style="font-size:15.5px;font-weight:700;color:var(--grey);margin-top:6px">'+hij+' هـ</div></div>';
+}
+
 // ---------- الرئيسية
 function renderHome(){
   return '<div class="grid">'+econCard()+newsCard()+jobsCard()+cinemaCard()+flightsCard()+salaryCard()+'</div>';
@@ -215,6 +230,7 @@ function route(){
 }
 function clocks(){
   const now=new Date();
+  const bc=$('#bigclk'); if(bc) bc.textContent=hm(new Date(now.toLocaleString('en-US',{timeZone:'Asia/Baghdad'})));
   $('#clkIQ').textContent=hm(new Date(now.toLocaleString('en-US',{timeZone:'Asia/Baghdad'})));
   $('#clkEG').textContent=hm(new Date(now.toLocaleString('en-US',{timeZone:'Africa/Cairo'})));
 }
