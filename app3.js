@@ -119,10 +119,19 @@ function jobsCard(){
    (L.length?'<div class="jgrid">'+L.map(jobBox).join('')+'</div>':'<div class="empty">مفيش وظايف جديدة دلوقتي.</div>')+
    link('jobs','عرض كافة الوظايف')+'</div>';
 }
+function jobFull(x){
+  const meta=[x.m,x.d].filter(Boolean).join(' · ');
+  return '<div class="jcard"><div class="jh"><div class="jt">'+x.t+'</div><div class="jc2">'+(x.c||'')+'</div></div>'+
+   (meta?'<div class="jm">'+meta+'</div>':'')+
+   (x.req?'<div class="jr"><b>المتطلبات (من الإعلان):</b> '+x.req+'</div>'
+        :'<div class="jr muted">صفحة الإعلان ما نشرتش المتطلبات بشكل نقدر نقراه، فمش هحطها من عندي.</div>')+
+   '<a class="jbtn" href="'+x.u+'" target="_blank" rel="noopener">افتح الإعلان وقدّم →</a></div>';
+}
 function renderJobs(){
   const s=sec('jobs'), L=s.items.filter(match);
   return '<h1 class="sec">الوظايف</h1><div class="sub2">'+s.src+' · '+stamp(s)+'</div>'+
-   '<div class="card">'+(L.length?'<div class="jgrid">'+L.map(jobBox).join('')+'</div>':'<div class="empty">مفيش وظايف.</div>')+'</div>';
+   '<div class="note" style="margin-bottom:10px">التقديم من صفحة الإعلان بس. مفيش تقديم من غير موافقة خالد.</div>'+
+   (L.length?L.map(jobFull).join(''):'<div class="card"><div class="empty">مفيش وظايف.</div></div>');
 }
 
 // ---------- السينما
