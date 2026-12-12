@@ -26,7 +26,6 @@ function rateLine(){ const q=curRate(); if(!q.iq||!q.eg) return '';
 const SECTIONS=[
  {k:'home',   t:'الرئيسية', i:'🏠', r:renderHome},
  {k:'news',   t:'الأخبار',  i:'📰', r:renderNews},
- {k:'econ',   t:'الاقتصاد', i:'💱', r:renderEcon},
  {k:'cinema', t:'السينما',  i:'🎬', r:renderCinema},
  {k:'flights',t:'الطيران',  i:'✈️', r:renderFlights},
  {k:'jobs',   t:'الوظايف',  i:'💼', r:renderJobs},
@@ -82,7 +81,7 @@ function stamp(s){ if(!s.upd) return 'لسه ما اتحدثش';
 function stampRates(){ const r=D.rates||{};
   const u=[r.egUpd,r.goldUpd,r.iqUpd].filter(Boolean).sort().pop();
   return u?('آخر تحديث للأسعار '+hm(new Date(u))+' · '+age(u)):'آخر تحديث للأسعار —';}
-function link(k,t){ return '<a class="more" href="#'+k+'">'+(t||'عرض الكافة')+' →</a>'; }
+function link(k,t){ if(k==='econ') k='news'; return '<a class="more" href="#'+k+'">'+(t||'عرض الكافة')+' →</a>'; }
 
 // ---------- الاقتصاد
 function mxCell(v,cur,dec){ if(v===null||v===undefined) return '<span class="unk">غير معروف</span>';
@@ -186,7 +185,32 @@ function renderNews(){
      '<div class="t">'+x.n+'</div>'+
      '<div class="m">'+x.sub+' · '+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق</div>'+
      (x.y?'<div class="why">ليه يهمك: '+x.y+'</div>':'')+
-     '</div></a>').join('')+'</div>'):'');
+     '</div></a>').join('')+'</div>'):'')+
+   econBlocks();
+}
+function econRedditSplit(){
+  const R=D&&D.reddit;
+  const all=rdAll().filter(x=>(x.sub||'').toLowerCase()==='r/economics'||(x.sub||'').toLowerCase()==='r/personalfinance'||(x.sub||'').toLowerCase()==='r/egypt'||(x.sub||'').toLowerCase()==='r/askmiddleeast');
+  const eg=['r/egypt','r/personalfinanceegypt'];
+  const isEg=function(x){ return eg.indexOf((x.sub||'').toLowerCase())>-1; };
+  return {eg: all.filter(isEg), gl: all.filter(function(x){ return !isEg(x); })};
+}
+function econRow(x){
+  return '<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div><div class="t">'+x.n+'</div>'+
+   '<div class="m">'+x.sub+' · '+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق</div>'+
+   (x.y?'<div class="why">ليه يهمك: '+x.y+'</div>':'')+'</div></a>';
+}
+function econBlocks(){
+  const sp=econRedditSplit();
+  const r=D.rates||{};
+  return '<h2 class="gh" style="margin-top:18px">العملات والدهب</h2>'+
+   '<div class="sub2">'+stampRates()+' · المصادر: open.er-api · cbi.iq · xeiqd · gold-api</div>'+
+   '<div class="card">'+ratesTable(true)+'</div>'+
+   '<h2 class="gh" style="margin-top:18px">اقتصاد ريديت</h2>'+
+   '<div class="card"><div class="ch"><h2 style="font-size:15px">الاقتصاد المصري</h2></div>'+
+     (sp.eg.length?sp.eg.map(econRow).join(''):'<div class="empty">مفيش بوستات مصرية اقتصادية محفوظة الأسبوع ده.</div>')+'</div>'+
+   '<div class="card" style="margin-top:12px"><div class="ch"><h2 style="font-size:15px">الاقتصاد العالمي والباقي</h2></div>'+
+     (sp.gl.length?sp.gl.map(econRow).join(''):'<div class="empty">مفيش بوستات عالمية اقتصادية محفوظة الأسبوع ده.</div>')+'</div>';
 }
 
 
@@ -534,7 +558,7 @@ function renderHome(){
 
 // ---------- التوجيه والتحديث
 function route(){
-  const k=(location.hash||'#home').slice(1);
+  let k=(location.hash||'#home').slice(1); if(k==='econ') k='news';
   const s=SECTIONS.find(x=>x.k===k)||SECTIONS[0];
   $('#view').innerHTML=s.r();
   if(typeof adhkarStart==='function') adhkarStart();
