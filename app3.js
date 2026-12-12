@@ -645,9 +645,11 @@ function musicBar(){
 let ADH=[], adhIdx=0, adhTimer=null, adhStarted=false;
 async function adhkarStart(){
   const el=document.getElementById('adhkarBox')||document.getElementById('tickline'); if(!el) return;
+  const isEvening=(function(){ const h=parseInt(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Baghdad',hour:'2-digit',hour12:false}).format(new Date()),10); return h>=18||h<4; })();
   if(!ADH.length){
-    try{ const r=await fetch('adhkar.json?t='+Date.now(),{cache:'no-store'}); if(r.ok){ const j=await r.json(); ADH=(j&&j.items)||[]; } }catch(e){}
+    try{ const r=await fetch('adhkar2.json?t='+Date.now(),{cache:'no-store'}); if(r.ok){ const j=await r.json(); ADH=(isEvening?j.evening:j.morning)||[]; if(!ADH.length) ADH=(j.items)||[]; } }catch(e){}
   }
+  const lbl=document.getElementById('adhkarWhen'); if(lbl) lbl.textContent=isEvening?'أذكار المساء':'أذكار الصباح';
   if(!ADH.length){ el.textContent='أذكار الصباح والمساء'; return; }
   if(adhStarted){ return; }
   adhStarted=true;
