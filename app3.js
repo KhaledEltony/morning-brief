@@ -1,3 +1,21 @@
+// ---------- العملة: سعر واحد معلن ووقته
+function curRate(){ const r=(D&&D.rates)||{}; return {iq:r.iq||null, eg:r.eg||null, upd:r.iqUpd||r.egUpd||null}; }
+function toUsd(v,c){ const q=curRate(); if(c==='USD') return v; if(c==='IQD') return q.iq? v/q.iq : null; if(c==='EGP') return q.eg? v/q.eg : null; return null; }
+function fromUsd(u,c){ const q=curRate(); if(u===null) return null; if(c==='USD') return u; if(c==='IQD') return q.iq? u*q.iq : null; if(c==='EGP') return q.eg? u*q.eg : null; return null; }
+function curSym(c){ return c==='IQD'?'دينار':c==='EGP'?'جنيه':'دولار'; }
+function curDec(c){ return c==='IQD'?0:2; }
+function curInit(){ const sel=document.getElementById('curSel'); if(!sel) return;
+  try{ const v=localStorage.getItem('khal-cur'); if(v) CUR=v; }catch(e){}
+  sel.value=CUR;
+  sel.onchange=function(){ CUR=sel.value; try{localStorage.setItem('khal-cur',CUR);}catch(e){} route(); };
+}
+function money(v,from){ const u=toUsd(Number(v),from); const m=fromUsd(u,CUR);
+  if(m===null) return null; return num(m,curDec(CUR))+' '+curSym(CUR); }
+function moneySub(v,from){ const u=toUsd(Number(v),from); if(u===null) return '';
+  const others=['IQD','EGP','USD'].filter(function(c){return c!==CUR;});
+  const c=others[0]; const m=fromUsd(u,c); return m===null?'':num(m,curDec(c))+' '+curSym(c); }
+function rateLine(){ const q=curRate(); if(!q.iq||!q.eg) return '';
+  return 'سعر التحويل: ١ دولار = '+num(q.iq,0)+' دينار (موازي بغداد) = '+num(q.eg,2)+' جنيه'+(q.upd?(' · آخر تحديث '+hm(new Date(q.upd))):''); }
 // ستايل بيتحمّل مع النسخة نفسها عشان يتجاوز كاش الصفحة على الموبايل
 (function(){ try{ var st=document.createElement('style'); st.id='vstyle';
  st.textContent='nav.tabs{flex-wrap:wrap !important;overflow:visible !important;row-gap:4px}'+
@@ -19,7 +37,7 @@ const SECTIONS=[
 const AR='٠١٢٣٤٥٦٧٨٩';
 const ar=s=>String(s).replace(/[0-9]/g,d=>AR[+d]);
 const $=s=>document.querySelector(s);
-let D=null,h24=true,Q='',SCOPE='الكل',SUB='',SUBSHOW=false,ESUB='cur',CSUB='films';
+let D=null,h24=true,Q='',SCOPE='الكل',SUB='',SUBSHOW=false,ESUB='cur',CSUB='films',CUR='IQD';
 function num(n,dec){ if(n===null||n===undefined||isNaN(n))return '—';
   const s=Number(n).toLocaleString('en-US',{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0});
   return ar(s.replace(/,/g,'٬')); }
@@ -82,7 +100,7 @@ function ratesTable(full){
     '<td class="n">'+(x.sell?num(x.sell,x.dec):'—')+'</td>'+
     '<td>'+pctHtml(x.p)+'</td>'+
     '<td>'+(x.ser&&x.ser.length>1?chart7(x.ser,92,26):'<span style="color:var(--grey);font-size:11px">—</span>')+'</td></tr>').join('')+'</tbody></table>'+
-   (full?'<div class="note">الشراء والبيع بيتعرضوا لما المصدر ينشرهم الاتنين. دولار مصر سعر سوق واحد من open.er-api، والموازي من xeiqd. الدهب محسوب من سعر الأونصة العالمي ('+num(r.goldOz,0)+' دولار) على سعر الدولار، مش سعر تاجر مصري. الخط بيترسم من رصد البوابة نفسها كل ١٥ دقيقة، فبيكمل مع الوقت.</div>'
+   (full?'<div class="note">'+(CUR!=='IQD'?rateLine()+' · ':'')+'الشراء والبيع بيتعرضوا لما المصدر ينشرهم الاتنين. دولار مصر سعر سوق واحد من open.er-api، والموازي من xeiqd. الدهب محسوب من سعر الأونصة العالمي ('+num(r.goldOz,0)+' دولار) على سعر الدولار، مش سعر تاجر مصري. الخط بيترسم من رصد البوابة نفسها كل ١٥ دقيقة، فبيكمل مع الوقت.</div>'
         :'<div class="note">الأسعار بتتحدث كل ساعة · '+chartNote()+'</div>');
 }
 function econCard(){
@@ -231,7 +249,7 @@ function cinemaGroup(label,arr){
         const pm=(window.__posters||{})[f.u];
         return '<div class="crow">'+(pm?'<img class="thumb" src="'+pm+'" alt="" loading="lazy">':'')+'<div class="cbody"><div class="ft">'+f.t+' <button class="like'+(on?' on':'')+'" data-id="'+f.u+'" aria-pressed="'+on+'">'+(on?'♥':'♡')+' عجبني</button></div>'+
           '<div class="jm">'+f.times.map(t12).join(' · ')+'</div>'+
-          (f.p?'<div class="jm">التذكرة '+ar(String(Math.round(Number(f.p))))+' '+(f.cur==='IQD'?'دينار':f.cur==='EGP'?'جنيه':(f.cur||''))+'</div>':'')+
+          (f.p?('<div class="jm"><b>التذكرة '+(money(f.p,f.cur)||'—')+'</b>'+(moneySub(f.p,f.cur)?' <span style="opacity:.6">· '+moneySub(f.p,f.cur)+'</span>':'')+'</div>'):'')+
           '<div class="jb2"><a class="jbtn" href="'+(f.b||c.u)+'" target="_blank" rel="noopener">'+(f.b?'احجز من صفحة السينما':'صفحة السينما على elcinema')+' →</a></div>'+
           (sg?'<div class="sg"><b>طالما ده عجبك، اتفرج على ده كمان:</b> '+sg.f.t+'<div class="sgb">'+sg.basis+'. مفيش عندنا نوع أو بطولة أو سنة نقارن بيها، فالاقتراح مش مبني على تفضيلات.</div></div>':'')+
         '</div></div>';}).join('')
@@ -258,7 +276,7 @@ function renderCinema(){
   const all=[];
   ['iq','eg'].forEach(function(k){ (cs[k]||[]).forEach(function(c){ (c.films||[]).forEach(function(f){ if(f.times&&f.times.length) all.push({t:f.t,u:f.u,cin:c.n}); }); }); });
   window.__allFilms=all;
-  const head='<h1 class="sec">السينما</h1><div class="sub2">'+s.src+' · '+stamp(s)+'</div>'+cinemaTabs(s);
+  const head='<h1 class="sec">السينما</h1><div class="sub2">'+s.src+' · '+stamp(s)+'</div>'+(CUR!=='IQD'?('<div class="sub2" style="margin-top:-6px">'+rateLine()+'</div>'):'')+cinemaTabs(s);
   if(CSUB!=='films'){
     const key=CSUB, list=(tb&&tb[key])||[];
     const note=CSUB==='series'?'المسلسلات من دليل التلفزيون على elcinema.':(CSUB==='soon'?'أفلام لسه ما نزلتش.':'ترتيب بوكس أوفيس من elcinema.');
@@ -462,6 +480,7 @@ async function load(){
   $('#tickline').textContent=tick+'      '+tick;
   route();
   musicBar();
+  curInit();
 }
 // ---------- شريط الصوت (مطر وريح بالكامل في المتصفح، بدون ملفات)
 function musicBar(){
