@@ -29,7 +29,8 @@ const SECTIONS=[
  {k:'cinema', t:'السينما',  i:'🎬', r:renderCinema},
  {k:'flights',t:'الطيران',  i:'✈️', r:renderFlights},
  {k:'jobs',   t:'الوظايف',  i:'💼', r:renderJobs},
- {k:'salary', t:'المرتب',   i:'🧮', r:renderSalary}
+ {k:'salary', t:'المرتب',   i:'🧮', r:renderSalary},
+ {k:'recs',   t:'التوصيات', i:'💡', r:renderRecs}
 ];
 const AR='٠١٢٣٤٥٦٧٨٩';
 const ar=s=>String(s).replace(/[0-9]/g,d=>AR[+d]);
@@ -380,6 +381,45 @@ function renderCinema(){
   return out.join('');
 }
 
+
+
+// ---------- التوصيات (اقتراحات فقط، مش بتغيّر أي رقم)
+function renderRecs(){
+  const s=D.sections||{}, cin=s.cinema||{}, w=cin.works||{};
+  const urls=Object.keys(w);
+  const noPlot=urls.filter(function(u){ return !w[u].plot_ar; }).length;
+  const noYear=urls.filter(function(u){ return !w[u].year; }).length;
+  const cs=cin.cinemas||{};
+  const cins=(cs.iq||[]).concat(cs.eg||[]);
+  const noTimes=cins.filter(function(c){ return !(c.films||[]).some(function(f){ return f.times&&f.times.length; }); }).length;
+  const gaps=[];
+  if(noPlot) gaps.push('عدد '+ar(noPlot)+' فيلم من غير وصف عربي منشور على elcinema.');
+  if(noYear) gaps.push('عدد '+ar(noYear)+' فيلم من غير سنة إصدار.');
+  if(noTimes) gaps.push('عدد '+ar(noTimes)+' دار عرض من غير مواعيد منشورة.');
+  if(!window.__hadith) gaps.push('بلوك الأحاديث لسه مش منشور: مستني شرح منقول من شرح معتمد.');
+  const srcs=[
+    ['الأخبار','ريديت','https://www.reddit.com/'],
+    ['السينما','elcinema','https://elcinema.com/'],
+    ['الدولار الرسمي','cbi.iq','https://cbi.iq/'],
+    ['الدولار الموازي','xeiqd','https://xeiqd.com/'],
+    ['الدهب','gold-api','https://api.gold-api.com/price/XAU'],
+    ['الأذكار','حصن المسلم','http://www.hisnmuslim.com/']
+  ];
+  const ideas=[
+    'اقتراح: نضيف عمود «آخر تحديث» لكل بلوك عشان تعرف الأرقام عمرها كام قبل ما تعتمد عليها.',
+    'اقتراح: نضيف صفحة واحدة لكل دار عرض فيها مواعيد اليوم بدل ما تتكتب في الكارت.',
+    'اقتراح: نضيف تنبيه على الموبايل لما سعر الدولار الموازي يتحرك أكتر من نسبة تحددها.',
+    'اقتراح: نضيف مقارنة أسبوعية للدهب جنب جدول العملات.'
+  ];
+  return '<h1 class="sec">التوصيات</h1>'+
+   '<div class="note">كل اللي هنا اقتراحات على الصفحة، مش قرارات. مفيش رقم رسمي أو أساسي بيتغير من هنا.</div>'+
+   '<div class="card"><div class="ch"><h2>إيه الناقص دلوقتي</h2></div>'+
+     (gaps.length?gaps.map(function(g){ return '<div class="row"><div><div class="t">'+g+'</div></div></div>'; }).join(''):'<div class="empty">مفيش نواقص معروفة دلوقتي.</div>')+'</div>'+
+   '<div class="card" style="margin-top:12px"><div class="ch"><h2>مصادر الأخبار والأرقام</h2></div>'+
+     srcs.map(function(x){ return '<a class="row" href="'+x[2]+'" target="_blank" rel="noopener"><div><div class="t">'+x[0]+'</div><div class="m">'+x[1]+'</div></div></a>'; }).join('')+'</div>'+
+   '<div class="card" style="margin-top:12px"><div class="ch"><h2>اقتراحات على الصفحة</h2></div>'+
+     ideas.map(function(i){ return '<div class="row"><div><div class="t">'+i+'</div></div></div>'; }).join('')+'</div>';
+}
 
 // ---------- كلام منتجات (ريديت)
 function ptRow(x, full){
