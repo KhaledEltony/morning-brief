@@ -247,7 +247,7 @@ function cinemaCard(){
   (s.items||[]).forEach(function(x){ if(x.u&&x.img) PM[x.u]=x.img; });
   const seen={}, L=[];
   ['iq','eg'].forEach(function(k){ (cs[k]||[]).forEach(function(c){ (c.films||[]).forEach(function(f){
-    if(f.times&&f.times.length&&!seen[f.u]){ seen[f.u]=1; L.push({t:f.t,u:f.u,img:PM[f.u],cin:c.n,times:f.times,p:f.p,cur:f.cur}); } }); }); });
+    if(f.times&&f.times.length&&!seen[f.u]&&isFilm(f.u)){ seen[f.u]=1; L.push({t:f.t,u:f.u,img:PM[f.u],cin:c.n,times:f.times,p:f.p,cur:f.cur}); } }); }); });
   return '<div class="card"><div class="ch"><h2>أهم أخبار السينما</h2><span class="sub">'+age(s.upd)+'</span></div>'+
    (L.length?L.slice().sort(function(a,b){ const wa=(window.__works||{})[a.u]||{}, wb=(window.__works||{})[b.u]||{}; return (wb.plot?1:0)-(wa.plot?1:0); }).slice(0,3).map(filmCard).join(''):'<div class="empty">مفيش أفلام.</div>')+
    link('cinema','عرض صفحة السينما')+'</div>';
@@ -274,8 +274,8 @@ function suggestFor(f, all, cinName){
 function cinemaGroup(label,arr){
   if(!arr||!arr.length) return '';
   return '<h2 class="gh">'+label+'</h2>'+arr.map(function(c){
-    const films=(c.films||[]).filter(function(f){return f.times&&f.times.length;});
-    const noT=(c.films||[]).length-films.length;
+    const films=(c.films||[]).filter(function(f){return f.times&&f.times.length && isFilm(f.u);});
+    const noT=(c.films||[]).filter(function(f){return isFilm(f.u);}).length-films.length;
     return '<div class="card" style="margin-bottom:12px"><div class="ch"><h2 style="font-size:15px">'+c.n+'</h2><span class="sub">'+(c.city||'')+'</span></div>'+
       (films.length? films.map(function(f){
         return filmCard({t:f.t,u:f.u,img:(window.__posters||{})[f.u],cin:c.n,times:f.times});}).join('')
@@ -284,20 +284,22 @@ function cinemaGroup(label,arr){
       '</div>';
   }).join('');
 }
+function isFilm(u){ const w=(window.__works||{})[u]; if(!w||!w.kind) return true; return w.kind.indexOf('فيلم')>-1; }
 function filmCard(x){
   const wd=(window.__works||{})[x.u]||{};
   const pm=x.img||wd.img;
+  const nm=wd.title_ar||x.t;
   const bell=(function(){ try{ return JSON.parse(localStorage.getItem('khal-notify')||'{}')[x.u]?1:0; }catch(e){ return 0; } })();
   return '<div class="fcard">'+
-   '<div class="fposter">'+(pm?'<img src="'+pm+'" alt="" loading="lazy">':'<div class="ph">'+x.t.slice(0,1)+'</div>')+'</div>'+
-   '<div class="fbody"><div class="ftitle">'+x.t+'</div>'+
+   '<div class="fposter">'+(pm?'<img src="'+pm+'" alt="" loading="lazy">':'<div class="ph">'+nm.slice(0,1)+'</div>')+'</div>'+
+   '<div class="fbody"><div class="ftitle">'+nm+'</div>'+
     '<div class="fbtns">'+(wd.trailer?'<a class="fbtn" href="'+wd.trailer+'" target="_blank" rel="noopener">▶ الإعلان</a>':'')+
       '<button class="fbell'+(bell?' on':'')+'" data-notify="'+x.u+'" aria-pressed="'+!!bell+'">🔔 عند العرض</button></div>'+
     (wd.r?'<div class="fmeta">التقييم ★ '+ar(wd.r)+'</div>':'')+
-    (wd.cast&&wd.cast.length?'<div class="fmeta">البطولة: '+wd.cast.slice(0,3).join(' · ')+'</div>':'')+
-    (wd.plot?'<div class="fplot">'+wd.plot+'</div>':'<div class="fplot nf">القصة مش منشورة في قاعدة البيانات لهذا الفيلم.</div>')+
-    '<div class="fmeta2">'+(x.cin||'')+(x.times&&x.times.length?' · '+x.times.slice(0,2).map(t12).join(' · '):'')+'</div>'+
-    '<div class="fbtns2"><a class="jbtn" href="'+x.u+'" target="_blank" rel="noopener">التفاصيل الكاملة →</a></div>'+
+    (wd.genres_ar&&wd.genres_ar.length?'<div class="fmeta">'+wd.genres_ar.join(' · ')+'</div>':'')+
+    (wd.cast_ar&&wd.cast_ar.length?'<div class="fmeta">البطولة: '+wd.cast_ar.slice(0,3).join(' · ')+'</div>':'')+
+    (wd.plot_ar?'<div class="fplot">'+wd.plot_ar+'</div>':'<div class="fplot nf">القصة مش منشورة في قاعدة البيانات لهذا الفيلم.</div>')+
+    '<div class="fbtns2"><a class="jbtn" href="'+(wd.ar_url||x.u)+'" target="_blank" rel="noopener">المواعيد والأسعار والتفاصيل →</a></div>'+
    '</div></div>';
 }
 function bindNotify(){ document.querySelectorAll('[data-notify]').forEach(function(b){ b.onclick=function(){
@@ -314,7 +316,7 @@ function cinemaTabs(s){
 function posterGrid(list){
   return '<div class="card"><div class="pgrid" style="grid-template-columns:repeat(3,1fr)">'+list.map(function(x){
     return '<a class="pc" href="'+x.u+'" target="_blank" rel="noopener">'+(x.img?'<img src="'+x.img+'" alt="" loading="lazy">':'')+
-      '<span class="nm">'+x.t+'</span></a>'; }).join('')+'</div></div>';
+      '<span class="nm">'+(((window.__works||{})[x.u]||{}).title_ar||x.t)+'</span></a>'; }).join('')+'</div></div>';
 }
 function renderCinema(){
   const s=sec('cinema'), cs=s.cinemas||{}, tb=s.tabs||null;
@@ -657,7 +659,10 @@ function apply(t,quiet){
 }
 function boot(){
   $('#tabs').innerHTML=SECTIONS.map(s=>'<a href="#'+s.k+'" data-k="'+s.k+'"><i class="ti">'+(s.i||'')+'</i>'+s.t+'</a>').join('');
-  $('#tog').onclick=()=>{h24=!h24;$('#tog').textContent=h24?'٢٤':'١٢';clocks();};
+  $('#tog').onclick=()=>{h24=!h24;const b=$('#tog');b.textContent=h24?'🕐':'🕧';b.setAttribute('aria-label',h24?'ساعة ٢٤':'ساعة ١٢');b.title=h24?'٢٤ ساعة':'١٢ ساعة';clocks();};
+  (function(){ const sb=$('#sbtn'), box=document.querySelector('.sbox'), qi=$('#q');
+    if(sb&&box&&qi){ sb.onclick=function(){ box.classList.add('open'); qi.focus(); };
+      qi.addEventListener('blur', function(){ setTimeout(function(){ if(!qi.value) box.classList.remove('open'); },120); }); } })();
   theme(true); $('#theme').onclick=()=>theme(false);
   $('#q').oninput=e=>{Q=e.target.value.trim(); route();};
   window.addEventListener('hashchange',route);
