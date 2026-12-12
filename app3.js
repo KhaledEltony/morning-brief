@@ -92,11 +92,14 @@ function curRow(x){
    '<td>'+(x.p===null||x.p===undefined?'<span class="c" style="color:var(--grey)">—</span>':pctHtml(x.p))+'</td>'+
    '<td>'+(x.ser&&x.ser.length>1?chart7(x.ser,92,26):'<span style="color:var(--grey);font-size:11px">—</span>')+'</td></tr>';
 }
+function prevFrom(arr,cur){ if(!arr||arr.length<2) return null;
+  for(let i=arr.length-1;i>=0;i--){ const v=arr[i]&&arr[i].v; if(typeof v==='number'&&Math.abs(v-cur)>1e-9) return v; } return null; }
+function dayChange(cur, arr){ const pv=prevFrom(arr,cur); return pv===null?null:pct(cur,pv); }
 function ratesTable(full){
   const r=D.rates||{},h=D.hist||{};
-  const eg=[{nm:'دولار أمريكي / جنيه مصري', sg:'سعر السوق · open.er-api', buy:null, sell:r.eg, p:pct(r.eg,r.prev_eg), ser:(D.hist7||{}).eg, dec:2},
-            {nm:'دهب عيار ٢١ (جرام)', sg:'محسوب من سعر الأونصة العالمي', buy:null, sell:r.gold, p:pct(r.gold,r.prev_gold), ser:(D.hist7||{}).gold, dec:0}];
-  const iq=[{nm:'دولار / دينار عراقي · موازي بغداد', sg:'xeiqd · سوق', buy:r.iqBuy||null, sell:r.iq, p:pct(r.iq,r.prev_iq), ser:null, dec:0},
+  const eg=[{nm:'دولار أمريكي / جنيه مصري', sg:'سعر السوق · open.er-api', buy:null, sell:r.eg, p:dayChange(r.eg,(D.hist7||{}).eg), ser:(D.hist7||{}).eg, dec:2},
+            {nm:'دهب عيار ٢١ (جرام)', sg:'محسوب من سعر الأونصة العالمي', buy:null, sell:r.gold, p:dayChange(r.gold,(D.hist7||{}).gold), ser:(D.hist7||{}).gold, dec:0}];
+  const iq=[{nm:'دولار / دينار عراقي · موازي بغداد', sg:'xeiqd · سوق', buy:r.iqBuy||null, sell:r.iq, p:dayChange(r.iq,h.iq), ser:null, dec:0},
             {nm:'دولار / دينار عراقي · رسمي', sg:'البنك المركزي العراقي · '+((D.rates||{}).cbiNote||'١٣٢٠ للدولار'), buy:null, sell:r.iqOfficial||1320, p:null, ser:null, dec:0}];
   const us=[{nm:'الأونصة الذهب (دولار)', sg:'gold-api · السعر العالمي', buy:null, sell:r.goldOz, p:null, ser:null, dec:0}];
   const grp=function(title,rows){ return '<div class="cgrp"><div class="cgh">'+title+'</div><table class="cur"><thead><tr><th>البند</th><th>شراء</th><th>بيع</th><th>التغير</th><th></th></tr></thead><tbody>'+rows.map(curRow).join('')+'</tbody></table></div>'; };
