@@ -438,7 +438,7 @@ function calendarCard(){
   const now=new Date();
   let greg='',hij='';
   try{ greg=new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);}catch(e){}
-  try{ hij=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(now);}catch(e){}
+  try{ hij=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(now).replace(/\s*هـ\s*$/,'');}catch(e){}
   return '<div class="card"><div class="ch"><h2>التقويم</h2><span class="sub">'+(hij?hij+' هـ':'')+'</span></div>'+
     '<div class="calclock" id="calclk">'+hm(now)+'</div>'+
     '<div class="caldate">'+greg+'</div>'+calGrid()+'</div>';
@@ -453,7 +453,7 @@ function renderCalendar(){
   const now=new Date();
   let greg='—',hij='—';
   try{ greg=new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);}catch(e){}
-  try{ hij=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(now);}catch(e){}
+  try{ hij=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(now).replace(/\s*هـ\s*$/,'');}catch(e){}
   return '<h1 class="sec">التقويم</h1><div class="sub2">الساعة والتاريخ · بيتحدث لوحده مع كل فتحة للصفحة</div>'+
    '<div class="card" style="text-align:center;padding:30px 16px">'+
    '<div id="bigclk" style="font-size:46px;font-weight:800;letter-spacing:-1.5px">'+hm(now)+'</div>'+
