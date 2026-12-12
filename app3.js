@@ -269,7 +269,7 @@ function cinemaGroup(label,arr){
         const pm=(window.__posters||{})[f.u];
         return '<div class="crow">'+(pm?'<img class="thumb" src="'+pm+'" alt="" loading="lazy">':'')+'<div class="cbody"><div class="ft">'+f.t+' <button class="like'+(on?' on':'')+'" data-id="'+f.u+'" aria-pressed="'+on+'">'+(on?'♥':'♡')+' عجبني</button></div>'+
           '<div class="jm">'+f.times.map(t12).join(' · ')+'</div>'+
-          (f.p?('<div class="jm"><b>التذكرة '+(money(f.p,f.cur)||'—')+'</b>'+(moneySub(f.p,f.cur)?' <span style="opacity:.6">· '+moneySub(f.p,f.cur)+'</span>':'')+'</div>'):'')+
+          (f.p?('<div class="jm"><b>التذكرة '+ar(String(Math.round(Number(f.p))))+' '+(f.cur==='IQD'?'دينار (العراق)':f.cur==='EGP'?'جنيه (مصر)':(f.cur||''))+'</b> <span style="opacity:.6">· السعر زي ما المصدر بيقوله</span></div>'):'')+
           '<div class="jb2"><a class="jbtn" href="'+(f.b||c.u)+'" target="_blank" rel="noopener">'+(f.b?'احجز من صفحة السينما':'صفحة السينما على elcinema')+' →</a></div>'+
           (sg?'<div class="sg"><b>طالما ده عجبك، اتفرج على ده كمان:</b> '+sg.f.t+'<div class="sgb">'+sg.basis+'. مفيش عندنا نوع أو بطولة أو سنة نقارن بيها، فالاقتراح مش مبني على تفضيلات.</div></div>':'')+
         '</div></div>';}).join('')
@@ -358,11 +358,34 @@ function flightsCard(){
   return '<div class="card"><div class="ch"><h2>الطيران</h2><span class="sub">آخر فحص '+age(s.upd)+'</span></div>'+
    (L.length?L.map(flRow).join(''):'<div class="empty">أسعار الطيران بتتحدث مع تقرير الصباح.</div>')+link('flights','عرض كل الرحلات')+'</div>';
 }
-function renderFlights(){
-  const s=sec('flights'), L=s.items;
-  return '<h1 class="sec">الطيران</h1><div class="sub2">'+s.src+' · '+(s.upd?'آخر فحص '+stamp(s):'لسه ما اتفحصتش')+'</div>'+
-   '<div class="card">'+(L.length?L.map(flRow).join(''):'<div class="empty">أسعار الطيران بتتحدث مع تقرير الصباح.</div>')+'</div>';
+function gfUrl(o,d){ const dd=d.slice(5,7)+'/'+d.slice(8,10)+'/'+d.slice(0,4);
+  const q=encodeURIComponent('Flights from '+o+' to '+(o==='BGW'?'CAI':'BGW')+' on '+dd+' one way');
+  return 'https://www.google.com/travel/flights?q='+q+'&curr=USD&hl=en'; }
+function flTable(rows,label){
+  if(!rows.length) return '<div class="card"><div class="empty">مفيش رحلات '+label+' في الفحص الأخير.</div></div>';
+  return '<div class="card"><div class="jtab" style="padding:0">'+rows.map(function(r){
+    const iq=Math.round(r.usd*(curRate().iq||0)), eg=Math.round(r.usd*(curRate().eg||0));
+    const ch=r.usd-r.prev, chs=ch>0?('<span class="up">▲ '+num(Math.abs(ch),2)+'$</span>'):(ch<0?('<span class="dn">▼ '+num(Math.abs(ch),2)+'$</span>'):'<span>زي ما هو</span>');
+    return '<div class="frow"><div class="fc1"><div class="jt">'+r.dir+'</div><div class="jm2">'+r.date+' · '+r.dur+' · '+r.stops+'</div></div>'+
+      '<div class="fc2"><div class="jlab">الوقت</div><bdi dir="ltr">'+r.dep+' → '+r.arr+'</bdi><div class="jlab" style="margin-top:6px">الشركة</div>'+r.al+'<div class="jm2"><bdi dir="ltr">'+r.code+'</bdi></div></div>'+
+      '<div class="fc3"><div class="jlab">السعر (Duffel)</div><div class="jprice">'+num(r.usd,2)+' دولار</div>'+
+        '<div class="jf"><span>بالتحويل: '+num(iq,0)+' دينار · '+num(eg,0)+' جنيه</span><span>مقابل الفحص السابق: '+chs+'</span>'+
+        '<span>الشنط: '+(r.bag?r.bag:'غير معلن في بيانات Duffel')+'</span></div></div>'+
+      '<div class="fc4"><a class="jbtn" href="'+gfUrl(r.o,r.d)+'" target="_blank" rel="noopener">احجز الآن →</a></div></div>';
+  }).join('')+'</div></div>';
 }
+function renderFlights(){
+  const f=D&&D.flights;
+  if(!f||!f.rows) return '<h1 class="sec">الطيران</h1><div class="card"><div class="empty">بيانات الرحلات بتتحدث مع تقرير الصباح.</div></div>';
+  const direct=f.rows.filter(function(r){return r.typ==='مباشر';});
+  const tr=f.rows.filter(function(r){return r.typ!=='مباشر';});
+  return '<h1 class="sec">الطيران</h1><div class="sub2">'+f.src+' · آخر تحديث '+hm(new Date(f.upd))+'</div>'+
+   '<div class="note">'+f.note+'</div>'+
+   '<div class="note">'+rateLine()+'</div>'+
+   '<h2 class="gh">طيران مباشر</h2>'+flTable(direct,'مباشر')+
+   '<h2 class="gh">ترانزيت</h2>'+flTable(tr,'ترانزيت');
+}
+
 
 // ---------- المرتب
 function salaryCard(){ const r=D.rates||{},s=D.sal||{};
@@ -491,6 +514,7 @@ async function load(){
   try{ const rp=await fetch('products.json?t='+Date.now(),{cache:'no-store'}); if(rp.ok) D.products=await rp.json(); }catch(e){}
   try{ const rw=await fetch('worknews.json?t='+Date.now(),{cache:'no-store'}); if(rw.ok) D.worknews=await rw.json(); }catch(e){}
   try{ const rn=await fetch('news_reddit.json?t='+Date.now(),{cache:'no-store'}); if(rn.ok) D.reddit=await rn.json(); }catch(e){}
+  try{ const rf=await fetch('flights.json?t='+Date.now(),{cache:'no-store'}); if(rf.ok) D.flights=await rf.json(); }catch(e){}
   $('#hdate').textContent=D.date||'';
   $('#fdate').textContent=D.date||'';
   $('#fgen').textContent=D.genAr?('آخر بناء للبيانات '+D.genAr):'';
