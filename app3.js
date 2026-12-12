@@ -296,7 +296,7 @@ function filmCard(x){
     '<div class="fbtns">'+(wd.trailer?'<a class="fbtn" href="'+wd.trailer+'" target="_blank" rel="noopener">▶ الإعلان</a>':'')+
       '<button class="fbell'+(bell?' on':'')+'" data-notify="'+x.u+'" aria-pressed="'+!!bell+'">🔔 عند العرض</button></div>'+
     (wd.r?'<div class="fmeta">التقييم ★ '+ar(wd.r)+'</div>':'')+
-    (wd.genres_ar&&wd.genres_ar.length?'<div class="fmeta">'+wd.genres_ar.join(' · ')+'</div>':'')+
+    ((wd.year||(wd.genres_ar&&wd.genres_ar.length))?'<div class="fmeta">'+(wd.year?ar(wd.year):'')+((wd.year&&wd.genres_ar&&wd.genres_ar.length)?' · ':'')+((wd.genres_ar&&wd.genres_ar.length)?wd.genres_ar.join(' · '):'')+'</div>':'')+
     (wd.cast_ar&&wd.cast_ar.length?'<div class="fmeta">البطولة: '+wd.cast_ar.slice(0,3).join(' · ')+'</div>':'')+
     (wd.plot_ar?'<div class="fplot">'+wd.plot_ar+'</div>':'<div class="fplot nf">القصة مش منشورة في قاعدة البيانات لهذا الفيلم.</div>')+
     '<div class="fbtns2"><a class="jbtn" href="'+(wd.ar_url||x.u)+'" target="_blank" rel="noopener">المواعيد والأسعار والتفاصيل →</a></div>'+
@@ -323,23 +323,22 @@ function renderCinema(){
   const PM={}; (s.items||[]).forEach(function(x){ if(x.u&&x.img) PM[x.u]=x.img; });
   ['series','now','soon','box'].forEach(function(k){ ((tb&&tb[k])||[]).forEach(function(x){ if(x.u&&x.img) PM[x.u]=x.img; }); });
   window.__posters=PM; window.__works=(s.works||{});
-  const all=[];
-  ['iq','eg'].forEach(function(k){ (cs[k]||[]).forEach(function(c){ (c.films||[]).forEach(function(f){ if(f.times&&f.times.length) all.push({t:f.t,u:f.u,cin:c.n}); }); }); });
-  window.__allFilms=all;
-  const head='<h1 class="sec">السينما</h1><div class="sub2">'+s.src+' · '+stamp(s)+'</div>'+(CUR!=='IQD'?('<div class="sub2" style="margin-top:-6px">'+rateLine()+'</div>'):'')+cinemaTabs(s);
-  if(CSUB!=='films'){
-    const key=CSUB, list=(tb&&tb[key])||[];
-    const note=CSUB==='series'?'المسلسلات من دليل التلفزيون على elcinema.':(CSUB==='soon'?'أفلام لسه ما نزلتش.':'ترتيب بوكس أوفيس من elcinema.');
-    if(!list.length) return head+'<div class="card"><div class="empty">القسم ده بيتحدث مع تحديث البيانات الساعي. مفيش أرقام محفوظة لسه.</div></div>';
-    return head+'<div class="note">'+note+' · كل عنوان بيفتح صفحته على elcinema.</div>'+posterGrid(list);
-  }
-  const has=(cs.iq&&cs.iq.length)||(cs.eg&&cs.eg.length);
-  if(has){ const html=head+cinemaGroup('العراق',cs.iq)+cinemaGroup('مصر',cs.eg);
-    setTimeout(function(){ document.querySelectorAll('#view .like').forEach(function(b){ b.onclick=function(){ toggleLike(b.dataset.id); }; }); bindNotify(); },0);
-    return html; }
-  const L=(s.items||[]).filter(match);
-  return head+'<div class="note">المواعيد والأسعار بتظهر بعد أول تحديث للبيانات (كل ساعة). لحد ساعتها دي الأفلام المعروضة من غير أوقات.</div>'+
-   (L.length?posterGrid(L):'<div class="card"><div class="empty">مفيش أفلام.</div></div>');
+  const head='<h1 class="sec">السينما</h1><div class="sub2">'+s.src+' · '+stamp(s)+'</div>';
+  const rank={}; ((tb&&tb.box)||[]).forEach(function(x,i){ rank[x.u]=i; });
+  const seen={}, now=[];
+  ['iq','eg'].forEach(function(k){ (cs[k]||[]).forEach(function(c){ (c.films||[]).forEach(function(f){
+    if(seen[f.u]||!f.times||!f.times.length||!isFilm(f.u)) return; seen[f.u]=1;
+    now.push({t:f.t,u:f.u,img:PM[f.u],cin:(c.nAr||c.n),times:f.times}); }); }); });
+  now.sort(function(a,b){ const ra=(rank[a.u]===undefined?999:rank[a.u]), rb=(rank[b.u]===undefined?999:rank[b.u]); return ra-rb; });
+  const soon=((tb&&tb.soon)||[]).filter(function(x){ return isFilm(x.u); });
+  const out=[head];
+  out.push('<h2 class="gh">يعرض حاليًا</h2>');
+  out.push(now.length?('<div class="card">'+now.map(filmCard).join('')+'</div>')
+    :'<div class="card"><div class="empty">مفيش مواعيد عرض منشورة دلوقتي.</div></div>');
+  out.push('<h2 class="gh" style="margin-top:18px">يعرض قريبًا</h2>');
+  out.push(soon.length?posterGrid(soon):'<div class="card"><div class="empty">مفيش أفلام قريبة منشورة دلوقتي.</div></div>');
+  setTimeout(function(){ document.querySelectorAll('#view .like').forEach(function(b){ b.onclick=function(){ toggleLike(b.dataset.id); }; }); bindNotify(); },0);
+  return out.join('');
 }
 
 
