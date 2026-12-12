@@ -164,24 +164,29 @@ function newsCard(){
    L.slice(0,6).map(x=>'<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div><div class="t">'+x.n+'</div>'+
      '<div class="m">'+x.sub+' · '+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق</div></div></a>').join('')+link('news','عرض كل الأخبار')+'</div>';
 }
+function newsCats(){
+  const R=D&&D.reddit;
+  const base=['الكل','مصر','العراق','عالمي'];
+  const all=rdAll().filter(match);
+  const cnt=function(c){ return c==='الكل'?all.length:all.filter(x=>rdCat(x)===c).length; };
+  const rest=((R&&R.cats)||[]).filter(c=>base.indexOf(c)<0);
+  const restOn=rest.map(c=>[c,cnt(c)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+  return base.filter(c=>c==='الكل'||cnt(c)>0).concat(restOn);
+}
 function renderNews(){
   const R=D&&D.reddit;
-  const cats=(R&&R.cats)||['الكل','مصر','العراق','عالمي','سوشيال ميديا','لوجيستكس','SAP','تكنولوجيا','أخبار الفن'];
+  const cats=newsCats();
+  if(cats.indexOf(SCOPE)<0) SCOPE='الكل';
   const L=rdList();
   return '<h1 class="sec">الأخبار</h1>'+
    '<div class="sub2">'+(R?(R.src+' · آخر تحديث '+hm(new Date(R.upd))):'ريديت · لسه مفيش تحديث')+'</div>'+
    '<div class="chips" id="chips">'+cats.map(x=>'<button class="chip" data-v="'+x+'" aria-pressed="'+(x===SCOPE&&!SUB)+'">'+x+'</button>').join('')+
-   (SUB?'<button class="chip" data-sub="'+SUB+'" aria-pressed="true">r/'+SUB+' ✕</button>':'')+
-   '<button class="chip" id="moreSubs" aria-pressed="'+SUBSHOW+'">المزيد من ريديت</button></div>'+
-   (SUBSHOW?('<div class="card" id="subsheet" style="margin-bottom:10px"><div class="m" style="margin-bottom:6px">'+((R&&R.subsnote)||'')+'</div>'+
-     ((R&&R.subs)||[]).map(function(x){ const o=(typeof x==='string')?{s:x,ar:''}:x; const c=subCount(o.s);
-       return '<button class="chip subc" data-sub="'+o.s+'"><span class="sa">'+(o.ar||o.s)+'</span>'+
-         '<span class="sr">r/'+o.s+(c?' · '+num(c,0):' · —')+'</span></button>'; }).join('')+'</div>'):'')+
-   '<div class="card">'+(L.length?L.map(x=>'<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div>'+
+   (SUB?'<button class="chip" data-sub="'+SUB+'" aria-pressed="true">r/'+SUB+' ✕</button>':'')+'</div>'+
+   (L.length?('<div class="card">'+L.map(x=>'<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div>'+
      '<div class="t">'+x.n+'</div>'+
      '<div class="m">'+x.sub+' · '+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق</div>'+
      (x.y?'<div class="why">ليه يهمك: '+x.y+'</div>':'')+
-     '</div></a>').join(''):'<div class="empty">مفيش بوستات كفاية على ريديت في القسم ده الأسبوع ده. مش هنحط أخبار صحافة مكانها.</div>')+'</div>';
+     '</div></a>').join('')+'</div>'):'');
 }
 
 
