@@ -13,7 +13,7 @@ const SECTIONS=[
 const AR='٠١٢٣٤٥٦٧٨٩';
 const ar=s=>String(s).replace(/[0-9]/g,d=>AR[+d]);
 const $=s=>document.querySelector(s);
-let D=null,h24=true,Q='',SCOPE='الكل';
+let D=null,h24=true,Q='',SCOPE='الكل',SUB='',SUBSHOW=false;
 function num(n,dec){ if(n===null||n===undefined||isNaN(n))return '—';
   const s=Number(n).toLocaleString('en-US',{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0});
   return ar(s.replace(/,/g,'٬')); }
@@ -107,8 +107,11 @@ function rdCat(x){ const s=(x.sub||'').toLowerCase();
   if(s.indexOf('technology')>=0||s.indexOf('tech')>=0) return 'تكنولوجيا';
   return 'عالمي'; }
 function rdAll(){ const R=D&&D.reddit; return (R&&R.items)||[]; }
-function rdList(){ const all=rdAll().filter(match); if(SCOPE==='الكل') return all.slice().sort((a,b)=>(b.sc||0)-(a.sc||0));
+function rdList(){ let all=rdAll().filter(match);
+  if(SUB) return all.filter(x=>(x.sub||'').toLowerCase()==='r/'+SUB.toLowerCase()).sort((a,b)=>(b.sc||0)-(a.sc||0));
+  if(SCOPE==='الكل') return all.slice().sort((a,b)=>(b.sc||0)-(a.sc||0));
   return all.filter(x=>rdCat(x)===SCOPE); }
+function subCount(name){ const k=('r/'+name).toLowerCase(); return rdAll().filter(x=>(x.sub||'').toLowerCase()===k).length; }
 function newsCard(){
   const L=rdAll().filter(match).sort((a,b)=>(b.sc||0)-(a.sc||0));
   if(!L.length) return '<div class="card"><div class="ch"><h2>أهم الأخبار</h2></div><div class="empty">مفيش بوستات لحد دلوقتي.</div></div>';
@@ -123,7 +126,12 @@ function renderNews(){
   const L=rdList();
   return '<h1 class="sec">الأخبار</h1>'+
    '<div class="sub2">'+(R?(R.src+' · آخر تحديث '+hm(new Date(R.upd))):'ريديت · لسه مفيش تحديث')+'</div>'+
-   '<div class="chips" id="chips">'+cats.map(x=>'<button class="chip" data-v="'+x+'" aria-pressed="'+(x===SCOPE)+'">'+x+'</button>').join('')+'</div>'+
+   '<div class="chips" id="chips">'+cats.map(x=>'<button class="chip" data-v="'+x+'" aria-pressed="'+(x===SCOPE&&!SUB)+'">'+x+'</button>').join('')+
+   (SUB?'<button class="chip" data-sub="'+SUB+'" aria-pressed="true">r/'+SUB+' ✕</button>':'')+
+   '<button class="chip" id="moreSubs" aria-pressed="'+SUBSHOW+'">المزيد من ريديت</button></div>'+
+   (SUBSHOW?('<div class="card" id="subsheet" style="margin-bottom:10px"><div class="m" style="margin-bottom:6px">'+((R&&R.subsnote)||'')+'</div>'+
+     ((R&&R.subs)||[]).map(function(x){ const c=subCount(x);
+       return '<button class="chip" data-sub="'+x+'" style="margin:3px 3px 0 0">r/'+x+(c?' · '+num(c,0):' · —')+'</button>'; }).join('')+'</div>'):'')+
    '<div class="card">'+(L.length?L.map(x=>'<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div>'+
      '<div class="t">'+x.n+'</div>'+
      '<div class="m">'+x.sub+' · '+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق</div>'+
@@ -371,7 +379,10 @@ function route(){
   $('#view').innerHTML=s.r();
   document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.k===s.k));
   const chips=$('#chips');
-  if(chips) chips.onclick=e=>{const b=e.target.closest('.chip'); if(!b)return; SCOPE=b.dataset.v; route();};
+  if(chips) chips.onclick=e=>{const b=e.target.closest('.chip'); if(!b)return;
+    if(b.id==='moreSubs'){ SUBSHOW=!SUBSHOW; route(); return; }
+    if(b.dataset.sub){ const v=b.dataset.sub; SUB=(SUB===v)?'':v; SUBSHOW=false; route(); return; }
+    SCOPE=b.dataset.v; SUB=''; route();};
   if(s.k==='salary') calcSalary();
   if(s.k==='calendar') bindCal();
   window.scrollTo(0,0);
