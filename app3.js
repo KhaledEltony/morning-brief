@@ -127,7 +127,7 @@ function renderEcon(){
     const L=rdAll().filter(x=>(x.sub||'').toLowerCase()==='r/economics').filter(match).sort((a,b)=>(b.sc||0)-(a.sc||0));
     return head+'<div class="sub2">ريديت · الاقتصاد · أعلى الأسبوع · آخر تحديث '+hm(new Date((D.reddit&&D.reddit.upd)||Date.now()))+'</div>'+chips+
      '<div class="card">'+(L.length?L.map(x=>'<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div><div class="t">'+x.n+'</div>'+
-       '<div class="m">'+x.sub+' · '+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق</div>'+
+       '<div class="m">'+subAr(x.sub)+' · '+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق</div>'+
        (x.y?'<div class="why">ليه يهمك: '+x.y+'</div>':'')+'</div></a>').join(''):'<div class="empty">مفيش بوستات اقتصادية محفوظة الأسبوع ده.</div>')+'</div>';
   }
   return head+'<div class="sub2">'+stampRates()+' · المصادر: مجمع أسعار عالمي · سعر الصرف الموازي · سعر الذهب العالمي · تاريخ من ياهو فاينانس</div>'+chips+
@@ -153,6 +153,12 @@ function rdCat(x){ const s=(x.sub||'').toLowerCase();
   if(s.indexOf('art')>=0||s.indexOf('music')>=0||s.indexOf('cinema')>=0) return 'أخبار الفن';
   if(s.indexOf('technology')>=0||s.indexOf('tech')>=0) return 'تكنولوجيا';
   return 'عالمي'; }
+function subAr(sub){
+  const R=D&&D.reddit; const key=String(sub||'').replace(/^r\//i,'').toLowerCase();
+  const list=(R&&R.subs)||[];
+  for(const x of list){ const o=(typeof x==='string')?{s:x,ar:''}:x; if((o.s||'').toLowerCase()===key) return o.ar||'ريديت'; }
+  return 'ريديت';
+}
 function rdAll(){ const R=D&&D.reddit; return (R&&R.items)||[]; }
 function rdList(){ let all=rdAll().filter(match);
   if(SUB) return all.filter(x=>(x.sub||'').toLowerCase()==='r/'+SUB.toLowerCase()).sort((a,b)=>(b.sc||0)-(a.sc||0));
@@ -186,7 +192,7 @@ function renderNews(){
    (SUB?'<button class="chip" data-sub="'+SUB+'" aria-pressed="true">r/'+SUB+' ✕</button>':'')+'</div>'+
    (L.length?('<div class="card">'+L.map(x=>'<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div>'+
      '<div class="t">'+x.n+'</div>'+
-     '<div class="m">'+x.sub+' · '+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق</div>'+
+     '<div class="m">'+subAr(x.sub)+' · '+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق</div>'+
      (x.y?'<div class="why">ليه يهمك: '+x.y+'</div>':'')+
      '</div></a>').join('')+'</div>'):'')+
    econBlocks();
@@ -200,7 +206,7 @@ function econRedditSplit(){
 }
 function econRow(x){
   return '<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div><div class="t">'+x.n+'</div>'+
-   '<div class="m">'+x.sub+' · '+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق</div>'+
+   '<div class="m">'+subAr(x.sub)+' · '+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق</div>'+
    (x.y?'<div class="why">ليه يهمك: '+x.y+'</div>':'')+'</div></a>';
 }
 function econBlocks(){
@@ -427,7 +433,7 @@ function renderRecs(){
 function ptRow(x, full){
   return '<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div>'+
    '<div class="t">'+x.n+'</div>'+
-   '<div class="m">'+x.sub+' · '+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق</div>'+
+   '<div class="m">'+subAr(x.sub)+' · '+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق</div>'+
    (x.v?'<div class="m" style="color:var(--green);font-weight:700">الحكم: '+x.v+'</div>':'')+
    (x.c?'<div class="m">الشكوى: '+x.c+'</div>':'')+
    (full?'<div class="m" style="color:var(--blue);font-weight:700">المصدر على ريديت ↗</div>':'')+
@@ -455,7 +461,7 @@ function renderWork(){
    '<div class="card">'+w.items.map(function(x){
      return '<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div>'+
       '<div class="t">'+x.n+'</div>'+
-      '<div class="m">'+x.sub+' · '+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق</div>'+
+      '<div class="m">'+subAr(x.sub)+' · '+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق</div>'+
       (x.y?'<div class="m" style="color:var(--green);font-weight:700">ليه يهمك: '+x.y+'</div>':'')+
       '</div></a>';}).join('')+'</div>';
 }
