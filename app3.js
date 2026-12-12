@@ -1,0 +1,249 @@
+// خالد بورتال · قائمة الأقسام هي المصدر الوحيد. قسم جديد = سطر هنا + دالة رسم.
+const SECTIONS=[
+ {k:'home',   t:'الرئيسية', r:renderHome},
+ {k:'news',   t:'الأخبار',  r:renderNews},
+ {k:'econ',   t:'الاقتصاد', r:renderEcon},
+ {k:'cinema', t:'السينما',  r:renderCinema},
+ {k:'shop',   t:'المشتريات',r:renderShop},
+ {k:'flights',t:'الطيران',  r:renderFlights},
+ {k:'jobs',   t:'الوظايف',  r:renderJobs},
+ {k:'salary', t:'المرتب',   r:renderSalary}
+];
+const AR='٠١٢٣٤٥٦٧٨٩';
+const ar=s=>String(s).replace(/[0-9]/g,d=>AR[+d]);
+const $=s=>document.querySelector(s);
+let D=null,h24=true,Q='',SCOPE='الكل';
+function num(n,dec){ if(n===null||n===undefined||isNaN(n))return '—';
+  const s=Number(n).toLocaleString('en-US',{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0});
+  return ar(s.replace(/,/g,'٬')); }
+function hm(d){let h=d.getHours(),m=d.getMinutes();
+  if(!h24){const ap=h<12?'ص':'م';h=h%12||12;return ar(h)+':'+ar(String(m).padStart(2,'0'))+' '+ap;}
+  return ar(String(h).padStart(2,'0'))+':'+ar(String(m).padStart(2,'0'));}
+function age(ts){ if(!ts)return ''; const d=(Date.now()-new Date(ts))/1000;
+  if(d<0) return 'لسه'; if(d<90)return 'دلوقتي';
+  if(d<3600) return 'قبل '+ar(Math.round(d/60))+' دقيقة';
+  if(d<86400) return 'قبل '+ar(Math.round(d/3600))+' ساعة';
+  if(d<86400*30) return 'قبل '+ar(Math.round(d/86400))+' يوم'; return '';}
+function pct(now,prev){ if(!now||!prev)return null; const p=(now-prev)/prev*100; return p; }
+function pctHtml(p){ if(p===null)return '<span class="c">—</span>';
+  if(Math.abs(p)<0.005) return '<span class="c" style="color:#a1a1a6">ثابت</span>';
+  const up=p>0, s=(up?'▲ ':'▼ ')+ar(Math.abs(p).toFixed(2))+'٪';
+  return '<span class="c '+(up?'up':'dn')+'">'+s+'</span>';}
+function spark(arr,w,h){ w=w||64;h=h||22; const v=(arr||[]).map(p=>p.v).filter(x=>typeof x==='number');
+  if(v.length<2) return '<svg class="spark" viewBox="0 0 '+w+' '+h+'"><line x1="1" y1="'+(h/2)+'" x2="'+(w-1)+'" y2="'+(h/2)+'" stroke="#d2d2d7" stroke-width="1.4" stroke-dasharray="3 3"/></svg>';
+  const mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),rng=(mx-mn)||1;
+  const pts=v.map((x,i)=>((i/(v.length-1))*w).toFixed(1)+','+(h-2-((x-mn)/rng)*(h-4)).toFixed(1)).join(' ');
+  const col=v[v.length-1]>=v[0]?'#c0392b':'#1a7f37';
+  return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none"><polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="1.6"/></svg>';}
+function match(x){ if(!Q)return true; const s=(x.t||x.n||'')+' '+(x.c||'')+' '+(x.m||'')+' '+(x.q||'')+' '+(x.scl||''); return s.toLowerCase().indexOf(Q.toLowerCase())>=0;}
+function sec(k){ return (D.sections&&D.sections[k])||{items:[],upd:null,src:''}; }
+function stamp(s){ if(!s.upd) return 'لسه ما اتحدثش';
+  return 'آخر تحديث '+hm(new Date(s.upd))+' · '+age(s.upd)+(s.stale?' · الأرقام دي من آخر تحديث ناجح':'');}
+function stampRates(){ const r=D.rates||{};
+  const u=[r.egUpd,r.goldUpd,r.iqUpd].filter(Boolean).sort().pop();
+  return u?('آخر تحديث للأسعار '+hm(new Date(u))+' · '+age(u)):'آخر تحديث للأسعار —';}
+function link(k,t){ return '<a class="more" href="#'+k+'">'+(t||'عرض الكافة')+' →</a>'; }
+
+// ---------- الاقتصاد
+function ratesTable(full){
+  const r=D.rates||{},h=D.hist||{};
+  const rows=[
+   {nm:'دولار أمريكي · جنيه مصر', sg:'سعر السوق', buy:null, sell:r.eg, p:pct(r.eg,r.prev_eg), sp:h.eg, dec:2},
+   {nm:'دولار أمريكي · دينار العراق', sg:'الموازي في بغداد', buy:r.iqBuy||null, sell:r.iq, p:pct(r.iq,r.prev_iq), sp:h.iq, dec:0},
+   {nm:'دهب عيار ٢١ · مصر', sg:'محسوب من السعر العالمي', buy:null, sell:r.gold, p:pct(r.gold,r.prev_gold), sp:h.gold, dec:0}
+  ];
+  return '<table class="cur"><thead><tr><th>العملة</th><th>شراء</th><th>بيع</th><th>التغير</th><th></th></tr></thead><tbody>'+
+   rows.map(x=>'<tr><td><span class="nm">'+x.nm+'</span><span class="sg">'+x.sg+'</span></td>'+
+    '<td class="n">'+(x.buy?num(x.buy,x.dec):'—')+'</td>'+
+    '<td class="n">'+(x.sell?num(x.sell,x.dec):'—')+'</td>'+
+    '<td>'+pctHtml(x.p)+'</td>'+
+    '<td>'+spark(x.sp,64,22)+'</td></tr>').join('')+'</tbody></table>'+
+   (full?'<div class="note">الشراء والبيع بيتعرضوا لما المصدر ينشرهم الاتنين. دولار مصر سعر سوق واحد من open.er-api، والموازي من xeiqd. الدهب محسوب من سعر الأونصة العالمي ('+num(r.goldOz,0)+' دولار) على سعر الدولار، مش سعر تاجر مصري. الخط بيترسم من رصد البوابة نفسها كل ١٥ دقيقة، فبيكمل مع الوقت.</div>'
+        :'<div class="note">الأسعار بتتحدث كل ١٥ دقيقة · الخط بيترسم من رصد البوابة</div>');
+}
+function econCard(){
+  return '<div class="card"><div class="ch"><h2>أسعار العملات والدهب</h2><span class="sub">التحديثات اللحظية · بغداد</span></div>'+
+   ratesTable(false)+link('econ','كل الأرقام')+'</div>';
+}
+function renderEcon(){
+  const r=D.rates||{},s=D.sal||{};
+  return '<h1 class="sec">الاقتصاد</h1><div class="sub2">'+stampRates()+' · المصادر: open.er-api · xeiqd · gold-api</div>'+
+   '<div class="card">'+ratesTable(true)+'</div>'+
+   '<div class="card" style="margin-top:14px"><div class="ch"><h2>سطر المرتب</h2><span class="sub">ثابت على ١٦٥٠</span></div>'+
+   '<div class="salbox"><div class="k">١٦٥٠ مقابل الموازي في بغداد</div><div class="v">'+num(r.iqUsd,0)+' دينار للدولار في السوق</div>'+
+   '<div class="t">١٢٥٠ دولار = '+num(s.amount,0)+' دينار · الفرق بين الرسمي ('+num(s.out,0)+') والموازي بيتحسب في صفحة المرتب.</div></div>'+
+   '<a class="more" href="#salary">حاسبة المرتب →</a></div>';
+}
+
+// ---------- الأخبار
+function newsRow(x){ return '<a class="row" href="'+x.u+'" target="_blank" rel="noopener">'+
+  (x.img?'<img src="'+x.img+'" alt="" loading="lazy">':'')+
+  '<div><div class="t"><span class="tagn">'+x.scl+'</span>'+x.t+'</div>'+
+  '<div class="m">'+x.m+' · '+age(x.ts)+'</div></div></a>';}
+function newsCard(){
+  const s=sec('news'), L=s.items.filter(match);
+  const lead=L.find(x=>x.img)||L[0];
+  if(!lead) return '<div class="card"><div class="ch"><h2>أهم الأخبار</h2></div><div class="empty">مفيش أخبار لحد دلوقتي.</div></div>';
+  const rest=L.filter(x=>x!==lead).slice(0,3);
+  return '<div class="card"><div class="ch"><h2>أهم الأخبار</h2><span class="sub">'+age(lead.ts)+'</span></div>'+
+   '<a class="lead" href="'+lead.u+'" target="_blank" rel="noopener">'+(lead.img?'<img src="'+lead.img+'" alt="" loading="lazy">':'')+
+   '<div class="t">'+lead.t+'</div><div class="m">'+lead.scl+' · '+lead.m+' · '+age(lead.ts)+'</div></a>'+
+   rest.map(newsRow).join('')+link('news','عرض كافة الأخبار')+'</div>';
+}
+function renderNews(){
+  const s=sec('news');
+  const scopes=['الكل','مصر','العراق','الشرق الأوسط','عالمي'];
+  const L=s.items.filter(x=>match(x)&&(SCOPE==='الكل'||x.scl===SCOPE));
+  return '<h1 class="sec">الأخبار</h1><div class="sub2">'+s.src+' · '+stamp(s)+'</div>'+
+   '<div class="chips" id="chips">'+scopes.map(x=>'<button class="chip" data-v="'+x+'" aria-pressed="'+(x===SCOPE)+'">'+x+'</button>').join('')+'</div>'+
+   '<div class="card">'+(L.length?L.map(x=>'<a class="row" href="'+x.u+'" target="_blank" rel="noopener">'+(x.img?'<img src="'+x.img+'" alt="" loading="lazy">':'')+
+     '<div><div class="t"><span class="tagn">'+x.scl+'</span>'+x.t+'</div><div class="m">'+x.m+' · '+age(x.ts)+'</div>'+
+     (x.q?'<div class="m" style="color:#86868b">'+x.q+'</div>':'')+'</div></a>').join(''):'<div class="empty">مفيش نتايج.</div>')+'</div>';
+}
+
+// ---------- الوظايف
+const JTAGS=[[/supply|سلسلة|سلاسل|إمداد/i,'سلاسل إمداد'],[/logistic|لوجست/i,'لوجستيات'],[/operation|عمليات/i,'عمليات'],
+ [/warehouse|مخازن|مستودع/i,'مخازن'],[/data|بيانات|analyst|تحليل/i,'بيانات'],[/manager|مدير|head/i,'إدارة'],
+ [/engineer|مهندس/i,'هندسة'],[/finance|مالي|محاسب/i,'مالية'],[/sales|مبيعات/i,'مبيعات']];
+function jtags(x){ const t=(x.t||'')+' '+(x.q||''); const out=[];
+  JTAGS.forEach(p=>{ if(p[0].test(t)&&out.length<3) out.push(p[1]); }); return out;}
+function jobBox(x){ const tg=jtags(x);
+  return '<a class="jb" href="'+x.u+'" target="_blank" rel="noopener"><div class="top">'+
+   '<span class="badge">'+((x.c||'?').trim()[0]||'?')+'</span><span class="co">'+(x.c||'')+'</span></div>'+
+   '<div class="t">'+x.t+'</div>'+
+   '<div class="tags">'+tg.map(t=>'<span class="tag">'+t+'</span>').join('')+(x.m?'<span class="tag">'+x.m.split('،')[0].slice(0,18)+'</span>':'')+'</div></a>';}
+function jobsCard(){
+  const s=sec('jobs'), L=s.items.filter(match).slice(0,4);
+  return '<div class="card"><div class="ch"><h2>أهم أخبار الوظايف</h2><span class="sub">'+age(s.upd)+'</span></div>'+
+   (L.length?'<div class="jgrid">'+L.map(jobBox).join('')+'</div>':'<div class="empty">مفيش وظايف جديدة دلوقتي.</div>')+
+   link('jobs','عرض كافة الوظايف')+'</div>';
+}
+function renderJobs(){
+  const s=sec('jobs'), L=s.items.filter(match);
+  return '<h1 class="sec">الوظايف</h1><div class="sub2">'+s.src+' · '+stamp(s)+'</div>'+
+   '<div class="card">'+(L.length?'<div class="jgrid">'+L.map(jobBox).join('')+'</div>':'<div class="empty">مفيش وظايف.</div>')+'</div>';
+}
+
+// ---------- السينما
+function poster(x){ return '<a class="poster" href="'+x.u+'" target="_blank" rel="noopener">'+
+  (x.img?'<img src="'+x.img+'" alt="" loading="lazy">':'')+
+  '<div class="t">'+x.t+'</div>'+(x.r?'<div class="r"><span class="star">★</span> '+ar(x.r)+' / ١٠</div>':'')+'</a>';}
+function cinemaCard(){
+  const s=sec('cinema'), L=s.items.filter(match).slice(0,3);
+  return '<div class="card"><div class="ch"><h2>أهم أخبار السينما</h2><span class="sub">'+age(s.upd)+'</span></div>'+
+   (L.length?'<div class="pgrid">'+L.map(poster).join('')+'</div>':'<div class="empty">مفيش أفلام.</div>')+
+   link('cinema','عرض كافة الأفلام')+'</div>';
+}
+function renderCinema(){
+  const s=sec('cinema'), L=s.items.filter(match);
+  return '<h1 class="sec">السينما</h1><div class="sub2">'+s.src+' · '+stamp(s)+'</div>'+
+   '<div class="card">'+(L.length?'<div class="pgrid" style="grid-template-columns:repeat(3,1fr)">'+L.map(poster).join('')+'</div>':'<div class="empty">مفيش أفلام.</div>')+'</div>';
+}
+
+// ---------- المشتريات
+function shopRow(x){ const d=(x.prev&&x.p)?(x.p-x.prev):null;
+  return '<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div><div class="t">'+x.n+'</div>'+
+   '<div class="m">'+x.s+' · '+num(x.p,0)+' دينار'+(d?' · '+(d>0?'+'+num(d,0):num(d,0)):'')+'</div></div></a>';}
+function shopCard(){
+  const s=sec('shop'), L=s.items.filter(match).slice(0,3);
+  return '<div class="card"><div class="ch"><h2>المشتريات</h2><span class="sub">'+age(s.upd)+'</span></div>'+
+   (L.length?L.map(shopRow).join(''):'<div class="empty">مفيش أصناف.</div>')+link('shop','عرض كافة المشتريات')+'</div>';
+}
+function renderShop(){
+  const s=sec('shop'), L=s.items.filter(match);
+  return '<h1 class="sec">المشتريات</h1><div class="sub2">'+s.src+' · '+stamp(s)+'</div>'+
+   '<div class="card">'+(L.length?L.map(shopRow).join(''):'<div class="empty">مفيش أصناف.</div>')+'</div>';
+}
+
+// ---------- الطيران
+function flRow(f){ return '<div class="row"><div><div class="t">'+f.d+'</div>'+
+  '<div class="m">'+num(f.p,0)+' دولار · '+(f.l||'')+(f.c?' · '+f.c:'')+'</div></div></div>';}
+function flightsCard(){
+  const s=sec('flights'), L=s.items.slice(0,2);
+  return '<div class="card"><div class="ch"><h2>الطيران</h2><span class="sub">آخر فحص '+age(s.upd)+'</span></div>'+
+   (L.length?L.map(flRow).join(''):'<div class="empty">أسعار الطيران بتتحدث مع تقرير الصباح.</div>')+link('flights','عرض كل الرحلات')+'</div>';
+}
+function renderFlights(){
+  const s=sec('flights'), L=s.items;
+  return '<h1 class="sec">الطيران</h1><div class="sub2">'+s.src+' · '+(s.upd?'آخر فحص '+stamp(s):'لسه ما اتفحصتش')+'</div>'+
+   '<div class="card">'+(L.length?L.map(flRow).join(''):'<div class="empty">أسعار الطيران بتتحدث مع تقرير الصباح.</div>')+'</div>';
+}
+
+// ---------- المرتب
+function salaryCard(){ const r=D.rates||{},s=D.sal||{};
+  const below=(s.par&&s.base)?((s.base/s.par)*100):null;
+  return '<div class="card"><div class="ch"><h2>سطر المرتب</h2><span class="sub">بالحساب مش بالتوصية</span></div>'+
+   '<div class="salbox"><div class="k">١٦٥٠ مقابل الموازي في بغداد</div><div class="v">'+(below?ar((100-below).toFixed(2))+'٪ تحت الموازي':'—')+'</div>'+
+   '<div class="t">١٢٥٠ دولار = '+num(s.amount,0)+' دينار · الموازي '+num(r.iqUsd,0)+' للدولار</div></div>'+
+   link('salary','حاسبة المرتب')+'</div>';}
+function renderSalary(){
+  const r=D.rates||{},s=D.sal||{};
+  const par=r.iqUsd||s.par||1678.5, off=s.out||1520, egp=r.eg||54.3;
+  return '<h1 class="sec">حاسبة المرتب</h1><div class="sub2">الدولار '+num(egp,2)+' جنيه · الموازي '+num(par,0)+' دينار · الرسمي '+num(off,0)+'</div>'+
+   '<div class="card"><div class="ch"><h2>المبلغ اللي استلمته (دينار)</h2></div>'+
+   '<input class="amt" id="amt" inputmode="numeric" value="٢٬٠٦٢٬٥٠٠">'+
+   '<div class="note">اكتب الرقم والنتيجة بتتحدث على طول</div></div><div id="res"></div>';
+}
+function calcSalary(){
+  const inp=$('#amt'), out=$('#res'); if(!inp||!out) return;
+  const r=D.rates||{},s=D.sal||{};
+  const par=r.iqUsd||s.par||1678.5, off=s.out||1520, egp=r.eg||54.3;
+  const v=parseFloat((inp.value||'').replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/[^0-9.]/g,''))||0;
+  const uOff=v/off, uPar=v/par, eOff=uOff*egp, ePar=uPar*egp;
+  out.innerHTML='<div class="res">'+
+   '<div class="b"><div class="l">بالسعر الرسمي ('+num(off,0)+')</div><div class="v">'+num(Math.round(eOff),0)+' جنيه</div><div class="s">'+num(uOff,1)+' دولار</div></div>'+
+   '<div class="b"><div class="l">بالموازي في بغداد ('+num(par,0)+')</div><div class="v">'+num(Math.round(ePar),0)+' جنيه</div><div class="s">'+num(uPar,1)+' دولار</div></div>'+
+   '<div class="b"><div class="l">الفرق</div><div class="v">'+num(Math.round(eOff-ePar),0)+' جنيه</div><div class="s">لصالح الرسمي</div></div></div>';
+  inp.oninput=calcSalary;
+}
+
+// ---------- الرئيسية
+function renderHome(){
+  return '<div class="grid">'+econCard()+newsCard()+jobsCard()+cinemaCard()+flightsCard()+salaryCard()+'</div>';
+}
+
+// ---------- التوجيه والتحديث
+function route(){
+  const k=(location.hash||'#home').slice(1);
+  const s=SECTIONS.find(x=>x.k===k)||SECTIONS[0];
+  $('#view').innerHTML=s.r();
+  document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.k===s.k));
+  const chips=$('#chips');
+  if(chips) chips.onclick=e=>{const b=e.target.closest('.chip'); if(!b)return; SCOPE=b.dataset.v; route();};
+  if(s.k==='salary') calcSalary();
+  window.scrollTo(0,0);
+}
+function clocks(){
+  const now=new Date();
+  $('#clkIQ').textContent=hm(new Date(now.toLocaleString('en-US',{timeZone:'Asia/Baghdad'})));
+  $('#clkEG').textContent=hm(new Date(now.toLocaleString('en-US',{timeZone:'Africa/Cairo'})));
+}
+function wxTop(){
+  const w=(D.wx||{}).bag; if(!w){ $('#wxTop').textContent='—'; return; }
+  const ic=w.code===0?'☀️':w.code<4?'🌤️':w.code<50?'☁️':w.code<70?'🌧️':w.code<80?'🌦️':'⛈️';
+  $('#wxTop').textContent=ic+' '+ar(w.t)+'°';
+}
+async function load(){
+  try{
+    const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});
+    D=await r.json();
+  }catch(e){ if(!D){ $('#view').innerHTML='<div class="card"><div class="empty">مش قادر أقرا البيانات. جرّب تحديث الصفحة.</div></div>'; return; } }
+  $('#hdate').textContent=D.date||'';
+  $('#fdate').textContent=D.date||'';
+  $('#fgen').textContent=D.genAr?('آخر بناء للبيانات '+D.genAr):'';
+  wxTop();
+  const s=sec('news');
+  const tick=(s.items||[]).slice(0,8).map(n=>'● '+n.t).join('      ');
+  $('#tickline').textContent=tick+'      '+tick;
+  route();
+}
+function boot(){
+  $('#tabs').innerHTML=SECTIONS.map(s=>'<a href="#'+s.k+'" data-k="'+s.k+'">'+s.t+'</a>').join('');
+  $('#tog').onclick=()=>{h24=!h24;$('#tog').textContent=h24?'٢٤':'١٢';clocks();};
+  $('#q').oninput=e=>{Q=e.target.value.trim(); route();};
+  window.addEventListener('hashchange',route);
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) load(); });
+  clocks(); setInterval(clocks,15000);
+  load(); setInterval(load,15*60*1000);
+}
+boot();
