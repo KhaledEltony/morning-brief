@@ -93,6 +93,34 @@ def rates():
 
 
 # ---------------------------------------------------------------- الجو
+def hist7():
+    """سبعة أيام إغلاق يومي حقيقي للدولار/جنيه وللدهب. مفيش تاريخ للموازي العراقي."""
+    try:
+        def series(sym):
+            u = "https://query1.finance.yahoo.com/v8/finance/chart/%s?range=10d&interval=1d" % sym
+            j = json.loads(get(u, ua="Mozilla/5.0"))
+            res = j["chart"]["result"][0]
+            ts = res.get("timestamp") or []
+            cl = (res["indicators"]["quote"][0].get("close") or [])
+            out = {}
+            for t, c in zip(ts, cl):
+                if c is None:
+                    continue
+                out[datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%d")] = float(c)
+            return out
+        eg = series("EGP=X")
+        au = series("GC=F")
+        days = sorted(set(eg) & set(au))[-8:]
+        if len(days) < 2:
+            return {}
+        return {"eg": [{"d": d, "v": round(eg[d], 2)} for d in days],
+                "gold": [{"d": d, "v": round(au[d] * eg[d] / 31.1035 * 21 / 24.0)} for d in days],
+                "src": "ياهو فاينانس · إغلاق يومي",
+                "asof": days[-1]}
+    except Exception:
+        return {}
+
+
 def weather():
     out = {}
     spots = {"bag": (33.31, 44.36), "cai": (30.04, 31.24)}
@@ -473,6 +501,7 @@ def main():
         hist[k] = arr
     D = {
         "hist": hist,
+        "hist7": hist7(),
         "gen": iso(now),
         "genAr": ard(now.astimezone(BAG).strftime("%H:%M")),
         "date": ardate(now.astimezone(BAG)),
