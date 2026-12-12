@@ -241,9 +241,7 @@ function cinemaCard(){
   ['iq','eg'].forEach(function(k){ (cs[k]||[]).forEach(function(c){ (c.films||[]).forEach(function(f){
     if(f.times&&f.times.length&&!seen[f.u]){ seen[f.u]=1; L.push({t:f.t,u:f.u,img:PM[f.u],cin:c.n,times:f.times,p:f.p,cur:f.cur}); } }); }); });
   return '<div class="card"><div class="ch"><h2>أهم أخبار السينما</h2><span class="sub">'+age(s.upd)+'</span></div>'+
-   (L.length?L.slice(0,5).map(function(x){ return '<a class="row" href="'+x.u+'" target="_blank" rel="noopener">'+
-     (x.img?'<img class="tile" src="'+x.img+'" alt="" loading="lazy">':'')+
-     '<div><div class="t">'+x.t+'</div><div class="m">'+x.cin+' · '+x.times.slice(0,2).map(t12).join(' · ')+'</div></div></a>'; }).join(''):'<div class="empty">مفيش أفلام.</div>')+
+   (L.length?L.slice(0,3).map(filmCard).join(''):'<div class="empty">مفيش أفلام.</div>')+
    link('cinema','عرض صفحة السينما')+'</div>';
 }
 
@@ -272,24 +270,33 @@ function cinemaGroup(label,arr){
     const noT=(c.films||[]).length-films.length;
     return '<div class="card" style="margin-bottom:12px"><div class="ch"><h2 style="font-size:15px">'+c.n+'</h2><span class="sub">'+(c.city||'')+'</span></div>'+
       (films.length? films.map(function(f){
-        const L=likes(), on=!!L[f.u];
-        const all=window.__allFilms||[];
-        const sg=on?suggestFor(f,all,c.n):null;
-        const pm=(window.__posters||{})[f.u];
-        const wd=(window.__works||{})[f.u]||{};
-        return '<div class="crow">'+(pm?'<img class="bigposter" src="'+pm+'" alt="" loading="lazy">':'<div class="bigposter ph">'+f.t.slice(0,1)+'</div>')+'<div class="cbody"><div class="ft">'+f.t+' <button class="like'+(on?' on':'')+'" data-id="'+f.u+'" aria-pressed="'+on+'">'+(on?'♥':'♡')+' عجبني</button></div>'+
-          (wd.r?'<div class="jrate">★ '+ar(wd.r)+'</div>':'')+
-          (wd.cast&&wd.cast.length?'<div class="jcast">'+wd.cast.slice(0,3).join(' · ')+'</div>':'')+
-          '<div class="jm">'+f.times.map(t12).join(' · ')+'</div>'+
-          (f.p?('<div class="jm"><b>التذكرة '+ar(String(Math.round(Number(f.p))))+' '+(f.cur==='IQD'?'دينار (العراق)':f.cur==='EGP'?'جنيه (مصر)':(f.cur||''))+'</b> <span style="opacity:.6">· السعر زي ما المصدر بيقوله</span></div>'):'')+
-          '<div class="jb2"><a class="jbtn" href="'+f.u+'" target="_blank" rel="noopener">التفاصيل الكاملة →</a> <a class="jbtn2" href="'+(f.b||c.u)+'" target="_blank" rel="noopener">صفحة السينما</a></div>'+
-          (sg?'<div class="sg"><b>طالما ده عجبك، اتفرج على ده كمان:</b> '+sg.f.t+'<div class="sgb">'+sg.basis+'. مفيش عندنا نوع أو بطولة أو سنة نقارن بيها، فالاقتراح مش مبني على تفضيلات.</div></div>':'')+
-        '</div></div>';}).join('')
+        return filmCard({t:f.t,u:f.u,img:(window.__posters||{})[f.u],cin:c.n,times:f.times});}).join('')
        : '<div class="empty">المصدر بينشر أفلام السينما دي من غير مواعيد، فمش هحط أوقات من عندي.</div>')+
       (noT&&films.length?'<div class="note">فيه '+ar(String(noT))+' أفلام على صفحة السينما من غير مواعيد منشورة.</div>':'')+
       '</div>';
   }).join('');
 }
+function filmCard(x){
+  const wd=(window.__works||{})[x.u]||{};
+  const pm=x.img||wd.img;
+  const bell=(function(){ try{ return JSON.parse(localStorage.getItem('khal-notify')||'{}')[x.u]?1:0; }catch(e){ return 0; } })();
+  return '<div class="fcard">'+
+   '<div class="fposter">'+(pm?'<img src="'+pm+'" alt="" loading="lazy">':'<div class="ph">'+x.t.slice(0,1)+'</div>')+'</div>'+
+   '<div class="fbody"><div class="ftitle">'+x.t+'</div>'+
+    '<div class="fbtns">'+(wd.trailer?'<a class="fbtn" href="'+wd.trailer+'" target="_blank" rel="noopener">▶ الإعلان</a>':'')+
+      '<button class="fbell'+(bell?' on':'')+'" data-notify="'+x.u+'" aria-pressed="'+!!bell+'">🔔 عند العرض</button></div>'+
+    (wd.r?'<div class="fmeta">التقييم ★ '+ar(wd.r)+'</div>':'')+
+    (wd.cast&&wd.cast.length?'<div class="fmeta">البطولة: '+wd.cast.slice(0,3).join(' · ')+'</div>':'')+
+    (wd.plot?'<div class="fplot">'+wd.plot+'</div>':'<div class="fplot nf">القصة مش منشورة في قاعدة البيانات لهذا الفيلم.</div>')+
+    '<div class="fmeta2">'+(x.cin||'')+(x.times&&x.times.length?' · '+x.times.slice(0,2).map(t12).join(' · '):'')+'</div>'+
+    '<div class="fbtns2"><a class="jbtn" href="'+x.u+'" target="_blank" rel="noopener">التفاصيل الكاملة →</a></div>'+
+   '</div></div>';
+}
+function bindNotify(){ document.querySelectorAll('[data-notify]').forEach(function(b){ b.onclick=function(){
+  let m={}; try{ m=JSON.parse(localStorage.getItem('khal-notify')||'{}'); }catch(e){}
+  if(m[b.dataset.notify]){ delete m[b.dataset.notify]; b.classList.remove('on'); b.setAttribute('aria-pressed','false'); }
+  else { m[b.dataset.notify]=1; b.classList.add('on'); b.setAttribute('aria-pressed','true'); }
+  try{ localStorage.setItem('khal-notify', JSON.stringify(m)); }catch(e){} }; }); }
 function cinemaTabs(s){
   const tb=(s&&s.tabs)||null;
   const list=[['films','أفلام معروضة'],['series','مسلسلات'],['soon','أفلام جاية'],['box','بوكس أوفيس']];
@@ -318,7 +325,7 @@ function renderCinema(){
   }
   const has=(cs.iq&&cs.iq.length)||(cs.eg&&cs.eg.length);
   if(has){ const html=head+cinemaGroup('العراق',cs.iq)+cinemaGroup('مصر',cs.eg);
-    setTimeout(function(){ document.querySelectorAll('#view .like').forEach(function(b){ b.onclick=function(){ toggleLike(b.dataset.id); }; }); },0);
+    setTimeout(function(){ document.querySelectorAll('#view .like').forEach(function(b){ b.onclick=function(){ toggleLike(b.dataset.id); }; }); bindNotify(); },0);
     return html; }
   const L=(s.items||[]).filter(match);
   return head+'<div class="note">المواعيد والأسعار بتظهر بعد أول تحديث للبيانات (كل ساعة). لحد ساعتها دي الأفلام المعروضة من غير أوقات.</div>'+
@@ -523,13 +530,17 @@ function route(){
   if(s.k==='calendar') bindCal();
   window.scrollTo(0,0);
 }
+function baghDate(){ try{ return new Intl.DateTimeFormat('ar-EG',{timeZone:'Asia/Baghdad',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date()); }catch(e){ return D.date||''; } }
 function clocks(){
   const now=new Date();
   const cc=$('#calclk'); if(cc) cc.textContent=hm(new Date(now.toLocaleString('en-US',{timeZone:'Asia/Baghdad'})));
   const bc=$('#bigclk'); if(bc) bc.textContent=hm(new Date(now.toLocaleString('en-US',{timeZone:'Asia/Baghdad'})));
   $('#clkIQ').textContent=hm(new Date(now.toLocaleString('en-US',{timeZone:'Asia/Baghdad'})));
   $('#clkEG').textContent=hm(new Date(now.toLocaleString('en-US',{timeZone:'Africa/Cairo'})));
+  const hd=$('#hdate'); if(hd) hd.textContent=baghDate();
+  const hj=$('#hijri'); if(hj) hj.textContent=baghHijri();
 }
+function baghHijri(){ try{ return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{timeZone:'Asia/Baghdad',day:'numeric',month:'long',year:'numeric'}).format(new Date()).replace(/\s*هـ\s*$/,'')+' هـ'; }catch(e){ return ''; } }
 function wxTop(){
   const w=(D.wx||{}).bag; if(!w){ $('#wxTop').textContent='—'; return; }
   const ic=w.code===0?'☀️':w.code<4?'🌤️':w.code<50?'☁️':w.code<70?'🌧️':w.code<80?'🌦️':'⛈️';
@@ -550,7 +561,7 @@ async function load(){
   try{ const rn=await fetch('news_reddit.json?t='+Date.now(),{cache:'no-store'}); if(rn.ok) D.reddit=await rn.json(); }catch(e){}
   try{ const rf=await fetch('flights.json?t='+Date.now(),{cache:'no-store'}); if(rf.ok) D.flights=await rf.json(); }catch(e){}
   try{ const rj=await fetch('jobs_pdf.json?t='+Date.now(),{cache:'no-store'}); if(rj.ok) D.jobs=await rj.json(); }catch(e){}
-  $('#hdate').textContent=D.date||'';
+  $('#hdate').textContent=baghDate();
   $('#fdate').textContent=D.date||'';
   $('#fgen').textContent=D.genAr?('آخر بناء للبيانات '+D.genAr):'';
   wxTop();
