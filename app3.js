@@ -201,12 +201,32 @@ function jobFull(x){
         :'<div class="jr muted">صفحة الإعلان ما نشرتش المتطلبات بشكل نقدر نقراه، فمش هحطها من عندي.</div>')+
    '<a class="jbtn" href="'+x.u+'" target="_blank" rel="noopener">افتح الإعلان وقدّم →</a></div>';
 }
+function jobLogo(c){ const ch=(c||'؟').trim().charAt(0); return '<span class="jlogo">'+ch+'</span>'; }
+function jobFacts(x){ const f=(D.jobfacts||{})[x.u]||{}; const u=function(v){return (v&&String(v).trim())?v:'غير معروف';};
+  return '<div class="jf"><span>سنين الشركة: '+u(f.years)+'</span><span>الموظفين: '+u(f.staff)+'</span><span>النشاط: '+u(f.what)+'</span>'+
+    '<span>CFO: '+u(f.cfo)+'</span><span>HR: '+u(f.hr)+'</span><span>الهيكل: '+u(f.org)+'</span>'+
+    (f.site?'<a href="'+f.site+'" target="_blank" rel="noopener">موقع الشركة ↗</a>':'<span>الموقع: غير معروف</span>')+'</div>'; }
+function jobRow(x){ return '<div class="jrow">'+
+  '<div class="jc1">'+jobLogo(x.c)+'<div><div class="jt">'+x.t+'</div><div class="jco">'+(x.c||'')+'</div><div class="jm2">'+(x.m||'')+(x.d?' · '+x.d:'')+'</div></div></div>'+
+  '<div class="jc2"><div class="jlab">المتطلبات</div>'+(x.req?x.req:'غير متاح — المصدر مابينشرش المتطلبات لكل وظيفة، والصفحة بتقول كده بدل ما تخترعها.')+'</div>'+
+  '<div class="jc3"><div class="jlab">حقائق الشركة</div>'+jobFacts(x)+'</div>'+
+  '<div class="jc4"><a class="jbtn" href="'+x.u+'" target="_blank" rel="noopener">قدم على هذه الوظيفة →</a></div>'+
+  '</div>'; }
 function renderJobs(){
-  const s=sec('jobs'), L=s.items.filter(match);
+  const s=sec('jobs'), items=(s.items||[]).filter(match);
+  const grp=function(t){ return items.filter(function(x){ return (x.u||'').toLowerCase().indexOf(t)>=0; }); };
+  const groups=[['linkedin','لينكدإن',grp('linkedin')],['wuzzuf','وظف',grp('wuzzuf')],['reddit','ريديت',grp('reddit')]];
+  const known=groups.reduce(function(a,g){return a+g[2].length;},0);
+  const rest=items.filter(function(x){ const u=(x.u||'').toLowerCase(); return u.indexOf('linkedin')<0&&u.indexOf('wuzzuf')<0&&u.indexOf('reddit')<0; });
   return '<h1 class="sec">الوظايف</h1><div class="sub2">'+s.src+' · '+stamp(s)+'</div>'+
-   '<div class="note" style="margin-bottom:10px">التقديم من صفحة الإعلان بس. مفيش تقديم من غير موافقة خالد.</div>'+
-   (L.length?L.map(jobFull).join(''):'<div class="card"><div class="empty">مفيش وظايف.</div></div>');
+   '<div class="note">الجدول ده بيعرض اللي المصدر نشره فعلاً. أي خانة ملهاش مصدر مكتوب فيها «غير معروف» — مش تخمين. لينكدإن مقروء من صفحاته العامة، ووظف وريديت لسه من غير قراءة مؤكدة، فبيقولوا كده بالنص.</div>'+
+   groups.map(function(g){
+     const body=g[2].length?('<div class="jtab">'+g[2].map(jobRow).join('')+'</div>'):'<div class="note" style="margin:8px 0 0">مفيش وظايف مقروءة من '+g[1]+' دلوقتي. المصدر ده محتاج قراءة مؤكدة قبل ما أحط فيه صفوف.</div>';
+     return '<details class="jacc"'+(g[1]==='لينكدإن'?' open':'')+'><summary>'+g[1]+' · '+num(g[2].length,0)+'</summary>'+body+'</details>'; }).join('')+
+   (rest.length?'<details class="jacc"><summary>مصادر تانية · '+num(rest.length,0)+'</summary><div class="jtab">'+rest.map(jobRow).join('')+'</div></details>':'')+
+   '<div class="note">إجمالي الوظايف المعروضة: '+num(known+rest.length,0)+'.</div>';
 }
+
 
 // ---------- السينما
 function poster(x){ return '<a class="poster" href="'+x.u+'" target="_blank" rel="noopener">'+
