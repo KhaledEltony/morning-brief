@@ -276,9 +276,9 @@ function cinemaGroup(label,arr){
   return '<h2 class="gh">'+label+'</h2>'+arr.map(function(c){
     const films=(c.films||[]).filter(function(f){return f.times&&f.times.length && isFilm(f.u);});
     const noT=(c.films||[]).filter(function(f){return isFilm(f.u);}).length-films.length;
-    return '<div class="card" style="margin-bottom:12px"><div class="ch"><h2 style="font-size:15px">'+c.n+'</h2><span class="sub">'+(c.city||'')+'</span></div>'+
+    return '<div class="card" style="margin-bottom:12px"><div class="ch"><h2 style="font-size:15px">'+(c.nAr||c.n)+'</h2><span class="sub">'+(c.cityAr||'')+'</span></div>'+
       (films.length? films.map(function(f){
-        return filmCard({t:f.t,u:f.u,img:(window.__posters||{})[f.u],cin:c.n,times:f.times});}).join('')
+        return filmCard({t:f.t,u:f.u,img:(window.__posters||{})[f.u],cin:(c.nAr||c.n),times:f.times});}).join('')
        : '<div class="empty">المصدر بينشر أفلام السينما دي من غير مواعيد، فمش هحط أوقات من عندي.</div>')+
       (noT&&films.length?'<div class="note">فيه '+ar(String(noT))+' أفلام على صفحة السينما من غير مواعيد منشورة.</div>':'')+
       '</div>';
@@ -288,7 +288,7 @@ function isFilm(u){ const w=(window.__works||{})[u]; if(!w||!w.kind) return true
 function filmCard(x){
   const wd=(window.__works||{})[x.u]||{};
   const pm=x.img||wd.img;
-  const nm=wd.title_ar||x.t;
+  const nm=wd.title_ar||(/[\u0600-\u06FF]/.test(x.t||'')?x.t:'فيلم من غير اسم عربي منشور');
   const bell=(function(){ try{ return JSON.parse(localStorage.getItem('khal-notify')||'{}')[x.u]?1:0; }catch(e){ return 0; } })();
   return '<div class="fcard">'+
    '<div class="fposter">'+(pm?'<img src="'+pm+'" alt="" loading="lazy">':'<div class="ph">'+nm.slice(0,1)+'</div>')+'</div>'+
@@ -316,7 +316,7 @@ function cinemaTabs(s){
 function posterGrid(list){
   return '<div class="card"><div class="pgrid" style="grid-template-columns:repeat(3,1fr)">'+list.map(function(x){
     return '<a class="pc" href="'+x.u+'" target="_blank" rel="noopener">'+(x.img?'<img src="'+x.img+'" alt="" loading="lazy">':'')+
-      '<span class="nm">'+(((window.__works||{})[x.u]||{}).title_ar||x.t)+'</span></a>'; }).join('')+'</div></div>';
+      '<span class="nm">'+(((window.__works||{})[x.u]||{}).title_ar||(/[\u0600-\u06FF]/.test(x.t||'')?x.t:'بدون اسم عربي'))+'</span></a>'; }).join('')+'</div></div>';
 }
 function renderCinema(){
   const s=sec('cinema'), cs=s.cinemas||{}, tb=s.tabs||null;
