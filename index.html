@@ -273,6 +273,24 @@ html[data-theme=dark] .tick{background:linear-gradient(90deg,rgba(48,209,88,.16)
 .fmeta2{font-size:11.5px;color:var(--grey);margin-top:8px}
 .fbtns2{margin-top:10px}
 @media(max-width:430px){.fposter{width:92px}.fposter img,.fposter .ph{width:92px;height:132px}}
+.mx{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.mxh,.mxr{display:grid;grid-template-columns:1.1fr 1.2fr 1.2fr 1fr;gap:8px;padding:10px 12px;align-items:start}
+.mxh{background:var(--bg);font-size:11px;font-weight:800;color:var(--grey)}
+.mxr{border-top:1px solid var(--line)}
+.mck{font-size:12.5px;font-weight:800}
+.mcc{font-size:12.5px}
+.mcc b{font-size:13.5px}
+.cu{font-size:11px;color:var(--grey)}
+.src{font-size:10px;color:var(--grey);margin-top:2px;line-height:1.4}
+.unk{font-size:11.5px;color:var(--grey)}
+@media(max-width:430px){
+ .mxh{display:none}
+ .mxr{grid-template-columns:1fr;gap:6px;padding:12px}
+ .mck{font-size:13.5px;border-bottom:1px dashed var(--line);padding-bottom:6px;margin-bottom:2px}
+ .mcc:before{content:"مصر · ";font-size:10.5px;color:var(--grey);font-weight:800}
+ .mcc:nth-of-type(3):before{content:"العراق · "}
+ .mcc:nth-of-type(4):before{content:"أمريكا · "}
+}
 </style></head><body>
 <header class="hd"><div class="inner wrap">
   <div class="hdrow">
@@ -293,4 +311,4 @@ html[data-theme=dark] .tick{background:linear-gradient(90deg,rgba(48,209,88,.16)
   <main id="view"></main>
   <footer><span id="fdate"></span> · <span id="fgen"></span><br>خالد بورتال · مفيش توصية، أرقام بس.</footer>
 </div>
-<script src="app3.js?v=20261213-0038"></script></body></html>
+<script src="app3.js?v=20261213-0040"></script></body></html>
