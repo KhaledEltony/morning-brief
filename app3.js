@@ -242,6 +242,21 @@ function renderJobs(){
 function poster(x){ return '<a class="poster" href="'+x.u+'" target="_blank" rel="noopener">'+
   (x.img?'<img src="'+x.img+'" alt="" loading="lazy">':'')+
   '<div class="t">'+x.t+'</div>'+(x.r?'<div class="r"><span class="star">★</span> '+ar(x.r)+' / ١٠</div>':'')+'</a>';}
+function adhkarCard(){
+  return '<div class="card"><div class="ch"><h2>أذكار</h2><span class="sub" id="adhkarWhen">حسب وقت الجهاز</span></div>'+
+   '<div class="adhbox"><div id="adhkarBox" class="adhtext">—</div></div>'+
+   '<div class="note" id="adhkarSrc">المصدر: حصن المسلم</div></div>';
+}
+function hadithCard(){
+  const H=window.__hadith||null;
+  if(!H||!H.items||!H.items.length) return '';
+  const i=(new Date().getDate())%H.items.length, it=H.items[i];
+  return '<div class="card"><div class="ch"><h2>حديث اليوم</h2><span class="sub">'+it.grade+'</span></div>'+
+   '<div class="adhtext">'+it.matn+'</div>'+
+   (it.isnad?'<div class="note">السند: '+it.isnad+'</div>':'')+
+   (it.sharh?'<div class="note">الشرح: '+it.sharh+'</div>':'')+
+   '<a class="more" href="'+it.src+'" target="_blank" rel="noopener">المصدر →</a></div>';
+}
 function cinemaCard(){
   const s=sec('cinema'), cs=s.cinemas||{}, PM={};
   (s.items||[]).forEach(function(x){ if(x.u&&x.img) PM[x.u]=x.img; });
@@ -513,7 +528,8 @@ function renderCalendar(){
 // ---------- الرئيسية
 function renderHome(){
   setTimeout(bindCal,0);
-  return '<div class="grid">'+calendarCard()+econCard()+newsCard()+jobsCard()+cinemaCard()+flightsCard()+'</div>';
+  return '<div class="top3">'+hadithCard()+adhkarCard()+calendarCard()+'</div>'+
+   '<div class="grid">'+econCard()+newsCard()+jobsCard()+cinemaCard()+flightsCard()+'</div>';
 }
 
 // ---------- التوجيه والتحديث
@@ -627,7 +643,7 @@ function musicBar(){
 
 let ADH=[], adhIdx=0, adhTimer=null;
 async function adhkarStart(){
-  const el=document.getElementById('tickline'); if(!el) return;
+  const el=document.getElementById('adhkarBox')||document.getElementById('tickline'); if(!el) return;
   if(!ADH.length){
     try{ const r=await fetch('adhkar.json?t='+Date.now(),{cache:'no-store'}); if(r.ok){ const j=await r.json(); ADH=(j&&j.items)||[]; } }catch(e){}
   }
