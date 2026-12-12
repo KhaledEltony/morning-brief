@@ -256,6 +256,42 @@ function calcSalary(){
 }
 
 // ---------- التقويم
+let calShift=0;
+function calGrid(){
+  const now=new Date();
+  const base=new Date(now.getFullYear(), now.getMonth()+calShift, 1);
+  const y=base.getFullYear(), m=base.getMonth();
+  const startDow=new Date(y,m,1).getDay();
+  const days=new Date(y,m+1,0).getDate();
+  const ini=['ح','ن','ث','ر','خ','ج','س'];
+  let cells=[];
+  for(let i=0;i<startDow;i++) cells.push('<span class="cd e"></span>');
+  for(let d=1;d<=days;d++){
+    const t=(calShift===0&&d===now.getDate());
+    cells.push('<span class="cd'+(t?' today':'')+'">'+ar(d)+'</span>');
+  }
+  let mn='';
+  try{ mn=new Intl.DateTimeFormat('ar-EG',{month:'long',year:'numeric'}).format(base); }catch(e){}
+  return '<div class="cal"><div class="calh"><button class="cbtn" data-d="-1" aria-label="الشهر اللي فات">‹</button>'+
+    '<span>'+mn+'</span><button class="cbtn" data-d="1" aria-label="الشهر الجاي">›</button></div>'+
+    '<div class="calw">'+ini.map(function(x){return '<span>'+x+'</span>';}).join('')+'</div>'+
+    '<div class="calg">'+cells.join('')+'</div></div>';
+}
+function calendarCard(){
+  const now=new Date();
+  let greg='',hij='';
+  try{ greg=new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);}catch(e){}
+  try{ hij=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(now);}catch(e){}
+  return '<div class="card"><div class="ch"><h2>التقويم</h2><span class="sub">'+(hij?hij+' هـ':'')+'</span></div>'+
+    '<div class="calclock" id="calclk">'+hm(now)+'</div>'+
+    '<div class="caldate">'+greg+'</div>'+calGrid()+'</div>';
+}
+function bindCal(){
+  document.querySelectorAll('#view .cbtn').forEach(function(b){
+    b.onclick=function(){ calShift+=parseInt(b.dataset.d,10); route(); };
+  });
+}
+
 function renderCalendar(){
   const now=new Date();
   let greg='—',hij='—';
@@ -266,12 +302,14 @@ function renderCalendar(){
    '<div id="bigclk" style="font-size:46px;font-weight:800;letter-spacing:-1.5px">'+hm(now)+'</div>'+
    '<div style="font-size:11.5px;color:var(--grey);margin-top:2px">بتوقيت بغداد</div>'+
    '<div style="font-size:17px;font-weight:800;margin-top:20px">'+greg+'</div>'+
-   '<div style="font-size:15.5px;font-weight:700;color:var(--grey);margin-top:6px">'+hij+' هـ</div></div>';
+   '<div style="font-size:15.5px;font-weight:700;color:var(--grey);margin-top:6px">'+hij+' هـ</div>'+
+   '<div style="margin-top:18px;text-align:start">'+calGrid()+'</div></div>';
 }
 
 // ---------- الرئيسية
 function renderHome(){
-  return '<div class="grid">'+econCard()+newsCard()+jobsCard()+cinemaCard()+flightsCard()+salaryCard()+'</div>';
+  setTimeout(bindCal,0);
+  return '<div class="grid">'+calendarCard()+econCard()+newsCard()+jobsCard()+cinemaCard()+flightsCard()+salaryCard()+'</div>';
 }
 
 // ---------- التوجيه والتحديث
@@ -283,10 +321,12 @@ function route(){
   const chips=$('#chips');
   if(chips) chips.onclick=e=>{const b=e.target.closest('.chip'); if(!b)return; SCOPE=b.dataset.v; route();};
   if(s.k==='salary') calcSalary();
+  if(s.k==='calendar') bindCal();
   window.scrollTo(0,0);
 }
 function clocks(){
   const now=new Date();
+  const cc=$('#calclk'); if(cc) cc.textContent=hm(new Date(now.toLocaleString('en-US',{timeZone:'Asia/Baghdad'})));
   const bc=$('#bigclk'); if(bc) bc.textContent=hm(new Date(now.toLocaleString('en-US',{timeZone:'Asia/Baghdad'})));
   $('#clkIQ').textContent=hm(new Date(now.toLocaleString('en-US',{timeZone:'Asia/Baghdad'})));
   $('#clkEG').textContent=hm(new Date(now.toLocaleString('en-US',{timeZone:'Africa/Cairo'})));
