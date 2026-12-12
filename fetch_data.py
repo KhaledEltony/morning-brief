@@ -365,6 +365,31 @@ SHOP = [
 ]
 
 
+def cinema_tabs():
+    """أقسام السينما زي جزء الـPDF: مسلسلات، أفلام معروضة، أفلام جاية، بوكس أوفيس."""
+    def grab(path, cap=12):
+        try:
+            h = get("https://elcinema.com/en/" + path, timeout=25, ua="Mozilla/5.0")
+        except Exception:
+            return []
+        out, seen = [], set()
+        for m in re.finditer(r'href="(/en/work/\d+/)"[^>]*>\s*([^<]{2,80})', h):
+            u, t = m.group(1), m.group(2)
+            t = t.replace("&#39;", "'").replace("&amp;", "&").strip()
+            if not t or u in seen:
+                continue
+            seen.add(u)
+            out.append({"t": t, "u": "https://elcinema.com" + u})
+            if len(out) >= cap:
+                break
+        imgs = [x for x in re.findall(r'data-src="([^"]+)"', h) if "uploads" in x]
+        for i, it in enumerate(out):
+            if i < len(imgs):
+                it["img"] = imgs[i]
+        return out
+    return {"series": grab("tvguide/"), "now": grab("now/"), "soon": grab("soon/"), "box": grab("boxoffice/")}
+
+
 def shop(prev):
     old = {}
     for it in (prev.get("sections", {}).get("shop", {}) or {}).get("items", []):
@@ -510,7 +535,7 @@ def main():
         "sal": sal,
         "sections": {
             "news": news(),
-            "cinema": cinema(),
+            "cinema": dict(cinema(), tabs=cinema_tabs()),
             "shop": shop(prev),
             "flights": fl,
             "jobs": jobs(),
