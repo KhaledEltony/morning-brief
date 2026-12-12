@@ -37,7 +37,7 @@ const SECTIONS=[
 const AR='٠١٢٣٤٥٦٧٨٩';
 const ar=s=>String(s).replace(/[0-9]/g,d=>AR[+d]);
 const $=s=>document.querySelector(s);
-let D=null,h24=true,Q='',SCOPE='الكل',SUB='',SUBSHOW=false,ESUB='cur',CSUB='films',CUR='IQD';
+let D=null,h24=false,Q='',SCOPE='الكل',SUB='',SUBSHOW=false,ESUB='cur',CSUB='films',CUR='IQD';
 function num(n,dec){ if(n===null||n===undefined||isNaN(n))return '—';
   const s=Number(n).toLocaleString('en-US',{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0});
   return ar(s.replace(/,/g,'٬')); }
@@ -476,6 +476,9 @@ function route(){
   $('#view').innerHTML=s.r();
   document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.k===s.k));
   const chips=$('#chips');
+  const sheet=document.getElementById('subsheet');
+  if(sheet) sheet.onclick=e=>{const b=e.target.closest('.chip'); if(!b)return;
+    const v=b.dataset.sub; SUB=(SUB===v)?'':v; SUBSHOW=false; route();};
   if(chips) chips.onclick=e=>{const b=e.target.closest('.chip'); if(!b)return;
     if(b.dataset.csub){ CSUB=b.dataset.csub; route(); return; }
     if(b.dataset.esub){ ESUB=b.dataset.esub; route(); return; }
