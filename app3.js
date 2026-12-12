@@ -37,25 +37,22 @@ function spark(arr,w,h){ w=w||64;h=h||22; const v=(arr||[]).map(p=>p.v).filter(x
   const col=v[v.length-1]>=v[0]?'#c0392b':'#1a7f37';
   return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none"><polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="1.6"/></svg>';}
 function chart7(arr,w,h){ w=w||92;h=h||26;
-  const now=Date.now(), W=7*864e5, t0=now-W;
-  const pts=(arr||[]).filter(p=>p&&typeof p.v==='number'&&p.t).map(p=>({x:(new Date(p.t).getTime()-t0)/W,y:p.v})).sort((a,b)=>a.x-b.x);
-  let inner='';
-  if(pts.length<2){ inner='<circle cx="'+(w-4)+'" cy="'+(h/2)+'" r="2.6" fill="#8e8e93"/>'; }
-  else{
-    const vs=pts.map(p=>p.y), mn=Math.min.apply(null,vs), mx=Math.max.apply(null,vs), rng=(mx-mn)||1;
-    const px=p=>(2+Math.max(0,Math.min(1,p.x))*(w-6)).toFixed(1), py=p=>(h-4-((p.y-mn)/rng)*(h-9)).toFixed(1);
-    inner='<polyline points="'+pts.map(p=>px(p)+','+py(p)).join(' ')+'" fill="none" stroke="#8e8e93" stroke-width="1.6" stroke-linejoin="round"/>'+
-      '<circle cx="'+px(pts[pts.length-1])+'" cy="'+py(pts[pts.length-1])+'" r="2.6" fill="#0071e3"/>';
-  }
-  return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none"><line x1="2" y1="'+(h-1)+'" x2="'+(w-2)+'" y2="'+(h-1)+'" stroke="#d2d2d7" stroke-width="1"/>'+inner+'</svg>';
+  const pts=(arr||[]).filter(p=>p&&typeof p.v==='number'&&p.d).map(p=>({d:new Date(p.d+'T00:00:00Z').getTime(),v:p.v})).sort((a,b)=>a.d-b.d);
+  if(pts.length<2) return '';
+  const t0=pts[0].d, t1=pts[pts.length-1].d, span=(t1-t0)||1;
+  const vs=pts.map(p=>p.v), mn=Math.min.apply(null,vs), mx=Math.max.apply(null,vs), rng=(mx-mn)||1;
+  const px=p=>(2+((p.d-t0)/span)*(w-6)).toFixed(1), py=p=>(h-4-((p.v-mn)/rng)*(h-9)).toFixed(1);
+  return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none">'+
+    '<line x1="2" y1="'+(h-1)+'" x2="'+(w-2)+'" y2="'+(h-1)+'" stroke="#d2d2d7" stroke-width="1"/>'+
+    '<polyline points="'+pts.map(p=>px(p)+','+py(p)).join(' ')+'" fill="none" stroke="#8e8e93" stroke-width="1.6" stroke-linejoin="round"/>'+
+    '<circle cx="'+px(pts[pts.length-1])+'" cy="'+py(pts[pts.length-1])+'" r="2.6" fill="#0071e3"/></svg>';
 }
 function histDays(){ const h=(D&&D.hist)||{}; let all=[];
   ['eg','iq','gold'].forEach(function(k){ (h[k]||[]).forEach(function(p){ if(p&&p.t) all.push(new Date(p.t).getTime()); }); });
   if(!all.length) return 0; return (Math.max.apply(null,all)-Math.min.apply(null,all))/864e5; }
-function chartNote(){ const dd=histDays();
-  if(dd>=6.5) return 'الخط على ٧ أيام من رصد البوابة نفسها.';
-  const have = dd<1 ? 'أقل من يوم' : num(dd,1)+' يوم';
-  return 'الخط ده على ٧ أيام، ومعاك منه '+have+' لحد دلوقتي — هيكتمل لوحده مع الرصد.'; }
+function chartNote(){ const h=D&&D.hist7;
+  if(!h||!h.eg||h.eg.length<2) return 'الخط محتاج تاريخ يومي من المصدر، ولسه مفيش.';
+  return 'الخط: '+num(h.eg.length,0)+' إغلاق يومي لحد '+h.asof+' · '+h.src+'. السعر فوق من المصدر اللحظي. الموازي العراقي مفيش له تاريخ يومي منشور، فمن غير خط.'; }
 function match(x){ if(!Q)return true; const s=(x.t||x.n||'')+' '+(x.c||'')+' '+(x.m||'')+' '+(x.q||'')+' '+(x.scl||''); return s.toLowerCase().indexOf(Q.toLowerCase())>=0;}
 function sec(k){ return (D.sections&&D.sections[k])||{items:[],upd:null,src:''}; }
 function stamp(s){ if(!s.upd) return 'لسه ما اتحدثش';
@@ -69,16 +66,16 @@ function link(k,t){ return '<a class="more" href="#'+k+'">'+(t||'عرض الكا
 function ratesTable(full){
   const r=D.rates||{},h=D.hist||{};
   const rows=[
-   {nm:'دولار أمريكي · جنيه مصر', sg:'سعر السوق', buy:null, sell:r.eg, p:pct(r.eg,r.prev_eg), sp:h.eg, dec:2},
-   {nm:'دولار أمريكي · دينار العراق', sg:'الموازي في بغداد', buy:r.iqBuy||null, sell:r.iq, p:pct(r.iq,r.prev_iq), sp:h.iq, dec:0},
-   {nm:'دهب عيار ٢١ · مصر', sg:'محسوب من السعر العالمي', buy:null, sell:r.gold, p:pct(r.gold,r.prev_gold), sp:h.gold, dec:0}
+   {nm:'دولار أمريكي · جنيه مصر', sg:'سعر السوق', buy:null, sell:r.eg, p:pct(r.eg,r.prev_eg), sp:h.eg, ser:(D.hist7||{}).eg, dec:2},
+   {nm:'دولار أمريكي · دينار العراق', sg:'الموازي في بغداد', buy:r.iqBuy||null, sell:r.iq, p:pct(r.iq,r.prev_iq), sp:h.iq, ser:null, dec:0},
+   {nm:'دهب عيار ٢١ · مصر', sg:'محسوب من السعر العالمي', buy:null, sell:r.gold, p:pct(r.gold,r.prev_gold), sp:h.gold, ser:(D.hist7||{}).gold, dec:0}
   ];
   return '<table class="cur"><thead><tr><th>العملة</th><th>شراء</th><th>بيع</th><th>التغير</th><th></th></tr></thead><tbody>'+
    rows.map(x=>'<tr><td><span class="nm">'+x.nm+'</span><span class="sg">'+x.sg+'</span></td>'+
     '<td class="n">'+(x.buy?num(x.buy,x.dec):'—')+'</td>'+
     '<td class="n">'+(x.sell?num(x.sell,x.dec):'—')+'</td>'+
     '<td>'+pctHtml(x.p)+'</td>'+
-    '<td>'+chart7(x.sp,92,26)+'</td></tr>').join('')+'</tbody></table>'+
+    '<td>'+(x.ser&&x.ser.length>1?chart7(x.ser,92,26):'<span style="color:var(--grey);font-size:11px">—</span>')+'</td></tr>').join('')+'</tbody></table>'+
    (full?'<div class="note">الشراء والبيع بيتعرضوا لما المصدر ينشرهم الاتنين. دولار مصر سعر سوق واحد من open.er-api، والموازي من xeiqd. الدهب محسوب من سعر الأونصة العالمي ('+num(r.goldOz,0)+' دولار) على سعر الدولار، مش سعر تاجر مصري. الخط بيترسم من رصد البوابة نفسها كل ١٥ دقيقة، فبيكمل مع الوقت.</div>'
         :'<div class="note">الأسعار بتتحدث كل ساعة · '+chartNote()+'</div>');
 }
