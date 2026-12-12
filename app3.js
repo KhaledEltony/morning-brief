@@ -19,7 +19,7 @@ const SECTIONS=[
 const AR='٠١٢٣٤٥٦٧٨٩';
 const ar=s=>String(s).replace(/[0-9]/g,d=>AR[+d]);
 const $=s=>document.querySelector(s);
-let D=null,h24=true,Q='',SCOPE='الكل',SUB='',SUBSHOW=false,ESUB='cur';
+let D=null,h24=true,Q='',SCOPE='الكل',SUB='',SUBSHOW=false,ESUB='cur',CSUB='films';
 function num(n,dec){ if(n===null||n===undefined||isNaN(n))return '—';
   const s=Number(n).toLocaleString('en-US',{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0});
   return ar(s.replace(/,/g,'٬')); }
@@ -227,31 +227,52 @@ function cinemaGroup(label,arr){
         const L=likes(), on=!!L[f.u];
         const all=window.__allFilms||[];
         const sg=on?suggestFor(f,all,c.n):null;
-        return '<div class="crow"><div class="ft">'+f.t+' <button class="like'+(on?' on':'')+'" data-id="'+f.u+'" aria-pressed="'+on+'">'+(on?'♥':'♡')+' عجبني</button></div>'+
+        const pm=(window.__posters||{})[f.u];
+        return '<div class="crow">'+(pm?'<img class="thumb" src="'+pm+'" alt="" loading="lazy">':'')+'<div class="cbody"><div class="ft">'+f.t+' <button class="like'+(on?' on':'')+'" data-id="'+f.u+'" aria-pressed="'+on+'">'+(on?'♥':'♡')+' عجبني</button></div>'+
           '<div class="jm">'+f.times.map(t12).join(' · ')+'</div>'+
           (f.p?'<div class="jm">التذكرة '+ar(String(Math.round(Number(f.p))))+' '+(f.cur==='IQD'?'دينار':f.cur==='EGP'?'جنيه':(f.cur||''))+'</div>':'')+
           '<div class="jb2"><a class="jbtn" href="'+(f.b||c.u)+'" target="_blank" rel="noopener">'+(f.b?'احجز من صفحة السينما':'صفحة السينما على elcinema')+' →</a></div>'+
           (sg?'<div class="sg"><b>طالما ده عجبك، اتفرج على ده كمان:</b> '+sg.f.t+'<div class="sgb">'+sg.basis+'. مفيش عندنا نوع أو بطولة أو سنة نقارن بيها، فالاقتراح مش مبني على تفضيلات.</div></div>':'')+
-        '</div>';}).join('')
+        '</div></div>';}).join('')
        : '<div class="empty">المصدر بينشر أفلام السينما دي من غير مواعيد، فمش هحط أوقات من عندي.</div>')+
       (noT&&films.length?'<div class="note">فيه '+ar(String(noT))+' أفلام على صفحة السينما من غير مواعيد منشورة.</div>':'')+
       '</div>';
   }).join('');
 }
+function cinemaTabs(s){
+  const tb=(s&&s.tabs)||null;
+  const list=[['films','أفلام معروضة'],['series','مسلسلات'],['soon','أفلام جاية'],['box','بوكس أوفيس']];
+  return '<div class="chips" id="chips">'+list.map(x=>'<button class="chip" data-csub="'+x[0]+'" aria-pressed="'+(CSUB===x[0])+'">'+x[1]+(tb&&tb[x[0]]?' · '+num(tb[x[0]].length,0):'')+'</button>').join('')+'</div>';
+}
+function posterGrid(list){
+  return '<div class="card"><div class="pgrid" style="grid-template-columns:repeat(3,1fr)">'+list.map(function(x){
+    return '<a class="pc" href="'+x.u+'" target="_blank" rel="noopener">'+(x.img?'<img src="'+x.img+'" alt="" loading="lazy">':'')+
+      '<span class="nm">'+x.t+'</span></a>'; }).join('')+'</div></div>';
+}
 function renderCinema(){
-  const s=sec('cinema'), cs=s.cinemas||{};
+  const s=sec('cinema'), cs=s.cinemas||{}, tb=s.tabs||null;
+  const PM={}; (s.items||[]).forEach(function(x){ if(x.u&&x.img) PM[x.u]=x.img; });
+  ['series','now','soon','box'].forEach(function(k){ ((tb&&tb[k])||[]).forEach(function(x){ if(x.u&&x.img) PM[x.u]=x.img; }); });
+  window.__posters=PM;
   const all=[];
   ['iq','eg'].forEach(function(k){ (cs[k]||[]).forEach(function(c){ (c.films||[]).forEach(function(f){ if(f.times&&f.times.length) all.push({t:f.t,u:f.u,cin:c.n}); }); }); });
   window.__allFilms=all;
+  const head='<h1 class="sec">السينما</h1><div class="sub2">'+s.src+' · '+stamp(s)+'</div>'+cinemaTabs(s);
+  if(CSUB!=='films'){
+    const key=CSUB, list=(tb&&tb[key])||[];
+    const note=CSUB==='series'?'المسلسلات من دليل التلفزيون على elcinema.':(CSUB==='soon'?'أفلام لسه ما نزلتش.':'ترتيب بوكس أوفيس من elcinema.');
+    if(!list.length) return head+'<div class="card"><div class="empty">القسم ده بيتحدث مع تحديث البيانات الساعي. مفيش أرقام محفوظة لسه.</div></div>';
+    return head+'<div class="note">'+note+' · كل عنوان بيفتح صفحته على elcinema.</div>'+posterGrid(list);
+  }
   const has=(cs.iq&&cs.iq.length)||(cs.eg&&cs.eg.length);
-  let head='<h1 class="sec">السينما</h1><div class="sub2">'+s.src+' · '+stamp(s)+'</div>';
   if(has){ const html=head+cinemaGroup('العراق',cs.iq)+cinemaGroup('مصر',cs.eg);
     setTimeout(function(){ document.querySelectorAll('#view .like').forEach(function(b){ b.onclick=function(){ toggleLike(b.dataset.id); }; }); },0);
     return html; }
-  const L=s.items.filter(match);
+  const L=(s.items||[]).filter(match);
   return head+'<div class="note">المواعيد والأسعار بتظهر بعد أول تحديث للبيانات (كل ساعة). لحد ساعتها دي الأفلام المعروضة من غير أوقات.</div>'+
-   '<div class="card">'+(L.length?'<div class="pgrid" style="grid-template-columns:repeat(3,1fr)">'+L.map(poster).join('')+'</div>':'<div class="empty">مفيش أفلام.</div>')+'</div>';
+   (L.length?posterGrid(L):'<div class="card"><div class="empty">مفيش أفلام.</div></div>');
 }
+
 
 // ---------- كلام منتجات (ريديت)
 function ptRow(x, full){
@@ -397,6 +418,7 @@ function route(){
   document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.k===s.k));
   const chips=$('#chips');
   if(chips) chips.onclick=e=>{const b=e.target.closest('.chip'); if(!b)return;
+    if(b.dataset.csub){ CSUB=b.dataset.csub; route(); return; }
     if(b.dataset.esub){ ESUB=b.dataset.esub; route(); return; }
     if(b.id==='moreSubs'){ SUBSHOW=!SUBSHOW; route(); return; }
     if(b.dataset.sub){ const v=b.dataset.sub; SUB=(SUB===v)?'':v; SUBSHOW=false; route(); return; }
