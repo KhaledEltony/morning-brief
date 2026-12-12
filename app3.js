@@ -19,7 +19,7 @@ const SECTIONS=[
 const AR='٠١٢٣٤٥٦٧٨٩';
 const ar=s=>String(s).replace(/[0-9]/g,d=>AR[+d]);
 const $=s=>document.querySelector(s);
-let D=null,h24=true,Q='',SCOPE='الكل',SUB='',SUBSHOW=false;
+let D=null,h24=true,Q='',SCOPE='الكل',SUB='',SUBSHOW=false,ESUB='cur';
 function num(n,dec){ if(n===null||n===undefined||isNaN(n))return '—';
   const s=Number(n).toLocaleString('en-US',{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0});
   return ar(s.replace(/,/g,'٬')); }
@@ -90,14 +90,25 @@ function econCard(){
    ratesTable(false)+link('econ','كل الأرقام')+'</div>';
 }
 function renderEcon(){
-  const r=D.rates||{},s=D.sal||{};
-  return '<h1 class="sec">الاقتصاد</h1><div class="sub2">'+stampRates()+' · المصادر: open.er-api · xeiqd · gold-api</div>'+
+  const r=D.rates||{};
+  const tabs=[['cur','العملات'],['rd','ريديت اقتصادي']];
+  const chips='<div class="chips" id="chips">'+tabs.map(t=>'<button class="chip" data-esub="'+t[0]+'" aria-pressed="'+(ESUB===t[0])+'">'+t[1]+'</button>').join('')+'</div>';
+  const head='<h1 class="sec">الاقتصاد</h1>';
+  if(ESUB==='rd'){
+    const L=rdAll().filter(x=>(x.sub||'').toLowerCase()==='r/economics').filter(match).sort((a,b)=>(b.sc||0)-(a.sc||0));
+    return head+'<div class="sub2">ريديت · r/Economics · أعلى الأسبوع · آخر تحديث '+hm(new Date((D.reddit&&D.reddit.upd)||Date.now()))+'</div>'+chips+
+     '<div class="card">'+(L.length?L.map(x=>'<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div><div class="t">'+x.n+'</div>'+
+       '<div class="m">'+x.sub+' · '+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق</div>'+
+       (x.y?'<div class="why">ليه يهمك: '+x.y+'</div>':'')+'</div></a>').join(''):'<div class="empty">مفيش بوستات اقتصادية محفوظة الأسبوع ده.</div>')+'</div>';
+  }
+  return head+'<div class="sub2">'+stampRates()+' · المصادر: open.er-api · xeiqd · gold-api · ياهو فاينانس للتاريخ</div>'+chips+
    '<div class="card">'+ratesTable(true)+'</div>'+
-   '<div class="card" style="margin-top:14px"><div class="ch"><h2>سطر المرتب</h2><span class="sub">ثابت على ١٦٥٠</span></div>'+
+   '<div class="card" style="margin-top:14px"><div class="ch"><h2>حاسبة المرتب</h2><span class="sub">تاب لوحده فوق</span></div>'+
    '<div class="salbox"><div class="k">١٦٥٠ مقابل الموازي في بغداد</div><div class="v">'+num(r.iqUsd,0)+' دينار للدولار في السوق</div>'+
-   '<div class="t">١٢٥٠ دولار = '+num(s.amount,0)+' دينار · الفرق بين الرسمي ('+num(s.out,0)+') والموازي بيتحسب في صفحة المرتب.</div></div>'+
-   '<a class="more" href="#salary">حاسبة المرتب →</a></div>';
+   '<div class="t">١٢٥٠ دولار = '+num((D.sal||{}).amount,0)+' دينار · الحساب الكامل في تاب المرتب.</div></div>'+
+   '<a class="more" href="#salary">افتح حاسبة المرتب →</a></div>';
 }
+
 
 // ---------- الأخبار
 function newsRow(x){ return '<a class="row" href="'+x.u+'" target="_blank" rel="noopener">'+
@@ -386,6 +397,7 @@ function route(){
   document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.k===s.k));
   const chips=$('#chips');
   if(chips) chips.onclick=e=>{const b=e.target.closest('.chip'); if(!b)return;
+    if(b.dataset.esub){ ESUB=b.dataset.esub; route(); return; }
     if(b.id==='moreSubs'){ SUBSHOW=!SUBSHOW; route(); return; }
     if(b.dataset.sub){ const v=b.dataset.sub; SUB=(SUB===v)?'':v; SUBSHOW=false; route(); return; }
     SCOPE=b.dataset.v; SUB=''; route();};
