@@ -77,6 +77,8 @@ function chartNote(){ const h=D&&D.hist7;
   return 'الخط: '+num(h.eg.length,0)+' إغلاق يومي لحد '+h.asof+' · '+h.src+'. السعر فوق من المصدر اللحظي. الموازي العراقي مفيش له تاريخ يومي منشور، فمن غير خط.'; }
 function match(x){ if(!Q)return true; const s=(x.t||x.n||'')+' '+(x.c||'')+' '+(x.m||'')+' '+(x.q||'')+' '+(x.scl||''); return s.toLowerCase().indexOf(Q.toLowerCase())>=0;}
 function sec(k){ return (D.sections&&D.sections[k])||{items:[],upd:null,src:''}; }
+const SRCMAP=[[/elcinema/gi,'السينما المصرية'],[/open\.er-api/gi,'مجمع أسعار عالمي'],[/xeiqd/gi,'سعر الصرف الموازي'],[/gold-api/gi,'سعر الذهب العالمي'],[/cbi\.iq/gi,'البنك المركزي العراقي'],[/reddit/gi,'ريديت']];
+function srcAr(t){ let x=String(t||''); SRCMAP.forEach(function(p){ x=x.replace(p[0],p[1]); }); return x; }
 function stamp(s){ if(!s.upd) return 'لسه ما اتحدثش';
   return 'آخر تحديث '+hm(new Date(s.upd))+' · '+age(s.upd)+(s.stale?' · الأرقام دي من آخر تحديث ناجح':'');}
 function stampRates(){ const r=D.rates||{};
@@ -92,13 +94,13 @@ function ratesTable(full){
   const t=function(ts){ return ts?hm(new Date(ts)):'—'; };
   const rows=[
     {k:'دولار أمريكي',
-     eg:[mxCell(r.eg,'EGP',2)+'<div class="src">سوق · open.er-api · '+t(r.egUpd)+'</div>', mxCell(null)],
-     iq:[mxCell(r.cbiUsd,'IQD',0)+'<div class="src">رسمي · cbi.iq · '+t(r.cbiUpd)+'</div>', mxCell(r.iqUsd,'IQD',0)+'<div class="src">موازي · xeiqd · '+t(r.iqUpd)+'</div>'],
+     eg:[mxCell(r.eg,'EGP',2)+'<div class="src">سوق · مجمع أسعار عالمي · '+t(r.egUpd)+'</div>', mxCell(null)],
+     iq:[mxCell(r.cbiUsd,'IQD',0)+'<div class="src">رسمي · البنك المركزي العراقي · '+t(r.cbiUpd)+'</div>', mxCell(r.iqUsd,'IQD',0)+'<div class="src">موازي · سعر الصرف الموازي · '+t(r.iqUpd)+'</div>'],
      us:[mxCell(1,'USD',0)+'<div class="src">الأساس</div>']},
     {k:'دهب عيار ٢١',
-     eg:[mxCell(r.gold,'EGP',0)+'<div class="src">محسوب من الأونصة × سعر الدولار · gold-api · '+t(r.goldUpd)+'</div>'],
+     eg:[mxCell(r.gold,'EGP',0)+'<div class="src">محسوب من الأونصة × سعر الدولار · سعر الذهب العالمي · '+t(r.goldUpd)+'</div>'],
      iq:[mxCell(null)],
-     us:[mxCell(r.goldOz,'USD',0)+'<div class="src">الأونصة · gold-api · '+t(r.goldUpd)+'</div>']},
+     us:[mxCell(r.goldOz,'USD',0)+'<div class="src">الأونصة · سعر الذهب العالمي · '+t(r.goldUpd)+'</div>']},
     {k:'جنيه مصري / دينار',
      eg:[mxCell(r.iqUsd&&r.eg?r.eg/r.iqUsd:null,'',4)+'<div class="src">محسوب من سعرين سوق</div>']}
   ];
@@ -123,12 +125,12 @@ function renderEcon(){
   const head='<h1 class="sec">الاقتصاد</h1>';
   if(ESUB==='rd'){
     const L=rdAll().filter(x=>(x.sub||'').toLowerCase()==='r/economics').filter(match).sort((a,b)=>(b.sc||0)-(a.sc||0));
-    return head+'<div class="sub2">ريديت · r/Economics · أعلى الأسبوع · آخر تحديث '+hm(new Date((D.reddit&&D.reddit.upd)||Date.now()))+'</div>'+chips+
+    return head+'<div class="sub2">ريديت · الاقتصاد · أعلى الأسبوع · آخر تحديث '+hm(new Date((D.reddit&&D.reddit.upd)||Date.now()))+'</div>'+chips+
      '<div class="card">'+(L.length?L.map(x=>'<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div><div class="t">'+x.n+'</div>'+
        '<div class="m">'+x.sub+' · '+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق</div>'+
        (x.y?'<div class="why">ليه يهمك: '+x.y+'</div>':'')+'</div></a>').join(''):'<div class="empty">مفيش بوستات اقتصادية محفوظة الأسبوع ده.</div>')+'</div>';
   }
-  return head+'<div class="sub2">'+stampRates()+' · المصادر: open.er-api · xeiqd · gold-api · ياهو فاينانس للتاريخ</div>'+chips+
+  return head+'<div class="sub2">'+stampRates()+' · المصادر: مجمع أسعار عالمي · سعر الصرف الموازي · سعر الذهب العالمي · تاريخ من ياهو فاينانس</div>'+chips+
    '<div class="card">'+ratesTable(true)+'</div>'+
    '<div class="card" style="margin-top:14px"><div class="ch"><h2>حاسبة المرتب</h2><span class="sub">تاب لوحده فوق</span></div>'+
    '<div class="salbox"><div class="k">١٦٥٠ مقابل الموازي في بغداد</div><div class="v">'+num(r.iqUsd,0)+' دينار للدولار في السوق</div>'+
@@ -179,7 +181,7 @@ function renderNews(){
   if(cats.indexOf(SCOPE)<0) SCOPE='الكل';
   const L=rdList();
   return '<h1 class="sec">الأخبار</h1>'+
-   '<div class="sub2">'+(R?(R.src+' · آخر تحديث '+hm(new Date(R.upd))):'ريديت · لسه مفيش تحديث')+'</div>'+
+   '<div class="sub2">'+(R?(srcAr(R.src)+' · آخر تحديث '+hm(new Date(R.upd))):'ريديت · لسه مفيش تحديث')+'</div>'+
    '<div class="chips" id="chips">'+cats.map(x=>'<button class="chip" data-v="'+x+'" aria-pressed="'+(x===SCOPE&&!SUB)+'">'+x+'</button>').join('')+
    (SUB?'<button class="chip" data-sub="'+SUB+'" aria-pressed="true">r/'+SUB+' ✕</button>':'')+'</div>'+
    (L.length?('<div class="card">'+L.map(x=>'<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div>'+
@@ -205,7 +207,7 @@ function econBlocks(){
   const sp=econRedditSplit();
   const r=D.rates||{};
   return '<h2 class="gh" style="margin-top:18px">العملات والدهب</h2>'+
-   '<div class="sub2">'+stampRates()+' · المصادر: open.er-api · cbi.iq · xeiqd · gold-api</div>'+
+   '<div class="sub2">'+stampRates()+' · المصادر: مجمع أسعار عالمي · البنك المركزي العراقي · سعر الصرف الموازي · سعر الذهب العالمي</div>'+
    '<div class="card">'+ratesTable(true)+'</div>'+
    '<h2 class="gh" style="margin-top:18px">اقتصاد ريديت</h2>'+
    '<div class="card"><div class="ch"><h2 style="font-size:15px">الاقتصاد المصري</h2></div>'+
@@ -363,7 +365,7 @@ function renderCinema(){
   const PM={}; (s.items||[]).forEach(function(x){ if(x.u&&x.img) PM[x.u]=x.img; });
   ['series','now','soon','box'].forEach(function(k){ ((tb&&tb[k])||[]).forEach(function(x){ if(x.u&&x.img) PM[x.u]=x.img; }); });
   window.__posters=PM; window.__works=(s.works||{});
-  const head='<h1 class="sec">السينما</h1><div class="sub2">'+s.src+' · '+stamp(s)+'</div>';
+  const head='<h1 class="sec">السينما</h1><div class="sub2">'+srcAr(s.src)+' · '+stamp(s)+'</div>';
   const rank={}; ((tb&&tb.box)||[]).forEach(function(x,i){ rank[x.u]=i; });
   const seen={}, now=[];
   ['iq','eg'].forEach(function(k){ (cs[k]||[]).forEach(function(c){ (c.films||[]).forEach(function(f){
@@ -393,16 +395,16 @@ function renderRecs(){
   const cins=(cs.iq||[]).concat(cs.eg||[]);
   const noTimes=cins.filter(function(c){ return !(c.films||[]).some(function(f){ return f.times&&f.times.length; }); }).length;
   const gaps=[];
-  if(noPlot) gaps.push('عدد '+ar(noPlot)+' فيلم من غير وصف عربي منشور على elcinema.');
+  if(noPlot) gaps.push('عدد '+ar(noPlot)+' فيلم من غير وصف عربي منشور في قاعدة بيانات السينما.');
   if(noYear) gaps.push('عدد '+ar(noYear)+' فيلم من غير سنة إصدار.');
   if(noTimes) gaps.push('عدد '+ar(noTimes)+' دار عرض من غير مواعيد منشورة.');
   if(!window.__hadith) gaps.push('بلوك الأحاديث لسه مش منشور: مستني شرح منقول من شرح معتمد.');
   const srcs=[
     ['الأخبار','ريديت','https://www.reddit.com/'],
-    ['السينما','elcinema','https://elcinema.com/'],
-    ['الدولار الرسمي','cbi.iq','https://cbi.iq/'],
-    ['الدولار الموازي','xeiqd','https://xeiqd.com/'],
-    ['الدهب','gold-api','https://api.gold-api.com/price/XAU'],
+    ['السينما','السينما المصرية','https://elcinema.com/'],
+    ['الدولار الرسمي','البنك المركزي العراقي','https://cbi.iq/'],
+    ['الدولار الموازي','سعر الصرف الموازي','https://xeiqd.com/'],
+    ['الدهب','سعر الذهب العالمي','https://api.gold-api.com/price/XAU'],
     ['الأذكار','حصن المسلم','http://www.hisnmuslim.com/']
   ];
   const ideas=[
@@ -513,9 +515,9 @@ function renderSalary(){
    '<div class="note">اكتب الرقم والنتيجة بتتحدث على طول · بيتحول للعملات التلاتة</div></div>'+
    '<div id="res"></div>'+
    '<div class="card" style="margin-top:14px"><div class="ch"><h2>تلات أرقام للدولار</h2><span class="sub">كل رقم بمصدره</span></div>'+
-   '<div class="jf"><span>المركزي الرسمي: '+num(off,0)+' دينار · cbi.iq'+(r.cbiUpd?(' · '+hm(new Date(r.cbiUpd))):'')+'</span>'+
-   '<span>الموازي بغداد: '+num(par,0)+' دينار · xeiqd'+(r.iqUpd?(' · '+hm(new Date(r.iqUpd))):'')+'</span>'+
-   '<span>متوسط مجمعات عالمية (مش رسمي): '+num(r.iqAgg||0,0)+' دينار · open.er-api'+(r.iqAggUpd?(' · '+hm(new Date(r.iqAggUpd))):'')+'</span></div></div>'+
+   '<div class="jf"><span>المركزي الرسمي: '+num(off,0)+' دينار · البنك المركزي العراقي'+(r.cbiUpd?(' · '+hm(new Date(r.cbiUpd))):'')+'</span>'+
+   '<span>الموازي بغداد: '+num(par,0)+' دينار · سعر الصرف الموازي'+(r.iqUpd?(' · '+hm(new Date(r.iqUpd))):'')+'</span>'+
+   '<span>متوسط مجمعات عالمية (مش رسمي): '+num(r.iqAgg||0,0)+' دينار · مجمع أسعار عالمي'+(r.iqAggUpd?(' · '+hm(new Date(r.iqAggUpd))):'')+'</span></div></div>'+
    '<div class="card" style="margin-top:14px"><div class="ch"><h2>بلوك ١٦٥٠</h2><span class="sub">سعر حساب مرتبك</span></div>'+
    '<div class="salbox"><div class="k">الدولار × ١٦٥٠</div><div class="v" id="blk1650">—</div>'+
    '<div class="t">ده السعر اللي مرتبك نفسه محسوب بيه، مش سعر السوق.</div></div></div>';
