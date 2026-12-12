@@ -54,7 +54,8 @@ function histDays(){ const h=(D&&D.hist)||{}; let all=[];
   if(!all.length) return 0; return (Math.max.apply(null,all)-Math.min.apply(null,all))/864e5; }
 function chartNote(){ const dd=histDays();
   if(dd>=6.5) return 'الخط على ٧ أيام من رصد البوابة نفسها.';
-  return 'الخط ده على ٧ أيام، ومعاك منه '+num(dd,1)+' يوم لحد دلوقتي — هيكتمل لوحده مع الرصد. مفيش خط مسطح مصطنع.'; }
+  const have = dd<1 ? 'أقل من يوم' : num(dd,1)+' يوم';
+  return 'الخط ده على ٧ أيام، ومعاك منه '+have+' لحد دلوقتي — هيكتمل لوحده مع الرصد.'; }
 function match(x){ if(!Q)return true; const s=(x.t||x.n||'')+' '+(x.c||'')+' '+(x.m||'')+' '+(x.q||'')+' '+(x.scl||''); return s.toLowerCase().indexOf(Q.toLowerCase())>=0;}
 function sec(k){ return (D.sections&&D.sections[k])||{items:[],upd:null,src:''}; }
 function stamp(s){ if(!s.upd) return 'لسه ما اتحدثش';
@@ -79,7 +80,7 @@ function ratesTable(full){
     '<td>'+pctHtml(x.p)+'</td>'+
     '<td>'+chart7(x.sp,92,26)+'</td></tr>').join('')+'</tbody></table>'+
    (full?'<div class="note">الشراء والبيع بيتعرضوا لما المصدر ينشرهم الاتنين. دولار مصر سعر سوق واحد من open.er-api، والموازي من xeiqd. الدهب محسوب من سعر الأونصة العالمي ('+num(r.goldOz,0)+' دولار) على سعر الدولار، مش سعر تاجر مصري. الخط بيترسم من رصد البوابة نفسها كل ١٥ دقيقة، فبيكمل مع الوقت.</div>'
-        :'<div class="note">الأسعار بتتحدث كل ١٥ دقيقة · '+chartNote()+'</div>');
+        :'<div class="note">الأسعار بتتحدث كل ساعة · '+chartNote()+'</div>');
 }
 function econCard(){
   return '<div class="card"><div class="ch"><h2>أسعار العملات والدهب</h2><span class="sub">التحديثات اللحظية · بغداد</span></div>'+
