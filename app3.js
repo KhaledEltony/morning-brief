@@ -4,7 +4,7 @@ const SECTIONS=[
  {k:'news',   t:'الأخبار',  r:renderNews},
  {k:'econ',   t:'الاقتصاد', r:renderEcon},
  {k:'cinema', t:'السينما',  r:renderCinema},
- {k:'shop',   t:'المشتريات',r:renderShop},
+ {k:'shop',   t:'كلام منتجات',r:renderShop},
  {k:'flights',t:'الطيران',  r:renderFlights},
  {k:'jobs',   t:'الوظايف',  r:renderJobs},
  {k:'salary', t:'المرتب',   r:renderSalary},
@@ -199,19 +199,27 @@ function renderCinema(){
    '<div class="card">'+(L.length?'<div class="pgrid" style="grid-template-columns:repeat(3,1fr)">'+L.map(poster).join('')+'</div>':'<div class="empty">مفيش أفلام.</div>')+'</div>';
 }
 
-// ---------- المشتريات
-function shopRow(x){ const d=(x.prev&&x.p)?(x.p-x.prev):null;
-  return '<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div><div class="t">'+x.n+'</div>'+
-   '<div class="m">'+x.s+' · '+num(x.p,0)+' دينار'+(d?' · '+(d>0?'+'+num(d,0):num(d,0)):'')+'</div></div></a>';}
+// ---------- كلام منتجات (ريديت)
+function ptRow(x, full){
+  return '<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div>'+
+   '<div class="t">'+x.n+'</div>'+
+   '<div class="m">'+x.sub+' · '+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق</div>'+
+   (x.v?'<div class="m" style="color:var(--green);font-weight:700">الحكم: '+x.v+'</div>':'')+
+   (x.c?'<div class="m">الشكوى: '+x.c+'</div>':'')+
+   (full?'<div class="m" style="color:var(--blue);font-weight:700">المصدر على ريديت ↗</div>':'')+
+   '</div></a>';
+}
 function shopCard(){
-  const s=sec('shop'), L=s.items.filter(match).slice(0,3);
-  return '<div class="card"><div class="ch"><h2>المشتريات</h2><span class="sub">'+age(s.upd)+'</span></div>'+
-   (L.length?L.map(shopRow).join(''):'<div class="empty">مفيش أصناف.</div>')+link('shop','عرض كافة المشتريات')+'</div>';
+  const p=D&&D.products;
+  return '<div class="card"><div class="ch"><h2>كلام منتجات</h2><span class="sub">'+(p?age(p.upd):'')+'</span></div>'+
+   (p&&p.items&&p.items.length?p.items.slice(0,2).map(function(x){return ptRow(x,false);}).join(''):'<div class="empty">الصفحة بتتحدث مع تقرير الصباح.</div>')+link('shop','عرض كلام المنتجات')+'</div>';
 }
 function renderShop(){
-  const s=sec('shop'), L=s.items.filter(match);
-  return '<h1 class="sec">المشتريات</h1><div class="sub2">'+s.src+' · '+stamp(s)+'</div>'+
-   '<div class="card">'+(L.length?L.map(shopRow).join(''):'<div class="empty">مفيش أصناف.</div>')+'</div>';
+  const p=D&&D.products;
+  if(!p||!p.items) return '<h1 class="sec">كلام منتجات</h1><div class="card"><div class="empty">مفيش بيانات لسه.</div></div>';
+  return '<h1 class="sec">كلام منتجات</h1><div class="sub2">'+p.src+' · آخر تحديث '+hm(new Date(p.upd))+'</div>'+
+   '<div class="note">الصفحة دي مش متجر. كلام ناس بتستخدم الحاجة سنين: السطر الأخضر حكمهم، واللي بعده الشكوى، ولينك المصدر تحت كل واحد.</div>'+
+   '<div class="card">'+p.items.map(function(x){return ptRow(x,true);}).join('')+'</div>';
 }
 
 // ---------- الطيران
@@ -347,6 +355,7 @@ async function load(){
     if(rr.ok){ const j=await rr.json();
       if(j&&j.news&&j.news.length){ D.sections.news.items=j.news.concat(D.sections.news.items||[]); D.sections.news.reddit={upd:j.upd,src:j.src}; } }
   }catch(e){}
+  try{ const rp=await fetch('products.json?t='+Date.now(),{cache:'no-store'}); if(rp.ok) D.products=await rp.json(); }catch(e){}
   $('#hdate').textContent=D.date||'';
   $('#fdate').textContent=D.date||'';
   $('#fgen').textContent=D.genAr?('آخر بناء للبيانات '+D.genAr):'';
