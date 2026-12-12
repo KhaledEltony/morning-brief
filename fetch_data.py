@@ -363,6 +363,28 @@ QUERIES = [("operations manager", "Egypt"), ("operations manager", "Iraq"),
            ("supply chain manager", "Egypt"), ("logistics manager", "Iraq")]
 
 
+def job_req(jid):
+    """المتطلبات من صفحة الإعلان نفسها."""
+    try:
+        h = get("https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/%s" % jid, timeout=20)
+    except Exception as e:
+        print("job req %s fail:" % jid, e, file=sys.stderr)
+        return None
+    m = re.search(r'show-more-less-html__markup[^>]*>(.*?)</div>', h, re.S)
+    if not m:
+        return None
+    t = re.sub(r"<li>", " • ", m.group(1))
+    t = re.sub(r"<[^>]+>", " ", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    for kw in ("Requirements", "Qualifications", "What you'll need",
+               "What we are looking for", "Skills and Experience"):
+        i = t.lower().find(kw.lower())
+        if i >= 0:
+            t = t[i + len(kw):].strip(" :•-")
+            break
+    return t[:340] or None
+
+
 def jobs():
     items, seen, seen_tc = [], set(), set()
     for kw, loc in QUERIES:
@@ -397,9 +419,19 @@ def jobs():
             seen_tc.add(tc)
             items.append({"t": title, "c": comp, "m": loc2, "d": dm.group(1) if dm else None,
                           "u": "https://www.linkedin.com/jobs/view/%s/" % jid, "q": kw})
+    items = items[:10]
+    if items:
+        try:
+            with ThreadPoolExecutor(max_workers=5) as ex:
+                reqs = list(ex.map(lambda it: job_req(it["u"].rstrip("/").split("/")[-1]), items))
+            for it, rq in zip(items, reqs):
+                if rq:
+                    it["req"] = rq
+        except Exception as e:
+            print("jobs req pass fail:", e, file=sys.stderr)
     out = {"upd": iso(datetime.now(timezone.utc)),
            "src": "LinkedIn · وظايف مفتوحة دلوقتي (مصر والعراق)",
-           "items": items[:10]}
+           "items": items}
     if not items:
         old = (prev_data().get("sections", {}).get("jobs") or {})
         if old.get("items"):
