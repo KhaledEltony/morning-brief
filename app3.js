@@ -1,3 +1,9 @@
+// ستايل بيتحمّل مع النسخة نفسها عشان يتجاوز كاش الصفحة على الموبايل
+(function(){ try{ var st=document.createElement('style'); st.id='vstyle';
+ st.textContent='nav.tabs{flex-wrap:wrap !important;overflow:visible !important;row-gap:4px}'+
+  'nav.tabs a{flex:none}'+
+  '@media(max-width:430px){nav.tabs a{padding:6px 10px !important;font-size:12.5px !important}.chips{gap:5px}.chip{padding:5px 10px;font-size:11.5px}}';
+ document.head.appendChild(st); }catch(e){} })();
 // خالد بورتال · قائمة الأقسام هي المصدر الوحيد. قسم جديد = سطر هنا + دالة رسم.
 const SECTIONS=[
  {k:'home',   t:'الرئيسية', r:renderHome},
