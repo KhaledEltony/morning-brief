@@ -100,7 +100,7 @@ function ratesTable(full){
   const eg=[{nm:'دولار أمريكي / جنيه مصري', sg:'سعر السوق · open.er-api', buy:null, sell:r.eg, p:dayChange(r.eg,(D.hist7||{}).eg), ser:(D.hist7||{}).eg, dec:2},
             {nm:'دهب عيار ٢١ (جرام)', sg:'محسوب من سعر الأونصة العالمي', buy:null, sell:r.gold, p:dayChange(r.gold,(D.hist7||{}).gold), ser:(D.hist7||{}).gold, dec:0}];
   const iq=[{nm:'دولار / دينار عراقي · موازي بغداد', sg:'xeiqd · سوق', buy:r.iqBuy||null, sell:r.iq, p:dayChange(r.iq,h.iq), ser:null, dec:0},
-            {nm:'دولار / دينار عراقي · رسمي', sg:'البنك المركزي العراقي · '+((D.rates||{}).cbiNote||'١٣٢٠ للدولار'), buy:null, sell:1320, p:null, ser:null, dec:0}];
+            {nm:'دولار / دينار عراقي · رسمي', sg:'البنك المركزي العراقي · '+((D.rates||{}).cbiNote||'من موقع البنك المركزي'), buy:null, sell:r.cbiUsd||1510, p:null, ser:null, dec:0}];
   const us=[{nm:'الأونصة الذهب (دولار)', sg:'gold-api · السعر العالمي', buy:null, sell:r.goldOz, p:null, ser:null, dec:0}];
   const grp=function(title,rows){ return '<div class="cgrp"><div class="cgh">'+title+'</div><table class="cur"><thead><tr><th>البند</th><th>شراء</th><th>بيع</th><th>التغير</th><th></th></tr></thead><tbody>'+rows.map(curRow).join('')+'</tbody></table></div>'; };
   return grp('مصر',eg)+grp('العراق',iq)+grp('أمريكا',us)+
@@ -409,9 +409,9 @@ function salaryCard(){ const r=D.rates||{},s=D.sal||{};
    link('salary','حاسبة المرتب')+'</div>';}
 function renderSalary(){
   const r=D.rates||{};
-  const par=r.iqUsd||1678.5, off=1320, egp=r.eg||54.3;
+  const par=r.iqUsd||1678.5, off=r.cbiUsd||1510, egp=r.eg||54.3;
   return '<h1 class="sec">حاسبة المرتب</h1><div class="sub2">الرسمي '+num(off,0)+' دينار · الموازي '+num(par,0)+' دينار · الدولار '+num(egp,2)+' جنيه</div>'+
-   '<div class="chips" id="chips"><button class="chip" data-scur="IQD" aria-pressed="true">بالدينار</button><button class="chip" data-scur="USD">بالدولار</button><button class="chip" data-scur="EGP">بالجنيه</button></div>'+
+   '<div class="chips" id="chips">'+[['IQD','بالدينار'],['USD','بالدولار'],['EGP','بالجنيه']].map(function(t){ return '<button class="chip" data-scur="'+t[0]+'" aria-pressed="'+(SCUR===t[0])+'">'+t[1]+'</button>'; }).join('')+'</div>'+
    '<div class="card"><div class="ch"><h2 id="shead">المبلغ اللي استلمته ('+(SCUR==='USD'?'دولار':SCUR==='EGP'?'جنيه':'دينار')+')</h2></div>'+
    '<input class="amt" id="amt" inputmode="numeric" value="٢٬٠٦٢٬٥٠٠">'+
    '<div class="note">اكتب الرقم والنتيجة بتتحدث على طول · بيتحول للعملات التلاتة</div></div>'+
@@ -424,7 +424,7 @@ function renderSalary(){
 function calcSalary(){
   const inp=$('#amt'), out=$('#res'); if(!inp||!out) return;
   const r=D.rates||{};
-  const par=r.iqUsd||1678.5, off=1320, egp=r.eg||54.3;
+  const par=r.iqUsd||1678.5, off=r.cbiUsd||1510, egp=r.eg||54.3;
   const v=parseFloat((inp.value||'').replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/[^0-9.]/g,''))||0;
   const inUsd=(SCUR==='USD')?v:(SCUR==='EGP')?(v/egp):(v/par);
   const iqOff=inUsd*off, iqPar=inUsd*par, egpAll=inUsd*egp;
