@@ -1,5 +1,5 @@
 // ---------- العملة: سعر واحد معلن ووقته
-function curRate(){ const r=(D&&D.rates)||{}; return {iq:r.iq||null, eg:r.eg||null, upd:r.iqUpd||r.egUpd||null}; }
+function curRate(){ const r=(D&&D.rates)||{}; const iq=r.iqUsd||(r.iq?r.iq/100:null); return {iq:iq, iq100:r.iq||null, eg:r.eg||null, upd:r.iqUpd||r.egUpd||null}; }
 function toUsd(v,c){ const q=curRate(); if(c==='USD') return v; if(c==='IQD') return q.iq? v/q.iq : null; if(c==='EGP') return q.eg? v/q.eg : null; return null; }
 function fromUsd(u,c){ const q=curRate(); if(u===null) return null; if(c==='USD') return u; if(c==='IQD') return q.iq? u*q.iq : null; if(c==='EGP') return q.eg? u*q.eg : null; return null; }
 function curSym(c){ return c==='IQD'?'دينار':c==='EGP'?'جنيه':'دولار'; }
@@ -15,7 +15,7 @@ function moneySub(v,from){ const u=toUsd(Number(v),from); if(u===null) return ''
   const others=['IQD','EGP','USD'].filter(function(c){return c!==CUR;});
   const c=others[0]; const m=fromUsd(u,c); return m===null?'':num(m,curDec(c))+' '+curSym(c); }
 function rateLine(){ const q=curRate(); if(!q.iq||!q.eg) return '';
-  return 'سعر التحويل: ١ دولار = '+num(q.iq,0)+' دينار (موازي بغداد) = '+num(q.eg,2)+' جنيه'+(q.upd?(' · آخر تحديث '+hm(new Date(q.upd))):''); }
+  return 'سعر التحويل: ١٠٠ دولار = '+num(q.iq100||q.iq*100,0)+' دينار (موازي بغداد) · ١ دولار = '+num(q.eg,2)+' جنيه'+(q.upd?(' · آخر تحديث '+hm(new Date(q.upd))):''); }
 // ستايل بيتحمّل مع النسخة نفسها عشان يتجاوز كاش الصفحة على الموبايل
 (function(){ try{ var st=document.createElement('style'); st.id='vstyle';
  st.textContent='nav.tabs{flex-wrap:wrap !important;overflow:visible !important;row-gap:4px}'+
