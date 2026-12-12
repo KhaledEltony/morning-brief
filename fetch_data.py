@@ -255,6 +255,50 @@ def news():
 
 
 # ---------------------------------------------------------------- السينما
+def _cinemas(code, limit=8):
+    out = []
+    try:
+        h = get("https://elcinema.com/en/theater/%s/" % code, timeout=25)
+    except Exception as e:
+        print("cinemas %s fail:" % code, e, file=sys.stderr)
+        return out
+    ids, seen = re.findall(r'href="/en/theater/(\d+)/"[^>]*>([^<]{2,60})</a>', h), set()
+    for cid, name in ids:
+        if cid in seen:
+            continue
+        seen.add(cid)
+        if len(out) >= limit:
+            break
+        try:
+            page = get("https://elcinema.com/en/theater/%s/" % cid, timeout=25)
+        except Exception as e:
+            print("cinema %s fail:" % cid, e, file=sys.stderr)
+            continue
+        city = ""
+        m = re.search(r"<title>([^<]*)</title>", page)
+        if m:
+            parts = [x.strip() for x in m.group(1).split("-")]
+            if len(parts) >= 2:
+                city = parts[1]
+        films = []
+        for seg in re.split(r'(?=<a href="/en/work/\d+/)', page)[1:]:
+            t = re.search(r'<a href="/en/work/(\d+)/"[^>]*>([^<]{2,70})</a>', seg)
+            if not t:
+                continue
+            times = re.findall(r'<strong>(\d{1,2}:\d{2}\s?(?:am|pm))</strong>', seg, re.I)
+            pr = re.search(r'class="price">\s*([\d,\.]+)\s*([A-Z]{3})?', seg)
+            films.append({"t": t.group(2).strip(),
+                          "u": "https://elcinema.com/en/work/%s/" % t.group(1),
+                          "times": times[:8],
+                          "p": pr.group(1).replace(",", "") if pr else None,
+                          "cur": pr.group(2) if pr and pr.group(2) else None})
+            if len(films) >= 6:
+                break
+        out.append({"n": name.strip(), "city": city,
+                    "u": "https://elcinema.com/en/theater/%s/" % cid, "films": films})
+    return out
+
+
 def cinema():
     items, seen = [], set()
     try:
@@ -273,27 +317,11 @@ def cinema():
                       "img": poster})
         if len(items) >= 12:
             break
-
-    def rate(it):
-        page = head_html(it["u"], cap=200000)
-        m = re.search(r'title="[^"]*?([0-9]\.[0-9])\s*"', page) if False else None
-        m = re.search(r'title="[^"]{0,20}([0-9]\.[0-9])"', page)
-        if not m:
-            m = re.search(r'"ratingValue"\s*:\s*"?([0-9.]+)', page)
-        return m.group(1) if m else None
-
-    if items:
-        try:
-            with ThreadPoolExecutor(max_workers=5) as ex:
-                rs = list(ex.map(rate, items))
-            for it, r0 in zip(items, rs):
-                if r0:
-                    it["r"] = r0
-        except Exception as e:
-            print("cinema rating fail:", e, file=sys.stderr)
+    iq = _cinemas("IQ", 8)
+    eg = _cinemas("EG", 8)
     return {"upd": iso(datetime.now(timezone.utc)),
-            "src": "elcinema · المعروض حالياً في سينمات مصر",
-            "items": items}
+            "src": "elcinema · السينمات ومواعيد العرض في العراق ومصر",
+            "items": items, "cinemas": {"iq": iq, "eg": eg}}
 
 
 # ---------------------------------------------------------------- المشتريات
