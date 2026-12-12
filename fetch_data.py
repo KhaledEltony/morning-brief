@@ -287,7 +287,9 @@ def _cinemas(code, limit=8):
                 continue
             times = re.findall(r'<strong>(\d{1,2}:\d{2}\s?(?:am|pm))</strong>', seg, re.I)
             pr = re.search(r'class="price">\s*([\d,\.]+)\s*([A-Z]{3})?', seg)
+            bk = re.search(r'href="(/en/booking/\d+/)"', seg)
             films.append({"t": t.group(2).strip(),
+                          "b": ("https://elcinema.com" + bk.group(1)) if bk else None,
                           "u": "https://elcinema.com/en/work/%s/" % t.group(1),
                           "times": times[:8],
                           "p": pr.group(1).replace(",", "") if pr else None,
