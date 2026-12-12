@@ -147,8 +147,9 @@ function renderNews(){
    (SUB?'<button class="chip" data-sub="'+SUB+'" aria-pressed="true">r/'+SUB+' ✕</button>':'')+
    '<button class="chip" id="moreSubs" aria-pressed="'+SUBSHOW+'">المزيد من ريديت</button></div>'+
    (SUBSHOW?('<div class="card" id="subsheet" style="margin-bottom:10px"><div class="m" style="margin-bottom:6px">'+((R&&R.subsnote)||'')+'</div>'+
-     ((R&&R.subs)||[]).map(function(x){ const c=subCount(x);
-       return '<button class="chip" data-sub="'+x+'" style="margin:3px 3px 0 0">r/'+x+(c?' · '+num(c,0):' · —')+'</button>'; }).join('')+'</div>'):'')+
+     ((R&&R.subs)||[]).map(function(x){ const o=(typeof x==='string')?{s:x,ar:''}:x; const c=subCount(o.s);
+       return '<button class="chip subc" data-sub="'+o.s+'"><span class="sa">'+(o.ar||o.s)+'</span>'+
+         '<span class="sr">r/'+o.s+(c?' · '+num(c,0):' · —')+'</span></button>'; }).join('')+'</div>'):'')+
    '<div class="card">'+(L.length?L.map(x=>'<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div>'+
      '<div class="t">'+x.n+'</div>'+
      '<div class="m">'+x.sub+' · '+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق</div>'+
@@ -460,7 +461,44 @@ async function load(){
   const tick=(rd.length?rd:D.sections.news.items||[]).slice(0,8).map(n=>'● '+(n.n||n.t)).join('      ');
   $('#tickline').textContent=tick+'      '+tick;
   route();
+  musicBar();
 }
+// ---------- شريط الصوت (مطر وريح بالكامل في المتصفح، بدون ملفات)
+function musicBar(){
+  if(document.getElementById('mbar')) return;
+  var bar=document.createElement('div'); bar.id='mbar';
+  bar.innerHTML='<span class="ml">صوت</span>'+
+    '<button class="mb" data-k="rain">مطر</button>'+
+    '<button class="mb" data-k="wind">ريح</button>'+
+    '<button class="mb" data-k="stop">إيقاف</button>'+
+    '<input id="mvol" type="range" min="0" max="100" value="25" aria-label="مستوى الصوت">';
+  document.body.appendChild(bar);
+  var ctx=null,gain=null,cur=null,curKind='';
+  function ensure(){ if(!ctx){ var A=window.AudioContext||window.webkitAudioContext; ctx=new A(); gain=ctx.createGain(); gain.gain.value=0.25; gain.connect(ctx.destination);} if(ctx.state==='suspended'){ctx.resume();} }
+  function buf(sec){ var n=ctx.sampleRate*sec, b=ctx.createBuffer(1,n,ctx.sampleRate), d=b.getChannelData(0); var last=0;
+    for(var i=0;i<n;i++){ var w=Math.random()*2-1; last=(last+0.02*w)/1.02; d[i]=last*3.5; } return b; }
+  function stop(){ if(cur){ try{cur.stop?cur.stop():cur.disconnect();}catch(e){} cur=null; curKind=''; } document.querySelectorAll('#mbar .mb').forEach(function(b){ b.setAttribute('aria-pressed','false'); }); }
+  function start(k){ ensure(); stop();
+    var src=ctx.createBufferSource(); src.buffer=buf(4); src.loop=true;
+    var f=ctx.createBiquadFilter(), f2=ctx.createBiquadFilter();
+    if(k==='rain'){ f.type='highpass'; f.frequency.value=700; f2.type='lowpass'; f2.frequency.value=5200; }
+    else { f.type='lowpass'; f.frequency.value=420; f2.type='lowpass'; f2.frequency.value=900; }
+    src.connect(f); f.connect(f2); f2.connect(gain);
+    if(k==='wind'){ var lfo=ctx.createOscillator(), lg=ctx.createGain(); lfo.frequency.value=0.12; lg.gain.value=180; lfo.connect(lg); lg.connect(f.frequency); lfo.start(); src._lfo=lfo; }
+    src.start(); cur=src; curKind=k;
+    document.querySelectorAll('#mbar .mb').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.k===k ? 'true':'false'); });
+    try{ localStorage.setItem('khal-music',k); }catch(e){}
+  }
+  bar.addEventListener('click', function(e){ var b=e.target.closest('.mb'); if(!b) return;
+    if(b.dataset.k==='stop'){ stop(); try{localStorage.removeItem('khal-music');}catch(e){} return; }
+    if(curKind===b.dataset.k){ stop(); return; }
+    start(b.dataset.k); });
+  var vol=document.getElementById('mvol');
+  try{ var sv=localStorage.getItem('khal-mvol'); if(sv) vol.value=sv; }catch(e){}
+  vol.addEventListener('input', function(){ var v=Number(vol.value)/100; if(gain) gain.gain.value=v; try{localStorage.setItem('khal-mvol',vol.value);}catch(e){} });
+  document.addEventListener('visibilitychange', function(){ if(document.hidden){ stop(); } });
+}
+
 function theme(init){
   const cur=document.documentElement.getAttribute('data-theme')||'light';
   if(init){ let saved='light'; try{ saved=localStorage.getItem('khal-portal-theme')||'light'; }catch(e){} apply(saved,true); return; }
