@@ -24,13 +24,13 @@ function rateLine(){ const q=curRate(); if(!q.iq||!q.eg) return '';
  document.head.appendChild(st); }catch(e){} })();
 // خالد بورتال · قائمة الأقسام هي المصدر الوحيد. قسم جديد = سطر هنا + دالة رسم.
 const SECTIONS=[
- {k:'home',   t:'الرئيسية', i:'⌂', r:renderHome},
- {k:'news',   t:'الأخبار',  i:'▤', r:renderNews},
- {k:'econ',   t:'الاقتصاد', i:'₪', r:renderEcon},
- {k:'cinema', t:'السينما',  i:'▶', r:renderCinema},
- {k:'flights',t:'الطيران',  i:'✈', r:renderFlights},
- {k:'jobs',   t:'الوظايف',  i:'▣', r:renderJobs},
- {k:'salary', t:'المرتب',   i:'٪', r:renderSalary}
+ {k:'home',   t:'الرئيسية', i:'🏠', r:renderHome},
+ {k:'news',   t:'الأخبار',  i:'📰', r:renderNews},
+ {k:'econ',   t:'الاقتصاد', i:'💱', r:renderEcon},
+ {k:'cinema', t:'السينما',  i:'🎬', r:renderCinema},
+ {k:'flights',t:'الطيران',  i:'✈️', r:renderFlights},
+ {k:'jobs',   t:'الوظايف',  i:'💼', r:renderJobs},
+ {k:'salary', t:'المرتب',   i:'🧮', r:renderSalary}
 ];
 const AR='٠١٢٣٤٥٦٧٨٩';
 const ar=s=>String(s).replace(/[0-9]/g,d=>AR[+d]);
