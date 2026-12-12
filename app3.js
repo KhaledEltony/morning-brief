@@ -101,7 +101,8 @@ function ratesTable(full){
   const eg=[{nm:'دولار أمريكي / جنيه مصري', sg:'سعر السوق · open.er-api', buy:null, sell:r.eg, p:dayChange(r.eg,(D.hist7||{}).eg), ser:(D.hist7||{}).eg, dec:2},
             {nm:'دهب عيار ٢١ (جرام)', sg:'محسوب من سعر الأونصة العالمي', buy:null, sell:r.gold, p:dayChange(r.gold,(D.hist7||{}).gold), ser:(D.hist7||{}).gold, dec:0}];
   const iq=[{nm:'دولار / دينار عراقي · موازي بغداد', sg:'xeiqd · سوق', buy:r.iqBuy||null, sell:r.iq, p:dayChange(r.iq,h.iq), ser:null, dec:0},
-            {nm:'دولار / دينار عراقي · رسمي', sg:'البنك المركزي العراقي · '+((D.rates||{}).cbiNote||'من موقع البنك المركزي'), buy:null, sell:r.cbiUsd||1510, p:null, ser:null, dec:0}];
+            {nm:'دولار / دينار عراقي · رسمي', sg:'البنك المركزي العراقي · cbi.iq'+(r.cbiUpd?(' · '+hm(new Date(r.cbiUpd))):''), buy:null, sell:r.cbiUsd||1510, p:null, ser:null, dec:0},
+            {nm:'دولار / دينار عراقي · متوسط مجمعات', sg:'open.er-api · متوسط مش رسمي'+(r.iqAggUpd?(' · '+hm(new Date(r.iqAggUpd))):''), buy:null, sell:r.iqAgg||null, p:null, ser:null, dec:0}];
   const us=[{nm:'الأونصة الذهب (دولار)', sg:'gold-api · السعر العالمي', buy:null, sell:r.goldOz, p:null, ser:null, dec:0}];
   const grp=function(title,rows){ return '<div class="cgrp"><div class="cgh">'+title+'</div><table class="cur"><thead><tr><th>البند</th><th>شراء</th><th>بيع</th><th>التغير</th><th></th></tr></thead><tbody>'+rows.map(curRow).join('')+'</tbody></table></div>'; };
   return grp('مصر',eg)+grp('العراق',iq)+grp('أمريكا',us)+
@@ -241,7 +242,7 @@ function cinemaCard(){
   ['iq','eg'].forEach(function(k){ (cs[k]||[]).forEach(function(c){ (c.films||[]).forEach(function(f){
     if(f.times&&f.times.length&&!seen[f.u]){ seen[f.u]=1; L.push({t:f.t,u:f.u,img:PM[f.u],cin:c.n,times:f.times,p:f.p,cur:f.cur}); } }); }); });
   return '<div class="card"><div class="ch"><h2>أهم أخبار السينما</h2><span class="sub">'+age(s.upd)+'</span></div>'+
-   (L.length?L.slice(0,3).map(filmCard).join(''):'<div class="empty">مفيش أفلام.</div>')+
+   (L.length?L.slice().sort(function(a,b){ const wa=(window.__works||{})[a.u]||{}, wb=(window.__works||{})[b.u]||{}; return (wb.plot?1:0)-(wa.plot?1:0); }).slice(0,3).map(filmCard).join(''):'<div class="empty">مفيش أفلام.</div>')+
    link('cinema','عرض صفحة السينما')+'</div>';
 }
 
@@ -424,6 +425,10 @@ function renderSalary(){
    '<input class="amt" id="amt" inputmode="numeric" value="٢٬٠٦٢٬٥٠٠">'+
    '<div class="note">اكتب الرقم والنتيجة بتتحدث على طول · بيتحول للعملات التلاتة</div></div>'+
    '<div id="res"></div>'+
+   '<div class="card" style="margin-top:14px"><div class="ch"><h2>تلات أرقام للدولار</h2><span class="sub">كل رقم بمصدره</span></div>'+
+   '<div class="jf"><span>المركزي الرسمي: '+num(off,0)+' دينار · cbi.iq'+(r.cbiUpd?(' · '+hm(new Date(r.cbiUpd))):'')+'</span>'+
+   '<span>الموازي بغداد: '+num(par,0)+' دينار · xeiqd'+(r.iqUpd?(' · '+hm(new Date(r.iqUpd))):'')+'</span>'+
+   '<span>متوسط مجمعات عالمية (مش رسمي): '+num(r.iqAgg||0,0)+' دينار · open.er-api'+(r.iqAggUpd?(' · '+hm(new Date(r.iqAggUpd))):'')+'</span></div></div>'+
    '<div class="card" style="margin-top:14px"><div class="ch"><h2>بلوك ١٦٥٠</h2><span class="sub">سعر حساب مرتبك</span></div>'+
    '<div class="salbox"><div class="k">الدولار × ١٦٥٠</div><div class="v" id="blk1650">—</div>'+
    '<div class="t">ده السعر اللي مرتبك نفسه محسوب بيه، مش سعر السوق.</div></div></div>';
