@@ -98,27 +98,39 @@ function newsRow(x){ return '<a class="row" href="'+x.u+'" target="_blank" rel="
   (x.img?'<img src="'+x.img+'" alt="" loading="lazy">':'')+
   '<div><div class="t"><span class="tagn">'+x.scl+'</span>'+x.t+'</div>'+
   '<div class="m">'+x.m+' · '+age(x.ts)+'</div>'+(x.y?'<div class="why">ليه يهمك: '+x.y+'</div>':'')+'</div></a>';}
+function rdCat(x){ const s=(x.sub||'').toLowerCase();
+  if(s.indexOf('egypt')>=0) return 'مصر';
+  if(s.indexOf('iraq')>=0) return 'العراق';
+  if(s.indexOf('socialmedia')>=0) return 'سوشيال ميديا';
+  if(s.indexOf('logistics')>=0||s.indexOf('supplychain')>=0) return 'لوجيستكس';
+  if(s.indexOf('sap')>=0) return 'SAP';
+  if(s.indexOf('technology')>=0||s.indexOf('tech')>=0) return 'تكنولوجيا';
+  return 'عالمي'; }
+function rdAll(){ const R=D&&D.reddit; return (R&&R.items)||[]; }
+function rdList(){ const all=rdAll().filter(match); if(SCOPE==='الكل') return all.slice().sort((a,b)=>(b.sc||0)-(a.sc||0));
+  return all.filter(x=>rdCat(x)===SCOPE); }
 function newsCard(){
-  const s=sec('news'), L=s.items.filter(match);
-  const lead=L.find(x=>x.img)||L[0];
-  if(!lead) return '<div class="card"><div class="ch"><h2>أهم الأخبار</h2></div><div class="empty">مفيش أخبار لحد دلوقتي.</div></div>';
-  const rest=L.filter(x=>x!==lead).slice(0,3);
-  return '<div class="card"><div class="ch"><h2>أهم الأخبار</h2><span class="sub">'+age(lead.ts)+'</span></div>'+
-   '<a class="lead" href="'+lead.u+'" target="_blank" rel="noopener">'+(lead.img?'<img src="'+lead.img+'" alt="" loading="lazy">':'')+
-   '<div class="t">'+lead.t+'</div><div class="m">'+lead.scl+' · '+lead.m+' · '+age(lead.ts)+'</div></a>'+
-   rest.map(newsRow).join('')+link('news','عرض كافة الأخبار')+'</div>';
+  const L=rdAll().filter(match).sort((a,b)=>(b.sc||0)-(a.sc||0));
+  if(!L.length) return '<div class="card"><div class="ch"><h2>أهم الأخبار</h2></div><div class="empty">مفيش بوستات لحد دلوقتي.</div></div>';
+  return '<div class="card"><div class="ch"><h2>أهم الأخبار</h2><span class="sub">ريديت · أعلى الأسبوع</span></div>'+
+   L.slice(0,3).map(x=>'<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div><div class="t">'+x.n+'</div>'+
+     '<div class="m">'+x.sub+' · '+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق</div>'+
+     (x.y?'<div class="why">ليه يهمك: '+x.y+'</div>':'')+'</div></a>').join('')+link('news','عرض كل الأخبار')+'</div>';
 }
 function renderNews(){
-  const s=sec('news');
-  const scopes=['الكل','مصر','العراق','الشرق الأوسط','عالمي'];
-  const L=s.items.filter(x=>match(x)&&(SCOPE==='الكل'||x.scl===SCOPE));
-  return '<h1 class="sec">الأخبار</h1><div class="sub2">'+s.src+' · '+stamp(s)+'</div>'+
-   (s.reddit?'<div class="sub2" style="margin-top:-8px">طبقة ريديت: '+(s.reddit.src||'')+' · آخر تحديث '+hm(new Date(s.reddit.upd))+'</div>':'')+
-   '<div class="chips" id="chips">'+scopes.map(x=>'<button class="chip" data-v="'+x+'" aria-pressed="'+(x===SCOPE)+'">'+x+'</button>').join('')+'</div>'+
-   '<div class="card">'+(L.length?L.map(x=>'<a class="row" href="'+x.u+'" target="_blank" rel="noopener">'+(x.img?'<img src="'+x.img+'" alt="" loading="lazy">':'')+
-     '<div><div class="t"><span class="tagn">'+x.scl+'</span>'+x.t+'</div><div class="m">'+x.m+' · '+age(x.ts)+'</div>'+
-     (x.y?'<div class="why">ليه يهمك: '+x.y+'</div>':'')+(x.q?'<div class="m" style="color:#86868b">'+x.q+'</div>':'')+'</div></a>').join(''):'<div class="empty">مفيش نتايج.</div>')+'</div>';
+  const R=D&&D.reddit;
+  const cats=(R&&R.cats)||['الكل','مصر','العراق','عالمي','سوشيال ميديا','لوجيستكس','SAP','تكنولوجيا'];
+  const L=rdList();
+  return '<h1 class="sec">الأخبار</h1>'+
+   '<div class="sub2">'+(R?(R.src+' · آخر تحديث '+hm(new Date(R.upd))):'ريديت · لسه مفيش تحديث')+'</div>'+
+   '<div class="chips" id="chips">'+cats.map(x=>'<button class="chip" data-v="'+x+'" aria-pressed="'+(x===SCOPE)+'">'+x+'</button>').join('')+'</div>'+
+   '<div class="card">'+(L.length?L.map(x=>'<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div>'+
+     '<div class="t">'+x.n+'</div>'+
+     '<div class="m">'+x.sub+' · '+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق</div>'+
+     (x.y?'<div class="why">ليه يهمك: '+x.y+'</div>':'')+
+     '</div></a>').join(''):'<div class="empty">مفيش بوستات كفاية على ريديت في القسم ده الأسبوع ده. مش هنحط أخبار صحافة مكانها.</div>')+'</div>';
 }
+
 
 // ---------- الوظايف
 const JTAGS=[[/supply|سلسلة|سلاسل|إمداد/i,'سلاسل إمداد'],[/logistic|لوجست/i,'لوجستيات'],[/operation|عمليات/i,'عمليات'],
@@ -388,12 +400,13 @@ async function load(){
   }catch(e){}
   try{ const rp=await fetch('products.json?t='+Date.now(),{cache:'no-store'}); if(rp.ok) D.products=await rp.json(); }catch(e){}
   try{ const rw=await fetch('worknews.json?t='+Date.now(),{cache:'no-store'}); if(rw.ok) D.worknews=await rw.json(); }catch(e){}
+  try{ const rn=await fetch('news_reddit.json?t='+Date.now(),{cache:'no-store'}); if(rn.ok) D.reddit=await rn.json(); }catch(e){}
   $('#hdate').textContent=D.date||'';
   $('#fdate').textContent=D.date||'';
   $('#fgen').textContent=D.genAr?('آخر بناء للبيانات '+D.genAr):'';
   wxTop();
-  const s=sec('news');
-  const tick=(s.items||[]).slice(0,8).map(n=>'● '+n.t).join('      ');
+  const rd=(D.reddit&&D.reddit.items)||[];
+  const tick=(rd.length?rd:D.sections.news.items||[]).slice(0,8).map(n=>'● '+(n.n||n.t)).join('      ');
   $('#tickline').textContent=tick+'      '+tick;
   route();
 }
