@@ -146,6 +146,22 @@ function cinemaCard(){
 }
 function t12(t){ const m=/^(\d{1,2}):(\d{2})\s?(am|pm)$/i.exec((t||'').trim()); if(!m) return t;
   let h=parseInt(m[1],10); const ap=(m[3]||'').toLowerCase()==='pm'?'م':'ص'; h=h%12||12; return ar(h)+':'+ar(m[2])+' '+ap; }
+function likes(){ try{ return JSON.parse(localStorage.getItem('khal-cinema-likes')||'{}'); }catch(e){ return {}; } }
+function toggleLike(id){ const L=likes(); if(L[id]) delete L[id]; else L[id]=Date.now();
+  try{ localStorage.setItem('khal-cinema-likes',JSON.stringify(L)); }catch(e){}
+  route(); }
+function suggestFor(f, all, cinName){
+  const L=likes();
+  const same=(all||[]).filter(function(x){ return x.u!==f.u; });
+  if(!same.length) return null;
+  const sameCin=same.filter(function(x){ return x.cin===cinName; });
+  const pool=sameCin.length?sameCin:same;
+  const likedNames=Object.keys(L);
+  const likedInPool=pool.filter(function(x){ return L[x.u]; });
+  const pick=(likedInPool.length?likedInPool:pool)[0];
+  const basis=sameCin.length?'من الأفلام المعروضة في نفس السينما':'من الأفلام المعروضة في نفس البلد';
+  return {f:pick,basis:basis};
+}
 function cinemaGroup(label,arr){
   if(!arr||!arr.length) return '';
   return '<h2 class="gh">'+label+'</h2>'+arr.map(function(c){
@@ -153,10 +169,14 @@ function cinemaGroup(label,arr){
     const noT=(c.films||[]).length-films.length;
     return '<div class="card" style="margin-bottom:12px"><div class="ch"><h2 style="font-size:15px">'+c.n+'</h2><span class="sub">'+(c.city||'')+'</span></div>'+
       (films.length? films.map(function(f){
-        return '<div class="crow"><div class="ft">'+f.t+'</div>'+
+        const L=likes(), on=!!L[f.u];
+        const all=window.__allFilms||[];
+        const sg=on?suggestFor(f,all,c.n):null;
+        return '<div class="crow"><div class="ft">'+f.t+' <button class="like'+(on?' on':'')+'" data-id="'+f.u+'" aria-pressed="'+on+'">'+(on?'♥':'♡')+' عجبني</button></div>'+
           '<div class="jm">'+f.times.map(t12).join(' · ')+'</div>'+
           (f.p?'<div class="jm">التذكرة '+ar(String(Math.round(Number(f.p))))+' '+(f.cur==='IQD'?'دينار':f.cur==='EGP'?'جنيه':(f.cur||''))+'</div>':'')+
           '<div class="jb2"><a class="jbtn" href="'+(f.b||c.u)+'" target="_blank" rel="noopener">'+(f.b?'احجز من صفحة السينما':'صفحة السينما على elcinema')+' →</a></div>'+
+          (sg?'<div class="sg"><b>طالما ده عجبك، اتفرج على ده كمان:</b> '+sg.f.t+'<div class="sgb">'+sg.basis+'. مفيش عندنا نوع أو بطولة أو سنة نقارن بيها، فالاقتراح مش مبني على تفضيلات.</div></div>':'')+
         '</div>';}).join('')
        : '<div class="empty">المصدر بينشر أفلام السينما دي من غير مواعيد، فمش هحط أوقات من عندي.</div>')+
       (noT&&films.length?'<div class="note">فيه '+ar(String(noT))+' أفلام على صفحة السينما من غير مواعيد منشورة.</div>':'')+
@@ -165,9 +185,14 @@ function cinemaGroup(label,arr){
 }
 function renderCinema(){
   const s=sec('cinema'), cs=s.cinemas||{};
+  const all=[];
+  ['iq','eg'].forEach(function(k){ (cs[k]||[]).forEach(function(c){ (c.films||[]).forEach(function(f){ if(f.times&&f.times.length) all.push({t:f.t,u:f.u,cin:c.n}); }); }); });
+  window.__allFilms=all;
   const has=(cs.iq&&cs.iq.length)||(cs.eg&&cs.eg.length);
   let head='<h1 class="sec">السينما</h1><div class="sub2">'+s.src+' · '+stamp(s)+'</div>';
-  if(has) return head+cinemaGroup('العراق',cs.iq)+cinemaGroup('مصر',cs.eg);
+  if(has){ const html=head+cinemaGroup('العراق',cs.iq)+cinemaGroup('مصر',cs.eg);
+    setTimeout(function(){ document.querySelectorAll('#view .like').forEach(function(b){ b.onclick=function(){ toggleLike(b.dataset.id); }; }); },0);
+    return html; }
   const L=s.items.filter(match);
   return head+'<div class="note">المواعيد والأسعار بتظهر بعد أول تحديث للبيانات (كل ساعة). لحد ساعتها دي الأفلام المعروضة من غير أوقات.</div>'+
    '<div class="card">'+(L.length?'<div class="pgrid" style="grid-template-columns:repeat(3,1fr)">'+L.map(poster).join('')+'</div>':'<div class="empty">مفيش أفلام.</div>')+'</div>';
