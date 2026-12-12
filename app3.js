@@ -85,22 +85,26 @@ function stampRates(){ const r=D.rates||{};
 function link(k,t){ return '<a class="more" href="#'+k+'">'+(t||'عرض الكافة')+' →</a>'; }
 
 // ---------- الاقتصاد
+function curRow(x){
+  return '<tr><td><span class="nm">'+x.nm+'</span><span class="sg">'+x.sg+'</span></td>'+
+   '<td class="n">'+(x.buy!==null&&x.buy!==undefined?num(x.buy,x.dec):'—')+'</td>'+
+   '<td class="n">'+(x.sell!==null&&x.sell!==undefined?num(x.sell,x.dec):'—')+'</td>'+
+   '<td>'+(x.p===null||x.p===undefined?'<span class="c" style="color:var(--grey)">—</span>':pctHtml(x.p))+'</td>'+
+   '<td>'+(x.ser&&x.ser.length>1?chart7(x.ser,92,26):'<span style="color:var(--grey);font-size:11px">—</span>')+'</td></tr>';
+}
 function ratesTable(full){
   const r=D.rates||{},h=D.hist||{};
-  const rows=[
-   {nm:'دولار أمريكي · جنيه مصر', sg:'سعر السوق', buy:null, sell:r.eg, p:pct(r.eg,r.prev_eg), sp:h.eg, ser:(D.hist7||{}).eg, dec:2},
-   {nm:'دولار أمريكي · دينار العراق', sg:'الموازي في بغداد', buy:r.iqBuy||null, sell:r.iq, p:pct(r.iq,r.prev_iq), sp:h.iq, ser:null, dec:0},
-   {nm:'دهب عيار ٢١ · مصر', sg:'محسوب من السعر العالمي', buy:null, sell:r.gold, p:pct(r.gold,r.prev_gold), sp:h.gold, ser:(D.hist7||{}).gold, dec:0}
-  ];
-  return '<table class="cur"><thead><tr><th>العملة</th><th>شراء</th><th>بيع</th><th>التغير</th><th></th></tr></thead><tbody>'+
-   rows.map(x=>'<tr><td><span class="nm">'+x.nm+'</span><span class="sg">'+x.sg+'</span></td>'+
-    '<td class="n">'+(x.buy?num(x.buy,x.dec):'—')+'</td>'+
-    '<td class="n">'+(x.sell?num(x.sell,x.dec):'—')+'</td>'+
-    '<td>'+pctHtml(x.p)+'</td>'+
-    '<td>'+(x.ser&&x.ser.length>1?chart7(x.ser,92,26):'<span style="color:var(--grey);font-size:11px">—</span>')+'</td></tr>').join('')+'</tbody></table>'+
-   (full?'<div class="note">'+(CUR!=='IQD'?rateLine()+' · ':'')+'الشراء والبيع بيتعرضوا لما المصدر ينشرهم الاتنين. دولار مصر سعر سوق واحد من open.er-api، والموازي من xeiqd. الدهب محسوب من سعر الأونصة العالمي ('+num(r.goldOz,0)+' دولار) على سعر الدولار، مش سعر تاجر مصري. الخط بيترسم من رصد البوابة نفسها كل ١٥ دقيقة، فبيكمل مع الوقت.</div>'
+  const eg=[{nm:'دولار أمريكي / جنيه مصري', sg:'سعر السوق · open.er-api', buy:null, sell:r.eg, p:pct(r.eg,r.prev_eg), ser:(D.hist7||{}).eg, dec:2},
+            {nm:'دهب عيار ٢١ (جرام)', sg:'محسوب من سعر الأونصة العالمي', buy:null, sell:r.gold, p:pct(r.gold,r.prev_gold), ser:(D.hist7||{}).gold, dec:0}];
+  const iq=[{nm:'دولار / دينار عراقي · موازي بغداد', sg:'xeiqd · سوق', buy:r.iqBuy||null, sell:r.iq, p:pct(r.iq,r.prev_iq), ser:null, dec:0},
+            {nm:'دولار / دينار عراقي · رسمي', sg:'البنك المركزي العراقي · '+((D.rates||{}).cbiNote||'١٣٢٠ للدولار'), buy:null, sell:r.iqOfficial||1320, p:null, ser:null, dec:0}];
+  const us=[{nm:'الأونصة الذهب (دولار)', sg:'gold-api · السعر العالمي', buy:null, sell:r.goldOz, p:null, ser:null, dec:0}];
+  const grp=function(title,rows){ return '<div class="cgrp"><div class="cgh">'+title+'</div><table class="cur"><thead><tr><th>البند</th><th>شراء</th><th>بيع</th><th>التغير</th><th></th></tr></thead><tbody>'+rows.map(curRow).join('')+'</tbody></table></div>'; };
+  return grp('مصر',eg)+grp('العراق',iq)+grp('أمريكا',us)+
+   (full?'<div class="note">الرسمي العراقي من البنك المركزي، والموازي من xeiqd — كل رقم بمصدره. دولار مصر سعر سوق واحد (المصدر مابينشرش شراء وبيع منفصلين)، وعشان كده خانة الشراء فاضية عليه. الدهب محسوب من الأونصة العالمية × سعر الدولار، مش سعر تاجر. '+'</div>'
         :'<div class="note">الأسعار بتتحدث كل ساعة · '+chartNote()+'</div>');
 }
+
 function econCard(){
   return '<div class="card"><div class="ch"><h2>أسعار العملات والدهب</h2><span class="sub">التحديثات اللحظية · بغداد</span></div>'+
    ratesTable(false)+link('econ','كل الأرقام')+'</div>';
