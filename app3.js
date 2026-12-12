@@ -94,7 +94,8 @@ function curRow(x){
 }
 function prevFrom(arr,cur){ if(!arr||arr.length<2) return null;
   for(let i=arr.length-1;i>=0;i--){ const v=arr[i]&&arr[i].v; if(typeof v==='number'&&Math.abs(v-cur)>1e-9) return v; } return null; }
-function dayChange(cur, arr){ const pv=prevFrom(arr,cur); return pv===null?null:pct(cur,pv); }
+function yClose(arr){ if(!arr||!arr.length) return null; const last=arr[arr.length-1]; return (last&&typeof last.v==='number')?last.v:null; }
+function dayChange(cur, arr){ const pv=yClose(arr); if(pv===null) return prevFrom(arr,cur)===null?null:pct(cur,prevFrom(arr,cur)); return pct(cur,pv); }
 function ratesTable(full){
   const r=D.rates||{},h=D.hist||{};
   const eg=[{nm:'دولار أمريكي / جنيه مصري', sg:'سعر السوق · open.er-api', buy:null, sell:r.eg, p:dayChange(r.eg,(D.hist7||{}).eg), ser:(D.hist7||{}).eg, dec:2},
