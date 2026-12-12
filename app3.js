@@ -382,7 +382,8 @@ function flTable(rows,label){
       '<div class="fc3"><div class="jlab">السعر (Duffel)</div><div class="jprice">'+num(r.usd,2)+' دولار</div>'+
         '<div class="jf"><span>بالتحويل: '+num(iq,0)+' دينار · '+num(eg,0)+' جنيه</span><span>مقابل الفحص السابق: '+chs+'</span>'+
         '<span>الشنط: '+(r.bag?r.bag:'غير معلن في بيانات Duffel')+'</span></div></div>'+
-      '<div class="fc4"><a class="jbtn" href="'+gfUrl(r.o,r.d)+'" target="_blank" rel="noopener">احجز الآن →</a></div></div>';
+      '</div>'+
+      '<div class="fcbar"><a class="jbtn" href="'+gfUrl(r.o,r.d)+'" target="_blank" rel="noopener">احجز الآن →</a></div></div>';
   }).join('')+'</div></div>';
 }
 function renderFlights(){
@@ -410,7 +411,7 @@ function renderSalary(){
   const par=r.iqUsd||1678.5, off=1320, egp=r.eg||54.3;
   return '<h1 class="sec">حاسبة المرتب</h1><div class="sub2">الرسمي '+num(off,0)+' دينار · الموازي '+num(par,0)+' دينار · الدولار '+num(egp,2)+' جنيه</div>'+
    '<div class="chips" id="chips"><button class="chip" data-scur="IQD" aria-pressed="true">بالدينار</button><button class="chip" data-scur="USD">بالدولار</button><button class="chip" data-scur="EGP">بالجنيه</button></div>'+
-   '<div class="card"><div class="ch"><h2 id="shead">المبلغ اللي استلمته (دينار)</h2></div>'+
+   '<div class="card"><div class="ch"><h2 id="shead">المبلغ اللي استلمته ('+(SCUR==='USD'?'دولار':SCUR==='EGP'?'جنيه':'دينار')+')</h2></div>'+
    '<input class="amt" id="amt" inputmode="numeric" value="٢٬٠٦٢٬٥٠٠">'+
    '<div class="note">اكتب الرقم والنتيجة بتتحدث على طول · بيتحول للعملات التلاتة</div></div>'+
    '<div id="res"></div>'+
@@ -560,10 +561,10 @@ async function load(){
 function musicBar(){
   if(document.getElementById('mbar')) return;
   var bar=document.createElement('div'); bar.id='mbar';
-  bar.innerHTML='<span class="ml">صوت</span>'+
-    '<button class="mb" data-k="rain">مطر</button>'+
-    '<button class="mb" data-k="wind">ريح</button>'+
-    '<button class="mb" data-k="stop">إيقاف</button>'+
+  bar.innerHTML='<span class="ml" id="mnow">مطر</span>'+
+    '<button class="mb pv" id="mprev" aria-label="السابق">⏮</button>'+
+    '<button class="mb" id="mplay" aria-label="تشغيل/إيقاف">▶</button>'+
+    '<button class="mb" id="mnext" aria-label="التالي">⏭</button>'+
     '<input id="mvol" type="range" min="0" max="100" value="25" aria-label="مستوى الصوت">';
   document.body.appendChild(bar);
   var ctx=null,gain=null,cur=null,curKind='';
@@ -589,7 +590,12 @@ function musicBar(){
   var vol=document.getElementById('mvol');
   try{ var sv=localStorage.getItem('khal-mvol'); if(sv) vol.value=sv; }catch(e){}
   vol.addEventListener('input', function(){ var v=Number(vol.value)/100; if(gain) gain.gain.value=v; try{localStorage.setItem('khal-mvol',vol.value);}catch(e){} });
-  document.addEventListener('visibilitychange', function(){ if(document.hidden){ stop(); } });
+  var KINDS=['rain','wind'], KI=0;
+  function label(k){ var e=document.getElementById('mnow'); if(e) e.textContent=(k==='rain'?'مطر':k==='wind'?'ريح':'متوقف'); }
+  var pb=document.getElementById('mplay'); if(pb) pb.onclick=function(){ if(curKind){ stop(); label(''); pb.textContent='▶'; } else { start(KINDS[KI]); label(KINDS[KI]); pb.textContent='⏸'; } };
+  var nb=document.getElementById('mnext'); if(nb) nb.onclick=function(){ KI=(KI+1)%KINDS.length; if(curKind) start(KINDS[KI]); label(curKind?KINDS[KI]:''); };
+  var vb=document.getElementById('mprev'); if(vb) vb.onclick=function(){ KI=(KI-1+KINDS.length)%KINDS.length; if(curKind) start(KINDS[KI]); label(curKind?KINDS[KI]:''); };
+  document.addEventListener('visibilitychange', function(){ if(document.hidden){ stop(); var p=document.getElementById('mplay'); if(p) p.textContent='▶'; } });
 }
 
 let ADH=[], adhIdx=0, adhTimer=null;
