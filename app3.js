@@ -625,11 +625,18 @@ async function adhkarStart(){
     try{ const r=await fetch('adhkar.json?t='+Date.now(),{cache:'no-store'}); if(r.ok){ const j=await r.json(); ADH=(j&&j.items)||[]; } }catch(e){}
   }
   if(!ADH.length){ el.textContent='أذكار الصباح والمساء'; return; }
-  const paint=function(){ const it=ADH[adhIdx%ADH.length]; el.style.opacity='0';
-    setTimeout(function(){ el.textContent=it.t+(it.n&&it.n!=='1'?'  ·  تتقال '+ar(it.n)+' مرة':''); el.style.opacity='1'; },260); adhIdx++; };
+  const paint=function(){ const it=ADH[adhIdx%ADH.length];
+    el.style.opacity='0';
+    setTimeout(function(){
+      const txt=it.t+(it.n&&it.n!=='1'?'  ·  تتقال '+ar(it.n)+' مرة':'');
+      el.textContent=txt;
+      el.classList.toggle('long', txt.length>110);
+      el.style.opacity='1';
+    },1400);
+    adhIdx++; };
   paint();
   if(adhTimer) clearInterval(adhTimer);
-  adhTimer=setInterval(paint, 11000);
+  adhTimer=setInterval(paint, 15000);
 }
 
 function theme(init){
