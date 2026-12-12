@@ -4,7 +4,7 @@ function toUsd(v,c){ const q=curRate(); if(c==='USD') return v; if(c==='IQD') re
 function fromUsd(u,c){ const q=curRate(); if(u===null) return null; if(c==='USD') return u; if(c==='IQD') return q.iq? u*q.iq : null; if(c==='EGP') return q.eg? u*q.eg : null; return null; }
 function curSym(c){ return c==='IQD'?'دينار':c==='EGP'?'جنيه':'دولار'; }
 function curDec(c){ return c==='IQD'?0:2; }
-function curInit(){ const sel=document.getElementById('curSel'); if(!sel) return;
+function curInit(){ const sel=document.getElementById('curSel')||document.getElementById('curSel2'); if(!sel) return;
   try{ const v=localStorage.getItem('khal-cur'); if(v) CUR=v; }catch(e){}
   sel.value=CUR;
   sel.onchange=function(){ CUR=sel.value; try{localStorage.setItem('khal-cur',CUR);}catch(e){} route(); };
@@ -24,13 +24,13 @@ function rateLine(){ const q=curRate(); if(!q.iq||!q.eg) return '';
  document.head.appendChild(st); }catch(e){} })();
 // خالد بورتال · قائمة الأقسام هي المصدر الوحيد. قسم جديد = سطر هنا + دالة رسم.
 const SECTIONS=[
- {k:'home',   t:'الرئيسية', r:renderHome},
- {k:'news',   t:'الأخبار',  r:renderNews},
- {k:'econ',   t:'الاقتصاد', r:renderEcon},
- {k:'cinema', t:'السينما',  r:renderCinema},
- {k:'flights',t:'الطيران',  r:renderFlights},
- {k:'jobs',   t:'الوظايف',  r:renderJobs},
- {k:'salary', t:'المرتب',   r:renderSalary}
+ {k:'home',   t:'الرئيسية', i:'⌂', r:renderHome},
+ {k:'news',   t:'الأخبار',  i:'▤', r:renderNews},
+ {k:'econ',   t:'الاقتصاد', i:'₪', r:renderEcon},
+ {k:'cinema', t:'السينما',  i:'▶', r:renderCinema},
+ {k:'flights',t:'الطيران',  i:'✈', r:renderFlights},
+ {k:'jobs',   t:'الوظايف',  i:'▣', r:renderJobs},
+ {k:'salary', t:'المرتب',   i:'٪', r:renderSalary}
 ];
 const AR='٠١٢٣٤٥٦٧٨٩';
 const ar=s=>String(s).replace(/[0-9]/g,d=>AR[+d]);
@@ -149,9 +149,8 @@ function newsCard(){
   const L=rdAll().filter(match).sort((a,b)=>(b.sc||0)-(a.sc||0));
   if(!L.length) return '<div class="card"><div class="ch"><h2>أهم الأخبار</h2></div><div class="empty">مفيش بوستات لحد دلوقتي.</div></div>';
   return '<div class="card"><div class="ch"><h2>أهم الأخبار</h2><span class="sub">ريديت · أعلى الأسبوع</span></div>'+
-   L.slice(0,3).map(x=>'<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div><div class="t">'+x.n+'</div>'+
-     '<div class="m">'+x.sub+' · '+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق</div>'+
-     (x.y?'<div class="why">ليه يهمك: '+x.y+'</div>':'')+'</div></a>').join('')+link('news','عرض كل الأخبار')+'</div>';
+   L.slice(0,6).map(x=>'<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div><div class="t">'+x.n+'</div>'+
+     '<div class="m">'+x.sub+' · '+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق</div></div></a>').join('')+link('news','عرض كل الأخبار')+'</div>';
 }
 function renderNews(){
   const R=D&&D.reddit;
@@ -186,11 +185,13 @@ function jobBox(x){ const tg=jtags(x);
    '<div class="t">'+x.t+'</div>'+
    '<div class="tags">'+tg.map(t=>'<span class="tag">'+t+'</span>').join('')+(x.m?'<span class="tag">'+x.m.split('،')[0].slice(0,18)+'</span>':'')+'</div></a>';}
 function jobsCard(){
-  const s=sec('jobs'), L=s.items.filter(match).slice(0,4);
-  return '<div class="card"><div class="ch"><h2>أهم أخبار الوظايف</h2><span class="sub">'+age(s.upd)+'</span></div>'+
-   (L.length?'<div class="jgrid">'+L.map(jobBox).join('')+'</div>':'<div class="empty">مفيش وظايف جديدة دلوقتي.</div>')+
-   link('jobs','عرض كافة الوظايف')+'</div>';
+  const j=D&&D.jobs, L=(j&&j.rows)||[];
+  return '<div class="card"><div class="ch"><h2>أهم الوظايف</h2><span class="sub">'+(j?hm(new Date(j.upd)):'')+'</span></div>'+
+   (L.length?L.slice(0,3).map(function(x){ return '<div class="row"><div><div class="t">'+x.t+'</div><div class="m">'+x.c+' · '+x.m+'</div>'+
+     '<div class="m" style="color:var(--green);font-weight:700">ملاءمة '+x.fit+'</div></div></div>'; }).join(''):'<div class="empty">مفيش وظايف دلوقتي.</div>')+
+   link('jobs','عرض كل الوظايف')+'</div>';
 }
+
 function jobFull(x){
   const meta=[x.m,x.d].filter(Boolean).join(' · ');
   return '<div class="jcard"><div class="jh"><div class="jt">'+x.t+'</div><div class="jc2">'+(x.c||'')+'</div></div>'+
@@ -225,11 +226,18 @@ function poster(x){ return '<a class="poster" href="'+x.u+'" target="_blank" rel
   (x.img?'<img src="'+x.img+'" alt="" loading="lazy">':'')+
   '<div class="t">'+x.t+'</div>'+(x.r?'<div class="r"><span class="star">★</span> '+ar(x.r)+' / ١٠</div>':'')+'</a>';}
 function cinemaCard(){
-  const s=sec('cinema'), L=s.items.filter(match).slice(0,3);
+  const s=sec('cinema'), cs=s.cinemas||{}, PM={};
+  (s.items||[]).forEach(function(x){ if(x.u&&x.img) PM[x.u]=x.img; });
+  const seen={}, L=[];
+  ['iq','eg'].forEach(function(k){ (cs[k]||[]).forEach(function(c){ (c.films||[]).forEach(function(f){
+    if(f.times&&f.times.length&&!seen[f.u]){ seen[f.u]=1; L.push({t:f.t,u:f.u,img:PM[f.u],cin:c.n,times:f.times,p:f.p,cur:f.cur}); } }); }); });
   return '<div class="card"><div class="ch"><h2>أهم أخبار السينما</h2><span class="sub">'+age(s.upd)+'</span></div>'+
-   (L.length?'<div class="pgrid">'+L.map(poster).join('')+'</div>':'<div class="empty">مفيش أفلام.</div>')+
-   link('cinema','عرض كافة الأفلام')+'</div>';
+   (L.length?L.slice(0,5).map(function(x){ return '<a class="row" href="'+x.u+'" target="_blank" rel="noopener">'+
+     (x.img?'<img class="tile" src="'+x.img+'" alt="" loading="lazy">':'')+
+     '<div><div class="t">'+x.t+'</div><div class="m">'+x.cin+' · '+x.times.slice(0,2).map(t12).join(' · ')+'</div></div></a>'; }).join(''):'<div class="empty">مفيش أفلام.</div>')+
+   link('cinema','عرض صفحة السينما')+'</div>';
 }
+
 function t12(t){ const m=/^(\d{1,2}):(\d{2})\s?(am|pm)$/i.exec((t||'').trim()); if(!m) return t;
   let h=parseInt(m[1],10); const ap=(m[3]||'').toLowerCase()==='pm'?'م':'ص'; h=h%12||12; return ar(h)+':'+ar(m[2])+' '+ap; }
 function likes(){ try{ return JSON.parse(localStorage.getItem('khal-cinema-likes')||'{}'); }catch(e){ return {}; } }
@@ -276,7 +284,8 @@ function cinemaGroup(label,arr){
 function cinemaTabs(s){
   const tb=(s&&s.tabs)||null;
   const list=[['films','أفلام معروضة'],['series','مسلسلات'],['soon','أفلام جاية'],['box','بوكس أوفيس']];
-  return '<div class="chips" id="chips">'+list.map(x=>'<button class="chip" data-csub="'+x[0]+'" aria-pressed="'+(CSUB===x[0])+'">'+x[1]+(tb&&tb[x[0]]?' · '+num(tb[x[0]].length,0):'')+'</button>').join('')+'</div>';
+  return '<div class="chips" id="chips">'+list.map(x=>'<button class="chip" data-csub="'+x[0]+'" aria-pressed="'+(CSUB===x[0])+'">'+x[1]+(tb&&tb[x[0]]?' · '+num(tb[x[0]].length,0):'')+'</button>').join('')+
+    '<select class="tog" id="curSel2" aria-label="عملة الأسعار" style="margin-inline-start:auto"><option value="IQD">دينار</option><option value="EGP">جنيه</option><option value="USD">دولار</option></select></div>';
 }
 function posterGrid(list){
   return '<div class="card"><div class="pgrid" style="grid-template-columns:repeat(3,1fr)">'+list.map(function(x){
@@ -518,9 +527,7 @@ async function load(){
   $('#fdate').textContent=D.date||'';
   $('#fgen').textContent=D.genAr?('آخر بناء للبيانات '+D.genAr):'';
   wxTop();
-  const rd=(D.reddit&&D.reddit.items)||[];
-  const tick=(rd.length?rd:D.sections.news.items||[]).slice(0,8).map(n=>'● '+(n.n||n.t)).join('      ');
-  $('#tickline').textContent=tick+'      '+tick;
+  adhkarStart();
   route();
   musicBar();
   curInit();
@@ -561,6 +568,20 @@ function musicBar(){
   document.addEventListener('visibilitychange', function(){ if(document.hidden){ stop(); } });
 }
 
+let ADH=[], adhIdx=0, adhTimer=null;
+async function adhkarStart(){
+  const el=document.getElementById('tickline'); if(!el) return;
+  if(!ADH.length){
+    try{ const r=await fetch('adhkar.json?t='+Date.now(),{cache:'no-store'}); if(r.ok){ const j=await r.json(); ADH=(j&&j.items)||[]; } }catch(e){}
+  }
+  if(!ADH.length){ el.textContent='أذكار الصباح والمساء'; return; }
+  const paint=function(){ const it=ADH[adhIdx%ADH.length]; el.style.opacity='0';
+    setTimeout(function(){ el.textContent=it.t+(it.n&&it.n!=='1'?'  ·  تتقال '+ar(it.n)+' مرة':''); el.style.opacity='1'; },260); adhIdx++; };
+  paint();
+  if(adhTimer) clearInterval(adhTimer);
+  adhTimer=setInterval(paint, 11000);
+}
+
 function theme(init){
   const cur=document.documentElement.getAttribute('data-theme')||'light';
   if(init){ let saved='light'; try{ saved=localStorage.getItem('khal-portal-theme')||'light'; }catch(e){} apply(saved,true); return; }
@@ -572,7 +593,7 @@ function apply(t,quiet){
   const b=$('#theme'); if(b) b.textContent=(t==='dark'?'☀️':'🌙');
 }
 function boot(){
-  $('#tabs').innerHTML=SECTIONS.map(s=>'<a href="#'+s.k+'" data-k="'+s.k+'">'+s.t+'</a>').join('');
+  $('#tabs').innerHTML=SECTIONS.map(s=>'<a href="#'+s.k+'" data-k="'+s.k+'"><i class="ti">'+(s.i||'')+'</i>'+s.t+'</a>').join('');
   $('#tog').onclick=()=>{h24=!h24;$('#tog').textContent=h24?'٢٤':'١٢';clocks();};
   theme(true); $('#theme').onclick=()=>theme(false);
   $('#q').oninput=e=>{Q=e.target.value.trim(); route();};
