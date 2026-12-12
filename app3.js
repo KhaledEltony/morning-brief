@@ -149,14 +149,18 @@ function t12(t){ const m=/^(\d{1,2}):(\d{2})\s?(am|pm)$/i.exec((t||'').trim()); 
 function cinemaGroup(label,arr){
   if(!arr||!arr.length) return '';
   return '<h2 class="gh">'+label+'</h2>'+arr.map(function(c){
-    const films=c.films||[], withT=films.filter(function(f){return f.times&&f.times.length;});
+    const films=(c.films||[]).filter(function(f){return f.times&&f.times.length;});
+    const noT=(c.films||[]).length-films.length;
     return '<div class="card" style="margin-bottom:12px"><div class="ch"><h2 style="font-size:15px">'+c.n+'</h2><span class="sub">'+(c.city||'')+'</span></div>'+
-      (withT.length? withT.map(function(f){
-        return '<div class="crow"><div class="ft"><a href="'+f.u+'" target="_blank" rel="noopener">'+f.t+'</a></div><div class="tm">'+
-          f.times.map(function(t){return '<span class="t1">'+t12(t)+'</span>';}).join('')+
-        '</div>'+(f.p?'<div class="tm" style="margin-top:4px"><span class="t1 pr2">التذكرة '+num(f.p,0)+' '+(f.cur==='IQD'?'دينار':f.cur==='EGP'?'جنيه':(f.cur||''))+'</span></div>':'')+'</div>';}).join('')
+      (films.length? films.map(function(f){
+        return '<div class="crow"><div class="ft">'+f.t+'</div>'+
+          '<div class="jm">'+f.times.map(t12).join(' · ')+'</div>'+
+          (f.p?'<div class="jm">التذكرة '+ar(String(Math.round(Number(f.p))))+' '+(f.cur==='IQD'?'دينار':f.cur==='EGP'?'جنيه':(f.cur||''))+'</div>':'')+
+          '<div class="jb2"><a class="jbtn" href="'+(f.b||c.u)+'" target="_blank" rel="noopener">'+(f.b?'احجز من صفحة السينما':'صفحة السينما على elcinema')+' →</a></div>'+
+        '</div>';}).join('')
        : '<div class="empty">المصدر بينشر أفلام السينما دي من غير مواعيد، فمش هحط أوقات من عندي.</div>')+
-      '<a class="more" href="'+c.u+'" target="_blank" rel="noopener">صفحة السينما على elcinema →</a></div>';
+      (noT&&films.length?'<div class="note">فيه '+ar(String(noT))+' أفلام على صفحة السينما من غير مواعيد منشورة.</div>':'')+
+      '</div>';
   }).join('');
 }
 function renderCinema(){
