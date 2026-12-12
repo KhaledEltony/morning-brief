@@ -35,7 +35,7 @@ const SECTIONS=[
 const AR='٠١٢٣٤٥٦٧٨٩';
 const ar=s=>String(s).replace(/[0-9]/g,d=>AR[+d]);
 const $=s=>document.querySelector(s);
-let D=null,h24=false,Q='',SCOPE='الكل',SUB='',SUBSHOW=false,ESUB='cur',CSUB='films',CUR='IQD';
+let D=null,h24=false,Q='',SCOPE='الكل',SUB='',SUBSHOW=false,ESUB='cur',CSUB='films',CUR='IQD',SCUR='IQD';
 function num(n,dec){ if(n===null||n===undefined||isNaN(n))return '—';
   const s=Number(n).toLocaleString('en-US',{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0});
   return ar(s.replace(/,/g,'٬')); }
@@ -406,25 +406,35 @@ function salaryCard(){ const r=D.rates||{},s=D.sal||{};
    '<div class="t">١٢٥٠ دولار = '+num(s.amount,0)+' دينار · الموازي '+num(r.iqUsd,0)+' للدولار</div></div>'+
    link('salary','حاسبة المرتب')+'</div>';}
 function renderSalary(){
-  const r=D.rates||{},s=D.sal||{};
-  const par=r.iqUsd||s.par||1678.5, off=s.out||1520, egp=r.eg||54.3;
-  return '<h1 class="sec">حاسبة المرتب</h1><div class="sub2">الدولار '+num(egp,2)+' جنيه · الموازي '+num(par,0)+' دينار · الرسمي '+num(off,0)+'</div>'+
-   '<div class="card"><div class="ch"><h2>المبلغ اللي استلمته (دينار)</h2></div>'+
+  const r=D.rates||{};
+  const par=r.iqUsd||1678.5, off=r.iqOfficial||1320, egp=r.eg||54.3;
+  return '<h1 class="sec">حاسبة المرتب</h1><div class="sub2">الرسمي '+num(off,0)+' دينار · الموازي '+num(par,0)+' دينار · الدولار '+num(egp,2)+' جنيه</div>'+
+   '<div class="chips" id="chips"><button class="chip" data-scur="IQD" aria-pressed="true">بالدينار</button><button class="chip" data-scur="USD">بالدولار</button><button class="chip" data-scur="EGP">بالجنيه</button></div>'+
+   '<div class="card"><div class="ch"><h2 id="shead">المبلغ اللي استلمته (دينار)</h2></div>'+
    '<input class="amt" id="amt" inputmode="numeric" value="٢٬٠٦٢٬٥٠٠">'+
-   '<div class="note">اكتب الرقم والنتيجة بتتحدث على طول</div></div><div id="res"></div>';
+   '<div class="note">اكتب الرقم والنتيجة بتتحدث على طول · بيتحول للعملات التلاتة</div></div>'+
+   '<div id="res"></div>'+
+   '<div class="card" style="margin-top:14px"><div class="ch"><h2>بلوك ١٦٥٠</h2><span class="sub">سعر حساب مرتبك</span></div>'+
+   '<div class="salbox"><div class="k">الدولار × ١٦٥٠</div><div class="v" id="blk1650">—</div>'+
+   '<div class="t">ده السعر اللي مرتبك نفسه محسوب بيه، مش سعر السوق.</div></div></div>';
 }
+
 function calcSalary(){
   const inp=$('#amt'), out=$('#res'); if(!inp||!out) return;
-  const r=D.rates||{},s=D.sal||{};
-  const par=r.iqUsd||s.par||1678.5, off=s.out||1520, egp=r.eg||54.3;
+  const r=D.rates||{};
+  const par=r.iqUsd||1678.5, off=r.iqOfficial||1320, egp=r.eg||54.3;
   const v=parseFloat((inp.value||'').replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/[^0-9.]/g,''))||0;
-  const uOff=v/off, uPar=v/par, eOff=uOff*egp, ePar=uPar*egp;
+  const inUsd=(SCUR==='USD')?v:(SCUR==='EGP')?(v/egp):(v/par);
+  const iqOff=inUsd*off, iqPar=inUsd*par, egpAll=inUsd*egp;
   out.innerHTML='<div class="res">'+
-   '<div class="b"><div class="l">بالسعر الرسمي ('+num(off,0)+')</div><div class="v">'+num(Math.round(eOff),0)+' جنيه</div><div class="s">'+num(uOff,1)+' دولار</div></div>'+
-   '<div class="b"><div class="l">بالموازي في بغداد ('+num(par,0)+')</div><div class="v">'+num(Math.round(ePar),0)+' جنيه</div><div class="s">'+num(uPar,1)+' دولار</div></div>'+
-   '<div class="b"><div class="l">الفرق</div><div class="v">'+num(Math.round(eOff-ePar),0)+' جنيه</div><div class="s">لصالح الرسمي</div></div></div>';
+   '<div class="b"><div class="l">بالدينار · الرسمي ('+num(off,0)+')</div><div class="v">'+num(Math.round(iqOff),0)+' دينار</div><div class="s">سعر البنك المركزي</div></div>'+
+   '<div class="b"><div class="l">بالدينار · الموازي بغداد ('+num(par,0)+')</div><div class="v">'+num(Math.round(iqPar),0)+' دينار</div><div class="s">سعر السوق</div></div>'+
+   '<div class="b"><div class="l">بالجنيه المصري</div><div class="v">'+num(Math.round(egpAll),0)+' جنيه</div><div class="s">الدولار '+num(egp,2)+'</div></div>'+
+   '<div class="b"><div class="l">بالدولار</div><div class="v">'+num(inUsd,0)+' دولار</div><div class="s">أساس الحساب</div></div></div>';
+  const b=$('#blk1650'); if(b) b.textContent=num(Math.round(inUsd*1650),0)+' دينار';
   inp.oninput=calcSalary;
 }
+
 
 // ---------- التقويم
 let calShift=0;
@@ -495,6 +505,7 @@ function route(){
     const v=b.dataset.sub; SUB=(SUB===v)?'':v; SUBSHOW=false; route();};
   if(chips) chips.onclick=e=>{const b=e.target.closest('.chip'); if(!b)return;
     if(b.dataset.csub){ CSUB=b.dataset.csub; route(); return; }
+    if(b.dataset.scur){ SCUR=b.dataset.scur; const h=document.getElementById('shead'); if(h) h.textContent='المبلغ اللي استلمته ('+(SCUR==='USD'?'دولار':SCUR==='EGP'?'جنيه':'دينار')+')'; route(); return; }
     if(b.dataset.esub){ ESUB=b.dataset.esub; route(); return; }
     if(b.id==='moreSubs'){ SUBSHOW=!SUBSHOW; route(); return; }
     if(b.dataset.sub){ const v=b.dataset.sub; SUB=(SUB===v)?'':v; SUBSHOW=false; route(); return; }
