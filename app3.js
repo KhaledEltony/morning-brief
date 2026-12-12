@@ -36,6 +36,25 @@ function spark(arr,w,h){ w=w||64;h=h||22; const v=(arr||[]).map(p=>p.v).filter(x
   const pts=v.map((x,i)=>((i/(v.length-1))*w).toFixed(1)+','+(h-2-((x-mn)/rng)*(h-4)).toFixed(1)).join(' ');
   const col=v[v.length-1]>=v[0]?'#c0392b':'#1a7f37';
   return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none"><polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="1.6"/></svg>';}
+function chart7(arr,w,h){ w=w||92;h=h||26;
+  const now=Date.now(), W=7*864e5, t0=now-W;
+  const pts=(arr||[]).filter(p=>p&&typeof p.v==='number'&&p.t).map(p=>({x:(new Date(p.t).getTime()-t0)/W,y:p.v})).sort((a,b)=>a.x-b.x);
+  let inner='';
+  if(pts.length<2){ inner='<circle cx="'+(w-4)+'" cy="'+(h/2)+'" r="2.6" fill="#8e8e93"/>'; }
+  else{
+    const vs=pts.map(p=>p.y), mn=Math.min.apply(null,vs), mx=Math.max.apply(null,vs), rng=(mx-mn)||1;
+    const px=p=>(2+Math.max(0,Math.min(1,p.x))*(w-6)).toFixed(1), py=p=>(h-4-((p.y-mn)/rng)*(h-9)).toFixed(1);
+    inner='<polyline points="'+pts.map(p=>px(p)+','+py(p)).join(' ')+'" fill="none" stroke="#8e8e93" stroke-width="1.6" stroke-linejoin="round"/>'+
+      '<circle cx="'+px(pts[pts.length-1])+'" cy="'+py(pts[pts.length-1])+'" r="2.6" fill="#0071e3"/>';
+  }
+  return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none"><line x1="2" y1="'+(h-1)+'" x2="'+(w-2)+'" y2="'+(h-1)+'" stroke="#d2d2d7" stroke-width="1"/>'+inner+'</svg>';
+}
+function histDays(){ const h=(D&&D.hist)||{}; let all=[];
+  ['eg','iq','gold'].forEach(function(k){ (h[k]||[]).forEach(function(p){ if(p&&p.t) all.push(new Date(p.t).getTime()); }); });
+  if(!all.length) return 0; return (Math.max.apply(null,all)-Math.min.apply(null,all))/864e5; }
+function chartNote(){ const dd=histDays();
+  if(dd>=6.5) return 'الخط على ٧ أيام من رصد البوابة نفسها.';
+  return 'الخط ده على ٧ أيام، ومعاك منه '+num(dd,1)+' يوم لحد دلوقتي — هيكتمل لوحده مع الرصد. مفيش خط مسطح مصطنع.'; }
 function match(x){ if(!Q)return true; const s=(x.t||x.n||'')+' '+(x.c||'')+' '+(x.m||'')+' '+(x.q||'')+' '+(x.scl||''); return s.toLowerCase().indexOf(Q.toLowerCase())>=0;}
 function sec(k){ return (D.sections&&D.sections[k])||{items:[],upd:null,src:''}; }
 function stamp(s){ if(!s.upd) return 'لسه ما اتحدثش';
@@ -58,9 +77,9 @@ function ratesTable(full){
     '<td class="n">'+(x.buy?num(x.buy,x.dec):'—')+'</td>'+
     '<td class="n">'+(x.sell?num(x.sell,x.dec):'—')+'</td>'+
     '<td>'+pctHtml(x.p)+'</td>'+
-    '<td>'+spark(x.sp,64,22)+'</td></tr>').join('')+'</tbody></table>'+
+    '<td>'+chart7(x.sp,92,26)+'</td></tr>').join('')+'</tbody></table>'+
    (full?'<div class="note">الشراء والبيع بيتعرضوا لما المصدر ينشرهم الاتنين. دولار مصر سعر سوق واحد من open.er-api، والموازي من xeiqd. الدهب محسوب من سعر الأونصة العالمي ('+num(r.goldOz,0)+' دولار) على سعر الدولار، مش سعر تاجر مصري. الخط بيترسم من رصد البوابة نفسها كل ١٥ دقيقة، فبيكمل مع الوقت.</div>'
-        :'<div class="note">الأسعار بتتحدث كل ١٥ دقيقة · الخط بيترسم من رصد البوابة</div>');
+        :'<div class="note">الأسعار بتتحدث كل ١٥ دقيقة · '+chartNote()+'</div>');
 }
 function econCard(){
   return '<div class="card"><div class="ch"><h2>أسعار العملات والدهب</h2><span class="sub">التحديثات اللحظية · بغداد</span></div>'+
@@ -222,6 +241,20 @@ function renderShop(){
    '<div class="card">'+p.items.map(function(x){return ptRow(x,true);}).join('')+'</div>';
 }
 
+// ---------- شغل ولوجستيات
+function renderWork(){
+  const w=D&&D.worknews, head='<h1 class="sec">شغل ولوجستيات</h1>';
+  if(!w||!w.items) return head+'<div class="card"><div class="empty">مفيش بيانات لسه.</div></div>';
+  return head+'<div class="sub2">'+w.src+' · آخر تحديث '+hm(new Date(w.upd))+'</div>'+
+   (w.li?'<div class="note">'+w.li+'</div>':'')+
+   '<div class="card">'+w.items.map(function(x){
+     return '<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div>'+
+      '<div class="t">'+x.n+'</div>'+
+      '<div class="m">'+x.sub+' · '+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق</div>'+
+      (x.y?'<div class="m" style="color:var(--green);font-weight:700">ليه يهمك: '+x.y+'</div>':'')+
+      '</div></a>';}).join('')+'</div>';
+}
+
 // ---------- الطيران
 function flRow(f){ return '<div class="row"><div><div class="t">'+f.d+'</div>'+
   '<div class="m">'+num(f.p,0)+' دولار · '+(f.l||'')+(f.c?' · '+f.c:'')+'</div></div></div>';}
@@ -356,6 +389,7 @@ async function load(){
       if(j&&j.news&&j.news.length){ D.sections.news.items=j.news.concat(D.sections.news.items||[]); D.sections.news.reddit={upd:j.upd,src:j.src}; } }
   }catch(e){}
   try{ const rp=await fetch('products.json?t='+Date.now(),{cache:'no-store'}); if(rp.ok) D.products=await rp.json(); }catch(e){}
+  try{ const rw=await fetch('worknews.json?t='+Date.now(),{cache:'no-store'}); if(rw.ok) D.worknews=await rw.json(); }catch(e){}
   $('#hdate').textContent=D.date||'';
   $('#fdate').textContent=D.date||'';
   $('#fgen').textContent=D.genAr?('آخر بناء للبيانات '+D.genAr):'';
