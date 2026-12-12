@@ -545,6 +545,7 @@ function clocks(){
   $('#clkIQ').textContent=hm(new Date(now.toLocaleString('en-US',{timeZone:'Asia/Baghdad'})));
   $('#clkEG').textContent=hm(new Date(now.toLocaleString('en-US',{timeZone:'Africa/Cairo'})));
   const hd=$('#hdate'); if(hd) hd.textContent=baghDate();
+  const fd=$('#fdate'); if(fd) fd.textContent=baghDate();
   const hj=$('#hijri'); if(hj) hj.textContent=baghHijri();
 }
 function baghHijri(){ try{ return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{timeZone:'Asia/Baghdad',day:'numeric',month:'long',year:'numeric'}).format(new Date()).replace(/\s*هـ\s*$/,'')+' هـ'; }catch(e){ return ''; } }
@@ -569,7 +570,7 @@ async function load(){
   try{ const rf=await fetch('flights.json?t='+Date.now(),{cache:'no-store'}); if(rf.ok) D.flights=await rf.json(); }catch(e){}
   try{ const rj=await fetch('jobs_pdf.json?t='+Date.now(),{cache:'no-store'}); if(rj.ok) D.jobs=await rj.json(); }catch(e){}
   $('#hdate').textContent=baghDate();
-  $('#fdate').textContent=D.date||'';
+  $('#fdate').textContent=baghDate();
   $('#fgen').textContent=D.genAr?('آخر بناء للبيانات '+D.genAr):'';
   wxTop();
   adhkarStart();
