@@ -96,6 +96,7 @@ function renderNews(){
   const scopes=['الكل','مصر','العراق','الشرق الأوسط','عالمي'];
   const L=s.items.filter(x=>match(x)&&(SCOPE==='الكل'||x.scl===SCOPE));
   return '<h1 class="sec">الأخبار</h1><div class="sub2">'+s.src+' · '+stamp(s)+'</div>'+
+   (s.reddit?'<div class="sub2" style="margin-top:-8px">طبقة ريديت: '+(s.reddit.src||'')+' · آخر تحديث '+hm(new Date(s.reddit.upd))+'</div>':'')+
    '<div class="chips" id="chips">'+scopes.map(x=>'<button class="chip" data-v="'+x+'" aria-pressed="'+(x===SCOPE)+'">'+x+'</button>').join('')+'</div>'+
    '<div class="card">'+(L.length?L.map(x=>'<a class="row" href="'+x.u+'" target="_blank" rel="noopener">'+(x.img?'<img src="'+x.img+'" alt="" loading="lazy">':'')+
      '<div><div class="t"><span class="tagn">'+x.scl+'</span>'+x.t+'</div><div class="m">'+x.m+' · '+age(x.ts)+'</div>'+
@@ -341,6 +342,11 @@ async function load(){
     const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});
     D=await r.json();
   }catch(e){ if(!D){ $('#view').innerHTML='<div class="card"><div class="empty">مش قادر أقرا البيانات. جرّب تحديث الصفحة.</div></div>'; return; } }
+  try{
+    const rr=await fetch('reddit.json?t='+Date.now(),{cache:'no-store'});
+    if(rr.ok){ const j=await rr.json();
+      if(j&&j.news&&j.news.length){ D.sections.news.items=j.news.concat(D.sections.news.items||[]); D.sections.news.reddit={upd:j.upd,src:j.src}; } }
+  }catch(e){}
   $('#hdate').textContent=D.date||'';
   $('#fdate').textContent=D.date||'';
   $('#fgen').textContent=D.genAr?('آخر بناء للبيانات '+D.genAr):'';
