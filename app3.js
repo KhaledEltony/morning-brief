@@ -28,11 +28,9 @@ const SECTIONS=[
  {k:'news',   t:'الأخبار',  r:renderNews},
  {k:'econ',   t:'الاقتصاد', r:renderEcon},
  {k:'cinema', t:'السينما',  r:renderCinema},
- {k:'shop',   t:'كلام منتجات',r:renderShop},
  {k:'flights',t:'الطيران',  r:renderFlights},
  {k:'jobs',   t:'الوظايف',  r:renderJobs},
- {k:'salary', t:'المرتب',   r:renderSalary},
- {k:'calendar',t:'التقويم',  r:renderCalendar}
+ {k:'salary', t:'المرتب',   r:renderSalary}
 ];
 const AR='٠١٢٣٤٥٦٧٨٩';
 const ar=s=>String(s).replace(/[0-9]/g,d=>AR[+d]);
@@ -466,7 +464,7 @@ function renderCalendar(){
 // ---------- الرئيسية
 function renderHome(){
   setTimeout(bindCal,0);
-  return '<div class="grid">'+calendarCard()+econCard()+newsCard()+jobsCard()+cinemaCard()+flightsCard()+salaryCard()+'</div>';
+  return '<div class="grid">'+calendarCard()+econCard()+newsCard()+jobsCard()+cinemaCard()+flightsCard()+'</div>';
 }
 
 // ---------- التوجيه والتحديث
