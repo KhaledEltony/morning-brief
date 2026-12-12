@@ -175,6 +175,15 @@ footer{font-size:11px;color:var(--grey);border-top:1px solid var(--line);padding
 .crow{display:flex;gap:10px;align-items:flex-start}
 .crow .thumb{width:46px;height:64px;border-radius:8px;object-fit:cover;flex:none;background:var(--line)}
 .crow .cbody{flex:1;min-width:0}
+#mbar{position:fixed;inset-inline:0;bottom:0;z-index:40;display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(28,28,30,.94);color:#fff;font-size:12px;backdrop-filter:saturate(180%) blur(18px)}
+#mbar .ml{font-weight:700;opacity:.7}
+#mbar .mb{border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+#mbar .mb[aria-pressed=true]{background:#fff;color:#1d1d1f}
+#mbar #mvol{flex:1;max-width:110px;margin-inline-start:auto;accent-color:#0a84ff}
+body{padding-bottom:56px}
+.chip.subc{display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1.25;padding:5px 10px}
+.chip.subc .sa{font-weight:800;font-size:12px}
+.chip.subc .sr{font-size:10px;opacity:.65;font-weight:600;direction:ltr}
 </style></head><body>
 <header class="hd"><div class="inner wrap">
   <h1 class="brand">خالد بورتال</h1>
@@ -194,4 +203,4 @@ footer{font-size:11px;color:var(--grey);border-top:1px solid var(--line);padding
   <main id="view"></main>
   <footer><span id="fdate"></span> · <span id="fgen"></span><br>خالد بورتال · مفيش توصية، أرقام بس.</footer>
 </div>
-<script src="app3.js?v=20261212-2308"></script></body></html>
+<script src="app3.js?v=20261212-2315"></script></body></html>
