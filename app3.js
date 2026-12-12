@@ -135,9 +135,29 @@ function cinemaCard(){
    (L.length?'<div class="pgrid">'+L.map(poster).join('')+'</div>':'<div class="empty">مفيش أفلام.</div>')+
    link('cinema','عرض كافة الأفلام')+'</div>';
 }
+function t12(t){ const m=/^(\d{1,2}):(\d{2})\s?(am|pm)$/i.exec((t||'').trim()); if(!m) return t;
+  let h=parseInt(m[1],10); const ap=(m[3]||'').toLowerCase()==='pm'?'م':'ص'; h=h%12||12; return ar(h)+':'+ar(m[2])+' '+ap; }
+function cinemaGroup(label,arr){
+  if(!arr||!arr.length) return '';
+  return '<h2 class="gh">'+label+'</h2>'+arr.map(function(c){
+    const films=c.films||[], withT=films.filter(function(f){return f.times&&f.times.length;});
+    return '<div class="card" style="margin-bottom:12px"><div class="ch"><h2 style="font-size:15px">'+c.n+'</h2><span class="sub">'+(c.city||'')+'</span></div>'+
+      (withT.length? withT.map(function(f){
+        return '<div class="crow"><div class="ft"><a href="'+f.u+'" target="_blank" rel="noopener">'+f.t+'</a></div><div class="tm">'+
+          f.times.map(function(t){return '<span class="t1">'+t12(t)+'</span>';}).join('')+
+          (f.p?'<span class="pr">'+num(f.p,0)+' '+(f.cur==='IQD'?'دينار':f.cur==='EGP'?'جنيه':(f.cur||''))+'</span>':'')+
+        '</div></div>';}).join('')
+       : '<div class="empty">المصدر بينشر أفلام السينما دي من غير مواعيد، فمش هحط أوقات من عندي.</div>')+
+      '<a class="more" href="'+c.u+'" target="_blank" rel="noopener">صفحة السينما على elcinema →</a></div>';
+  }).join('');
+}
 function renderCinema(){
-  const s=sec('cinema'), L=s.items.filter(match);
-  return '<h1 class="sec">السينما</h1><div class="sub2">'+s.src+' · '+stamp(s)+'</div>'+
+  const s=sec('cinema'), cs=s.cinemas||{};
+  const has=(cs.iq&&cs.iq.length)||(cs.eg&&cs.eg.length);
+  let head='<h1 class="sec">السينما</h1><div class="sub2">'+s.src+' · '+stamp(s)+'</div>';
+  if(has) return head+cinemaGroup('العراق',cs.iq)+cinemaGroup('مصر',cs.eg);
+  const L=s.items.filter(match);
+  return head+'<div class="note">المواعيد والأسعار بتظهر بعد أول تحديث للبيانات (كل ساعة). لحد ساعتها دي الأفلام المعروضة من غير أوقات.</div>'+
    '<div class="card">'+(L.length?'<div class="pgrid" style="grid-template-columns:repeat(3,1fr)">'+L.map(poster).join('')+'</div>':'<div class="empty">مفيش أفلام.</div>')+'</div>';
 }
 
