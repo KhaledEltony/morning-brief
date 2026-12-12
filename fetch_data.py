@@ -121,6 +121,26 @@ def hist7():
         return {}
 
 
+def cbi_rate():
+    """سعر الدولار الرسمي من موقع البنك المركزي العراقي نفسه."""
+    try:
+        h = get("https://cbi.iq/", timeout=25, ua="Mozilla/5.0")
+        t = re.sub(r"<[^>]+>", " ", h)
+        i = t.find("U.S. dollar")
+        if i < 0:
+            return {}
+        seg = t[i:i + 160]
+        m = re.search(r"(1[,\.]?[0-9]{3}(?:\.\d+)?)", seg)
+        if not m:
+            return {}
+        v = float(m.group(1).replace(",", ""))
+        if 500 < v < 5000:
+            return {"cbiUsd": v, "cbiNote": "من موقع البنك المركزي"}
+    except Exception:
+        pass
+    return {}
+
+
 def weather():
     out = {}
     spots = {"bag": (33.31, 44.36), "cai": (30.04, 31.24)}
@@ -390,6 +410,39 @@ def cinema_tabs():
     return {"series": grab("tvguide/"), "now": grab("now/"), "soon": grab("soon/"), "box": grab("boxoffice/")}
 
 
+def work_details(urls):
+    """تفاصيل العمل من صفحته على elcinema: التقييم وأول ٣ ممثلين. مفيش ملخص قصة منشور، فمش هنخترعه."""
+    out = {}
+    for u in urls:
+        try:
+            h = get(u, timeout=18, ua="Mozilla/5.0")
+        except Exception:
+            continue
+        r = None
+        m = re.search(r'title="التقييم\s*:\s*([0-9.]+)"', h)
+        if m:
+            r = m.group(1)
+        cast = []
+        seg = h
+        ci = h.find('Cast:')
+        if ci > 0:
+            seg = h[ci:ci + 4000]
+        for mm in re.finditer(r'href="/en/person/\d+/"[^>]*>\s*([^<]{2,40})', seg):
+            n = mm.group(1).strip()
+            if n and n not in cast:
+                cast.append(n)
+            if len(cast) >= 3:
+                break
+        d = {}
+        if r:
+            d["r"] = r
+        if cast:
+            d["cast"] = cast
+        if d:
+            out[u] = d
+    return out
+
+
 def shop(prev):
     old = {}
     for it in (prev.get("sections", {}).get("shop", {}) or {}).get("items", []):
@@ -513,6 +566,7 @@ def main():
     for k in ("eg", "gold", "iq"):
         if k in pr and k in r:
             r["prev_" + k] = pr[k]
+    r.update(cbi_rate())
     wx = weather()
     sal = {"usd": 1250, "base": 1650, "amount": 2062500, "out": 1520}
     if r.get("iqUsd"):
@@ -524,6 +578,18 @@ def main():
         if r.get(k):
             arr.append({"t": stamp, "v": r[k]})
         hist[k] = arr
+    cin = cinema()
+    _urls = []
+    try:
+        for _k in ("iq", "eg"):
+            for _c in ((cin.get("cinemas") or {}).get(_k) or []):
+                for _f in (_c.get("films") or []):
+                    if _f.get("u") and _f["u"] not in _urls:
+                        _urls.append(_f["u"])
+    except Exception:
+        pass
+    cin["tabs"] = cinema_tabs()
+    cin["works"] = work_details(_urls[:40])
     D = {
         "hist": hist,
         "hist7": hist7(),
@@ -535,7 +601,7 @@ def main():
         "sal": sal,
         "sections": {
             "news": news(),
-            "cinema": dict(cinema(), tabs=cinema_tabs()),
+            "cinema": cin,
             "shop": shop(prev),
             "flights": fl,
             "jobs": jobs(),
