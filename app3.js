@@ -144,6 +144,7 @@ function rdCat(x){ const s=(x.sub||'').toLowerCase();
   if(s.indexOf('socialmedia')>=0) return 'سوشيال ميديا';
   if(s.indexOf('logistics')>=0||s.indexOf('supplychain')>=0) return 'لوجيستكس';
   if(s.indexOf('sap')>=0) return 'SAP';
+  if(s.indexOf('art')>=0||s.indexOf('music')>=0||s.indexOf('cinema')>=0) return 'أخبار الفن';
   if(s.indexOf('technology')>=0||s.indexOf('tech')>=0) return 'تكنولوجيا';
   return 'عالمي'; }
 function rdAll(){ const R=D&&D.reddit; return (R&&R.items)||[]; }
@@ -161,7 +162,7 @@ function newsCard(){
 }
 function renderNews(){
   const R=D&&D.reddit;
-  const cats=(R&&R.cats)||['الكل','مصر','العراق','عالمي','سوشيال ميديا','لوجيستكس','SAP','تكنولوجيا'];
+  const cats=(R&&R.cats)||['الكل','مصر','العراق','عالمي','سوشيال ميديا','لوجيستكس','SAP','تكنولوجيا','أخبار الفن'];
   const L=rdList();
   return '<h1 class="sec">الأخبار</h1>'+
    '<div class="sub2">'+(R?(R.src+' · آخر تحديث '+hm(new Date(R.upd))):'ريديت · لسه مفيش تحديث')+'</div>'+
