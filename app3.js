@@ -145,8 +145,7 @@ function cinemaGroup(label,arr){
       (withT.length? withT.map(function(f){
         return '<div class="crow"><div class="ft"><a href="'+f.u+'" target="_blank" rel="noopener">'+f.t+'</a></div><div class="tm">'+
           f.times.map(function(t){return '<span class="t1">'+t12(t)+'</span>';}).join('')+
-          (f.p?'<span class="pr">'+num(f.p,0)+' '+(f.cur==='IQD'?'دينار':f.cur==='EGP'?'جنيه':(f.cur||''))+'</span>':'')+
-        '</div></div>';}).join('')
+        '</div>'+(f.p?'<div class="tm" style="margin-top:4px"><span class="t1 pr2">التذكرة '+num(f.p,0)+' '+(f.cur==='IQD'?'دينار':f.cur==='EGP'?'جنيه':(f.cur||''))+'</span></div>':'')+'</div>';}).join('')
        : '<div class="empty">المصدر بينشر أفلام السينما دي من غير مواعيد، فمش هحط أوقات من عندي.</div>')+
       '<a class="more" href="'+c.u+'" target="_blank" rel="noopener">صفحة السينما على elcinema →</a></div>';
   }).join('');
