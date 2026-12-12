@@ -537,6 +537,7 @@ function route(){
   const k=(location.hash||'#home').slice(1);
   const s=SECTIONS.find(x=>x.k===k)||SECTIONS[0];
   $('#view').innerHTML=s.r();
+  if(typeof adhkarStart==='function') adhkarStart();
   document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.k===s.k));
   const chips=$('#chips');
   const sheet=document.getElementById('subsheet');
@@ -641,13 +642,15 @@ function musicBar(){
   document.addEventListener('visibilitychange', function(){ if(document.hidden){ stop(); var p=document.getElementById('mplay'); if(p) p.textContent='▶'; } });
 }
 
-let ADH=[], adhIdx=0, adhTimer=null;
+let ADH=[], adhIdx=0, adhTimer=null, adhStarted=false;
 async function adhkarStart(){
   const el=document.getElementById('adhkarBox')||document.getElementById('tickline'); if(!el) return;
   if(!ADH.length){
     try{ const r=await fetch('adhkar.json?t='+Date.now(),{cache:'no-store'}); if(r.ok){ const j=await r.json(); ADH=(j&&j.items)||[]; } }catch(e){}
   }
   if(!ADH.length){ el.textContent='أذكار الصباح والمساء'; return; }
+  if(adhStarted){ return; }
+  adhStarted=true;
   const paint=function(){ const it=ADH[adhIdx%ADH.length];
     el.style.opacity='0';
     setTimeout(function(){
