@@ -237,9 +237,20 @@ async function load(){
   $('#tickline').textContent=tick+'      '+tick;
   route();
 }
+function theme(init){
+  const cur=document.documentElement.getAttribute('data-theme')||'light';
+  if(init){ let saved='light'; try{ saved=localStorage.getItem('khal-portal-theme')||'light'; }catch(e){} apply(saved,true); return; }
+  apply(cur==='dark'?'light':'dark');
+}
+function apply(t,quiet){
+  document.documentElement.setAttribute('data-theme',t);
+  if(!quiet){ try{ localStorage.setItem('khal-portal-theme',t); }catch(e){} }
+  const b=$('#theme'); if(b) b.textContent=(t==='dark'?'☀️':'🌙');
+}
 function boot(){
   $('#tabs').innerHTML=SECTIONS.map(s=>'<a href="#'+s.k+'" data-k="'+s.k+'">'+s.t+'</a>').join('');
   $('#tog').onclick=()=>{h24=!h24;$('#tog').textContent=h24?'٢٤':'١٢';clocks();};
+  theme(true); $('#theme').onclick=()=>theme(false);
   $('#q').oninput=e=>{Q=e.target.value.trim(); route();};
   window.addEventListener('hashchange',route);
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden) load(); });
