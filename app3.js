@@ -261,10 +261,13 @@ function cinemaGroup(label,arr){
         const all=window.__allFilms||[];
         const sg=on?suggestFor(f,all,c.n):null;
         const pm=(window.__posters||{})[f.u];
-        return '<div class="crow">'+(pm?'<img class="thumb" src="'+pm+'" alt="" loading="lazy">':'')+'<div class="cbody"><div class="ft">'+f.t+' <button class="like'+(on?' on':'')+'" data-id="'+f.u+'" aria-pressed="'+on+'">'+(on?'♥':'♡')+' عجبني</button></div>'+
+        const wd=(window.__works||{})[f.u]||{};
+        return '<div class="crow">'+(pm?'<img class="bigposter" src="'+pm+'" alt="" loading="lazy">':'')+'<div class="cbody"><div class="ft">'+f.t+' <button class="like'+(on?' on':'')+'" data-id="'+f.u+'" aria-pressed="'+on+'">'+(on?'♥':'♡')+' عجبني</button></div>'+
+          (wd.r?'<div class="jrate">★ '+ar(wd.r)+'</div>':'')+
+          (wd.cast&&wd.cast.length?'<div class="jcast">'+wd.cast.slice(0,3).join(' · ')+'</div>':'')+
           '<div class="jm">'+f.times.map(t12).join(' · ')+'</div>'+
           (f.p?('<div class="jm"><b>التذكرة '+ar(String(Math.round(Number(f.p))))+' '+(f.cur==='IQD'?'دينار (العراق)':f.cur==='EGP'?'جنيه (مصر)':(f.cur||''))+'</b> <span style="opacity:.6">· السعر زي ما المصدر بيقوله</span></div>'):'')+
-          '<div class="jb2"><a class="jbtn" href="'+(f.b||c.u)+'" target="_blank" rel="noopener">'+(f.b?'احجز من صفحة السينما':'صفحة السينما على elcinema')+' →</a></div>'+
+          '<div class="jb2"><a class="jbtn" href="'+f.u+'" target="_blank" rel="noopener">التفاصيل الكاملة →</a> <a class="jbtn2" href="'+(f.b||c.u)+'" target="_blank" rel="noopener">صفحة السينما</a></div>'+
           (sg?'<div class="sg"><b>طالما ده عجبك، اتفرج على ده كمان:</b> '+sg.f.t+'<div class="sgb">'+sg.basis+'. مفيش عندنا نوع أو بطولة أو سنة نقارن بيها، فالاقتراح مش مبني على تفضيلات.</div></div>':'')+
         '</div></div>';}).join('')
        : '<div class="empty">المصدر بينشر أفلام السينما دي من غير مواعيد، فمش هحط أوقات من عندي.</div>')+
@@ -286,7 +289,7 @@ function renderCinema(){
   const s=sec('cinema'), cs=s.cinemas||{}, tb=s.tabs||null;
   const PM={}; (s.items||[]).forEach(function(x){ if(x.u&&x.img) PM[x.u]=x.img; });
   ['series','now','soon','box'].forEach(function(k){ ((tb&&tb[k])||[]).forEach(function(x){ if(x.u&&x.img) PM[x.u]=x.img; }); });
-  window.__posters=PM;
+  window.__posters=PM; window.__works=(s.works||{});
   const all=[];
   ['iq','eg'].forEach(function(k){ (cs[k]||[]).forEach(function(c){ (c.films||[]).forEach(function(f){ if(f.times&&f.times.length) all.push({t:f.t,u:f.u,cin:c.n}); }); }); });
   window.__allFilms=all;
