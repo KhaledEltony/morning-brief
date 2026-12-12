@@ -30,6 +30,7 @@ const SECTIONS=[
  {k:'flights',t:'الطيران',  i:'✈️', r:renderFlights},
  {k:'jobs',   t:'الوظايف',  i:'💼', r:renderJobs},
  {k:'salary', t:'المرتب',   i:'🧮', r:renderSalary},
+ {k:'problems',t:'مشاكل وحلول', i:'🧩', r:renderProblems},
  {k:'recs',   t:'التوصيات', i:'💡', r:renderRecs}
 ];
 const AR='٠١٢٣٤٥٦٧٨٩';
@@ -391,6 +392,25 @@ function renderCinema(){
 
 
 
+
+// ---------- مشاكل الناس على ريديت وإزاي حلوها
+function renderProblems(){
+  const P=window.__problems;
+  const head='<h1 class="sec">مشاكل وحلول</h1>'+
+   '<div class="note">مشاكل حقيقية كتبها أصحابها على ريديت، والحلول اللي الناس جربتها في التعليقات. كل واحدة بلينك البوست وصبّه وعدد التفاعل. الفكرة إنك تطلع منها مشروع، مش إنك تقرا حكاية.</div>';
+  if(!P||!P.items||!P.items.length) return head+'<div class="card"><div class="empty">مفيش مشاكل محفوظة لسه.</div></div>';
+  return head+P.items.map(function(x){
+    return '<div class="card" style="margin-bottom:12px">'+
+      '<div class="ch"><h2 style="font-size:15px">'+x.title+'</h2><span class="sub">'+x.sub+' · '+num(x.score,0)+' صوت · '+num(x.comments,0)+' تعليق · '+x.when+'</span></div>'+
+      '<div class="row"><div><div class="t">المشكلة</div><div class="m">'+x.problem+'</div></div></div>'+
+      '<div class="row"><div><div class="t">ليه تهمك</div><div class="m">'+x.why+'</div></div></div>'+
+      '<div class="row"><div><div class="t">اللي الناس جربته والنتيجة</div><div class="m">'+x.tried+'</div></div></div>'+
+      '<div class="row"><div><div class="t">فكرة مشروع</div><div class="m">'+x.idea+'</div></div></div>'+
+      '<div class="row"><div><div class="t">أول خطوة</div><div class="m">'+x.step+'</div></div></div>'+
+      '<a class="more" href="'+x.url+'" target="_blank" rel="noopener">البوست الأصلي على ريديت →</a></div>';
+  }).join('');
+}
+
 // ---------- التوصيات (اقتراحات فقط، مش بتغيّر أي رقم)
 function renderRecs(){
   const s=D.sections||{}, cin=s.cinema||{}, w=cin.works||{};
@@ -664,6 +684,7 @@ async function load(){
   try{ const rn=await fetch('news_reddit.json?t='+Date.now(),{cache:'no-store'}); if(rn.ok) D.reddit=await rn.json(); }catch(e){}
   try{ const rf=await fetch('flights.json?t='+Date.now(),{cache:'no-store'}); if(rf.ok) D.flights=await rf.json(); }catch(e){}
   try{ const rj=await fetch('jobs_pdf.json?t='+Date.now(),{cache:'no-store'}); if(rj.ok) D.jobs=await rj.json(); }catch(e){}
+  try{ const rp2=await fetch('problems.json?t='+Date.now(),{cache:'no-store'}); if(rp2.ok) window.__problems=await rp2.json(); }catch(e){}
   $('#hdate').textContent=baghDate();
   $('#fdate').textContent=baghDate();
   $('#fgen').textContent=D.genAr?('آخر بناء للبيانات '+D.genAr):'';
