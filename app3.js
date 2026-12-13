@@ -40,6 +40,205 @@ const $=s=>document.querySelector(s);
 let D=null,h24=false,Q='',SCOPE='الكل',SUB='',SUBSHOW=false,ESUB='cur',CSUB='films',CTAB='now',CUR='IQD',SCUR='IQD';
 function num(n,dec){ if(n===null||n===undefined||isNaN(n))return '—';
   return Number(n).toLocaleString('en-US',{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0}); }
+function hm(d){let h=d.getHours(),m=d.getMinutes();
+  if(!h24){const ap=h<12?'ص':'م';h=h%12||12;return ar(h)+':'+ar(String(m).padStart(2,'0'))+' '+ap;}
+  return ar(String(h).padStart(2,'0'))+':'+ar(String(m).padStart(2,'0'));}
+function age(ts){ if(!ts)return ''; const d=(Date.now()-new Date(ts))/1000;
+  if(d<0) return 'لسه'; if(d<90)return 'دلوقتي';
+  if(d<3600) return 'قبل '+ar(Math.round(d/60))+' دقيقة';
+  if(d<86400) return 'قبل '+ar(Math.round(d/3600))+' ساعة';
+  if(d<86400*30) return 'قبل '+ar(Math.round(d/86400))+' يوم'; return '';}
+function pct(now,prev){ if(!now||!prev)return null; const p=(now-prev)/prev*100; return p; }
+function pctHtml(p){ if(p===null)return '<span class="c">—</span>';
+  if(Math.abs(p)<0.005) return '<span class="c" style="color:#a1a1a6">ثابت</span>';
+  const up=p>0, s=(up?'▲ ':'▼ ')+ar(Math.abs(p).toFixed(2))+'٪';
+  return '<span class="c '+(up?'up':'dn')+'">'+s+'</span>';}
+function spark(arr,w,h){ w=w||64;h=h||22; const v=(arr||[]).map(p=>p.v).filter(x=>typeof x==='number');
+  if(v.length<2) return '<svg class="spark" viewBox="0 0 '+w+' '+h+'"><line x1="1" y1="'+(h/2)+'" x2="'+(w-1)+'" y2="'+(h/2)+'" stroke="#d2d2d7" stroke-width="1.4" stroke-dasharray="3 3"/></svg>';
+  const mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),rng=(mx-mn)||1;
+  const pts=v.map((x,i)=>((i/(v.length-1))*w).toFixed(1)+','+(h-2-((x-mn)/rng)*(h-4)).toFixed(1)).join(' ');
+  const col=v[v.length-1]>=v[0]?'#c0392b':'#1a7f37';
+  return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none"><polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="1.6"/></svg>';}
+function chart7(arr,w,h){ w=w||92;h=h||26;
+  const pts=(arr||[]).filter(p=>p&&typeof p.v==='number'&&p.d).map(p=>({d:new Date(p.d+'T00:00:00Z').getTime(),v:p.v})).sort((a,b)=>a.d-b.d);
+  if(pts.length<2) return '';
+  const t0=pts[0].d, t1=pts[pts.length-1].d, span=(t1-t0)||1;
+  const vs=pts.map(p=>p.v), mn=Math.min.apply(null,vs), mx=Math.max.apply(null,vs), rng=(mx-mn)||1;
+  const px=p=>(2+((p.d-t0)/span)*(w-6)).toFixed(1), py=p=>(h-4-((p.v-mn)/rng)*(h-9)).toFixed(1);
+  return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none">'+
+    '<line x1="2" y1="'+(h-1)+'" x2="'+(w-2)+'" y2="'+(h-1)+'" stroke="#d2d2d7" stroke-width="1"/>'+
+    '<polyline points="'+pts.map(p=>px(p)+','+py(p)).join(' ')+'" fill="none" stroke="#8e8e93" stroke-width="1.6" stroke-linejoin="round"/>'+
+    '<circle cx="'+px(pts[pts.length-1])+'" cy="'+py(pts[pts.length-1])+'" r="2.6" fill="#0071e3"/></svg>';
+}
+
+function numL(n,dec){ if(n===null||n===undefined||isNaN(n))return '—';
+  return Number(n).toLocaleString('en-US',{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0}); }
+function lat(s){ return String(s==null?'':s).replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c);}); }
+function hm(d){let h=d.getHours(),m=d.getMinutes();
+  if(!h24){const ap=h<12?'ص':'م';h=h%12||12;return ar(h)+':'+ar(String(m).padStart(2,'0'))+' '+ap;}
+  return ar(String(h).padStart(2,'0'))+':'+ar(String(m).padStart(2,'0'));}
+function age(ts){ if(!ts)return ''; const d=(Date.now()-new Date(ts))/1000;
+  if(d<0) return 'لسه'; if(d<90)return 'دلوقتي';
+  if(d<3600) return 'قبل '+ar(Math.round(d/60))+' دقيقة';
+  if(d<86400) return 'قبل '+ar(Math.round(d/3600))+' ساعة';
+  if(d<86400*30) return 'قبل '+ar(Math.round(d/86400))+' يوم'; return '';}
+function pct(now,prev){ if(!now||!prev)return null; const p=(now-prev)/prev*100; return p; }
+function pctHtml(p){ if(p===null)return '<span class="c">—</span>';
+  if(Math.abs(p)<0.005) return '<span class="c" style="color:#a1a1a6">ثابت</span>';
+  const up=p>0, s=(up?'▲ ':'▼ ')+ar(Math.abs(p).toFixed(2))+'٪';
+  return '<span class="c '+(up?'up':'dn')+'">'+s+'</span>';}
+function spark(arr,w,h){ w=w||64;h=h||22; const v=(arr||[]).map(p=>p.v).filter(x=>typeof x==='number');
+  if(v.length<2) return '<svg class="spark" viewBox="0 0 '+w+' '+h+'"><line x1="1" y1="'+(h/2)+'" x2="'+(w-1)+'" y2="'+(h/2)+'" stroke="#d2d2d7" stroke-width="1.4" stroke-dasharray="3 3"/></svg>';
+  const mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),rng=(mx-mn)||1;
+  const pts=v.map((x,i)=>((i/(v.length-1))*w).toFixed(1)+','+(h-2-((x-mn)/rng)*(h-4)).toFixed(1)).join(' ');
+  const col=v[v.length-1]>=v[0]?'#c0392b':'#1a7f37';
+  return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none"><polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="1.6"/></svg>';}
+function chart7(arr,w,h){ w=w||92;h=h||26;
+  const pts=(arr||[]).filter(p=>p&&typeof p.v==='number'&&p.d).map(p=>({d:new Date(p.d+'T00:00:00Z').getTime(),v:p.v})).sort((a,b)=>a.d-b.d);
+  if(pts.length<2) return '';
+  const t0=pts[0].d, t1=pts[pts.length-1].d, span=(t1-t0)||1;
+  const vs=pts.map(p=>p.v), mn=Math.min.apply(null,vs), mx=Math.max.apply(null,vs), rng=(mx-mn)||1;
+  const px=p=>(2+((p.d-t0)/span)*(w-6)).toFixed(1), py=p=>(h-4-((p.v-mn)/rng)*(h-9)).toFixed(1);
+  return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none">'+
+    '<line x1="2" y1="'+(h-1)+'" x2="'+(w-2)+'" y2="'+(h-1)+'" stroke="#d2d2d7" stroke-width="1"/>'+
+    '<polyline points="'+pts.map(p=>px(p)+','+py(p)).join(' ')+'" fill="none" stroke="#8e8e93" stroke-width="1.6" stroke-linejoin="round"/>'+
+    '<circle cx="'+px(pts[pts.length-1])+'" cy="'+py(pts[pts.length-1])+'" r="2.6" fill="#0071e3"/></svg>';
+}
+
+function lat(s){ return String(s==null?'':s).replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c);}); }
+function hm(d){let h=d.getHours(),m=d.getMinutes();
+  if(!h24){const ap=h<12?'ص':'م';h=h%12||12;return ar(h)+':'+ar(String(m).padStart(2,'0'))+' '+ap;}
+  return ar(String(h).padStart(2,'0'))+':'+ar(String(m).padStart(2,'0'));}
+function age(ts){ if(!ts)return ''; const d=(Date.now()-new Date(ts))/1000;
+  if(d<0) return 'لسه'; if(d<90)return 'دلوقتي';
+  if(d<3600) return 'قبل '+ar(Math.round(d/60))+' دقيقة';
+  if(d<86400) return 'قبل '+ar(Math.round(d/3600))+' ساعة';
+  if(d<86400*30) return 'قبل '+ar(Math.round(d/86400))+' يوم'; return '';}
+function pct(now,prev){ if(!now||!prev)return null; const p=(now-prev)/prev*100; return p; }
+function pctHtml(p){ if(p===null)return '<span class="c">—</span>';
+  if(Math.abs(p)<0.005) return '<span class="c" style="color:#a1a1a6">ثابت</span>';
+  const up=p>0, s=(up?'▲ ':'▼ ')+ar(Math.abs(p).toFixed(2))+'٪';
+  return '<span class="c '+(up?'up':'dn')+'">'+s+'</span>';}
+function spark(arr,w,h){ w=w||64;h=h||22; const v=(arr||[]).map(p=>p.v).filter(x=>typeof x==='number');
+  if(v.length<2) return '<svg class="spark" viewBox="0 0 '+w+' '+h+'"><line x1="1" y1="'+(h/2)+'" x2="'+(w-1)+'" y2="'+(h/2)+'" stroke="#d2d2d7" stroke-width="1.4" stroke-dasharray="3 3"/></svg>';
+  const mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),rng=(mx-mn)||1;
+  const pts=v.map((x,i)=>((i/(v.length-1))*w).toFixed(1)+','+(h-2-((x-mn)/rng)*(h-4)).toFixed(1)).join(' ');
+  const col=v[v.length-1]>=v[0]?'#c0392b':'#1a7f37';
+  return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none"><polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="1.6"/></svg>';}
+function chart7(arr,w,h){ w=w||92;h=h||26;
+  const pts=(arr||[]).filter(p=>p&&typeof p.v==='number'&&p.d).map(p=>({d:new Date(p.d+'T00:00:00Z').getTime(),v:p.v})).sort((a,b)=>a.d-b.d);
+  if(pts.length<2) return '';
+  const t0=pts[0].d, t1=pts[pts.length-1].d, span=(t1-t0)||1;
+  const vs=pts.map(p=>p.v), mn=Math.min.apply(null,vs), mx=Math.max.apply(null,vs), rng=(mx-mn)||1;
+  const px=p=>(2+((p.d-t0)/span)*(w-6)).toFixed(1), py=p=>(h-4-((p.v-mn)/rng)*(h-9)).toFixed(1);
+  return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none">'+
+    '<line x1="2" y1="'+(h-1)+'" x2="'+(w-2)+'" y2="'+(h-1)+'" stroke="#d2d2d7" stroke-width="1"/>'+
+    '<polyline points="'+pts.map(p=>px(p)+','+py(p)).join(' ')+'" fill="none" stroke="#8e8e93" stroke-width="1.6" stroke-linejoin="round"/>'+
+    '<circle cx="'+px(pts[pts.length-1])+'" cy="'+py(pts[pts.length-1])+'" r="2.6" fill="#0071e3"/></svg>';
+}
+
+function age(ts){ if(!ts)return ''; const d=(Date.now()-new Date(ts))/1000;
+  if(d<0) return 'لسه'; if(d<90)return 'دلوقتي';
+  if(d<3600) return 'قبل '+ar(Math.round(d/60))+' دقيقة';
+  if(d<86400) return 'قبل '+ar(Math.round(d/3600))+' ساعة';
+  if(d<86400*30) return 'قبل '+ar(Math.round(d/86400))+' يوم'; return '';}
+function pct(now,prev){ if(!now||!prev)return null; const p=(now-prev)/prev*100; return p; }
+function pctHtml(p){ if(p===null)return '<span class="c">—</span>';
+  if(Math.abs(p)<0.005) return '<span class="c" style="color:#a1a1a6">ثابت</span>';
+  const up=p>0, s=(up?'▲ ':'▼ ')+ar(Math.abs(p).toFixed(2))+'٪';
+  return '<span class="c '+(up?'up':'dn')+'">'+s+'</span>';}
+function spark(arr,w,h){ w=w||64;h=h||22; const v=(arr||[]).map(p=>p.v).filter(x=>typeof x==='number');
+  if(v.length<2) return '<svg class="spark" viewBox="0 0 '+w+' '+h+'"><line x1="1" y1="'+(h/2)+'" x2="'+(w-1)+'" y2="'+(h/2)+'" stroke="#d2d2d7" stroke-width="1.4" stroke-dasharray="3 3"/></svg>';
+  const mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),rng=(mx-mn)||1;
+  const pts=v.map((x,i)=>((i/(v.length-1))*w).toFixed(1)+','+(h-2-((x-mn)/rng)*(h-4)).toFixed(1)).join(' ');
+  const col=v[v.length-1]>=v[0]?'#c0392b':'#1a7f37';
+  return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none"><polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="1.6"/></svg>';}
+function chart7(arr,w,h){ w=w||92;h=h||26;
+  const pts=(arr||[]).filter(p=>p&&typeof p.v==='number'&&p.d).map(p=>({d:new Date(p.d+'T00:00:00Z').getTime(),v:p.v})).sort((a,b)=>a.d-b.d);
+  if(pts.length<2) return '';
+  const t0=pts[0].d, t1=pts[pts.length-1].d, span=(t1-t0)||1;
+  const vs=pts.map(p=>p.v), mn=Math.min.apply(null,vs), mx=Math.max.apply(null,vs), rng=(mx-mn)||1;
+  const px=p=>(2+((p.d-t0)/span)*(w-6)).toFixed(1), py=p=>(h-4-((p.v-mn)/rng)*(h-9)).toFixed(1);
+  return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none">'+
+    '<line x1="2" y1="'+(h-1)+'" x2="'+(w-2)+'" y2="'+(h-1)+'" stroke="#d2d2d7" stroke-width="1"/>'+
+    '<polyline points="'+pts.map(p=>px(p)+','+py(p)).join(' ')+'" fill="none" stroke="#8e8e93" stroke-width="1.6" stroke-linejoin="round"/>'+
+    '<circle cx="'+px(pts[pts.length-1])+'" cy="'+py(pts[pts.length-1])+'" r="2.6" fill="#0071e3"/></svg>';
+}
+
+function pct(now,prev){ if(!now||!prev)return null; const p=(now-prev)/prev*100; return p; }
+function pctHtml(p){ if(p===null)return '<span class="c">—</span>';
+  if(Math.abs(p)<0.005) return '<span class="c" style="color:#a1a1a6">ثابت</span>';
+  const up=p>0, s=(up?'▲ ':'▼ ')+ar(Math.abs(p).toFixed(2))+'٪';
+  return '<span class="c '+(up?'up':'dn')+'">'+s+'</span>';}
+function spark(arr,w,h){ w=w||64;h=h||22; const v=(arr||[]).map(p=>p.v).filter(x=>typeof x==='number');
+  if(v.length<2) return '<svg class="spark" viewBox="0 0 '+w+' '+h+'"><line x1="1" y1="'+(h/2)+'" x2="'+(w-1)+'" y2="'+(h/2)+'" stroke="#d2d2d7" stroke-width="1.4" stroke-dasharray="3 3"/></svg>';
+  const mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),rng=(mx-mn)||1;
+  const pts=v.map((x,i)=>((i/(v.length-1))*w).toFixed(1)+','+(h-2-((x-mn)/rng)*(h-4)).toFixed(1)).join(' ');
+  const col=v[v.length-1]>=v[0]?'#c0392b':'#1a7f37';
+  return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none"><polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="1.6"/></svg>';}
+function chart7(arr,w,h){ w=w||92;h=h||26;
+  const pts=(arr||[]).filter(p=>p&&typeof p.v==='number'&&p.d).map(p=>({d:new Date(p.d+'T00:00:00Z').getTime(),v:p.v})).sort((a,b)=>a.d-b.d);
+  if(pts.length<2) return '';
+  const t0=pts[0].d, t1=pts[pts.length-1].d, span=(t1-t0)||1;
+  const vs=pts.map(p=>p.v), mn=Math.min.apply(null,vs), mx=Math.max.apply(null,vs), rng=(mx-mn)||1;
+  const px=p=>(2+((p.d-t0)/span)*(w-6)).toFixed(1), py=p=>(h-4-((p.v-mn)/rng)*(h-9)).toFixed(1);
+  return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none">'+
+    '<line x1="2" y1="'+(h-1)+'" x2="'+(w-2)+'" y2="'+(h-1)+'" stroke="#d2d2d7" stroke-width="1"/>'+
+    '<polyline points="'+pts.map(p=>px(p)+','+py(p)).join(' ')+'" fill="none" stroke="#8e8e93" stroke-width="1.6" stroke-linejoin="round"/>'+
+    '<circle cx="'+px(pts[pts.length-1])+'" cy="'+py(pts[pts.length-1])+'" r="2.6" fill="#0071e3"/></svg>';
+}
+
+function pctHtml(p){ if(p===null)return '<span class="c">—</span>';
+  if(Math.abs(p)<0.005) return '<span class="c" style="color:#a1a1a6">ثابت</span>';
+  const up=p>0, s=(up?'▲ ':'▼ ')+ar(Math.abs(p).toFixed(2))+'٪';
+  return '<span class="c '+(up?'up':'dn')+'">'+s+'</span>';}
+function spark(arr,w,h){ w=w||64;h=h||22; const v=(arr||[]).map(p=>p.v).filter(x=>typeof x==='number');
+  if(v.length<2) return '<svg class="spark" viewBox="0 0 '+w+' '+h+'"><line x1="1" y1="'+(h/2)+'" x2="'+(w-1)+'" y2="'+(h/2)+'" stroke="#d2d2d7" stroke-width="1.4" stroke-dasharray="3 3"/></svg>';
+  const mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),rng=(mx-mn)||1;
+  const pts=v.map((x,i)=>((i/(v.length-1))*w).toFixed(1)+','+(h-2-((x-mn)/rng)*(h-4)).toFixed(1)).join(' ');
+  const col=v[v.length-1]>=v[0]?'#c0392b':'#1a7f37';
+  return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none"><polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="1.6"/></svg>';}
+function chart7(arr,w,h){ w=w||92;h=h||26;
+  const pts=(arr||[]).filter(p=>p&&typeof p.v==='number'&&p.d).map(p=>({d:new Date(p.d+'T00:00:00Z').getTime(),v:p.v})).sort((a,b)=>a.d-b.d);
+  if(pts.length<2) return '';
+  const t0=pts[0].d, t1=pts[pts.length-1].d, span=(t1-t0)||1;
+  const vs=pts.map(p=>p.v), mn=Math.min.apply(null,vs), mx=Math.max.apply(null,vs), rng=(mx-mn)||1;
+  const px=p=>(2+((p.d-t0)/span)*(w-6)).toFixed(1), py=p=>(h-4-((p.v-mn)/rng)*(h-9)).toFixed(1);
+  return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none">'+
+    '<line x1="2" y1="'+(h-1)+'" x2="'+(w-2)+'" y2="'+(h-1)+'" stroke="#d2d2d7" stroke-width="1"/>'+
+    '<polyline points="'+pts.map(p=>px(p)+','+py(p)).join(' ')+'" fill="none" stroke="#8e8e93" stroke-width="1.6" stroke-linejoin="round"/>'+
+    '<circle cx="'+px(pts[pts.length-1])+'" cy="'+py(pts[pts.length-1])+'" r="2.6" fill="#0071e3"/></svg>';
+}
+
+function spark(arr,w,h){ w=w||64;h=h||22; const v=(arr||[]).map(p=>p.v).filter(x=>typeof x==='number');
+  if(v.length<2) return '<svg class="spark" viewBox="0 0 '+w+' '+h+'"><line x1="1" y1="'+(h/2)+'" x2="'+(w-1)+'" y2="'+(h/2)+'" stroke="#d2d2d7" stroke-width="1.4" stroke-dasharray="3 3"/></svg>';
+  const mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),rng=(mx-mn)||1;
+  const pts=v.map((x,i)=>((i/(v.length-1))*w).toFixed(1)+','+(h-2-((x-mn)/rng)*(h-4)).toFixed(1)).join(' ');
+  const col=v[v.length-1]>=v[0]?'#c0392b':'#1a7f37';
+  return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none"><polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="1.6"/></svg>';}
+function chart7(arr,w,h){ w=w||92;h=h||26;
+  const pts=(arr||[]).filter(p=>p&&typeof p.v==='number'&&p.d).map(p=>({d:new Date(p.d+'T00:00:00Z').getTime(),v:p.v})).sort((a,b)=>a.d-b.d);
+  if(pts.length<2) return '';
+  const t0=pts[0].d, t1=pts[pts.length-1].d, span=(t1-t0)||1;
+  const vs=pts.map(p=>p.v), mn=Math.min.apply(null,vs), mx=Math.max.apply(null,vs), rng=(mx-mn)||1;
+  const px=p=>(2+((p.d-t0)/span)*(w-6)).toFixed(1), py=p=>(h-4-((p.v-mn)/rng)*(h-9)).toFixed(1);
+  return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none">'+
+    '<line x1="2" y1="'+(h-1)+'" x2="'+(w-2)+'" y2="'+(h-1)+'" stroke="#d2d2d7" stroke-width="1"/>'+
+    '<polyline points="'+pts.map(p=>px(p)+','+py(p)).join(' ')+'" fill="none" stroke="#8e8e93" stroke-width="1.6" stroke-linejoin="round"/>'+
+    '<circle cx="'+px(pts[pts.length-1])+'" cy="'+py(pts[pts.length-1])+'" r="2.6" fill="#0071e3"/></svg>';
+}
+
+function chart7(arr,w,h){ w=w||92;h=h||26;
+  const pts=(arr||[]).filter(p=>p&&typeof p.v==='number'&&p.d).map(p=>({d:new Date(p.d+'T00:00:00Z').getTime(),v:p.v})).sort((a,b)=>a.d-b.d);
+  if(pts.length<2) return '';
+  const t0=pts[0].d, t1=pts[pts.length-1].d, span=(t1-t0)||1;
+  const vs=pts.map(p=>p.v), mn=Math.min.apply(null,vs), mx=Math.max.apply(null,vs), rng=(mx-mn)||1;
+  const px=p=>(2+((p.d-t0)/span)*(w-6)).toFixed(1), py=p=>(h-4-((p.v-mn)/rng)*(h-9)).toFixed(1);
+  return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none">'+
+    '<line x1="2" y1="'+(h-1)+'" x2="'+(w-2)+'" y2="'+(h-1)+'" stroke="#d2d2d7" stroke-width="1"/>'+
+    '<polyline points="'+pts.map(p=>px(p)+','+py(p)).join(' ')+'" fill="none" stroke="#8e8e93" stroke-width="1.6" stroke-linejoin="round"/>'+
+    '<circle cx="'+px(pts[pts.length-1])+'" cy="'+py(pts[pts.length-1])+'" r="2.6" fill="#0071e3"/></svg>';
+}
 function histDays(){ const h=(D&&D.hist)||{}; let all=[];
   ['eg','iq','gold'].forEach(function(k){ (h[k]||[]).forEach(function(p){ if(p&&p.t) all.push(new Date(p.t).getTime()); }); });
   if(!all.length) return 0; return (Math.max.apply(null,all)-Math.min.apply(null,all))/864e5; }
