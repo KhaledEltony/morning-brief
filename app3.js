@@ -30,6 +30,7 @@ const SECTIONS=[
  {k:'flights',t:'الطيران',  i:'✈️', r:renderFlights},
  {k:'jobs',   t:'الوظايف',  i:'💼', r:renderJobs},
  {k:'salary', t:'المرتب',   i:'🧮', r:renderSalary},
+ {k:'overtime',t:'أوفر تايم', i:'⏱️', r:renderOT},
  {k:'problems',t:'مشاكل وحلول', i:'🧩', r:renderProblems},
  {k:'recs',   t:'التوصيات', i:'💡', r:renderRecs}
 ];
@@ -742,6 +743,7 @@ function route(){
     if(b.dataset.sub){ const v=b.dataset.sub; SUB=(SUB===v)?'':v; SUBSHOW=false; route(); return; }
     SCOPE=b.dataset.v; SUB=''; route();};
   if(s.k==='salary') calcSalary();
+  if(s.k==='overtime') bindOT();
   if(s.k==='calendar') bindCal();
   window.scrollTo(0,0);
 }
@@ -878,6 +880,90 @@ function boot(){
   load(); setInterval(load,15*60*1000);
 }
 boot();
+
+
+// ---------- حاسبة المرتب والأوفر تايم
+const OT_DEF={salary:750000,monthDays:30,workDays:26,dayHours:10,otHours:35,mult:1.5};
+function otLoad(){ try{ const o=JSON.parse(localStorage.getItem('khal-ot')||'null'); return Object.assign({},OT_DEF,o||{}); }catch(e){ return Object.assign({},OT_DEF); } }
+function otSave(o){ try{ localStorage.setItem('khal-ot',JSON.stringify(o)); }catch(e){} }
+function otCalc(o){
+  const salary=+o.salary||0, md=+o.monthDays||0, wd=+o.workDays||0, dh=+o.dayHours||0, oth=+o.otHours||0, m=+o.mult||0;
+  const denom=wd*dh, hourly=denom>0?salary/denom:null, otHour=hourly===null?null:hourly*m,
+        otVal=otHour===null?null:oth*otHour, total=otVal===null?null:salary+otVal;
+  return {salary:salary,md:md,wd:wd,dh:dh,oth:oth,m:m,denom:denom,hourly:hourly,otHour:otHour,otVal:otVal,total:total};
+}
+function renderOT(){
+  const o=otLoad();
+  const f=function(k,l,n){ return '<label class="otf"><span class="otl">'+l+'</span>'+
+    '<input class="oti" id="ot_'+k+'" data-k="'+k+'" type="text" inputmode="decimal" autocomplete="off" value="'+o[k]+'">'+
+    (n?'<span class="otn">'+n+'</span>':'')+'</label>'; };
+  setTimeout(bindOT,0);
+  return '<h1 class="sec">حاسبة المرتب والأوفر تايم</h1>'+
+   '<div class="sub2">الأرقام اللي تحت تجريبية وتقدر تغيرها · الحساب كله بيحصل في متصفحك</div>'+
+   '<div class="card"><div class="ch"><h2>الأرقام</h2><span class="sub">أرقام تجريبية</span></div>'+
+     '<div class="otgrid">'+
+       f('salary','الراتب الشهري (دينار)','')+
+       f('monthDays','أيام الشهر','30')+
+       f('workDays','أيام العمل','الجُمَع مدفوعة ومش بتتحسب عمل')+
+       f('dayHours','ساعات اليوم','9 أو 10 حسب الموظف')+
+       f('otHours','ساعات الأوفر تايم في الشهر','0 لو مفيش')+
+       f('mult','معامل ساعة الأوفر تايم','1.5 = ساعة ونص')+
+     '</div>'+
+     '<div class="otbtns"><button class="tog" id="otReset">رجّع الأرقام التجريبية</button><button class="tog" id="otCopy">انسخ النتيجة</button></div>'+
+   '</div>'+
+   '<div id="otout"></div>'+
+   '<div class="note">مفيش رقم بتكتبه بيتحفظ في الموقع أو بيترفع على أي سيرفر: الحساب في متصفحك، والقيم بتتخزن في ذاكرة المتصفح عندك بس.</div>';
+}
+function otText(o){
+  const r=otCalc(o);
+  if(r.hourly===null) return 'أيام العمل أو ساعات اليوم صفر، مفيش حساب.';
+  const L=['حاسبة المرتب والأوفر تايم (أرقام تجريبية)',
+    'الراتب: '+numL(r.salary,0)+' دينار',
+    'أيام العمل × ساعات اليوم: '+numL(r.wd,0)+' × '+numL(r.dh,0)+' = '+numL(r.denom,0)+' ساعة',
+    'أجر الساعة: '+numL(r.hourly,2)+' دينار',
+    'أجر ساعة الأوفر تايم (× '+numL(r.m,2)+'): '+numL(r.otHour,2)+' دينار',
+    'ساعات الأوفر تايم: '+numL(r.oth,0)+' ساعة',
+    'قيمة الأوفر تايم: '+numL(r.otVal,0)+' دينار',
+    'الإجمالي: '+numL(r.total,0)+' دينار'];
+  return L.join('\n');
+}
+function otPaint(){
+  const out=document.getElementById('otout'); if(!out) return;
+  const o=otLoad(), r=otCalc(o);
+  if(r.hourly===null){
+    out.innerHTML='<div class="card"><div class="empty">أيام العمل أو ساعات اليوم لازم تكون أكبر من صفر.</div></div>'; return;
+  }
+  const step=function(n,l,fml,v){ return '<div class="ostep"><div class="onum">'+n+'</div><div class="obody">'+
+     '<div class="olab">'+l+'</div><div class="ofml">'+fml+'</div></div><div class="oval">'+v+'</div></div>'; };
+  out.innerHTML='<div class="card"><div class="ch"><h2>الحساب خطوة بخطوة</h2><span class="sub">أرقام تجريبية</span></div>'+
+   '<div class="otsteps">'+
+    step('1','أجر الساعة','الراتب ÷ (أيام العمل × ساعات اليوم) = '+numL(r.salary,0)+' ÷ ('+numL(r.wd,0)+' × '+numL(r.dh,0)+')',numL(r.hourly,2)+' <span class="ou">دينار/ساعة</span>')+
+    step('2','أجر ساعة الأوفر تايم','أجر الساعة × '+numL(r.m,2),numL(r.otHour,2)+' <span class="ou">دينار/ساعة</span>')+
+    step('3','قيمة الأوفر تايم','ساعات الأوفر تايم × أجر ساعة الأوفر تايم = '+numL(r.oth,0)+' × '+numL(r.otHour,2),numL(r.otVal,0)+' <span class="ou">دينار</span>')+
+    step('4','الإجمالي','الراتب + قيمة الأوفر تايم = '+numL(r.salary,0)+' + '+numL(r.otVal,0),numL(r.total,0)+' <span class="ou">دينار</span>')+
+   '</div>'+
+   '<div class="ottotal"><div class="ottl">الإجمالي المتوقع</div><div class="ottv" id="ottv">'+numL(r.total,0)+' <span>دينار</span></div>'+
+   '<div class="otts">الراتب '+numL(r.salary,0)+' + أوفر تايم '+numL(r.otVal,0)+' · '+numL(r.oth,0)+' ساعة × '+numL(r.otHour,2)+'</div></div>'+
+   '</div>';
+}
+function bindOT(){
+  const wrap=document.getElementById('otout'); if(!wrap) return;
+  otPaint();
+  document.querySelectorAll('#view .oti').forEach(function(inp){
+    inp.oninput=function(){
+      const v=lat(inp.value).replace(/[^0-9.]/g,'');
+      const o=otLoad(); o[inp.dataset.k]=v===''?0:parseFloat(v); otSave(o); otPaint();
+    };
+  });
+  const rs=document.getElementById('otReset');
+  if(rs) rs.onclick=function(){ otSave(Object.assign({},OT_DEF)); route(); };
+  const cp=document.getElementById('otCopy');
+  if(cp) cp.onclick=async function(){
+    const txt=otText(otLoad());
+    try{ await navigator.clipboard.writeText(txt); }catch(e){ const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e2){} ta.remove(); }
+    const old=cp.textContent; cp.textContent='اتنسخت ✓'; setTimeout(function(){ cp.textContent=old; },1600);
+  };
+}
 
 // brand language switch (?en=1)
 (function(){ try{ if(/[?&]en=1\b/.test(location.search)){ var b=document.getElementById('brandTxt'); if(b) b.textContent='Khaled Portal'; document.title='Khaled Portal'; } }catch(e){} })();
