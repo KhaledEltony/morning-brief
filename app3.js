@@ -124,26 +124,6 @@ function econCard(){
   return '<div class="card"><div class="ch"><h2>أسعار العملات والدهب</h2><span class="sub">بغداد</span>'+stmp((D.rates||{}).iqUpd)+'</div>'+
    ratesTable(false)+link('econ','كل الأرقام')+'</div>';
 }
-function goldWeekCard(){
-  const r=D.rates||{}, g=r.goldWeek||[];
-  if(g.length<2) return '<div class="card" style="margin-top:14px"><div class="ch"><h2>الدهب آخر ٧ أيام</h2></div><div class="empty">لسه مفيش سلسلة أسبوعية محفوظة.</div></div>';
-  const vals=g.map(function(x){return x.v;});
-  const mn=Math.min.apply(null,vals), mx=Math.max.apply(null,vals);
-  const W=300,H=64,pad=6;
-  const pts=vals.map(function(v,i){ const x=pad+i*(W-2*pad)/(vals.length-1);
-    const y=H-pad-((v-mn)/((mx-mn)||1))*(H-2*pad); return x.toFixed(1)+','+y.toFixed(1); }).join(' ');
-  const first=vals[0], last=vals[vals.length-1], chg=last-first, pct=(chg/first)*100;
-  const up=chg>=0;
-  return '<div class="card" style="margin-top:14px"><div class="ch"><h2>الدهب آخر ٧ أيام</h2>'+
-    stmp(r.goldWeekUpd,'آخر جلسة')+'</div>'+
-   '<div class="gwrap"><div class="gval">'+numL(last,2)+' دولار <span class="cu">/ أونصة</span></div>'+
-   '<div class="gchg '+(up?'up':'dn')+'">'+(up?'▲ ':'▼ ')+numL(Math.abs(chg),2)+' دولار · '+numL(Math.abs(pct),2)+'% في '+numL(g.length-1,0)+' جلسات</div></div>'+
-   '<svg class="gspark" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="سعر الأونصة آخر ٧ جلسات">'+
-     '<polyline fill="none" stroke="'+(up?'#3ba55d':'#e5484d')+'" stroke-width="2" points="'+pts+'"/></svg>'+
-   '<div class="gaxis"><span>'+g[0].d.slice(5)+'</span><span>'+g[g.length-1].d.slice(5)+'</span></div>'+
-   '<div class="note">السلسلة دي أونصة الدهب بالدولار (عقود COMEX) من ياهو فاينانس — آخر جلسة '+g[g.length-1].d+'. جرام ٢١ في مصر النهاردة '+num(r.gold,0)+' جنيه من سوق مصري (آخر تحديث '+hm(new Date(r.goldUpd))+' لحد '+age(r.goldUpd)+'). مفيش سلسلة أسبوعية منشورة بالجنيه، فمش بحوّل السلسلة الدولارية لجنيه.</div>'+
-   '</div>';
-}
 function alertCard(){
   const r=D.rates||{}, pct=D.alertPct||1.5;
   const par=r.iqUsd, prev=r.prev_iqUsd||r.iqUsd;
@@ -167,7 +147,7 @@ function renderEcon(){
        (x.y?'<div class="why">ليه يهمك: '+x.y+'</div>':'')+'</div></a>').join(''):'<div class="empty">مفيش بوستات اقتصادية محفوظة الأسبوع ده.</div>')+'</div>';
   }
   return head+'<div class="sub2">'+stampRates()+' · المصادر: مجمع أسعار عالمي · سعر الصرف الموازي · سعر الذهب العالمي · تاريخ من ياهو فاينانس</div>'+chips+
-   '<div class="card">'+ratesTable(true)+'</div>'+goldWeekCard()+alertCard()+
+   '<div class="card">'+ratesTable(true)+'</div>'+alertCard()+
    '<div class="card" style="margin-top:14px"><div class="ch"><h2>حاسبة المرتب</h2><span class="sub">تاب لوحده فوق</span></div>'+
    '<div class="salbox"><div class="k">١٦٥٠ مقابل الموازي في بغداد</div><div class="v">'+num(r.iqUsd,0)+' دينار للدولار في السوق</div>'+
    '<div class="t">١٢٥٠ دولار = '+num((D.sal||{}).amount,0)+' دينار · الحساب الكامل في تاب المرتب.</div></div>'+
@@ -402,41 +382,11 @@ function posterGrid(list){
     return '<a class="pc" href="'+x.u+'" target="_blank" rel="noopener">'+(x.img?'<img src="'+x.img+'" alt="" loading="lazy">':'')+
       '<span class="nm">'+(((window.__works||{})[x.u]||{}).title_ar||(/[\u0600-\u06FF]/.test(x.t||'')?x.t:'بدون اسم عربي'))+'</span></a>'; }).join('')+'</div></div>';
 }
-let CINEMA_I=null;
-function cinemaList(s){
-  const cs=s.cinemas||{}, L=[];
-  ['iq','eg'].forEach(function(k){ (cs[k]||[]).forEach(function(c){ L.push(c); }); });
-  if(!L.length) return '<div class="card"><div class="empty">مفيش دور عرض منشورة دلوقتي.</div></div>';
-  return '<div class="card">'+L.map(function(c,i){
-    const n=(c.films||[]).filter(function(f){return f.times&&f.times.length&&isFilm(f.u);}).length;
-    return '<a class="cinrow" href="#cinema" data-cin="'+i+'"><div><div class="t">'+(c.nAr||c.n)+'</div>'+
-      '<div class="m">'+(c.cityAr||c.city||'')+(n?' · '+num(n,0)+' أفلام بمواعيد':'')+'</div></div><div class="go">→</div></a>'; }).join('')+'</div>';
-}
-function cinemaPage(c,s){
-  const films=(c.films||[]).filter(function(f){ return isFilm(f.u); });
-  const withT=films.filter(function(f){ return f.times&&f.times.length; });
-  const out=['<h1 class="sec">'+(c.nAr||c.n)+'</h1>'+
-    '<div class="sub2">'+(c.cityAr||c.city||'')+' · '+srcAr(s.src)+'</div>'+stmp(s.upd)+
-    '<div style="margin:10px 0"><button class="chip" data-cinback="1">→ كل دور العرض</button></div>'];
-  out.push('<div class="card">'+(withT.length?withT.map(function(f){
-    const wd=(window.__works||{})[f.u]||{};
-    const nm=wd.title_ar||f.t;
-    return '<div class="showrow"><div class="t">'+nm+'</div>'+
-      '<div class="times">'+f.times.map(function(t){ return '<span class="tm">'+t12(t)+'</span>'; }).join('')+'</div>'+
-      (f.p?'<div class="m">التذكرة '+num(f.p,0)+' '+(f.cur==='IQD'?'دينار':f.cur==='EGP'?'جنيه':f.cur||'')+'</div>':'')+
-      '<a class="more" href="'+(wd.ar_url||f.u)+'" target="_blank" rel="noopener">صفحة الفيلم →</a></div>'; }).join('')
-    :'<div class="empty">المصدر بينشر أفلام السينما دي من غير مواعيد، فمش هحط أوقات من عندي.</div>')+'</div>');
-  if(films.length-withT.length>0) out.push('<div class="note">فيه '+num(films.length-withT.length,0)+' أفلام على صفحة السينما من غير مواعيد منشورة.</div>');
-  setTimeout(function(){ document.querySelectorAll('[data-cinback]').forEach(function(b){ b.onclick=function(){ CINEMA_I=null; route(); }; }); },0);
-  return out.join('');
-}
 function renderCinema(){
   const s=sec('cinema'), cs=s.cinemas||{}, tb=s.tabs||null;
   const PM={}; (s.items||[]).forEach(function(x){ if(x.u&&x.img) PM[x.u]=x.img; });
   ['series','now','soon','box'].forEach(function(k){ ((tb&&tb[k])||[]).forEach(function(x){ if(x.u&&x.img) PM[x.u]=x.img; }); });
   window.__posters=PM; window.__works=(s.works||{});
-  const csAll=[]; ['iq','eg'].forEach(function(k){ (cs[k]||[]).forEach(function(c){ csAll.push(c); }); });
-  if(CINEMA_I!=null && csAll[CINEMA_I]) return cinemaPage(csAll[CINEMA_I], s);
   const head='<h1 class="sec">السينما</h1><div class="sub2">'+srcAr(s.src)+' · '+stamp(s)+'</div>';
   const rank={}; ((tb&&tb.box)||[]).forEach(function(x,i){ rank[x.u]=i; });
   const seen={}, now=[];
@@ -449,13 +399,9 @@ function renderCinema(){
   out.push('<h2 class="gh">يعرض حاليًا</h2>');
   out.push(now.length?('<div class="card">'+now.map(filmCard).join('')+'</div>')
     :'<div class="card"><div class="empty">مفيش مواعيد عرض منشورة دلوقتي.</div></div>');
-  out.push('<h2 class="gh" style="margin-top:18px">دور العرض — مواعيد النهاردة</h2>');
-  out.push(cinemaList(s));
   out.push('<h2 class="gh" style="margin-top:18px">يعرض قريبًا</h2>');
   out.push(soon.length?posterGrid(soon):'<div class="card"><div class="empty">مفيش أفلام قريبة منشورة دلوقتي.</div></div>');
-  setTimeout(function(){ document.querySelectorAll('#view .like').forEach(function(b){ b.onclick=function(){ toggleLike(b.dataset.id); }; });
-    document.querySelectorAll('[data-cin]').forEach(function(b){ b.onclick=function(ev){ ev.preventDefault(); CINEMA_I=parseInt(b.dataset.cin,10); route(); }; });
-    bindNotify(); },0);
+  setTimeout(function(){ document.querySelectorAll('#view .like').forEach(function(b){ b.onclick=function(){ toggleLike(b.dataset.id); }; }); bindNotify(); },0);
   return out.join('');
 }
 
