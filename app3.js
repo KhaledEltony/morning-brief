@@ -40,6 +40,9 @@ let D=null,h24=false,Q='',SCOPE='الكل',SUB='',SUBSHOW=false,ESUB='cur',CSUB=
 function num(n,dec){ if(n===null||n===undefined||isNaN(n))return '—';
   const s=Number(n).toLocaleString('en-US',{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0});
   return ar(s.replace(/,/g,'٬')); }
+function numL(n,dec){ if(n===null||n===undefined||isNaN(n))return '—';
+  return Number(n).toLocaleString('en-US',{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0}); }
+function lat(s){ return String(s==null?'':s).replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c);}); }
 function hm(d){let h=d.getHours(),m=d.getMinutes();
   if(!h24){const ap=h<12?'ص':'م';h=h%12||12;return ar(h)+':'+ar(String(m).padStart(2,'0'))+' '+ap;}
   return ar(String(h).padStart(2,'0'))+':'+ar(String(m).padStart(2,'0'));}
@@ -523,16 +526,16 @@ function flCard(r){
   const iq=Math.round(r.usd*off);
   const ch=(r.prev==null)?null:(r.usd-r.prev);
   const chHtml = (ch==null) ? '<span class="ev">أول مرة</span>'
-    : (ch>0.001 ? ('<span class="up">▲ '+num(ch,2)+'</span>')
-    : (ch<-0.001 ? ('<span class="dn">▼ '+num(-ch,2)+'</span>')
+    : (ch>0.001 ? ('<span class="up">▲ '+numL(ch,2)+'</span>')
+    : (ch<-0.001 ? ('<span class="dn">▼ '+numL(-ch,2)+'</span>')
     : '<span class="ev">—</span>'));
   const chTxt = (ch==null) ? 'أول مرة — مفيش رقم قديم'
-    : (ch>0.001 ? ('▲ '+num(ch,2)+' أغلى') : (ch<-0.001 ? ('▼ '+num(-ch,2)+' أرخص') : 'زي إمبارح'));
+    : (ch>0.001 ? ('▲ '+numL(ch,2)+' أغلى') : (ch<-0.001 ? ('▼ '+numL(-ch,2)+' أرخص') : 'زي إمبارح'));
   const base=r.base||'التغيير مقارنة بتقرير ١٢ ديسمبر';
   const rtag=r.ret_date?(' <i>والعودة '+r.ret_date+'</i>'):'';
-  const dt=r.date.replace(/^(الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت)\s*/,'');
-  const wd=(r.date.match(/^(الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت)/)||[''])[0];
-  const price=num(r.usd,2)+'$', iqd=num(iq,0)+' دينار';
+  const dt=lat(r.date).replace(/^(الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت)\s*/,'');
+  const wd=(lat(r.date).match(/^(الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت)/)||[''])[0];
+  const price=numL(r.usd,2)+'$', iqd=numL(iq,0)+' دينار';
   return '<div class="card" style="margin-bottom:12px">'+
     '<div class="ch"><h2 style="font-size:15px">'+r.dir+'</h2><span class="sub">'+r.typ+'</span></div>'+
     '<div class="fmeta"><span class="ftrip">'+r.trip+'</span><span class="fbase">'+base+'</span></div>'+
@@ -540,14 +543,14 @@ function flCard(r){
       '<thead><tr><th>التاريخ</th><th>الشركة</th><th>الوقت</th><th>السعر</th><th>التغيير</th></tr></thead><tbody><tr>'+
       '<td><b>'+dt+'</b><div class="fsm">'+wd+(r.ret_date?('<br>والعودة '+r.ret_date):'')+'</div></td>'+
       '<td><b>'+r.al+'</b><div class="fsm"><span dir="ltr" class="ltr">'+r.code+'</span></div></td>'+
-      '<td><b>'+r.dep+'</b><div class="fsm">وصول<br>'+r.arr+'</div></td>'+
+      '<td><b>'+lat(r.dep)+'</b><div class="fsm">وصول<br>'+lat(r.arr)+'</div></td>'+
       '<td><b><span dir="ltr" class="ltr">'+price+'</span></b><div class="fsm">'+iqd+'</div></td>'+
       '<td class="fch"><span dir="ltr" class="ltr">'+chHtml+'</span></td>'+
     '</tr></tbody></table>'+
     '<div class="frows">'+
       '<div class="fr"><span class="k">التاريخ</span><span class="v">'+dt+' <i>'+wd+(r.ret_date?(' · والعودة '+r.ret_date):'')+'</i></span></div>'+
       '<div class="fr"><span class="k">الشركة</span><span class="v">'+r.al+' <i dir="ltr" class="ltr">'+r.code+'</i></span></div>'+
-      '<div class="fr"><span class="k">الوقت</span><span class="v">'+r.dep+' <i>وصول '+r.arr+'</i></span></div>'+
+      '<div class="fr"><span class="k">الوقت</span><span class="v">'+lat(r.dep)+' <i>وصول '+lat(r.arr)+'</i></span></div>'+
       '<div class="fr"><span class="k">السعر</span><span class="v">'+price+' <i>'+iqd+'</i></span></div>'+
       '<div class="fr"><span class="k">التغيير</span><span class="v">'+chTxt+'</span></div>'+
     '</div>'+
