@@ -129,7 +129,7 @@ function alertCard(){
   const par=r.iqUsd, prev=r.prev_iqUsd||r.iqUsd;
   const move=prev?((par-prev)/prev*100):0;
   const sign=move>0?'▲ ':move<0?'▼ ':'— ';
-  return '<div class="card" style="margin-top:14px"><div class="ch"><h2>تنبيه الدولار الموازي</h2><span class="sub">حد '+numL(pct,1)+'%</span></div>'+
+  return '<div class="card" style="margin-top:14px"><div class="ch"><h2>تنبيه الدولار الموازي</h2><span class="sub">حد <span dir="ltr">'+numL(pct,1)+'%</span></span></div>'+
    '<div class="alertbox"><div class="abig">'+numL(par,0)+' <span class="cu">دينار للدولار · موازي</span></div>'+
    '<div class="'+(move>0?'up':move<0?'dn':'')+'">'+sign+numL(Math.abs(move),2)+'% عن آخر قراءة ('+numL(prev,0)+')</div></div>'+
    '<div class="note">لو الدولار الموازي اتحرك أكتر من '+numL(pct,1)+'% في اليوم، بيوصلك تنبيه على واتساب من غير ما تراقب بنفسك. الرقم ده قابل للتغيير في أي وقت — قولي الحد اللي يريحك.</div></div>';
