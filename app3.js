@@ -282,7 +282,7 @@ function ratesTable(full){
      '<div class="mcc">'+(x.iq?x.iq.join(''):'<span class="unk">غير معروف</span>')+'</div>'+
      '<div class="mcc">'+(x.us?x.us.join(''):'<span class="unk">غير معروف</span>')+'</div></div>'; }).join('')+'</div>';
   return head+(full?'<div class="note">كل رقم بمصدره ووقته. مفيش تحويل سعر من سوق لسوق: سعر مصر من مصدر مصري، والعراق من مصدرين عراقيين، والأونصة عالمية. خانة الذهب بالعراق «غير معروف» لأن مفيش مصدر عراقي منشور للجرام عندنا.</div>'
-    :'<div class="note">الأسعار بتتحدث كل ساعة · '+chartNote()+'</div>');
+    :'<div class="note">الأسعار بتتحدث كل ساعة'+((chartNote()||'').trim()&&(chartNote()||'').trim()!=='—'?(' · '+chartNote()):'')+'</div>');
 }
 
 
@@ -473,7 +473,7 @@ function poster(x){ return '<a class="poster" href="'+x.u+'" target="_blank" rel
   (x.img?'<img src="'+x.img+'" alt="" loading="lazy">':'')+
   '<div class="t">'+x.t+'</div>'+(x.r?'<div class="r"><span class="star">★</span> '+ar(x.r)+' / 10</div>':'')+'</a>';}
 function adhkarCard(){
-  return '<div class="card"><div class="ch"><h2>أذكار</h2><span class="sub" id="adhkarWhen">حسب وقت الجهاز</span></div>'+
+  return '<div class="card adhcard"><div class="ch"><h2>أذكار</h2><span class="sub" id="adhkarWhen">حسب وقت الجهاز</span></div>'+
    '<div class="adhbox"><div id="adhkarBox" class="adhtext">—</div></div>'+
    '<div class="adhbar"><button class="adhbtn" id="adhPrev" type="button" aria-label="الذكر السابق">›</button>'+
    '<span class="adhpos" id="adhPos"></span>'+
