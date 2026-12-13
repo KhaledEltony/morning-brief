@@ -252,14 +252,32 @@ body{padding-bottom:56px}
 .ftab tr.rrow th{font-size:9px;font-weight:600;color:var(--grey);padding:0 4px 5px;border-bottom:1px solid var(--line);white-space:normal;line-height:1.25}
 @media(max-width:430px){.ftab tr.rrow th{padding:0 3px 5px}}
 .ftab .ltr{display:inline-block;direction:ltr;unicode-bidi:isolate}
+.fdays{display:none}
+.fday{border-top:1px solid var(--line);padding:6px 0 2px}
+.fdayh{font-size:12.5px;font-weight:800;color:var(--ink);padding:6px 0 2px}
+.fna{font-size:12px;color:var(--grey);padding:6px 0}
+.foff{border-top:1px solid var(--line);padding:4px 0 6px}
+.foff:first-of-type{border-top:0}
+.ftab tr.dayrow td{font-size:12px;font-weight:800;color:var(--ink);background:rgba(255,255,255,.03);padding:7px 4px;border-bottom:1px solid var(--line)}
+.ftab td.na{font-size:11px;color:var(--grey);padding:8px 4px}
+.jbtn.sm{font-size:11px;padding:5px 10px;white-space:nowrap}
 .frows{display:none}
 .fr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:13px}
 .fr .k{color:var(--grey);font-size:11.5px;font-weight:700;white-space:nowrap}
 .fr .v{text-align:left;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
 .fr .v i{display:block;font-style:normal;font-size:11px;color:var(--grey);font-weight:400;margin-top:1px}
 .sec2{font-size:15px;font-weight:800;margin:16px 2px 8px;color:var(--ink)}
-@media(max-width:600px){.ftab{display:none}.frows{display:block}.ftab+.frows{}}
-@media(min-width:601px){.frows{display:none}}
+@media(max-width:600px){.ftab{display:none}.fdays{display:block}.frows{display:block}}
+@media(min-width:601px){.fdays{display:none}
+.fday{border-top:1px solid var(--line);padding:6px 0 2px}
+.fdayh{font-size:12.5px;font-weight:800;color:var(--ink);padding:6px 0 2px}
+.fna{font-size:12px;color:var(--grey);padding:6px 0}
+.foff{border-top:1px solid var(--line);padding:4px 0 6px}
+.foff:first-of-type{border-top:0}
+.ftab tr.dayrow td{font-size:12px;font-weight:800;color:var(--ink);background:rgba(255,255,255,.03);padding:7px 4px;border-bottom:1px solid var(--line)}
+.ftab td.na{font-size:11px;color:var(--grey);padding:8px 4px}
+.jbtn.sm{font-size:11px;padding:5px 10px;white-space:nowrap}
+.frows{display:none}}
 @media(max-width:430px){.ftab{font-size:10.5px}.ftab th{padding:5px 3px;font-size:9.5px}.ftab td{font-size:10.5px;padding:5px 3px}.ftab .fsm{font-size:8.5px}.ftab .fch{font-size:10px}}
 .fbig{font-size:24px;font-weight:800;line-height:1.15;letter-spacing:-.3px;margin:2px 0 2px;color:var(--ink)}
 .fbig .cu{font-size:10px;font-weight:700;color:var(--grey)}
@@ -344,4 +362,4 @@ html[data-theme=dark] .tick{background:linear-gradient(90deg,rgba(48,209,88,.16)
   <main id="view"></main>
   <footer><span id="fdate"></span> · <span id="fgen"></span><br>خالد بورتال · مفيش توصية، أرقام بس.</footer>
 </div>
-<script src="app3.js?v=20261213-0440"></script></body></html>
+<script src="app3.js?v=20261213-0500"></script></body></html>
