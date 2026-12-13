@@ -522,62 +522,69 @@ function flTable(rows,label){
       '<div class="fcbar"><a class="jbtn" href="'+gfUrl(r.o,r.d)+'" target="_blank" rel="noopener">احجز الآن →</a></div></div>';
   }).join('')+'</div></div>';
 }
-function flCard(r){
+function flPrice(usd){
   const R=D.rates||{};
   const iqRate=R.cbiUsd||1510, egRate=R.cbeEgp||54.2996;
-  const iq=Math.round(r.usd*iqRate), eg=Math.round(r.usd*egRate);
-  const ch=(r.prev==null)?null:(r.usd-r.prev);
-  const chHtml = (ch==null) ? '<span class="ev">أول مرة</span>'
-    : (ch>0.001 ? ('<span class="up">▲ '+numL(ch,2)+'</span>')
-    : (ch<-0.001 ? ('<span class="dn">▼ '+numL(-ch,2)+'</span>')
-    : '<span class="ev">—</span>'));
-  const chTxt = (ch==null) ? 'أول مرة — مفيش رقم قديم'
-    : (ch>0.001 ? ('▲ '+numL(ch,2)+' أغلى') : (ch<-0.001 ? ('▼ '+numL(-ch,2)+' أرخص') : 'زي إمبارح'));
-  const base=r.base||'التغيير مقارنة بتقرير ١٢ ديسمبر';
-  const dt=lat(r.date).replace(/^(الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت)\s*/,'');
-  const wd=(lat(r.date).match(/^(الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت)/)||[''])[0];
-  const ret=r.ret_date?(' · والعودة '+lat(r.ret_date)):'';
-  const usdTxt=numL(r.usd,2)+'$', iqTxt=numL(iq,0)+' دينار', egTxt=numL(eg,0)+' جنيه';
-  const capIQ='مركزي العراق '+numL(iqRate,0), capEG='مركزي مصر '+numL(egRate,4);
-  const capIQd=capIQ+' · 13 ديسمبر', capEGd=capEG+' · 10 ديسمبر';
-  return '<div class="card" style="margin-bottom:12px">'+
-    '<div class="ch"><h2 style="font-size:15px">'+r.dir+'</h2><span class="sub">'+r.typ+'</span></div>'+
-    '<div class="fmeta"><span class="ftrip">'+r.trip+'</span><span class="fbase">'+base+'</span></div>'+
-    '<table class="ftab"><colgroup><col style="width:13%"><col style="width:21%"><col style="width:13%"><col style="width:13%"><col style="width:14%"><col style="width:14%"><col style="width:12%"></colgroup>'+
-      '<thead>'+
-      '<tr><th>التاريخ</th><th>الشركة</th><th>الوقت</th><th>دولار</th><th>دينار</th><th>مصري</th><th>التغيير</th></tr>'+
-      '<tr class="rrow"><th></th><th></th><th></th><th>سعر التذكرة</th><th>'+capIQd+'</th><th>'+capEGd+'</th><th></th></tr>'+
-      '</thead><tbody><tr>'+
-      '<td><b>'+dt+'</b><div class="fsm">'+wd+ret+'</div></td>'+
-      '<td><b>'+r.al+'</b><div class="fsm"><span dir="ltr" class="ltr">'+r.code+'</span></div></td>'+
-      '<td><b>'+lat(r.dep)+'</b><div class="fsm">وصول<br>'+lat(r.arr)+'</div></td>'+
-      '<td><b><span dir="ltr" class="ltr">'+usdTxt+'</span></b></td>'+
-      '<td><b>'+iqTxt+'</b></td>'+
-      '<td><b>'+egTxt+'</b></td>'+
-      '<td class="fch"><span dir="ltr" class="ltr">'+chHtml+'</span></td>'+
-    '</tr></tbody></table>'+
-    '<div class="frows">'+
-      '<div class="fr"><span class="k">التاريخ</span><span class="v">'+dt+' <i>'+wd+ret+'</i></span></div>'+
-      '<div class="fr"><span class="k">الشركة</span><span class="v">'+r.al+' <i dir="ltr" class="ltr">'+r.code+'</i></span></div>'+
-      '<div class="fr"><span class="k">الوقت</span><span class="v">'+lat(r.dep)+' <i>وصول '+lat(r.arr)+'</i></span></div>'+
-      '<div class="fr"><span class="k">السعر دولار</span><span class="v">'+usdTxt+' <i>سعر التذكرة الأصلي</i></span></div>'+
-      '<div class="fr"><span class="k">السعر دينار</span><span class="v">'+iqTxt+' <i>'+capIQ+' · فحص 13 ديسمبر</i></span></div>'+
-      '<div class="fr"><span class="k">السعر مصري</span><span class="v">'+egTxt+' <i>'+capEG+' · تحديث 10 ديسمبر</i></span></div>'+
-      '<div class="fr"><span class="k">التغيير</span><span class="v">'+chTxt+'</span></div>'+
-    '</div>'+
-    '<div class="fbtns2"><a class="jbtn" href="'+gfUrl(r.o,r.d)+'" target="_blank" rel="noopener">احجز الآن →</a></div>'+
-   '</div>';
+  return {usd:numL(usd,2)+'$', iq:numL(Math.round(usd*iqRate),0)+' دينار', eg:numL(Math.round(usd*egRate),0)+' جنيه',
+    capIQ:'مركزي العراق '+numL(iqRate,0)+' · 13 ديسمبر', capEG:'مركزي مصر '+numL(egRate,4)+' · 10 ديسمبر'};
+}
+function flBook(r){ return '<a class="jbtn sm" href="'+gfUrl(r.o,r.d)+'" target="_blank" rel="noopener">احجز →</a>'; }
+function flChange(r){
+  if(r.prev==null) return '<span class="ev">—</span>';
+  const ch=r.usd-r.prev;
+  if(ch>0.001) return '<span class="up">▲ '+numL(ch,2)+'</span>';
+  if(ch<-0.001) return '<span class="dn">▼ '+numL(-ch,2)+'</span>';
+  return '<span class="ev">زي قبل كده</span>';
+}
+function flBlock(label, days){
+  if(!days.length) return '';
+  const p0=flPrice(days[0].rows.length?days[0].rows[0].usd:0);
+  let t='<div class="card" style="margin-bottom:12px">'+
+   '<table class="ftab"><colgroup><col style="width:13%"><col style="width:25%"><col style="width:12%"><col style="width:14%"><col style="width:14%"><col style="width:12%"><col style="width:10%"></colgroup>'+
+   '<thead><tr><th>الوقت</th><th>الشركة</th><th>دولار</th><th>دينار</th><th>مصري</th><th>التغيير</th><th></th></tr>'+
+   '<tr class="rrow"><th></th><th></th><th>سعر التذكرة</th><th>'+p0.capIQ+'</th><th>'+p0.capEG+'</th><th></th><th></th></tr></thead><tbody>';
+  days.forEach(function(d){
+    t+='<tr class="dayrow"><td colspan="7">'+d.label+'</td></tr>';
+    if(!d.rows.length){ t+='<tr><td colspan="7" class="na">غير متاح — مفيش عروض في البحث</td></tr>'; return; }
+    d.rows.forEach(function(r){
+      const p=flPrice(r.usd);
+      t+='<tr><td><b>'+lat(r.dep)+'</b><div class="fsm">وصول '+lat(r.arr)+'</div></td>'+
+         '<td><b>'+r.al+'</b><div class="fsm">'+r.typ+' · <span dir="ltr" class="ltr">'+r.code+'</span></div></td>'+
+         '<td><b><span dir="ltr" class="ltr">'+p.usd+'</span></b></td>'+
+         '<td>'+p.iq+'</td><td>'+p.eg+'</td>'+
+         '<td class="fch"><span dir="ltr" class="ltr">'+flChange(r)+'</span></td>'+
+         '<td>'+flBook(r)+'</td></tr>';
+    });
+  });
+  t+='</tbody></table><div class="fdays">';
+  days.forEach(function(d){
+    t+='<div class="fday"><div class="fdayh">'+d.label+'</div>';
+    if(!d.rows.length){ t+='<div class="fna">غير متاح — مفيش عروض في البحث</div></div>'; return; }
+    d.rows.forEach(function(r){
+      const p=flPrice(r.usd);
+      t+='<div class="foff">'+
+        '<div class="fr"><span class="k">الوقت</span><span class="v">'+lat(r.dep)+' <i>وصول '+lat(r.arr)+'</i></span></div>'+
+        '<div class="fr"><span class="k">الشركة</span><span class="v">'+r.al+' <i>'+r.typ+' · <span dir="ltr" class="ltr">'+r.code+'</span></i></span></div>'+
+        '<div class="fr"><span class="k">السعر دولار</span><span class="v">'+p.usd+' <i>سعر التذكرة الأصلي</i></span></div>'+
+        '<div class="fr"><span class="k">السعر دينار</span><span class="v">'+p.iq+' <i>'+p.capIQ+'</i></span></div>'+
+        '<div class="fr"><span class="k">السعر مصري</span><span class="v">'+p.eg+' <i>'+p.capEG+'</i></span></div>'+
+        (r.prev!=null?('<div class="fr"><span class="k">التغيير</span><span class="v">'+flChange(r)+'</span></div>'):'')+
+        '<div class="fbtns2">'+flBook(r)+'</div>'+
+      '</div>';
+    });
+    t+='</div>';
+  });
+  return t+'</div></div>';
 }
 function renderFlights(){
   const f=D&&D.flights;
-  if(!f||!f.rows) return '<h1 class="sec">الطيران</h1><div class="card"><div class="empty">بيانات الرحلات بتتحدث مع تقرير الصباح.</div></div>';
-  const order=['ذهاب فقط','ذهاب وعودة'];
-  const g={};
-  f.rows.forEach(function(r){ (g[r.trip]=g[r.trip]||[]).push(r); });
-  const keys=order.filter(function(k){return g[k]&&g[k].length;}).concat(Object.keys(g).filter(function(k){return order.indexOf(k)<0;}));
+  if(!f) return '<h1 class="sec">الطيران</h1><div class="card"><div class="empty">بيانات الرحلات بتتحدث مع تقرير الصباح.</div></div>';
+  const days=(f.days||[]).slice();
+  const rt=(f.rt||[]).map(function(x){ return {label:x.label, rows:[{al:x.al,code:x.code,typ:x.typ+' · رجوع '+x.rdep,dep:x.dep,arr:x.arr,usd:x.usd,prev:x.prev,o:x.o,d:x.d}]}; });
   return '<h1 class="sec">الطيران</h1><div class="sub2">'+srcAr(f.src)+' · آخر تحديث '+hm(new Date(f.upd))+'</div>'+
    '<div class="note">'+f.note+'</div>'+
-   keys.map(function(k){ return '<h2 class="sec2">'+k+'</h2>'+g[k].map(flCard).join(''); }).join('');
+   '<h2 class="sec2">ذهاب فقط</h2>'+flBlock('ذهاب فقط',days)+
+   (rt.length?('<h2 class="sec2">ذهاب وعودة</h2>'+flBlock('ذهاب وعودة',rt)):'');
 }
 
 
