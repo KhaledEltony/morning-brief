@@ -927,6 +927,16 @@ function renderHome(){
 }
 
 // ---------- التوجيه والتحديث
+
+function latinize(root){
+  if(!root) return;
+  const map={'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9','٫':'.','٬':','};
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);
+  const nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
+  nodes.forEach(function(n){
+    if(/[٠-٩٫٬]/.test(n.nodeValue)) n.nodeValue=n.nodeValue.replace(/[٠-٩٫٬]/g,function(c){ return map[c]||c; });
+  });
+}
 function route(){
   let k=(location.hash||'#home').slice(1); if(k==='econ') k='news';
   const s=SECTIONS.find(x=>x.k===k)||SECTIONS[0];
@@ -958,6 +968,7 @@ function route(){
   if(jch) jch.onclick=function(e){ const b=e.target.closest('.chip'); if(!b)return; JTAB=b.dataset.jtab; route(); };
   if(document.getElementById('recPrev')) recsBind();
   if(s.k==='calendar') bindCal();
+  latinize(document.body);
   window.scrollTo(0,0);
 }
 function baghDate(){ try{ return new Intl.DateTimeFormat('ar-EG-u-nu-latn',{timeZone:'Asia/Baghdad',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date()); }catch(e){ return D.date||''; } }
