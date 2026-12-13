@@ -1313,7 +1313,9 @@ function adhPaint(){
 }
 function adhFit(){
   const node=document.getElementById('adhkarBox'); if(!node||!ADH.length) return;
-  const w=node.clientWidth; if(!w) return;
+  node.style.height='auto'; node.style.minHeight='0';
+  const cs=getComputedStyle(node);
+  const w=Math.round(node.clientWidth-parseFloat(cs.paddingLeft||0)-parseFloat(cs.paddingRight||0)); if(!w) return;
   const probe=document.createElement('div');
   probe.className='adhtext adhprobe';
   probe.style.width=w+'px';
