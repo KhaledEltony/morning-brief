@@ -1316,21 +1316,16 @@ function adhFit(){
   const node=document.getElementById('adhkarBox'); if(!node||!ADH.length) return;
   const w=Math.round(node.clientWidth); if(!w) return;
   if(ADH_FITW===w && ADH_FITH){ node.style.height=ADH_FITH+'px'; return; }
+  const cur=node.textContent;
   node.style.height='auto';
-  const probe=document.createElement('div');
-  probe.className='adhtext adhprobe';
-  probe.style.width=w+'px';
-  document.body.appendChild(probe);
   let max=0;
   for(let i=0;i<ADH.length;i++){
     const it=ADH[i];
-    const t=it.t+(it.n&&it.n!=='1'?'  ·  تتقال '+ar(it.n)+' مرة':'');
-    probe.className='adhtext adhprobe';
-    probe.textContent=t;
-    const h=probe.scrollHeight;
+    node.textContent=it.t+(it.n&&it.n!=='1'?'  ·  تتقال '+ar(it.n)+' مرة':'');
+    const h=node.scrollHeight;
     if(h>max) max=h;
   }
-  probe.remove();
+  node.textContent=cur;
   if(max>0){ if(ADH_FITH&&ADH_FITH>max) max=ADH_FITH; ADH_FITW=w; ADH_FITH=max; node.style.height=max+'px'; }
 }
 let ADH_FITW=null, ADH_FITH=null;
