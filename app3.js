@@ -32,7 +32,7 @@ const SECTIONS=[
  {k:'salary', t:'المرتب',   i:'🧮', r:renderSalary, nav:0},
  {k:'overtime',t:'أوفر تايم', i:'⏱️', r:renderOT, nav:0},
  {k:'problems',t:'مشاكل وحلول', i:'🧩', r:renderProblems},
- {k:'recs',   t:'التوصيات', i:'💡', r:renderRecs}
+ {k:'recs',   t:'التوصيات', i:'💡', r:renderRecs, nav:0}
 ];
 const AR='٠١٢٣٤٥٦٧٨٩';
 const ar=s=>String(s);
@@ -667,7 +667,7 @@ function renderRecs(){
    '<div class="card" style="margin-top:12px"><div class="ch"><h2>مصادر الأخبار والأرقام</h2></div>'+
      srcs.map(function(x){ return '<a class="row" href="'+x[2]+'" target="_blank" rel="noopener"><div><div class="t">'+x[0]+'</div><div class="m">'+x[1]+'</div></div></a>'; }).join('')+'</div>'+
    '<div class="card" style="margin-top:12px"><div class="ch"><h2>اقتراحات على الصفحة</h2></div>'+
-     ideas.map(function(i){ return '<div class="row"><div><div class="t">'+i+'</div></div></div>'; }).join('')+'</div>';
+     ideas.map(function(i){ return '<div class="row"><div><div class="t">'+(i&&i.t?i.t:i)+'</div></div></div>'; }).join('')+'</div>';
 }
 
 // ---------- كلام منتجات (ريديت)
@@ -926,7 +926,7 @@ function recsCard(){
   return '<div class="card"><div class="ch"><h2>التوصيات والمقترحات</h2><span class="sub">اقتراح واحد كل مرة</span></div>'+
    '<div class="adhbox" style="min-height:84px"><div class="adhtext" style="font-size:14px;max-width:32em" id="recTxt">'+cur.t+'</div></div>'+
    '<div class="adhbar"><button class="adhbtn" id="recPrev" type="button" aria-label="الاقتراح السابق">›</button>'+
-   '<span class="adhpos" id="recPos">'+ar(RECI+1)+' من '+ar(vis.length)+'</span>'+
+   '<span class="adhpos" id="recPos"><bdi>'+ar(RECI+1)+'</bdi> من <bdi>'+ar(vis.length)+'</bdi></span>'+
    '<button class="adhbtn" id="recNext" type="button" aria-label="الاقتراح التالي">‹</button></div>'+
    '<div class="recacts"><button class="recdo" type="button" id="recDo">نفذ</button>'+
    '<button class="recno" type="button" id="recNo">مش عايزا</button></div>'+
@@ -1085,7 +1085,7 @@ function iqCard(){
   return '<div class="card"><div class="ch"><h2>اختبار ذكاء</h2><span class="sub">عشرة أسئلة · تلات مستويات</span></div>'+
    '<div id="iqbody">'+iqHtml()+'</div></div>';
 }
-const HOME_IDS=['cal','adh','econ','sal','ot','recs','iq','alert'];
+const HOME_IDS=['cal','adh','econ','sal','ot','iq','alert'];
 function homeCfg(){ try{ return JSON.parse(localStorage.getItem('homeCfg')||'{}')||{}; }catch(e){ return {}; } }
 function homeSave(c){ try{ localStorage.setItem('homeCfg',JSON.stringify(c)); }catch(e){} }
 function homeCards(){
@@ -1095,12 +1095,12 @@ function homeCards(){
     {id:'econ',n:'أسعار العملات والذهب',h:econCard()},
     {id:'sal',n:'حساب المرتب',h:salaryCard()},
     {id:'ot',n:'الأوفر تايم',h:otCard()},
-    {id:'recs',n:'التوصيات والمقترحات',h:recsCard()},
     {id:'iq',n:'اختبار ذكاء',h:iqCard()},
     {id:'alert',n:'تنبيه الدولار الموازي',h:alertCard()}
   ];
 }
 let HOME_CTL=false;
+window.addEventListener('resize',function(){ if(typeof adhFitLater==='function') adhFitLater(); });
 function bindHomeCtl(){
   if(HOME_CTL) return; HOME_CTL=true;
   document.addEventListener('click',function(ev){
@@ -1159,6 +1159,7 @@ function renderHome(){
         '<button type="button" data-act="size">تقليص وتكبير</button>'+
       '</div>'+map[id]+'</div>';
   });
+  out+='<div class="hcard hrecs">'+recsCard()+'</div>';
   let foot='<div class="hfoot">';
   if(hidden.length){
     foot+='<span class="hfl">كروت مخفية:</span>';
@@ -1307,8 +1308,30 @@ function adhPaint(){
   const txt=it.t+(it.n&&it.n!=='1'?'  ·  تتقال '+ar(it.n)+' مرة':'');
   node.textContent=txt;
   node.classList.toggle('long', txt.length>110);
-  const pos=document.getElementById('adhPos'); if(pos) pos.textContent=ar(adhIdx+1)+' من '+ar(ADH.length);
+  adhFit();
+  const pos=document.getElementById('adhPos'); if(pos) pos.innerHTML='<bdi>'+ar(adhIdx+1)+'</bdi> من <bdi>'+ar(ADH.length)+'</bdi>';
 }
+function adhFit(){
+  const node=document.getElementById('adhkarBox'); if(!node||!ADH.length) return;
+  const w=node.clientWidth; if(!w) return;
+  const probe=document.createElement('div');
+  probe.className='adhtext adhprobe';
+  probe.style.width=w+'px';
+  document.body.appendChild(probe);
+  let max=0;
+  for(let i=0;i<ADH.length;i++){
+    const it=ADH[i];
+    const t=it.t+(it.n&&it.n!=='1'?'  ·  تتقال '+ar(it.n)+' مرة':'');
+    probe.className='adhtext adhprobe'+(t.length>110?' long':'');
+    probe.textContent=t;
+    const h=probe.scrollHeight;
+    if(h>max) max=h;
+  }
+  probe.remove();
+  if(max>0){ node.style.height=max+'px'; node.style.minHeight=max+'px'; }
+}
+let ADH_RT=null;
+function adhFitLater(){ clearTimeout(ADH_RT); ADH_RT=setTimeout(adhFit,150); }
 function adhStep(d){ if(!ADH.length) return; adhIdx=((adhIdx+d)%ADH.length+ADH.length)%ADH.length; adhPaint(); }
 async function adhkarStart(){
   const el=document.getElementById('adhkarBox'); if(!el) return;
@@ -1439,4 +1462,4 @@ function bindOT(){
 // brand language switch (?en=1)
 (function(){ try{ if(/[?&]en=1\b/.test(location.search)){ var b=document.getElementById('brandTxt'); if(b) b.textContent='Khaled Portal'; document.title='Khaled Portal'; } }catch(e){} })();
 /* iq steps css (self-installed) */
-(function(){try{if(document.getElementById('iqcss'))return;var s=document.createElement('style');s.id='iqcss';s.textContent=".home1{grid-template-columns:repeat(2,minmax(0,1fr))}.home1>.hcard{grid-column:span 2;min-width:0}.home1>.hcard.half{grid-column:span 1;align-self:stretch;display:flex;flex-direction:column}.home1>.hcard.half>.card{flex:1 1 auto}.home1>.hfoot{grid-column:span 2}@media(max-width:760px){.home1>.hcard.half{grid-column:1 / span 1}}.why,.more,.recok,.jbtn2{color:var(--amber)}:root{--amber:#8D6B04}html[data-theme=dark]{--amber:#F9C937}.iqsteps{direction:ltr;display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;margin:7px 0 2px;max-width:100%}.iqstep{direction:ltr;unicode-bidi:isolate;font-weight:700;font-size:12px;line-height:1.5;background:var(--bg);border-radius:6px;padding:2px 7px;white-space:nowrap;font-variant-numeric:tabular-nums}.iqsep{direction:ltr;unicode-bidi:isolate;color:var(--grey);font-size:10.5px;line-height:1}.iqseq{margin:4px 0 0}.iqseq .iqstep{background:transparent;padding:0;font-size:13px}.iqrule{font-size:12px;color:var(--grey);line-height:1.75;margin-top:7px;max-width:58ch}.iqnote{font-size:12px;color:var(--grey);line-height:1.75;margin-top:2px;max-width:58ch}";document.head.appendChild(s);}catch(e){}})();
+(function(){try{if(document.getElementById('iqcss'))return;var s=document.createElement('style');s.id='iqcss';s.textContent=".adhbtn{direction:ltr;unicode-bidi:isolate}.adhpos{direction:rtl;unicode-bidi:isolate}.adhprobe{position:absolute!important;visibility:hidden!important;left:-9999px!important;top:0!important}.home1{grid-template-columns:repeat(2,minmax(0,1fr))}.home1>.hcard{grid-column:span 2;min-width:0}.home1>.hcard.half{grid-column:span 1;align-self:stretch;display:flex;flex-direction:column}.home1>.hcard.half>.card{flex:1 1 auto}.home1>.hfoot{grid-column:span 2}@media(max-width:760px){.home1>.hcard.half{grid-column:1 / span 1}}.why,.more,.recok,.jbtn2{color:var(--amber)}:root{--amber:#8D6B04}html[data-theme=dark]{--amber:#F9C937}.iqsteps{direction:ltr;display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;margin:7px 0 2px;max-width:100%}.iqstep{direction:ltr;unicode-bidi:isolate;font-weight:700;font-size:12px;line-height:1.5;background:var(--bg);border-radius:6px;padding:2px 7px;white-space:nowrap;font-variant-numeric:tabular-nums}.iqsep{direction:ltr;unicode-bidi:isolate;color:var(--grey);font-size:10.5px;line-height:1}.iqseq{margin:4px 0 0}.iqseq .iqstep{background:transparent;padding:0;font-size:13px}.iqrule{font-size:12px;color:var(--grey);line-height:1.75;margin-top:7px;max-width:58ch}.iqnote{font-size:12px;color:var(--grey);line-height:1.75;margin-top:2px;max-width:58ch}";document.head.appendChild(s);}catch(e){}})();
