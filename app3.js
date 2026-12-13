@@ -927,9 +927,82 @@ function recsBind(){
   pv.onclick=function(){ RECI--; paint(); };
   nx.onclick=function(){ RECI++; paint(); };
 }
+const HOME_IDS=['cal','adh','econ','sal','ot','recs','alert'];
+function homeCfg(){ try{ return JSON.parse(localStorage.getItem('homeCfg')||'{}')||{}; }catch(e){ return {}; } }
+function homeSave(c){ try{ localStorage.setItem('homeCfg',JSON.stringify(c)); }catch(e){} }
+function homeCards(){
+  return [
+    {id:'cal',n:'التقويم',h:calendarCard()},
+    {id:'adh',n:'أذكار',h:adhkarCard()},
+    {id:'econ',n:'أسعار العملات والذهب',h:econCard()},
+    {id:'sal',n:'حساب المرتب',h:salaryCard()},
+    {id:'ot',n:'الأوفر تايم',h:otCard()},
+    {id:'recs',n:'التوصيات والمقترحات',h:recsCard()},
+    {id:'alert',n:'تنبيه الدولار الموازي',h:alertCard()}
+  ];
+}
+let HOME_CTL=false;
+function bindHomeCtl(){
+  if(HOME_CTL) return; HOME_CTL=true;
+  document.addEventListener('click',function(ev){
+    const t=ev.target;
+    const btn=(t&&t.closest)?t.closest('.hmenu-btn,.hmenus button,#homeReset,.hchip'):null;
+    if(!btn){ document.querySelectorAll('.hmenus.open').forEach(function(m){ m.classList.remove('open'); }); return; }
+    if(btn.classList.contains('hmenu-btn')){
+      ev.preventDefault(); ev.stopPropagation();
+      const m=btn.parentNode.querySelector('.hmenus');
+      const wasOpen=!!(m&&m.classList.contains('open'));
+      document.querySelectorAll('.hmenus.open').forEach(function(x){ x.classList.remove('open'); });
+      if(m&&!wasOpen) m.classList.add('open');
+      return;
+    }
+    const card=btn.closest('.hcard');
+    const id=card?card.dataset.hid:null;
+    const cfg=homeCfg();
+    const y=window.scrollY;
+    if(btn.id==='homeReset'){ try{ localStorage.removeItem('homeCfg'); }catch(e){} route(); window.scrollTo(0,y); return; }
+    if(btn.classList.contains('hchip')){
+      cfg.hidden=(cfg.hidden||[]).filter(function(x){ return x!==btn.dataset.show; });
+      homeSave(cfg); route(); window.scrollTo(0,y); return;
+    }
+    const act=btn.dataset.act;
+    if(!id||!act) return;
+    let order=(cfg.order||[]).slice().filter(function(i){ return HOME_IDS.indexOf(i)>=0; });
+    HOME_IDS.forEach(function(i){ if(order.indexOf(i)<0) order.push(i); });
+    const i=order.indexOf(id);
+    if(act==='hide'){ cfg.hidden=(cfg.hidden||[]).filter(function(x){ return x!==id; }).concat([id]); }
+    else if(act==='up'&&i>0){ order.splice(i,1); order.splice(i-1,0,id); cfg.order=order; }
+    else if(act==='down'&&i>=0&&i<order.length-1){ order.splice(i,1); order.splice(i+1,0,id); cfg.order=order; }
+    homeSave(cfg); route(); window.scrollTo(0,y);
+  },true);
+}
 function renderHome(){
-  setTimeout(bindCal,0);
-  return '<div class="home1">'+calendarCard()+adhkarCard()+econCard()+salaryCard()+otCard()+recsCard()+alertCard()+'</div>';
+  setTimeout(function(){ bindCal(); bindHomeCtl(); },0);
+  const def=homeCards(), ids=def.map(function(x){ return x.id; });
+  const cfg=homeCfg();
+  let order=(cfg.order||[]).filter(function(i){ return ids.indexOf(i)>=0; });
+  ids.forEach(function(i){ if(order.indexOf(i)<0) order.push(i); });
+  const hidden=(cfg.hidden||[]).filter(function(i){ return ids.indexOf(i)>=0; });
+  const map={}, name={};
+  def.forEach(function(x){ map[x.id]=x.h; name[x.id]=x.n; });
+  let out='';
+  order.forEach(function(id){
+    if(hidden.indexOf(id)>=0) return;
+    out+='<div class="hcard" data-hid="'+id+'">'+
+      '<button class="hmenu-btn" type="button" aria-label="ترتيب أو إخفاء الكارت">⋯</button>'+
+      '<div class="hmenus">'+
+        '<button type="button" data-act="up">↑ فوق</button>'+
+        '<button type="button" data-act="down">↓ تحت</button>'+
+        '<button type="button" data-act="hide">إخفاء من الرئيسية</button>'+
+      '</div>'+map[id]+'</div>';
+  });
+  let foot='<div class="hfoot">';
+  if(hidden.length){
+    foot+='<span class="hfl">كروت مخفية:</span>';
+    hidden.forEach(function(id){ foot+='<button class="hchip" type="button" data-show="'+id+'">'+name[id]+' +</button>'; });
+  }
+  foot+='<button class="hbtn2" type="button" id="homeReset">رجّع الافتراضي</button></div>';
+  return '<div class="home1">'+out+foot+'</div>';
 }
 
 // ---------- التوجيه والتحديث
