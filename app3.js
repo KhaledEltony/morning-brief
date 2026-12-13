@@ -1430,3 +1430,5 @@ function bindOT(){
 
 // brand language switch (?en=1)
 (function(){ try{ if(/[?&]en=1\b/.test(location.search)){ var b=document.getElementById('brandTxt'); if(b) b.textContent='Khaled Portal'; document.title='Khaled Portal'; } }catch(e){} })();
+/* iq steps css (self-installed) */
+(function(){try{if(document.getElementById('iqcss'))return;var s=document.createElement('style');s.id='iqcss';s.textContent=".iqsteps{direction:ltr;display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;margin:7px 0 2px;max-width:100%}.iqstep{direction:ltr;unicode-bidi:isolate;font-weight:700;font-size:12px;line-height:1.5;background:var(--bg);border-radius:6px;padding:2px 7px;white-space:nowrap;font-variant-numeric:tabular-nums}.iqsep{direction:ltr;unicode-bidi:isolate;color:var(--grey);font-size:10.5px;line-height:1}.iqseq{margin:4px 0 0}.iqseq .iqstep{background:transparent;padding:0;font-size:13px}.iqrule{font-size:12px;color:var(--grey);line-height:1.75;margin-top:7px;max-width:58ch}.iqnote{font-size:12px;color:var(--grey);line-height:1.75;margin-top:2px;max-width:58ch}";document.head.appendChild(s);}catch(e){}})();
