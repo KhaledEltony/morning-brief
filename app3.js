@@ -1129,8 +1129,8 @@ function renderOT(home){
      '</div>'+
    '<div id="otout"></div>'+
      '<div class="otbtns"><button class="tog" id="otReset">رجّع الأرقام التجريبية</button><button class="tog" id="otCopy">انسخ النتيجة</button></div>'+
-   '</div>'+
-   '<div class="note">مفيش رقم بتكتبه بيتحفظ في الموقع أو بيترفع على أي سيرفر: الحساب في متصفحك، والقيم بتتخزن في ذاكرة المتصفح عندك بس.</div>';
+     '<div class="note" style="margin-top:10px">مفيش رقم بتكتبه بيتحفظ في الموقع أو بيترفع على أي سيرفر: الحساب في متصفحك، والقيم بتتخزن في ذاكرة المتصفح عندك بس.</div>'+
+   '</div>';
 }
 function otText(o){
   const r=otCalc(o);
