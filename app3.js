@@ -958,8 +958,8 @@ function renderOT(home){
        f('otHours','ساعات الأوفر تايم في الشهر','صفر لو مفيش أوفر تايم')+
        f('mult','معامل ساعة الأوفر تايم','1.5 = ساعة ونص')+
      '</div>'+
-     '<div class="otbtns"><button class="tog" id="otReset">رجّع الأرقام التجريبية</button><button class="tog" id="otCopy">انسخ النتيجة</button></div>'+
    '<div id="otout"></div>'+
+     '<div class="otbtns"><button class="tog" id="otReset">رجّع الأرقام التجريبية</button><button class="tog" id="otCopy">انسخ النتيجة</button></div>'+
    '</div>'+
    '<div class="note">مفيش رقم بتكتبه بيتحفظ في الموقع أو بيترفع على أي سيرفر: الحساب في متصفحك، والقيم بتتخزن في ذاكرة المتصفح عندك بس.</div>';
 }
@@ -979,20 +979,17 @@ function otText(o){
 function otPaint(){
   const out=document.getElementById('otout'); if(!out) return;
   const o=otLoad(), r=otCalc(o);
-  if(r.hourly===null){
-    out.innerHTML='<div class="card"><div class="empty">أيام العمل أو ساعات اليوم لازم تكون أكبر من صفر.</div></div>'; return;
-  }
-  const step=function(n,l,fml,v){ return '<div class="ostep"><div class="onum">'+n+'</div><div class="obody">'+
+  if(r.hourly===null){ out.innerHTML='<div class="empty">أيام العمل أو ساعات اليوم لازم تكون أكبر من صفر.</div>'; return; }
+  const step=function(n,l,fml,v){ return '<div class="ostep"><div class="onum">'+ar(n)+'</div><div class="obody">'+
      '<div class="olab">'+l+'</div><div class="ofml">'+fml+'</div></div><div class="oval">'+v+'</div></div>'; };
-  out.innerHTML='<div class="card"><div class="ch"><h2>الحساب خطوة بخطوة</h2><span class="sub">أرقام تجريبية</span></div>'+
+  out.innerHTML='<div class="ottotal"><div class="ottl">الإجمالي المتوقع</div>'+
+   '<div class="ottv" id="ottv">'+num(r.total,0)+' <span>دينار</span></div>'+
+   '<div class="otts">الراتب '+num(r.salary,0)+' + أوفر تايم '+num(r.otVal,0)+' · '+num(r.oth,0)+' ساعة × '+num(r.otHour,2)+'</div></div>'+
    '<div class="otsteps">'+
-    step('1','أجر الساعة','الراتب ÷ (أيام العمل × ساعات اليوم) = '+numL(r.salary,0)+' ÷ ('+numL(r.wd,0)+' × '+numL(r.dh,0)+')',numL(r.hourly,2)+' <span class="ou">دينار/ساعة</span>')+
-    step('2','أجر ساعة الأوفر تايم','أجر الساعة × '+numL(r.m,2),numL(r.otHour,2)+' <span class="ou">دينار/ساعة</span>')+
-    step('3','قيمة الأوفر تايم','ساعات الأوفر تايم × أجر ساعة الأوفر تايم = '+numL(r.oth,0)+' × '+numL(r.otHour,2),numL(r.otVal,0)+' <span class="ou">دينار</span>')+
-    step('4','الإجمالي','الراتب + قيمة الأوفر تايم = '+numL(r.salary,0)+' + '+numL(r.otVal,0),numL(r.total,0)+' <span class="ou">دينار</span>')+
-   '</div>'+
-   '<div class="ottotal"><div class="ottl">الإجمالي المتوقع</div><div class="ottv" id="ottv">'+numL(r.total,0)+' <span>دينار</span></div>'+
-   '<div class="otts">الراتب '+numL(r.salary,0)+' + أوفر تايم '+numL(r.otVal,0)+' · '+numL(r.oth,0)+' ساعة × '+numL(r.otHour,2)+'</div></div>'+
+    step(1,'أجر الساعة','الراتب ÷ (أيام العمل × ساعات اليوم) = '+num(r.salary,0)+' ÷ ('+num(r.wd,0)+' × '+num(r.dh,0)+')',num(r.hourly,2)+' <span class="ou">دينار/ساعة</span>')+
+    step(2,'أجر ساعة الأوفر تايم','أجر الساعة × '+num(r.m,2),num(r.otHour,2)+' <span class="ou">دينار/ساعة</span>')+
+    step(3,'قيمة الأوفر تايم','ساعات الأوفر تايم × أجر ساعة الأوفر تايم = '+num(r.oth,0)+' × '+num(r.otHour,2),num(r.otVal,0)+' <span class="ou">دينار</span>')+
+    step(4,'الإجمالي','الراتب + قيمة الأوفر تايم = '+num(r.salary,0)+' + '+num(r.otVal,0),num(r.total,0)+' <span class="ou">دينار</span>')+
    '</div>';
 }
 function bindOT(){
