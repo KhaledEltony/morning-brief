@@ -521,32 +521,49 @@ function flTable(rows,label){
 function flCard(r){
   const off=(D.rates||{}).cbiUsd||1510;
   const iq=Math.round(r.usd*off);
-  const ch=r.usd-r.prev;
-  const chHtml = ch>0.001 ? ('<span class="up">▲ '+num(ch,2)+'</span>')
+  const ch=(r.prev==null)?null:(r.usd-r.prev);
+  const chHtml = (ch==null) ? '<span class="ev">أول مرة</span>'
+    : (ch>0.001 ? ('<span class="up">▲ '+num(ch,2)+'</span>')
     : (ch<-0.001 ? ('<span class="dn">▼ '+num(-ch,2)+'</span>')
-    : '<span class="ev">—</span>');
+    : '<span class="ev">—</span>'));
+  const chTxt = (ch==null) ? 'أول مرة — مفيش رقم قديم'
+    : (ch>0.001 ? ('▲ '+num(ch,2)+' أغلى') : (ch<-0.001 ? ('▼ '+num(-ch,2)+' أرخص') : 'زي إمبارح'));
+  const base=r.base||'التغيير مقارنة بتقرير ١٢ ديسمبر';
+  const rtag=r.ret_date?(' <i>والعودة '+r.ret_date+'</i>'):'';
   const dt=r.date.replace(/^(الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت)\s*/,'');
   const wd=(r.date.match(/^(الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت)/)||[''])[0];
+  const price=num(r.usd,2)+'$', iqd=num(iq,0)+' دينار';
   return '<div class="card" style="margin-bottom:12px">'+
     '<div class="ch"><h2 style="font-size:15px">'+r.dir+'</h2><span class="sub">'+r.typ+'</span></div>'+
-    '<div class="fmeta"><span class="ftrip">'+r.trip+'</span><span class="fbase">التغيير مقارنة بتقرير ١٢ ديسمبر</span></div>'+
+    '<div class="fmeta"><span class="ftrip">'+r.trip+'</span><span class="fbase">'+base+'</span></div>'+
     '<table class="ftab"><colgroup><col style="width:19%"><col style="width:29%"><col style="width:19%"><col style="width:19%"><col style="width:14%"></colgroup>'+
       '<thead><tr><th>التاريخ</th><th>الشركة</th><th>الوقت</th><th>السعر</th><th>التغيير</th></tr></thead><tbody><tr>'+
-      '<td><b>'+dt+'</b><div class="fsm">'+wd+'</div></td>'+
+      '<td><b>'+dt+'</b><div class="fsm">'+wd+(r.ret_date?('<br>والعودة '+r.ret_date):'')+'</div></td>'+
       '<td><b>'+r.al+'</b><div class="fsm"><span dir="ltr" class="ltr">'+r.code+'</span></div></td>'+
       '<td><b>'+r.dep+'</b><div class="fsm">وصول<br>'+r.arr+'</div></td>'+
-      '<td><b><span dir="ltr" class="ltr">'+num(r.usd,2)+'$</span></b><div class="fsm">'+num(iq,0)+' دينار</div></td>'+
+      '<td><b><span dir="ltr" class="ltr">'+price+'</span></b><div class="fsm">'+iqd+'</div></td>'+
       '<td class="fch"><span dir="ltr" class="ltr">'+chHtml+'</span></td>'+
     '</tr></tbody></table>'+
+    '<div class="frows">'+
+      '<div class="fr"><span class="k">التاريخ</span><span class="v">'+dt+' <i>'+wd+(r.ret_date?(' · والعودة '+r.ret_date):'')+'</i></span></div>'+
+      '<div class="fr"><span class="k">الشركة</span><span class="v">'+r.al+' <i dir="ltr" class="ltr">'+r.code+'</i></span></div>'+
+      '<div class="fr"><span class="k">الوقت</span><span class="v">'+r.dep+' <i>وصول '+r.arr+'</i></span></div>'+
+      '<div class="fr"><span class="k">السعر</span><span class="v">'+price+' <i>'+iqd+'</i></span></div>'+
+      '<div class="fr"><span class="k">التغيير</span><span class="v">'+chTxt+'</span></div>'+
+    '</div>'+
     '<div class="fbtns2"><a class="jbtn" href="'+gfUrl(r.o,r.d)+'" target="_blank" rel="noopener">احجز الآن →</a></div>'+
    '</div>';
 }
 function renderFlights(){
   const f=D&&D.flights;
   if(!f||!f.rows) return '<h1 class="sec">الطيران</h1><div class="card"><div class="empty">بيانات الرحلات بتتحدث مع تقرير الصباح.</div></div>';
+  const order=['ذهاب فقط','ذهاب وعودة'];
+  const g={};
+  f.rows.forEach(function(r){ (g[r.trip]=g[r.trip]||[]).push(r); });
+  const keys=order.filter(function(k){return g[k]&&g[k].length;}).concat(Object.keys(g).filter(function(k){return order.indexOf(k)<0;}));
   return '<h1 class="sec">الطيران</h1><div class="sub2">'+srcAr(f.src)+' · آخر تحديث '+hm(new Date(f.upd))+'</div>'+
    '<div class="note">'+f.note+'</div>'+
-   f.rows.map(flCard).join('');
+   keys.map(function(k){ return '<h2 class="sec2">'+k+'</h2>'+g[k].map(flCard).join(''); }).join('');
 }
 
 
