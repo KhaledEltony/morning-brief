@@ -522,16 +522,19 @@ function flCard(r){
   const off=(D.rates||{}).cbiUsd||1510;
   const iq=Math.round(r.usd*off);
   const ch=r.usd-r.prev;
-  const chHtml = ch>0.001 ? ('<span class="up">▲ '+num(ch,2)+' دولار أغلى من تقرير إمبارح</span>')
-    : (ch<-0.001 ? ('<span class="dn">▼ '+num(-ch,2)+' دولار أرخص من تقرير إمبارح</span>')
-    : '<span>زي تقرير إمبارح</span>');
+  const chHtml = ch>0.001 ? ('<span class="up">▲ '+num(ch,2)+'</span>')
+    : (ch<-0.001 ? ('<span class="dn">▼ '+num(-ch,2)+'</span>')
+    : '<span>زي إمبارح</span>');
   return '<div class="card" style="margin-bottom:12px">'+
-    '<div class="ch"><h2 style="font-size:15px">'+r.dir+'</h2><span class="sub">'+r.date+' · '+r.typ+'</span></div>'+
-    '<div class="fbig">'+num(r.usd,2)+' <span class="cu">دولار</span></div>'+
-    '<div class="fmeta">'+num(iq,0)+' دينار · على سعر المركزي '+num(off,0)+'</div>'+
-    '<div class="fmeta">'+r.al+' · '+r.code+'</div>'+
-    '<div class="fmeta">الوقت: '+r.dep+' → '+r.arr+'</div>'+
-    '<div class="fmeta2">'+chHtml+'</div>'+
+    '<div class="ch"><h2 style="font-size:15px">'+r.dir+'</h2><span class="sub">'+r.typ+'</span></div>'+
+    '<div class="ftrip">'+r.trip+'</div>'+
+    '<table class="ftab"><thead><tr><th>التاريخ</th><th>الشركة</th><th>الوقت</th><th>السعر</th><th>التغيير</th></tr></thead><tbody><tr>'+
+      '<td>'+r.date+'</td>'+
+      '<td>'+r.al+'<div class="fsm">'+r.code+'</div></td>'+
+      '<td>'+r.dep+'<div class="fsm">'+r.arr+'</div></td>'+
+      '<td><b>'+num(r.usd,2)+'$</b><div class="fsm">'+num(iq,0)+' دينار</div></td>'+
+      '<td>'+chHtml+'<div class="fsm">عن ١٢ ديسمبر</div></td>'+
+    '</tr></tbody></table>'+
     '<div class="fbtns2"><a class="jbtn" href="'+gfUrl(r.o,r.d)+'" target="_blank" rel="noopener">احجز الآن →</a></div>'+
    '</div>';
 }
