@@ -640,7 +640,8 @@ function renderCalendar(){
 // ---------- الرئيسية
 function renderHome(){
   setTimeout(bindCal,0);
-  return '<div class="top3">'+hadithCard()+adhkarCard()+calendarCard()+'</div>'+
+  const _h=hadithCard();
+  return '<div class="top3">'+calendarCard()+_h+adhkarCard()+'</div>'+
    '<div class="grid">'+econCard()+newsCard()+jobsCard()+cinemaCard()+flightsCard()+'</div>';
 }
 
