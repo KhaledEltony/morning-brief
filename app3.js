@@ -263,7 +263,7 @@ function mxCell(v,cur,dec){ if(v===null||v===undefined) return '<span class="unk
   return '<b>'+num(v,dec)+'</b> <span class="cu">'+(cur==='IQD'?'دينار':cur==='EGP'?'جنيه':cur==='USD'?'دولار':'')+'</span>'; }
 function ratesTable(full){
   const r=D.rates||{};
-  const t=function(ts){ return ts?hm(new Date(ts)):'—'; };
+  const t=function(ts){ return ts?(hm(new Date(ts))+' · '+age(ts)):'—'; };
   const rows=[
     {k:'دولار أمريكي',
      eg:[mxCell(r.eg,'EGP',2)+'<div class="src">سوق · مجمع أسعار عالمي · '+t(r.egUpd)+'</div>', mxCell(null)],
@@ -286,8 +286,9 @@ function ratesTable(full){
 }
 
 
+function ratesUpd(){ const r=D.rates||{}; const u=[r.egUpd,r.goldUpd,r.iqUpd,r.cbiUpd].filter(Boolean).sort().pop(); return u||null; }
 function econCard(){
-  return '<div class="card wide"><div class="ch"><h2>أسعار العملات والدهب</h2><span class="sub">بغداد</span>'+stmp((D.rates||{}).iqUpd)+'</div>'+
+  return '<div class="card wide"><div class="ch"><h2>أسعار العملات والدهب</h2><span class="sub">بغداد</span>'+stmp(ratesUpd(),'آخر تحديث للأسعار')+'</div>'+
    ratesTable(false)+link('econ','كل الأرقام')+'</div>';
 }
 function alertCard(){
@@ -298,6 +299,7 @@ function alertCard(){
   return '<div class="card"><div class="ch"><h2>تنبيه الدولار الموازي</h2><span class="sub">حد <span dir="ltr">'+numL(pct,1)+'%</span></span></div>'+
    '<div class="alertbox"><div class="abig">'+numL(par,0)+' <span class="cu">دينار للدولار · موازي</span></div>'+
    '<div class="'+(move>0?'up':move<0?'dn':'')+'">'+sign+numL(Math.abs(move),2)+'% عن آخر قراءة ('+numL(prev,0)+')</div></div>'+
+   stmp(r.iqUpd,'آخر قراءة · آخر تحديث')+
    '<div class="note">لو الدولار الموازي اتحرك أكتر من '+numL(pct,1)+'% في اليوم، بيوصلك تنبيه على واتساب من غير ما تراقب بنفسك. الرقم ده قابل للتغيير في أي وقت — قولي الحد اللي يريحك.</div></div>';
 }
 function renderEcon(){
@@ -307,7 +309,7 @@ function renderEcon(){
   const head='<h1 class="sec">الاقتصاد</h1>';
   if(ESUB==='rd'){
     const L=rdAll().filter(x=>(x.sub||'').toLowerCase()==='r/economics').filter(match).sort((a,b)=>(b.sc||0)-(a.sc||0));
-    return head+'<div class="sub2">ريديت · الاقتصاد · أعلى الأسبوع · آخر تحديث '+hm(new Date((D.reddit&&D.reddit.upd)||Date.now()))+'</div>'+chips+
+    return head+'<div class="sub2">ريديت · الاقتصاد · أعلى الأسبوع · آخر تحديث '+hm(new Date((D.reddit&&D.reddit.upd)||Date.now()))+(((D.reddit||{}).upd)?(' · '+age(D.reddit.upd)):'')+'</div>'+chips+
      '<div class="card">'+(L.length?L.map(x=>'<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div><div class="t">'+x.n+'</div>'+
        '<div class="m">'+subAr(x.sub)+' · '+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق</div>'+
        (x.y?'<div class="why">ليه يهمك: '+x.y+'</div>':'')+'</div></a>').join(''):'<div class="empty">مفيش بوستات اقتصادية محفوظة الأسبوع ده.</div>')+'</div>';
@@ -605,7 +607,7 @@ function imdbTab(){
       (c?'<div class="imm">البطولة: '+c+'</div>':'')+
       (x.p?'<div class="imp2">'+x.p+'</div>':'')+
       '<a class="jbtn2" href="'+x.u+'" target="_blank" rel="noopener">صفحة الفيلم على IMDb →</a></div></div>'; }).join('');
-  return '<div class="card">'+rows+'<div class="note">التقييم من IMDb وقت آخر تحديث ('+hm(new Date(M.upd))+') · النوع والبطولة والقصة من elcinema.</div></div>';
+  return '<div class="card">'+rows+'<div class="note">التقييم من IMDb وقت آخر تحديث ('+hm(new Date(M.upd))+' · '+age(M.upd)+') · النوع والبطولة والقصة من elcinema.</div></div>';
 }
 
 
@@ -810,7 +812,7 @@ function salaryCard(){ const r=D.rates||{},s=D.sal||{};
   return '<div class="card"><div class="ch"><h2>سطر المرتب</h2><span class="sub">بالحساب مش بالتوصية</span></div>'+
    '<div class="salbox"><div class="k">1650 مقابل الموازي في بغداد</div><div class="v">'+(below?ar((100-below).toFixed(2))+'٪ تحت الموازي':'—')+'</div>'+
    '<div class="t">1250 دولار = '+num(s.amount,0)+' دينار · الموازي '+num(r.iqUsd,0)+' للدولار</div></div>'+
-   link('salary','حاسبة المرتب')+'</div>';}
+   stmp(ratesUpd(),'الأسعار المستخدمة · آخر تحديث')+link('salary','حاسبة المرتب')+'</div>';}
 function renderSalary(){
   const r=D.rates||{}, egp=r.eg||54.3;
   return '<h1 class="sec">حاسبة المرتب</h1><div class="sub2">الدولار في مصر اليوم '+num(egp,2)+' جنيه · سعر السوق · مجمع أسعار عالمي'+(r.egUpd?(' · '+hm(new Date(r.egUpd))):'')+'</div>'+
