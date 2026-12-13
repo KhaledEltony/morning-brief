@@ -745,7 +745,7 @@ function recsBind(){
 }
 function renderHome(){
   setTimeout(bindCal,0);
-  return '<div class="top3">'+calendarCard()+adhkarCard()+econCard()+'</div>'+
+  return '<div class="top3">'+calendarCard()+adhkarCard()+'<div class="econwrap">'+econCard()+'</div></div>'+
    '<div class="grid2">'+salaryCard()+otCard()+'</div>'+
    '<div class="stack">'+recsCard()+alertCard()+newsCard()+jobsCard()+cinemaCard()+flightsCard()+'</div>';
 }
