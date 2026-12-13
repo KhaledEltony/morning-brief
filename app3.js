@@ -831,6 +831,14 @@ function calcSalary(){
      '<div class="s"><span dir="ltr">'+num(usd,2)+' × '+num(egp,2)+' = '+num(egpAll,2)+'</span></div></div>'+
    '<div class="b"><div class="l">سعر الدولار المستخدم في مصر</div><div class="v">'+num(egp,2)+' جنيه</div>'+
      '<div class="s">سعر السوق · مجمع أسعار عالمي'+(r.egUpd?(' · '+hm(new Date(r.egUpd))):'')+'</div></div>'+
+   '</div>'+
+   '<div class="salsteps">'+
+     '<div class="ostep"><div class="onum">1</div><div class="obody"><div class="olab">الدولار</div>'+
+       '<div class="ofml">المبلغ بالدينار ÷ 1650 = '+num(Math.round(v),0)+' ÷ 1650</div></div>'+
+       '<div class="oval">'+num(usd,2)+' <span class="ou">دولار</span></div></div>'+
+     '<div class="ostep"><div class="onum">2</div><div class="obody"><div class="olab">الجنيه المصري</div>'+
+       '<div class="ofml">الدولار × سعر مصر = '+num(usd,2)+' × '+num(egp,2)+'</div></div>'+
+       '<div class="oval">'+num(Math.round(egpAll),0)+' <span class="ou">جنيه</span></div></div>'+
    '</div>';
   inp.oninput=calcSalary;
 }
