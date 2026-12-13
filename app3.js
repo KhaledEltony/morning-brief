@@ -1331,7 +1331,7 @@ function adhFit(){
     if(h>max) max=h;
   }
   probe.remove();
-  if(max>0){ ADH_FITW=w; ADH_FITH=max; node.style.height=max+'px'; }
+  if(max>0){ if(ADH_FITH&&ADH_FITH>max) max=ADH_FITH; ADH_FITW=w; ADH_FITH=max; node.style.height=max+'px'; }
 }
 let ADH_FITW=null, ADH_FITH=null;
 let ADH_RT=null;
