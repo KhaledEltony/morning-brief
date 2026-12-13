@@ -239,7 +239,13 @@ body{padding-bottom:56px}
 .ti{font-style:normal;font-size:12px;margin-inline-end:4px;color:var(--grey);opacity:.55;filter:grayscale(1)}
 .top3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:14px}
 .top2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-bottom:14px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-bottom:14px;align-items:start}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-bottom:14px;align-items:stretch}
+.grid2>.card{display:flex;flex-direction:column;height:100%}
+.grid2 #res{margin-top:auto}
+.grid2 #res .res{grid-template-columns:1fr;gap:8px}
+.grid2 .otwrap>.card{height:100%}
+#otout{border-top:1px solid var(--line);margin-top:12px;padding-top:4px}
+.otwrap #otout>.card{border:0;box-shadow:none;background:transparent;padding:0;border-radius:0}
 .fmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}
 .ftrip{background:var(--card);border:1px solid var(--line);color:var(--grey);font-size:11px;font-weight:700;border-radius:8px;padding:3px 9px;white-space:nowrap}
 .fbase{font-size:10px;color:var(--grey);white-space:nowrap}
@@ -485,4 +491,4 @@ nav.tabs{justify-content:center}
   <main id="view"></main>
   <footer><span id="fdate"></span> · <span id="fgen"></span><br>خالد بورتال · مفيش توصية، أرقام بس.</footer>
 </div>
-<script src="app3.js?v=20261213-1525"></script></body></html>
+<script src="app3.js?v=20261213-1530"></script></body></html>
