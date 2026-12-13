@@ -532,7 +532,7 @@ function flCard(r){
   const chTxt = (ch==null) ? 'أول مرة — مفيش رقم قديم'
     : (ch>0.001 ? ('▲ '+numL(ch,2)+' أغلى') : (ch<-0.001 ? ('▼ '+numL(-ch,2)+' أرخص') : 'زي إمبارح'));
   const base=r.base||'التغيير مقارنة بتقرير ١٢ ديسمبر';
-  const rtag=r.ret_date?(' <i>والعودة '+r.ret_date+'</i>'):'';
+  const rtag=r.ret_date?(' <i>والعودة '+lat(r.ret_date)+'</i>'):'';
   const dt=lat(r.date).replace(/^(الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت)\s*/,'');
   const wd=(lat(r.date).match(/^(الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت)/)||[''])[0];
   const price=numL(r.usd,2)+'$', iqd=numL(iq,0)+' دينار';
@@ -541,14 +541,14 @@ function flCard(r){
     '<div class="fmeta"><span class="ftrip">'+r.trip+'</span><span class="fbase">'+base+'</span></div>'+
     '<table class="ftab"><colgroup><col style="width:19%"><col style="width:29%"><col style="width:19%"><col style="width:19%"><col style="width:14%"></colgroup>'+
       '<thead><tr><th>التاريخ</th><th>الشركة</th><th>الوقت</th><th>السعر</th><th>التغيير</th></tr></thead><tbody><tr>'+
-      '<td><b>'+dt+'</b><div class="fsm">'+wd+(r.ret_date?('<br>والعودة '+r.ret_date):'')+'</div></td>'+
+      '<td><b>'+dt+'</b><div class="fsm">'+wd+(r.ret_date?('<br>والعودة '+lat(r.ret_date)):'')+'</div></td>'+
       '<td><b>'+r.al+'</b><div class="fsm"><span dir="ltr" class="ltr">'+r.code+'</span></div></td>'+
       '<td><b>'+lat(r.dep)+'</b><div class="fsm">وصول<br>'+lat(r.arr)+'</div></td>'+
       '<td><b><span dir="ltr" class="ltr">'+price+'</span></b><div class="fsm">'+iqd+'</div></td>'+
       '<td class="fch"><span dir="ltr" class="ltr">'+chHtml+'</span></td>'+
     '</tr></tbody></table>'+
     '<div class="frows">'+
-      '<div class="fr"><span class="k">التاريخ</span><span class="v">'+dt+' <i>'+wd+(r.ret_date?(' · والعودة '+r.ret_date):'')+'</i></span></div>'+
+      '<div class="fr"><span class="k">التاريخ</span><span class="v">'+dt+' <i>'+wd+(r.ret_date?(' · والعودة '+lat(r.ret_date)):'')+'</i></span></div>'+
       '<div class="fr"><span class="k">الشركة</span><span class="v">'+r.al+' <i dir="ltr" class="ltr">'+r.code+'</i></span></div>'+
       '<div class="fr"><span class="k">الوقت</span><span class="v">'+lat(r.dep)+' <i>وصول '+lat(r.arr)+'</i></span></div>'+
       '<div class="fr"><span class="k">السعر</span><span class="v">'+price+' <i>'+iqd+'</i></span></div>'+
