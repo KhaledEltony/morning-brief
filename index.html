@@ -239,10 +239,10 @@ body{padding-bottom:56px}
 .ti{font-style:normal;font-size:12px;margin-inline-end:4px;color:var(--grey);opacity:.55;filter:grayscale(1)}
 .top3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:14px}
 .top2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-bottom:14px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-bottom:14px;align-items:start}
+.grid2{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:14px}
 .grid2>.card{display:flex;flex-direction:column}
 .grid2 #res{margin-top:12px}
-.grid2 #res .res{grid-template-columns:1fr;gap:10px}
+.grid2 #res .res{grid-template-columns:repeat(3,1fr);gap:10px}
 .grid2 #res .b{padding:14px 16px}
 .grid2 .salsteps{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}
 .grid2 .otwrap>.card{min-width:0}
@@ -251,8 +251,14 @@ body{padding-bottom:56px}
 .otsteps{border-top:1px solid var(--line);margin-top:14px;padding-top:6px}
 .ostep{border-top:0;padding:8px 0}
 .ostep+.ostep{border-top:1px solid var(--line)}
-@media(min-width:1100px){
- .grid2 .otgrid{grid-template-columns:repeat(3,1fr)}
+@media(min-width:700px){.grid2 .otgrid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1100px){.grid2 .otgrid{grid-template-columns:repeat(6,1fr)}}
+@media(min-width:900px){
+ .grid2 .otsteps{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+ .grid2 .otsteps .ostep{border-top:0 !important;padding:9px 0}
+ .grid2 .otsteps .ostep:nth-child(n+3){border-top:1px solid var(--line) !important}
+ .grid2 .salsteps{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+ .grid2 .salsteps .ostep+.ostep{border-top:0}
 }
 .ofml{text-wrap:balance}
 .obody{min-width:0}
@@ -509,4 +515,4 @@ nav.tabs{justify-content:center}
   <main id="view"></main>
   <footer><span id="fdate"></span> · <span id="fgen"></span><br>خالد بورتال · مفيش توصية، أرقام بس.</footer>
 </div>
-<script src="app3.js?v=20261213-1655"></script></body></html>
+<script src="app3.js?v=20261213-1700"></script></body></html>
