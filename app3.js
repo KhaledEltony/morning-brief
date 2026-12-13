@@ -502,7 +502,7 @@ function flightsCard(){
        '<div class="t">'+r.dir+' · '+lat(r.date)+'</div>'+
        '<div class="m">'+numL(r.usd,2)+'$ · '+numL(Math.round(r.usd*((D.rates||{}).cbiUsd||1510)),0)+' دينار · '+numL(Math.round(r.usd*((D.rates||{}).cbeEgp||54.2996)),0)+' جنيه</div>'+
        '<div class="m">'+r.al+' · '+r.typ+'</div>'+
-       '<div class="m">'+(ch>0.001?('▲ '+num(ch,2)+' أغلى'):(ch<-0.001?('▼ '+num(-ch,2)+' أرخص'):'زي إمبارح'))+'</div></div></a>'; }).join('')+
+       '<div class="m">'+(ch>0.001?('▲ '+numL(ch,2)+' أغلى'):(ch<-0.001?('▼ '+numL(-ch,2)+' أرخص'):'زي إمبارح'))+'</div></div></a>'; }).join('')+
    link('flights','كل الرحلات والأسعار')+'</div>';
 }
 function gfUrl(o,d){ const dd=d.slice(5,7)+'/'+d.slice(8,10)+'/'+d.slice(0,4);
