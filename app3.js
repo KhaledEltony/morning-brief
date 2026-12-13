@@ -821,16 +821,17 @@ async function adhkarStart(){
   }
   const lbl=document.getElementById('adhkarWhen'); if(lbl) lbl.textContent=isEvening?'أذكار المساء':'أذكار الصباح';
   if(!ADH.length){ el.textContent='أذكار الصباح والمساء'; return; }
-  if(adhStarted){ return; }
-  adhStarted=true;
-  const paint=function(){ const it=ADH[adhIdx%ADH.length];
-    el.style.opacity='0';
+  if(adhStarted && el===window.__adhEl){ return; }
+  window.__adhEl=el; adhStarted=true;
+  const paint=function(){ const node=document.getElementById('adhkarBox'); if(!node) return;
+    const it=ADH[adhIdx%ADH.length]; const first=(adhIdx===0);
+    node.style.opacity='0';
     setTimeout(function(){
       const txt=it.t+(it.n&&it.n!=='1'?'  ·  تتقال '+ar(it.n)+' مرة':'');
-      el.textContent=txt;
-      el.classList.toggle('long', txt.length>110);
-      el.style.opacity='1';
-    },1400);
+      node.textContent=txt;
+      node.classList.toggle('long', txt.length>110);
+      node.style.opacity='1';
+    }, first?900:1400);
     adhIdx++; };
   paint();
   if(adhTimer) clearInterval(adhTimer);
