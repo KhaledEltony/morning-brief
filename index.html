@@ -365,13 +365,14 @@ html[data-theme=dark] .tick{background:linear-gradient(90deg,rgba(48,209,88,.16)
 .showrow .tm{font-size:11.5px;font-weight:600;background:rgba(255,255,255,.06);border-radius:8px;padding:3px 8px}
 .showrow .m{font-size:11px;color:var(--grey)}
 
-.hdrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0 2px}
+.hdrow{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;padding:0;min-width:0}
 .hdrow .brand{display:inline-flex;align-items:center;gap:6px;font-size:16px;font-weight:800;letter-spacing:-.4px;margin:0;text-decoration:none;color:var(--ink);margin-inline-end:0;flex:none}
 .hdrow .brand:hover{opacity:.85}
 .logo{display:inline-flex;flex:none}
 .metabox{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;border-radius:0;padding:0;margin:0;width:auto;max-width:none;min-width:0;box-shadow:none;white-space:nowrap;flex:none}
 .metabox .mdate{font-size:11px;color:var(--grey);font-weight:700;white-space:nowrap;line-height:1.35}
 .metabox .mdate::after{content:"·";margin-inline-start:6px;color:#c7c7cc;font-weight:700}
+.metabox{overflow:visible}
 .metabox .dS{display:none}
 .metabox .mtimes{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--grey);font-weight:700;white-space:nowrap;line-height:1.4}
 .metabox .mtimes b{font-size:11.5px;color:var(--ink);font-variant-numeric:tabular-nums;font-weight:800}
@@ -403,15 +404,17 @@ nav.tabs{justify-content:center}
 .imp2{font-size:12.5px;line-height:1.6;margin-top:5px}
 @media(max-width:760px){
  .hd .inner{padding:6px 12px 0}
- .hdrow{padding:0;gap:5px}
- .hdrow .brand{font-size:13.5px;gap:5px}
- .hdrow .brand svg{width:20px;height:20px}
- .metabox{padding:0;margin:0;gap:4px}
- .metabox .mdate{font-size:10px}
+ .hdrow{padding:0;gap:3px}
+ .hdrow .brand{font-size:13px;gap:4px}
+ .hdrow .brand svg{width:18px;height:18px}
+ .sbox .sbtn{padding:1px 5px}
+ #theme{padding:1px 6px}
+ .metabox{padding:0;margin:0;gap:3px}
+ .metabox .mdate{font-size:9.5px}
  .metabox .mdate::after{margin-inline-start:4px}
- .metabox .mtimes{font-size:10px;gap:3px}
- .metabox .mtimes b{font-size:10.5px}
- .metabox .mtimes i{font-size:9px}
+ .metabox .mtimes{font-size:9.5px;gap:2px}
+ .metabox .mtimes b{font-size:10px}
+ .metabox .mtimes i{font-size:8.5px}
  .mtog{font-size:9.5px;padding:1px 5px}
  .tog{font-size:10px;padding:1px 6px}
  .wx{display:none}
@@ -475,4 +478,4 @@ nav.tabs{justify-content:center}
   <main id="view"></main>
   <footer><span id="fdate"></span> · <span id="fgen"></span><br>خالد بورتال · مفيش توصية، أرقام بس.</footer>
 </div>
-<script src="app3.js?v=20261213-1355"></script></body></html>
+<script src="app3.js?v=20261213-1400"></script></body></html>
