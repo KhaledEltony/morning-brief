@@ -748,13 +748,16 @@ function route(){
   window.scrollTo(0,0);
 }
 function baghDate(){ try{ return new Intl.DateTimeFormat('ar-EG',{timeZone:'Asia/Baghdad',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date()); }catch(e){ return D.date||''; } }
+function baghDateShort(){ try{ return new Intl.DateTimeFormat('ar-EG',{timeZone:'Asia/Baghdad',weekday:'long',day:'numeric',month:'numeric'}).format(new Date()); }catch(e){ return D.date||''; } }
+function hdHTML(){ return '<span class="dL">'+baghDate()+'</span><span class="dS">'+baghDateShort()+'</span>'; }
+function hmHTML(d){ const s=hm(d), m=s.match(/^(.*?)\s(ص|م)$/); return m? m[1]+' <span class="ap">'+m[2]+'</span>' : s; }
 function clocks(){
   const now=new Date();
   const cc=$('#calclk'); if(cc) cc.textContent=hm(new Date(now.toLocaleString('en-US',{timeZone:'Asia/Baghdad'})));
   const bc=$('#bigclk'); if(bc) bc.textContent=hm(new Date(now.toLocaleString('en-US',{timeZone:'Asia/Baghdad'})));
-  $('#clkIQ').textContent=hm(new Date(now.toLocaleString('en-US',{timeZone:'Asia/Baghdad'})));
-  $('#clkEG').textContent=hm(new Date(now.toLocaleString('en-US',{timeZone:'Africa/Cairo'})));
-  const hd=$('#hdate'); if(hd) hd.textContent=baghDate();
+  $('#clkIQ').innerHTML=hmHTML(new Date(now.toLocaleString('en-US',{timeZone:'Asia/Baghdad'})));
+  $('#clkEG').innerHTML=hmHTML(new Date(now.toLocaleString('en-US',{timeZone:'Africa/Cairo'})));
+  const hd=$('#hdate'); if(hd) hd.innerHTML=hdHTML();
   const fd=$('#fdate'); if(fd) fd.textContent=baghDate();
   const hj=$('#hijri'); if(hj) hj.textContent=baghHijri();
 }
@@ -780,7 +783,7 @@ async function load(){
   try{ const rf=await fetch('flights.json?t='+Date.now(),{cache:'no-store'}); if(rf.ok) D.flights=await rf.json(); }catch(e){}
   try{ const rj=await fetch('jobs_pdf.json?t='+Date.now(),{cache:'no-store'}); if(rj.ok) D.jobs=await rj.json(); }catch(e){}
   try{ const rp2=await fetch('problems.json?t='+Date.now(),{cache:'no-store'}); if(rp2.ok) window.__problems=await rp2.json(); }catch(e){}
-  $('#hdate').textContent=baghDate();
+  $('#hdate').innerHTML=hdHTML();
   $('#fdate').textContent=baghDate();
   $('#fgen').textContent=D.genAr?('آخر بناء للبيانات '+D.genAr):'';
   wxTop();
