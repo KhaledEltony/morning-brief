@@ -29,8 +29,8 @@ const SECTIONS=[
  {k:'cinema', t:'السينما',  i:'🎬', r:renderCinema},
  {k:'flights',t:'الطيران',  i:'✈️', r:renderFlights},
  {k:'jobs',   t:'الوظايف',  i:'💼', r:renderJobs},
- {k:'salary', t:'المرتب',   i:'🧮', r:renderSalary},
- {k:'overtime',t:'أوفر تايم', i:'⏱️', r:renderOT},
+ {k:'salary', t:'المرتب',   i:'🧮', r:renderSalary, nav:0},
+ {k:'overtime',t:'أوفر تايم', i:'⏱️', r:renderOT, nav:0},
  {k:'problems',t:'مشاكل وحلول', i:'🧩', r:renderProblems},
  {k:'recs',   t:'التوصيات', i:'💡', r:renderRecs}
 ];
@@ -161,7 +161,13 @@ function newsRow(x){ return '<a class="row" href="'+x.u+'" target="_blank" rel="
   (x.img?'<img src="'+x.img+'" alt="" loading="lazy">':'')+
   '<div><div class="t"><span class="tagn">'+x.scl+'</span>'+x.t+'</div>'+
   '<div class="m">'+x.m+' · '+age(x.ts)+'</div>'+(x.y?'<div class="why">ليه يهمك: '+x.y+'</div>':'')+'</div></a>';}
+const ECONK=/دولار|جنيه|الجنيه|سعر الصرف|تضخم|inflation|econom|بنك|البنك|فايدة|فائدة|بورصة|أسهم|اسهم|stock|ذهب|gold|نفط|بترول|\boil\b|gdp|الناتج المحلي|imf|صندوق النقد|الدين العام|موازنة|budget|صادرات|واردات|استيراد|تصدير|تعريفة|جمارك|عملة|عملات|currency|forex|استثمار|invest|تمويل|credit rating|التصنيف الائتماني|المركزي|رواتب|معاش|أسعار|اسعار|غلاء/i;
+const ECONSUBS=['economics','personalfinance','personalfinanceegypt','investing','stocks','economy','financialindependence'];
+function isEcon(x){ const s=(x.sub||'').toLowerCase().replace(/^r\//,'');
+  if(ECONSUBS.indexOf(s)>=0) return true;
+  return ECONK.test((x.n||x.t||'')+' '+(x.y||'')); }
 function rdCat(x){ const s=(x.sub||'').toLowerCase();
+  if(isEcon(x)) return 'الاقتصاد';
   if(s.indexOf('egypt')>=0) return 'مصر';
   if(s.indexOf('iraq')>=0) return 'العراق';
   if(s.indexOf('socialmedia')>=0) return 'سوشيال ميديا';
@@ -179,11 +185,11 @@ function subAr(sub){
 function rdAll(){ const R=D&&D.reddit; return (R&&R.items)||[]; }
 function rdList(){ let all=rdAll().filter(match);
   if(SUB) return all.filter(x=>(x.sub||'').toLowerCase()==='r/'+SUB.toLowerCase()).sort((a,b)=>(b.sc||0)-(a.sc||0));
-  if(SCOPE==='الكل') return all.slice().sort((a,b)=>(b.sc||0)-(a.sc||0));
+  if(SCOPE==='الكل') return all.filter(x=>!isEcon(x)).sort((a,b)=>(b.sc||0)-(a.sc||0));
   return all.filter(x=>rdCat(x)===SCOPE); }
 function subCount(name){ const k=('r/'+name).toLowerCase(); return rdAll().filter(x=>(x.sub||'').toLowerCase()===k).length; }
 function newsCard(){
-  const L=rdAll().filter(match).sort((a,b)=>(b.sc||0)-(a.sc||0));
+  const L=rdAll().filter(match).filter(x=>!isEcon(x)).sort((a,b)=>(b.sc||0)-(a.sc||0));
   if(!L.length) return '<div class="card"><div class="ch"><h2>أهم الأخبار</h2></div><div class="empty">مفيش بوستات لحد دلوقتي.</div></div>';
   return '<div class="card"><div class="ch"><h2>أهم الأخبار</h2><span class="sub">ريديت · أعلى الأسبوع</span>'+stmp((D.reddit||{}).upd)+'</div>'+
    L.slice(0,6).map(x=>'<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div><div class="t">'+x.n+'</div>'+
@@ -191,9 +197,10 @@ function newsCard(){
 }
 function newsCats(){
   const R=D&&D.reddit;
-  const base=['الكل','مصر','العراق','عالمي'];
+  const base=['الكل','الاقتصاد','مصر','العراق','عالمي'];
   const all=rdAll().filter(match);
-  const cnt=function(c){ return c==='الكل'?all.length:all.filter(x=>rdCat(x)===c).length; };
+  const cnt=function(c){ if(c==='الكل') return all.filter(x=>!isEcon(x)).length;
+    return all.filter(x=>rdCat(x)===c).length; };
   const rest=((R&&R.cats)||[]).filter(c=>base.indexOf(c)<0);
   const restOn=rest.map(c=>[c,cnt(c)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
   return base.filter(c=>c==='الكل'||cnt(c)>0).concat(restOn);
@@ -216,9 +223,9 @@ function renderNews(){
 }
 function econRedditSplit(){
   const R=D&&D.reddit;
-  const all=rdAll().filter(x=>(x.sub||'').toLowerCase()==='r/economics'||(x.sub||'').toLowerCase()==='r/personalfinance'||(x.sub||'').toLowerCase()==='r/egypt'||(x.sub||'').toLowerCase()==='r/askmiddleeast');
+  const all=rdAll().filter(isEcon);
   const eg=['r/egypt','r/personalfinanceegypt'];
-  const isEg=function(x){ return eg.indexOf((x.sub||'').toLowerCase())>-1; };
+  const isEg=function(x){ return eg.indexOf((x.sub||'').toLowerCase())>-1 || /مصر|الجنيه المصري|المصريين/.test((x.n||'')); };
   return {eg: all.filter(isEg), gl: all.filter(function(x){ return !isEg(x); })};
 }
 function econRow(x){
@@ -467,7 +474,8 @@ function renderRecs(){
     ['الدهب','سعر الذهب العالمي','https://api.gold-api.com/price/XAU'],
     ['الأذكار','حصن المسلم','http://www.hisnmuslim.com/']
   ];
-  const ideas=[
+  const ideas=IDEAS;
+  const _unused=[
     'اقتراح: نضيف عمود «آخر تحديث» لكل بلوك عشان تعرف الأرقام عمرها كام قبل ما تعتمد عليها.',
     'اقتراح: نضيف صفحة واحدة لكل دار عرض فيها مواعيد اليوم بدل ما تتكتب في الكارت.',
     'اقتراح: نضيف تنبيه على الموبايل لما سعر الدولار الموازي يتحرك أكتر من نسبة تحددها.',
@@ -704,11 +712,42 @@ function renderCalendar(){
 }
 
 // ---------- الرئيسية
+const IDEAS=[
+  'اقتراح: نضيف عمود «آخر تحديث» لكل بلوك عشان تعرف الأرقام عمرها كام قبل ما تعتمد عليها.',
+  'اقتراح: نضيف صفحة واحدة لكل دار عرض فيها مواعيد اليوم بدل ما تتكتب في الكارت.',
+  'اقتراح: نضيف تنبيه على الموبايل لما سعر الدولار الموازي يتحرك أكتر من نسبة تحددها.',
+  'اقتراح: نضيف مقارنة أسبوعية للدهب جنب جدول العملات.'
+];
+let RECI=0;
+function salaryCard(){
+  return '<div class="card"><div class="ch"><h2>حساب المرتب</h2><span class="sub">دينار ← دولار ← جنيه</span></div>'+
+   '<input class="amt" id="amt" inputmode="numeric" value="٢٬٠٦٢٬٥٠٠">'+
+   '<div class="note">اكتب المبلغ بالدينار والنتيجة بتتحدث على طول</div><div id="res"></div></div>';
+}
+function otCard(){ return renderOT(1).replace('<h2>الأرقام</h2>','<h2>الأوفر تايم</h2>'); }
+function recsCard(){
+  const n=IDEAS.length; RECI=((RECI%n)+n)%n;
+  return '<div class="card"><div class="ch"><h2>التوصيات والمقترحات</h2><span class="sub">اقتراح واحد كل مرة</span></div>'+
+   '<div class="adhbox" style="min-height:84px"><div class="adhtext" style="font-size:14px;max-width:32em" id="recTxt">'+IDEAS[RECI]+'</div></div>'+
+   '<div class="adhbar"><button class="adhbtn" id="recPrev" type="button" aria-label="الاقتراح السابق">›</button>'+
+   '<span class="adhpos" id="recPos">'+ar(RECI+1)+' من '+ar(n)+'</span>'+
+   '<button class="adhbtn" id="recNext" type="button" aria-label="الاقتراح التالي">‹</button></div>'+
+   '<div class="note"><a href="#recs" style="color:var(--blue);font-weight:800;text-decoration:none">كل التوصيات والمصادر →</a></div></div>';
+}
+function recsBind(){
+  const pv=document.getElementById('recPrev'), nx=document.getElementById('recNext');
+  if(!pv||!nx) return;
+  const paint=function(){ const n=IDEAS.length; RECI=((RECI%n)+n)%n;
+    const t=document.getElementById('recTxt'); if(t) t.textContent=IDEAS[RECI];
+    const p=document.getElementById('recPos'); if(p) p.textContent=ar(RECI+1)+' من '+ar(n); };
+  pv.onclick=function(){ RECI--; paint(); };
+  nx.onclick=function(){ RECI++; paint(); };
+}
 function renderHome(){
   setTimeout(bindCal,0);
-  const _h=hadithCard();
-  return '<div class="top3">'+calendarCard()+_h+adhkarCard()+'</div>'+
-   '<div class="stack">'+econCard()+alertCard()+newsCard()+jobsCard()+cinemaCard()+flightsCard()+'</div>';
+  return '<div class="top3">'+calendarCard()+adhkarCard()+econCard()+'</div>'+
+   '<div class="grid2">'+salaryCard()+otCard()+'</div>'+
+   '<div class="stack">'+recsCard()+alertCard()+newsCard()+jobsCard()+cinemaCard()+flightsCard()+'</div>';
 }
 
 // ---------- التوجيه والتحديث
@@ -738,6 +777,8 @@ function route(){
     SCOPE=b.dataset.v; SUB=''; route();};
   if(s.k==='salary') calcSalary();
   if(s.k==='overtime') bindOT();
+  if(document.getElementById('amt')) calcSalary();
+  if(document.getElementById('recPrev')) recsBind();
   if(s.k==='calendar') bindCal();
   window.scrollTo(0,0);
 }
@@ -862,7 +903,7 @@ function apply(t,quiet){
   const b=$('#theme'); if(b) b.textContent=(t==='dark'?'☀️':'🌙');
 }
 function boot(){
-  $('#tabs').innerHTML=SECTIONS.map(s=>'<a href="#'+s.k+'" data-k="'+s.k+'"><i class="ti">'+(s.i||'')+'</i>'+s.t+'</a>').join('');
+  $('#tabs').innerHTML=SECTIONS.filter(s=>s.nav!==0).map(s=>'<a href="#'+s.k+'" data-k="'+s.k+'"><i class="ti">'+(s.i||'')+'</i>'+s.t+'</a>').join('');
   $('#tog').onclick=()=>{h24=!h24;const b=$('#tog');b.textContent=h24?'🕐':'🕧';b.setAttribute('aria-label',h24?'ساعة ٢٤':'ساعة ١٢');b.title=h24?'٢٤ ساعة':'١٢ ساعة';clocks();};
   (function(){ const sb=$('#sbtn'), box=document.querySelector('.sbox'), qi=$('#q');
     if(sb&&box&&qi){ sb.onclick=function(){ box.classList.add('open'); qi.focus(); };
@@ -887,14 +928,14 @@ function otCalc(o){
         otVal=otHour===null?null:oth*otHour, total=otVal===null?null:salary+otVal;
   return {salary:salary,md:md,wd:wd,dh:dh,oth:oth,m:m,denom:denom,hourly:hourly,otHour:otHour,otVal:otVal,total:total};
 }
-function renderOT(){
+function renderOT(home){
   const o=otLoad();
+  const wrap=home?'':'<h1 class="sec">حاسبة المرتب والأوفر تايم</h1><div class="sub2">الأرقام اللي تحت تجريبية وتقدر تغيرها · الحساب كله بيحصل في متصفحك</div>';
   const f=function(k,l,n){ return '<label class="otf"><span class="otl">'+l+'</span>'+
     '<input class="oti" id="ot_'+k+'" data-k="'+k+'" type="text" inputmode="decimal" autocomplete="off" value="'+o[k]+'">'+
     (n?'<span class="otn">'+n+'</span>':'')+'</label>'; };
   setTimeout(bindOT,0);
-  return '<h1 class="sec">حاسبة المرتب والأوفر تايم</h1>'+
-   '<div class="sub2">الأرقام اللي تحت تجريبية وتقدر تغيرها · الحساب كله بيحصل في متصفحك</div>'+
+  return wrap+
    '<div class="card"><div class="ch"><h2>الأرقام</h2><span class="sub">أرقام تجريبية</span></div>'+
      '<div class="otgrid">'+
        f('salary','الراتب الشهري (دينار)','بالدينار')+
