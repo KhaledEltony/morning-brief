@@ -1073,7 +1073,7 @@ function iqCard(){
   return '<div class="card"><div class="ch"><h2>اختبار ذكاء</h2><span class="sub">عشرة أسئلة · تلات مستويات</span></div>'+
    '<div id="iqbody">'+iqHtml()+'</div></div>';
 }
-const HOME_IDS=['cal','adh','econ','sal','ot','recs','iq','alert'];
+const HOME_IDS=['cal','adh','econ','sal','ot','recs','alert'];
 function homeCfg(){ try{ return JSON.parse(localStorage.getItem('homeCfg')||'{}')||{}; }catch(e){ return {}; } }
 function homeSave(c){ try{ localStorage.setItem('homeCfg',JSON.stringify(c)); }catch(e){} }
 function homeCards(){
@@ -1084,7 +1084,6 @@ function homeCards(){
     {id:'sal',n:'حساب المرتب',h:salaryCard()},
     {id:'ot',n:'الأوفر تايم',h:otCard()},
     {id:'recs',n:'التوصيات والمقترحات',h:recsCard()},
-    {id:'iq',n:'اختبار ذكاء',h:iqCard()},
     {id:'alert',n:'تنبيه الدولار الموازي',h:alertCard()}
   ];
 }
