@@ -184,7 +184,7 @@ function subCount(name){ const k=('r/'+name).toLowerCase(); return rdAll().filte
 function newsCard(){
   const L=rdAll().filter(match).sort((a,b)=>(b.sc||0)-(a.sc||0));
   if(!L.length) return '<div class="card"><div class="ch"><h2>أهم الأخبار</h2></div><div class="empty">مفيش بوستات لحد دلوقتي.</div></div>';
-  return '<div class="card"><div class="ch"><h2>أهم الأخبار</h2><span class="sub">ريديت · أعلى الأسبوع</span></div>'+
+  return '<div class="card"><div class="ch"><h2>أهم الأخبار</h2><span class="sub">ريديت · أعلى الأسبوع</span>'+stmp((D.reddit||{}).upd)+'</div>'+
    L.slice(0,6).map(x=>'<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div><div class="t">'+x.n+'</div>'+
      '<div class="m">'+x.sub+' · '+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق</div></div></a>').join('')+link('news','عرض كل الأخبار')+'</div>';
 }
@@ -279,7 +279,7 @@ function renderJobs(){
   const j=D&&D.jobs;
   const head='<h1 class="sec">الوظايف</h1>';
   if(!j||!j.rows) return head+'<div class="card"><div class="empty">قائمة الوظايف بتتحدث مع تقرير الصباح.</div></div>';
-  return head+'<div class="sub2">'+j.src+' · آخر تحديث '+hm(new Date(j.upd))+'</div>'+
+  return head+'<div class="sub2">'+j.src+' · آخر تحديث '+hm(new Date(j.upd))+' · '+age(j.upd)+'</div>'+
    '<h2 class="gh">أفضل ٥ بالملاءمة لسيرتك</h2>'+
    (j.intro?'<div class="note">'+j.intro+'</div>':'')+
    '<div class="card">'+j.rows.map(jpRow).join('')+'</div>';
@@ -482,7 +482,7 @@ function shopCard(){
 function renderShop(){
   const p=D&&D.products;
   if(!p||!p.items) return '<h1 class="sec">كلام منتجات</h1><div class="card"><div class="empty">مفيش بيانات لسه.</div></div>';
-  return '<h1 class="sec">كلام منتجات</h1><div class="sub2">'+p.src+' · آخر تحديث '+hm(new Date(p.upd))+'</div>'+
+  return '<h1 class="sec">كلام منتجات</h1><div class="sub2">'+p.src+' · آخر تحديث '+hm(new Date(p.upd))+' · '+age(p.upd)+'</div>'+
    '<div class="note">الصفحة دي مش متجر. كلام ناس بتستخدم الحاجة سنين: السطر الأخضر حكمهم، واللي بعده الشكوى، ولينك المصدر تحت كل واحد.</div>'+
    '<div class="card">'+p.items.map(function(x){return ptRow(x,true);}).join('')+'</div>';
 }
