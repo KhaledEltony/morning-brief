@@ -724,7 +724,7 @@ function salaryCard(){
    '<input class="amt" id="amt" inputmode="numeric" value="٢٬٠٦٢٬٥٠٠">'+
    '<div class="note">اكتب المبلغ بالدينار والنتيجة بتتحدث على طول</div><div id="res"></div></div>';
 }
-function otCard(){ return renderOT(1).replace('<h2>الأرقام</h2>','<h2>الأوفر تايم</h2>'); }
+function otCard(){ return '<div class="otwrap">'+renderOT(1).replace('<h2>الأرقام</h2>','<h2>الأوفر تايم</h2>')+'</div>'; }
 function recsCard(){
   const n=IDEAS.length; RECI=((RECI%n)+n)%n;
   return '<div class="card"><div class="ch"><h2>التوصيات والمقترحات</h2><span class="sub">اقتراح واحد كل مرة</span></div>'+
