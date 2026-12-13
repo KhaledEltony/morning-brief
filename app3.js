@@ -499,7 +499,7 @@ function flightsCard(){
   return '<div class="card"><div class="ch"><h2>الطيران</h2><span class="sub">أرخص رحلتين · '+age(f.upd)+'</span></div>'+
    best.map(function(r){ const ch=r.usd-r.prev;
      return '<a class="row" href="'+gfUrl(r.o,r.d)+'" target="_blank" rel="noopener"><div>'+
-       '<div class="t">'+r.dir+' · '+r.date+'</div>'+
+       '<div class="t">'+r.dir+' · '+lat(r.date)+'</div>'+
        '<div class="m">'+numL(r.usd,2)+'$ · '+numL(Math.round(r.usd*((D.rates||{}).cbiUsd||1510)),0)+' دينار · '+numL(Math.round(r.usd*((D.rates||{}).cbeEgp||54.2996)),0)+' جنيه</div>'+
        '<div class="m">'+r.al+' · '+r.typ+'</div>'+
        '<div class="m">'+(ch>0.001?('▲ '+num(ch,2)+' أغلى'):(ch<-0.001?('▼ '+num(-ch,2)+' أرخص'):'زي إمبارح'))+'</div></div></a>'; }).join('')+
