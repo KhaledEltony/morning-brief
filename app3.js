@@ -295,7 +295,7 @@ function renderJobs(){
     body = wz.length? '<div class="card">'+wz.map(jpRow).join('')+'</div>'
       : '<div class="card"><div class="empty">مفيش إعلانات مقروءة من Wuzzuf دلوقتي.</div></div>';
   }
-  return head+'<div class="sub2">'+((JTAB==='li')?'LinkedIn':'Wuzzuf')+' · آخر تحديث '+hm(new Date(j.upd))+' · '+age(j.upd)+'</div>'+
+  return head+'<div class="sub2">'+((JTAB==='li')?('LinkedIn · آخر قائمة محفوظة '+hm(new Date(j.liUpd||j.upd))+' · '+age(j.liUpd||j.upd)):('Wuzzuf · آخر تحديث '+hm(new Date(j.upd))+' · '+age(j.upd)))+'</div>'+
    '<div class="chips" id="jchips">'+tab('wz','Wuzzuf')+tab('li','LinkedIn')+'</div>'+
    (JTAB==='wz'?'<h2 class="gh">مرتّبة بالملاءمة لسيرتك</h2>':'')+body+
    '<div class="note">لينكات للإعلان الأصلي بس: مفيش تقديم، ولا فورم، ولا رسالة لأي شركة من هنا.</div>';
