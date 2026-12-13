@@ -230,7 +230,7 @@ function econBlocks(){
   const r=D.rates||{};
   return '<h2 class="gh" style="margin-top:18px">العملات والدهب</h2>'+
    '<div class="sub2">'+stampRates()+' · المصادر: مجمع أسعار عالمي · البنك المركزي العراقي · سعر الصرف الموازي · سعر الذهب العالمي</div>'+
-   '<div class="card">'+ratesTable(true)+'</div>'+
+   '<div class="card">'+ratesTable(true)+'</div>'+alertCard()+
    '<h2 class="gh" style="margin-top:18px">اقتصاد ريديت</h2>'+
    '<div class="card"><div class="ch"><h2 style="font-size:15px">الاقتصاد المصري</h2></div>'+
      (sp.eg.length?sp.eg.map(econRow).join(''):'<div class="empty">مفيش بوستات مصرية اقتصادية محفوظة الأسبوع ده.</div>')+'</div>'+
