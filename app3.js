@@ -490,9 +490,16 @@ function renderWork(){
 function flRow(f){ return '<div class="row"><div><div class="t">'+f.d+'</div>'+
   '<div class="m">'+num(f.p,0)+' دولار · '+(f.l||'')+(f.c?' · '+f.c:'')+'</div></div></div>';}
 function flightsCard(){
-  const s=sec('flights'), L=s.items.slice(0,2);
-  return '<div class="card"><div class="ch"><h2>الطيران</h2><span class="sub">آخر فحص '+age(s.upd)+'</span></div>'+
-   (L.length?L.map(flRow).join(''):'<div class="empty">أسعار الطيران بتتحدث مع تقرير الصباح.</div>')+link('flights','عرض كل الرحلات')+'</div>';
+  const f=D&&D.flights;
+  if(!f||!f.rows||!f.rows.length) return '<div class="card"><div class="ch"><h2>الطيران</h2></div><div class="empty">أسعار الطيران بتتحدث مع تقرير الصباح.</div></div>';
+  const best=f.rows.slice().sort(function(a,b){ return a.usd-b.usd; }).slice(0,2);
+  return '<div class="card"><div class="ch"><h2>الطيران</h2><span class="sub">أرخص رحلتين · '+age(f.upd)+'</span></div>'+
+   best.map(function(r){ const ch=r.usd-r.prev;
+     return '<a class="row" href="'+gfUrl(r.o,r.d)+'" target="_blank" rel="noopener"><div>'+
+       '<div class="t">'+r.dir+' · '+r.date+'</div>'+
+       '<div class="m">'+num(r.usd,2)+' دولار · '+r.al+' · '+r.typ+'</div>'+
+       '<div class="m">'+(ch>0.001?('▲ '+num(ch,2)+' أغلى'):(ch<-0.001?('▼ '+num(-ch,2)+' أرخص'):'زي إمبارح'))+'</div></div></a>'; }).join('')+
+   link('flights','كل الرحلات والأسعار')+'</div>';
 }
 function gfUrl(o,d){ const dd=d.slice(5,7)+'/'+d.slice(8,10)+'/'+d.slice(0,4);
   const q=encodeURIComponent('Flights from '+o+' to '+(o==='BGW'?'CAI':'BGW')+' on '+dd+' one way');
@@ -511,16 +518,29 @@ function flTable(rows,label){
       '<div class="fcbar"><a class="jbtn" href="'+gfUrl(r.o,r.d)+'" target="_blank" rel="noopener">احجز الآن →</a></div></div>';
   }).join('')+'</div></div>';
 }
+function flCard(r){
+  const off=(D.rates||{}).cbiUsd||1510;
+  const iq=Math.round(r.usd*off);
+  const ch=r.usd-r.prev;
+  const chHtml = ch>0.001 ? ('<span class="up">▲ '+num(ch,2)+' دولار أغلى من تقرير إمبارح</span>')
+    : (ch<-0.001 ? ('<span class="dn">▼ '+num(-ch,2)+' دولار أرخص من تقرير إمبارح</span>')
+    : '<span>زي تقرير إمبارح</span>');
+  return '<div class="card" style="margin-bottom:12px">'+
+    '<div class="ch"><h2 style="font-size:15px">'+r.dir+'</h2><span class="sub">'+r.date+' · '+r.typ+'</span></div>'+
+    '<div class="fbig">'+num(r.usd,2)+' <span class="cu">دولار</span></div>'+
+    '<div class="fmeta">'+num(iq,0)+' دينار · على سعر المركزي '+num(off,0)+'</div>'+
+    '<div class="fmeta">'+r.al+' · '+r.code+'</div>'+
+    '<div class="fmeta">الوقت: '+r.dep+' → '+r.arr+'</div>'+
+    '<div class="fmeta2">'+chHtml+'</div>'+
+    '<div class="fbtns2"><a class="jbtn" href="'+gfUrl(r.o,r.d)+'" target="_blank" rel="noopener">احجز الآن →</a></div>'+
+   '</div>';
+}
 function renderFlights(){
   const f=D&&D.flights;
   if(!f||!f.rows) return '<h1 class="sec">الطيران</h1><div class="card"><div class="empty">بيانات الرحلات بتتحدث مع تقرير الصباح.</div></div>';
-  const direct=f.rows.filter(function(r){return r.typ==='مباشر';});
-  const tr=f.rows.filter(function(r){return r.typ!=='مباشر';});
-  return '<h1 class="sec">الطيران</h1><div class="sub2">'+f.src+' · آخر تحديث '+hm(new Date(f.upd))+'</div>'+
+  return '<h1 class="sec">الطيران</h1><div class="sub2">'+srcAr(f.src)+' · آخر تحديث '+hm(new Date(f.upd))+'</div>'+
    '<div class="note">'+f.note+'</div>'+
-   '<div class="note">'+rateLine()+'</div>'+
-   '<h2 class="gh">طيران مباشر</h2>'+flTable(direct,'مباشر')+
-   '<h2 class="gh">ترانزيت</h2>'+flTable(tr,'ترانزيت');
+   f.rows.map(flCard).join('');
 }
 
 
