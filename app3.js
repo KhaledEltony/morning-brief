@@ -1349,6 +1349,7 @@ async function adhkarStart(){
   if(pb) pb.onclick=function(){ adhStep(-1); };
   if(nb) nb.onclick=function(){ adhStep(1); };
   adhPaint();
+  setTimeout(function(){ ADH_FITW=null; adhFit(); },450);
 }
 
 function theme(init){
