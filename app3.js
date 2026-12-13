@@ -495,7 +495,7 @@ function cinemaCard(){
   (s.items||[]).forEach(function(x){ if(x.u&&x.img) PM[x.u]=x.img; });
   const seen={}, L=[];
   ['iq','eg'].forEach(function(k){ (cs[k]||[]).forEach(function(c){ (c.films||[]).forEach(function(f){
-    if(f.times&&f.times.length&&!seen[f.u]&&isFilm(f.u)){ seen[f.u]=1; L.push({t:f.t,u:f.u,img:PM[f.u],cin:c.n,times:f.times,p:f.p,cur:f.cur}); } }); }); });
+    if(f.times&&f.times.length&&!seen[f.u]&&isFilm(f.u)&&hasPlot(f.u)){ seen[f.u]=1; L.push({t:f.t,u:f.u,img:PM[f.u],cin:c.n,times:f.times,p:f.p,cur:f.cur}); } }); }); });
   return '<div class="card"><div class="ch"><h2>أهم أخبار السينما</h2>'+stmp(s.upd)+'</div>'+
    (L.length?L.slice().sort(function(a,b){ const wa=(window.__works||{})[a.u]||{}, wb=(window.__works||{})[b.u]||{}; return (wb.plot?1:0)-(wa.plot?1:0); }).slice(0,3).map(filmCard).join(''):'<div class="empty">مفيش أفلام.</div>')+
    link('cinema','عرض صفحة السينما')+'</div>';
@@ -522,8 +522,8 @@ function suggestFor(f, all, cinName){
 function cinemaGroup(label,arr){
   if(!arr||!arr.length) return '';
   return '<h2 class="gh">'+label+'</h2>'+arr.map(function(c){
-    const films=(c.films||[]).filter(function(f){return f.times&&f.times.length && isFilm(f.u);});
-    const noT=(c.films||[]).filter(function(f){return isFilm(f.u);}).length-films.length;
+    const films=(c.films||[]).filter(function(f){return f.times&&f.times.length && isFilm(f.u) && hasPlot(f.u);});
+    const noT=(c.films||[]).filter(function(f){return isFilm(f.u) && hasPlot(f.u);}).length-films.length;
     return '<div class="card" style="margin-bottom:12px"><div class="ch"><h2 style="font-size:15px">'+(c.nAr||c.n)+'</h2><span class="sub">'+(c.cityAr||'')+'</span></div>'+
       (films.length? films.map(function(f){
         return filmCard({t:f.t,u:f.u,img:(window.__posters||{})[f.u],cin:(c.nAr||c.n),times:f.times});}).join('')
@@ -533,6 +533,7 @@ function cinemaGroup(label,arr){
   }).join('');
 }
 function isFilm(u){ const w=(window.__works||{})[u]; if(!w||!w.kind) return true; return w.kind.indexOf('فيلم')>-1; }
+function hasPlot(u){ const w=(window.__works||{})[u]; return !!(w&&String(w.plot_ar||'').trim()); }
 function filmCard(x){
   const wd=(window.__works||{})[x.u]||{};
   const pm=x.img||wd.img;
@@ -577,13 +578,13 @@ function renderCinema(){
   let body='';
   if(CTAB==='imdb'){ body=imdbTab(); }
   else if(CTAB==='soon'){
-    const soon=((tb&&tb.soon)||[]).filter(function(x){ return isFilm(x.u); });
+    const soon=((tb&&tb.soon)||[]).filter(function(x){ return isFilm(x.u) && hasPlot(x.u); });
     body=soon.length?posterGrid(soon):'<div class="card"><div class="empty">مفيش أفلام قريبة منشورة دلوقتي.</div></div>';
   } else {
     const rank={}; ((tb&&tb.box)||[]).forEach(function(x,i){ rank[x.u]=i; });
     const seen={}, now=[];
     ['iq','eg'].forEach(function(k){ (cs[k]||[]).forEach(function(c){ (c.films||[]).forEach(function(f){
-      if(seen[f.u]||!f.times||!f.times.length||!isFilm(f.u)) return; seen[f.u]=1;
+      if(seen[f.u]||!f.times||!f.times.length||!isFilm(f.u)||!hasPlot(f.u)) return; seen[f.u]=1;
       now.push({t:f.t,u:f.u,img:PM[f.u],cin:(c.nAr||c.n),times:f.times}); }); }); });
     now.sort(function(a,b){ const ra=(rank[a.u]===undefined?999:rank[a.u]), rb=(rank[b.u]===undefined?999:rank[b.u]); return ra-rb; });
     body=now.length?('<div class="card">'+now.map(filmCard).join('')+'</div>'):'<div class="card"><div class="empty">مفيش مواعيد عرض منشورة دلوقتي.</div></div>';
@@ -1127,6 +1128,8 @@ function bindHomeCtl(){
     HOME_IDS.forEach(function(i){ if(order.indexOf(i)<0) order.push(i); });
     const i=order.indexOf(id);
     if(act==='hide'){ cfg.hidden=(cfg.hidden||[]).filter(function(x){ return x!==id; }).concat([id]); }
+    else if(act==='size'){ const h=(cfg.half||[]).filter(function(x){ return x!==id; });
+      if((cfg.half||[]).indexOf(id)<0) h.push(id); cfg.half=h; }
     else if(act==='up'&&i>0){ order.splice(i,1); order.splice(i-1,0,id); cfg.order=order; }
     else if(act==='down'&&i>=0&&i<order.length-1){ order.splice(i,1); order.splice(i+1,0,id); cfg.order=order; }
     homeSave(cfg); route(); window.scrollTo(0,y);
@@ -1139,17 +1142,19 @@ function renderHome(){
   let order=(cfg.order||[]).filter(function(i){ return ids.indexOf(i)>=0; });
   ids.forEach(function(i){ if(order.indexOf(i)<0) order.push(i); });
   const hidden=(cfg.hidden||[]).filter(function(i){ return ids.indexOf(i)>=0; });
+  const half=(cfg.half||[]).filter(function(i){ return ids.indexOf(i)>=0; });
   const map={}, name={};
   def.forEach(function(x){ map[x.id]=x.h; name[x.id]=x.n; });
   let out='';
   order.forEach(function(id){
     if(hidden.indexOf(id)>=0) return;
-    out+='<div class="hcard" data-hid="'+id+'">'+
+    out+='<div class="hcard'+(half.indexOf(id)>=0?' half':'')+'" data-hid="'+id+'">'+
       '<button class="hmenu-btn" type="button" aria-label="ترتيب أو إخفاء الكارت">⋯</button>'+
       '<div class="hmenus">'+
         '<button type="button" data-act="up">↑ فوق</button>'+
         '<button type="button" data-act="down">↓ تحت</button>'+
         '<button type="button" data-act="hide">إخفاء من الرئيسية</button>'+
+        '<button type="button" data-act="size">تقليص وتكبير</button>'+
       '</div>'+map[id]+'</div>';
   });
   let foot='<div class="hfoot">';
@@ -1230,6 +1235,7 @@ async function load(){
   try{
     const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});
     D=await r.json();
+    window.__works=(((D.sections||{}).cinema||{}).works)||{};
   }catch(e){ if(!D){ $('#view').innerHTML='<div class="card"><div class="empty">مش قادر أقرا البيانات. جرّب تحديث الصفحة.</div></div>'; return; } }
   try{
     const rr=await fetch('reddit.json?t='+Date.now(),{cache:'no-store'});
@@ -1431,4 +1437,4 @@ function bindOT(){
 // brand language switch (?en=1)
 (function(){ try{ if(/[?&]en=1\b/.test(location.search)){ var b=document.getElementById('brandTxt'); if(b) b.textContent='Khaled Portal'; document.title='Khaled Portal'; } }catch(e){} })();
 /* iq steps css (self-installed) */
-(function(){try{if(document.getElementById('iqcss'))return;var s=document.createElement('style');s.id='iqcss';s.textContent=".why,.more,.recok,.jbtn2{color:var(--amber)}:root{--amber:#8D6B04}html[data-theme=dark]{--amber:#F9C937}.iqsteps{direction:ltr;display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;margin:7px 0 2px;max-width:100%}.iqstep{direction:ltr;unicode-bidi:isolate;font-weight:700;font-size:12px;line-height:1.5;background:var(--bg);border-radius:6px;padding:2px 7px;white-space:nowrap;font-variant-numeric:tabular-nums}.iqsep{direction:ltr;unicode-bidi:isolate;color:var(--grey);font-size:10.5px;line-height:1}.iqseq{margin:4px 0 0}.iqseq .iqstep{background:transparent;padding:0;font-size:13px}.iqrule{font-size:12px;color:var(--grey);line-height:1.75;margin-top:7px;max-width:58ch}.iqnote{font-size:12px;color:var(--grey);line-height:1.75;margin-top:2px;max-width:58ch}";document.head.appendChild(s);}catch(e){}})();
+(function(){try{if(document.getElementById('iqcss'))return;var s=document.createElement('style');s.id='iqcss';s.textContent=".home1{grid-template-columns:repeat(2,minmax(0,1fr))}.home1>.hcard{grid-column:span 2;min-width:0}.home1>.hcard.half{grid-column:span 1;align-self:stretch;display:flex;flex-direction:column}.home1>.hcard.half>.card{flex:1 1 auto}.home1>.hfoot{grid-column:span 2}@media(max-width:760px){.home1>.hcard.half{grid-column:1 / span 1}}.why,.more,.recok,.jbtn2{color:var(--amber)}:root{--amber:#8D6B04}html[data-theme=dark]{--amber:#F9C937}.iqsteps{direction:ltr;display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;margin:7px 0 2px;max-width:100%}.iqstep{direction:ltr;unicode-bidi:isolate;font-weight:700;font-size:12px;line-height:1.5;background:var(--bg);border-radius:6px;padding:2px 7px;white-space:nowrap;font-variant-numeric:tabular-nums}.iqsep{direction:ltr;unicode-bidi:isolate;color:var(--grey);font-size:10.5px;line-height:1}.iqseq{margin:4px 0 0}.iqseq .iqstep{background:transparent;padding:0;font-size:13px}.iqrule{font-size:12px;color:var(--grey);line-height:1.75;margin-top:7px;max-width:58ch}.iqnote{font-size:12px;color:var(--grey);line-height:1.75;margin-top:2px;max-width:58ch}";document.head.appendChild(s);}catch(e){}})();
