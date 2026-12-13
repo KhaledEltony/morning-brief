@@ -364,24 +364,72 @@ html[data-theme=dark] .tick{background:linear-gradient(90deg,rgba(48,209,88,.16)
 .showrow .times{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
 .showrow .tm{font-size:11.5px;font-weight:600;background:rgba(255,255,255,.06);border-radius:8px;padding:3px 8px}
 .showrow .m{font-size:11px;color:var(--grey)}
+
+.hdrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0 2px}
+.hdrow .brand{display:inline-flex;align-items:center;gap:8px;font-size:19px;font-weight:800;letter-spacing:-.4px;margin:0;text-decoration:none;color:var(--ink);margin-inline-end:auto}
+.hdrow .brand:hover{opacity:.85}
+.logo{display:inline-flex;flex:none}
+.metabox{display:flex;flex-direction:column;align-items:center;border:1px solid var(--line);background:var(--soft);border-radius:14px;padding:3px 16px;margin:8px auto 2px;width:max-content;max-width:100%;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.metabox .mrow{display:flex;align-items:center;justify-content:center;gap:7px;padding:4px 0;width:100%;font-size:11.5px;color:var(--grey);font-weight:700;white-space:nowrap}
+.metabox .mrow+.mrow{border-top:1px solid var(--line)}
+.metabox b{font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums;font-weight:800}
+.metabox i{font-style:normal;font-size:10.5px;color:var(--grey);font-weight:700}
+.metabox .mtog{margin:4px 0 5px;font-size:10.5px;padding:1px 9px}
+nav.tabs{justify-content:center}
+.stack{display:grid;grid-template-columns:1fr;gap:16px}
+.card.wide .mxh,.card.wide .mxr{grid-template-columns:1.1fr 1.3fr 1.3fr 1fr;padding:13px 16px}
+.card.wide .mxh{font-size:12.5px}
+.card.wide .mck{font-size:15px}
+.card.wide .mcc{font-size:15px}
+.card.wide .mcc b{font-size:17.5px}
+.card.wide .cu{font-size:12px}
+.card.wide .src{font-size:10.5px}
+.card.wide .abig{font-size:24px}
+.imrow{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.imrow:first-child{border-top:0}
+.imp{width:62px;flex:none}
+.imp img{width:62px;height:88px;object-fit:cover;border-radius:9px;background:var(--soft);display:block}
+.imp .ph{width:62px;height:88px;border-radius:9px;background:var(--soft);display:grid;place-items:center;font-weight:800;color:var(--grey)}
+.imb{min-width:0;flex:1}
+.imt{font-size:14.5px;font-weight:800;line-height:1.4}
+.imt .imy{font-size:11px;color:var(--grey);font-weight:700}
+.imr2{display:flex;align-items:center;gap:8px;margin-top:3px}
+.imr{font-size:12.5px;font-weight:800;color:var(--ink)}
+.imv{font-size:10.5px;color:var(--grey);font-weight:700}
+.imm{font-size:11.5px;color:var(--grey);margin-top:3px}
+.imp2{font-size:12.5px;line-height:1.6;margin-top:5px}
+@media(max-width:760px){
+ .hdrow{padding:6px 0 0;gap:6px}
+ .hdrow .brand{font-size:16px}
+ .metabox{padding:2px 12px;margin:6px auto 0}
+ .metabox .mrow{padding:3px 0}
+ .card.wide .mxh,.card.wide .mxr{padding:11px 12px;grid-template-columns:1fr}
+ .card.wide .mxh{display:none}
+ .card.wide .mck{font-size:14px}
+ .card.wide .mcc{font-size:13.5px}
+ .card.wide .mcc b{font-size:15px}
+}
 </style></head><body>
 <header class="hd"><div class="inner wrap">
   <div class="hdrow">
-    <div class="hright"><h1 class="brand">خالد بورتال</h1>
-      <div class="sbox"><input id="q" class="sinput" placeholder="ابحث…" autocomplete="off" aria-label="بحث"><button class="tog sbtn" id="sbtn" aria-label="بحث">⌕</button></div>
-      <button class="tog" id="theme" aria-label="الوضع الليلي">🌙</button></div>
-    <nav class="tabs" id="tabs"></nav>
-    <div class="hmeta">
-      <span class="clk"><b id="clkIQ">—</b><i>بغداد</i></span>
-      <span class="clk"><b id="clkEG">—</b><i>القاهرة</i></span>
-      <span class="wx" id="wxTop">—</span>
-      <span class="date" id="hdate">—</span>
-      <button class="tog" id="tog" aria-label="تبديل نظام الساعة">🕐</button>
-    </div>
+    <a class="brand" id="brandLink" href="#home" aria-label="الرئيسية">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="26" height="26" role="img" aria-label="خالد بورتال"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a84ff"/><stop offset="1" stop-color="#0057b8"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="9" fill="url(#lg)"/><path d="M11.5 9.5v13M11.5 16.2l6.8-6.7M11.5 16.2l7 6.8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="22.8" cy="10.4" r="1.9" fill="#fff" opacity=".92"/></svg></span>
+      <span id="brandTxt">خالد بورتال</span>
+    </a>
+    <div class="sbox"><input id="q" class="sinput" placeholder="ابحث…" autocomplete="off" aria-label="بحث"><button class="tog sbtn" id="sbtn" aria-label="بحث">⌕</button></div>
+    <button class="tog" id="theme" aria-label="الوضع الليلي">🌙</button>
+    <span class="wx" id="wxTop">—</span>
   </div>
+  <div class="metabox" role="group" aria-label="التاريخ والوقت">
+    <span class="mrow" id="hdate">—</span>
+    <span class="mrow"><b id="clkIQ">—</b><i>بغداد</i></span>
+    <span class="mrow"><b id="clkEG">—</b><i>القاهرة</i></span>
+    <button class="tog mtog" id="tog" aria-label="تبديل نظام الساعة">🕐</button>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
 </div></header>
 <div class="wrap">
   <main id="view"></main>
   <footer><span id="fdate"></span> · <span id="fgen"></span><br>خالد بورتال · مفيش توصية، أرقام بس.</footer>
 </div>
-<script src="app3.js?v=20261213-0645"></script></body></html>
+<script src="app3.js?v=20261213-1310"></script></body></html>
