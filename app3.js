@@ -524,16 +524,19 @@ function flCard(r){
   const ch=r.usd-r.prev;
   const chHtml = ch>0.001 ? ('<span class="up">▲ '+num(ch,2)+'</span>')
     : (ch<-0.001 ? ('<span class="dn">▼ '+num(-ch,2)+'</span>')
-    : '<span>زي إمبارح</span>');
+    : '<span class="ev">—</span>');
+  const dt=r.date.replace(/^(الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت)\s*/,'');
+  const wd=(r.date.match(/^(الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت)/)||[''])[0];
   return '<div class="card" style="margin-bottom:12px">'+
     '<div class="ch"><h2 style="font-size:15px">'+r.dir+'</h2><span class="sub">'+r.typ+'</span></div>'+
-    '<div class="ftrip">'+r.trip+'</div>'+
-    '<table class="ftab"><thead><tr><th>التاريخ</th><th>الشركة</th><th>الوقت</th><th>السعر</th><th>التغيير</th></tr></thead><tbody><tr>'+
-      '<td>'+r.date+'</td>'+
-      '<td>'+r.al+'<div class="fsm">'+r.code+'</div></td>'+
-      '<td>'+r.dep+'<div class="fsm">'+r.arr+'</div></td>'+
+    '<div class="fmeta"><span class="ftrip">'+r.trip+'</span><span class="fbase">التغيير مقارنة بتقرير ١٢ ديسمبر</span></div>'+
+    '<table class="ftab"><colgroup><col style="width:19%"><col style="width:29%"><col style="width:19%"><col style="width:19%"><col style="width:14%"></colgroup>'+
+      '<thead><tr><th>التاريخ</th><th>الشركة</th><th>الوقت</th><th>السعر</th><th>التغيير</th></tr></thead><tbody><tr>'+
+      '<td><b>'+dt+'</b><div class="fsm">'+wd+'</div></td>'+
+      '<td><b>'+r.al+'</b><div class="fsm">'+r.code+'</div></td>'+
+      '<td><b>'+r.dep+'</b><div class="fsm">وصول '+r.arr+'</div></td>'+
       '<td><b>'+num(r.usd,2)+'$</b><div class="fsm">'+num(iq,0)+' دينار</div></td>'+
-      '<td>'+chHtml+'<div class="fsm">عن ١٢ ديسمبر</div></td>'+
+      '<td class="fch">'+chHtml+'</td>'+
     '</tr></tbody></table>'+
     '<div class="fbtns2"><a class="jbtn" href="'+gfUrl(r.o,r.d)+'" target="_blank" rel="noopener">احجز الآن →</a></div>'+
    '</div>';
