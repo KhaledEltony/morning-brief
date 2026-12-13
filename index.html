@@ -238,7 +238,7 @@ body{padding-bottom:56px}
 .jbtn2{display:inline-block;color:var(--blue);font-weight:800;font-size:12px;text-decoration:none;padding:8px 6px}
 .ti{font-style:normal;font-size:12px;margin-inline-end:4px;color:var(--grey);opacity:.55;filter:grayscale(1)}
 .top3{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:14px}
-@media(min-width:900px){.top3{grid-template-columns:1fr}.top3>*{direction:rtl}}
+@media(min-width:900px){.top3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));direction:ltr}.top3>*{direction:rtl}}
 .fmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}
 .ftrip{background:var(--card);border:1px solid var(--line);color:var(--grey);font-size:11px;font-weight:700;border-radius:8px;padding:3px 9px;white-space:nowrap}
 .fbase{font-size:10px;color:var(--grey);white-space:nowrap}
@@ -282,8 +282,8 @@ body{padding-bottom:56px}
 .fbig{font-size:24px;font-weight:800;line-height:1.15;letter-spacing:-.3px;margin:2px 0 2px;color:var(--ink)}
 .fbig .cu{font-size:10px;font-weight:700;color:var(--grey)}
 .adhbox{min-height:120px;display:flex;align-items:center;justify-content:center;padding:6px 2px}
-.adhtext{font-size:13.5px;line-height:1.95;color:var(--ink);text-align:center;transition:opacity 1.35s ease}
-.adhtext.long{font-size:12px;line-height:1.9}
+.adhtext{font-size:13.5px;line-height:1.95;color:var(--ink);text-align:center;transition:opacity 1.35s ease;max-width:36em;margin-inline:auto}
+.adhtext.long{font-size:12px;line-height:1.9;max-width:40em}
 .adhbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
 .adhbtn{width:34px;height:34px;min-width:34px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;font-weight:800;line-height:1;display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 .adhbtn:active{transform:scale(.95)}
@@ -484,4 +484,4 @@ nav.tabs{justify-content:center}
   <main id="view"></main>
   <footer><span id="fdate"></span> · <span id="fgen"></span><br>خالد بورتال · مفيش توصية، أرقام بس.</footer>
 </div>
-<script src="app3.js?v=20261213-1445"></script></body></html>
+<script src="app3.js?v=20261213-1450"></script></body></html>
