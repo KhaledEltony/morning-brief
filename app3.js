@@ -497,12 +497,12 @@ function flightsCard(){
   if(!f||!f.rows||!f.rows.length) return '<div class="card"><div class="ch"><h2>الطيران</h2></div><div class="empty">أسعار الطيران بتتحدث مع تقرير الصباح.</div></div>';
   const best=f.rows.slice().sort(function(a,b){ return a.usd-b.usd; }).slice(0,2);
   return '<div class="card"><div class="ch"><h2>الطيران</h2><span class="sub">أرخص رحلتين · '+age(f.upd)+'</span></div>'+
-   best.map(function(r){ const ch=r.usd-r.prev;
+   best.map(function(r){ const ch=(r.prev==null)?null:(r.usd-r.prev);
      return '<a class="row" href="'+gfUrl(r.o,r.d)+'" target="_blank" rel="noopener"><div>'+
        '<div class="t">'+r.dir+' · '+lat(r.date)+'</div>'+
        '<div class="m">'+numL(r.usd,2)+'$ · '+numL(Math.round(r.usd*((D.rates||{}).cbiUsd||1510)),0)+' دينار · '+numL(Math.round(r.usd*((D.rates||{}).cbeEgp||54.2996)),0)+' جنيه</div>'+
        '<div class="m">'+r.al+' · '+r.typ+'</div>'+
-       '<div class="m">'+(ch>0.001?('▲ '+numL(ch,2)+' أغلى'):(ch<-0.001?('▼ '+numL(-ch,2)+' أرخص'):'زي إمبارح'))+'</div></div></a>'; }).join('')+
+       '<div class="m">'+(ch==null?'سعر جديد':(ch>0.001?('▲ '+numL(ch,2)+' أغلى'):(ch<-0.001?('▼ '+numL(-ch,2)+' أرخص'):'زي إمبارح')))+'</div></div></a>'; }).join('')+
    link('flights','كل الرحلات والأسعار')+'</div>';
 }
 function gfUrl(o,d){ const dd=d.slice(5,7)+'/'+d.slice(8,10)+'/'+d.slice(0,4);
