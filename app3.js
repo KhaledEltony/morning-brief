@@ -1307,7 +1307,7 @@ function adhPaint(){
   const it=ADH[((adhIdx%ADH.length)+ADH.length)%ADH.length];
   const txt=it.t+(it.n&&it.n!=='1'?'  ·  تتقال '+ar(it.n)+' مرة':'');
   node.textContent=txt;
-  node.classList.toggle('long', txt.length>110);
+  node.classList.remove('long');
   adhFit();
   if(node.scrollHeight>node.clientHeight+1){ ADH_FITH=node.scrollHeight; node.style.height=ADH_FITH+'px'; }
   const pos=document.getElementById('adhPos'); if(pos) pos.innerHTML='<bdi>'+ar(adhIdx+1)+'</bdi> من <bdi>'+ar(ADH.length)+'</bdi>';
@@ -1325,7 +1325,7 @@ function adhFit(){
   for(let i=0;i<ADH.length;i++){
     const it=ADH[i];
     const t=it.t+(it.n&&it.n!=='1'?'  ·  تتقال '+ar(it.n)+' مرة':'');
-    probe.className='adhtext adhprobe'+(t.length>110?' long':'');
+    probe.className='adhtext adhprobe';
     probe.textContent=t;
     const h=probe.scrollHeight;
     if(h>max) max=h;
