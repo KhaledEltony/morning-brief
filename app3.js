@@ -411,7 +411,7 @@ function imdbTab(){
     const g=(x.g||[]).join(' · '), c=(x.c||[]).join(' · ');
     const r=x.r?('<span class="imr">★ '+numL(x.r,1)+'</span>'+(x.v?'<span class="imv"><span dir="ltr">'+x.v+'</span> تقييم</span>':'')):'<span class="imv">مفيش تقييم IMDb لسه</span>';
     return '<div class="imrow"><div class="imp">'+(x.img?'<img src="'+x.img+'" alt="" loading="lazy">':'<div class="ph">'+String(x.tar||x.t).slice(0,1)+'</div>')+'</div>'+
-      '<div class="imb"><div class="imt">'+(x.tar||x.t)+(x.y?' <span class="imy">'+numL(x.y,0)+'</span>':'')+'</div>'+
+      '<div class="imb"><div class="imt">'+(x.tar||x.t)+(x.y?' <span class="imy"><span dir="ltr">'+x.y+'</span></span>':'')+'</div>'+
       '<div class="imr2">'+r+'</div>'+
       (g?'<div class="imm">'+g+'</div>':'')+
       (c?'<div class="imm">البطولة: '+c+'</div>':'')+
