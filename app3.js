@@ -500,7 +500,8 @@ function flightsCard(){
    best.map(function(r){ const ch=r.usd-r.prev;
      return '<a class="row" href="'+gfUrl(r.o,r.d)+'" target="_blank" rel="noopener"><div>'+
        '<div class="t">'+r.dir+' · '+r.date+'</div>'+
-       '<div class="m">'+num(r.usd,2)+' دولار · '+r.al+' · '+r.typ+'</div>'+
+       '<div class="m">'+numL(r.usd,2)+'$ · '+numL(Math.round(r.usd*((D.rates||{}).cbiUsd||1510)),0)+' دينار · '+numL(Math.round(r.usd*((D.rates||{}).cbeEgp||54.2996)),0)+' جنيه</div>'+
+       '<div class="m">'+r.al+' · '+r.typ+'</div>'+
        '<div class="m">'+(ch>0.001?('▲ '+num(ch,2)+' أغلى'):(ch<-0.001?('▼ '+num(-ch,2)+' أرخص'):'زي إمبارح'))+'</div></div></a>'; }).join('')+
    link('flights','كل الرحلات والأسعار')+'</div>';
 }
@@ -522,8 +523,9 @@ function flTable(rows,label){
   }).join('')+'</div></div>';
 }
 function flCard(r){
-  const off=(D.rates||{}).cbiUsd||1510;
-  const iq=Math.round(r.usd*off);
+  const R=D.rates||{};
+  const iqRate=R.cbiUsd||1510, egRate=R.cbeEgp||54.2996;
+  const iq=Math.round(r.usd*iqRate), eg=Math.round(r.usd*egRate);
   const ch=(r.prev==null)?null:(r.usd-r.prev);
   const chHtml = (ch==null) ? '<span class="ev">أول مرة</span>'
     : (ch>0.001 ? ('<span class="up">▲ '+numL(ch,2)+'</span>')
@@ -532,26 +534,34 @@ function flCard(r){
   const chTxt = (ch==null) ? 'أول مرة — مفيش رقم قديم'
     : (ch>0.001 ? ('▲ '+numL(ch,2)+' أغلى') : (ch<-0.001 ? ('▼ '+numL(-ch,2)+' أرخص') : 'زي إمبارح'));
   const base=r.base||'التغيير مقارنة بتقرير ١٢ ديسمبر';
-  const rtag=r.ret_date?(' <i>والعودة '+lat(r.ret_date)+'</i>'):'';
   const dt=lat(r.date).replace(/^(الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت)\s*/,'');
   const wd=(lat(r.date).match(/^(الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت)/)||[''])[0];
-  const price=numL(r.usd,2)+'$', iqd=numL(iq,0)+' دينار';
+  const ret=r.ret_date?(' · والعودة '+lat(r.ret_date)):'';
+  const usdTxt=numL(r.usd,2)+'$', iqTxt=numL(iq,0)+' دينار', egTxt=numL(eg,0)+' جنيه';
+  const capIQ='مركزي العراق '+numL(iqRate,0), capEG='مركزي مصر '+numL(egRate,4);
   return '<div class="card" style="margin-bottom:12px">'+
     '<div class="ch"><h2 style="font-size:15px">'+r.dir+'</h2><span class="sub">'+r.typ+'</span></div>'+
     '<div class="fmeta"><span class="ftrip">'+r.trip+'</span><span class="fbase">'+base+'</span></div>'+
-    '<table class="ftab"><colgroup><col style="width:19%"><col style="width:29%"><col style="width:19%"><col style="width:19%"><col style="width:14%"></colgroup>'+
-      '<thead><tr><th>التاريخ</th><th>الشركة</th><th>الوقت</th><th>السعر</th><th>التغيير</th></tr></thead><tbody><tr>'+
-      '<td><b>'+dt+'</b><div class="fsm">'+wd+(r.ret_date?('<br>والعودة '+lat(r.ret_date)):'')+'</div></td>'+
+    '<table class="ftab"><colgroup><col style="width:13%"><col style="width:21%"><col style="width:13%"><col style="width:13%"><col style="width:14%"><col style="width:14%"><col style="width:12%"></colgroup>'+
+      '<thead>'+
+      '<tr><th>التاريخ</th><th>الشركة</th><th>الوقت</th><th>دولار</th><th>دينار</th><th>مصري</th><th>التغيير</th></tr>'+
+      '<tr class="rrow"><th></th><th></th><th></th><th>سعر التذكرة</th><th>'+capIQ+'</th><th>'+capEG+'</th><th></th></tr>'+
+      '</thead><tbody><tr>'+
+      '<td><b>'+dt+'</b><div class="fsm">'+wd+ret+'</div></td>'+
       '<td><b>'+r.al+'</b><div class="fsm"><span dir="ltr" class="ltr">'+r.code+'</span></div></td>'+
       '<td><b>'+lat(r.dep)+'</b><div class="fsm">وصول<br>'+lat(r.arr)+'</div></td>'+
-      '<td><b><span dir="ltr" class="ltr">'+price+'</span></b><div class="fsm">'+iqd+'</div></td>'+
+      '<td><b><span dir="ltr" class="ltr">'+usdTxt+'</span></b></td>'+
+      '<td><b>'+iqTxt+'</b></td>'+
+      '<td><b>'+egTxt+'</b></td>'+
       '<td class="fch"><span dir="ltr" class="ltr">'+chHtml+'</span></td>'+
     '</tr></tbody></table>'+
     '<div class="frows">'+
-      '<div class="fr"><span class="k">التاريخ</span><span class="v">'+dt+' <i>'+wd+(r.ret_date?(' · والعودة '+lat(r.ret_date)):'')+'</i></span></div>'+
+      '<div class="fr"><span class="k">التاريخ</span><span class="v">'+dt+' <i>'+wd+ret+'</i></span></div>'+
       '<div class="fr"><span class="k">الشركة</span><span class="v">'+r.al+' <i dir="ltr" class="ltr">'+r.code+'</i></span></div>'+
       '<div class="fr"><span class="k">الوقت</span><span class="v">'+lat(r.dep)+' <i>وصول '+lat(r.arr)+'</i></span></div>'+
-      '<div class="fr"><span class="k">السعر</span><span class="v">'+price+' <i>'+iqd+'</i></span></div>'+
+      '<div class="fr"><span class="k">السعر دولار</span><span class="v">'+usdTxt+' <i>سعر التذكرة الأصلي</i></span></div>'+
+      '<div class="fr"><span class="k">السعر دينار</span><span class="v">'+iqTxt+' <i>'+capIQ+' · فحص 13 ديسمبر</i></span></div>'+
+      '<div class="fr"><span class="k">السعر مصري</span><span class="v">'+egTxt+' <i>'+capEG+' · تحديث 10 ديسمبر</i></span></div>'+
       '<div class="fr"><span class="k">التغيير</span><span class="v">'+chTxt+'</span></div>'+
     '</div>'+
     '<div class="fbtns2"><a class="jbtn" href="'+gfUrl(r.o,r.d)+'" target="_blank" rel="noopener">احجز الآن →</a></div>'+
