@@ -185,11 +185,11 @@ function subAr(sub){
 function rdAll(){ const R=D&&D.reddit; return (R&&R.items)||[]; }
 function rdList(){ let all=rdAll().filter(match);
   if(SUB) return all.filter(x=>(x.sub||'').toLowerCase()==='r/'+SUB.toLowerCase()).sort((a,b)=>(b.sc||0)-(a.sc||0));
-  if(SCOPE==='الكل') return all.filter(x=>!isEcon(x)).sort((a,b)=>(b.sc||0)-(a.sc||0));
+  if(SCOPE==='الكل') return all.slice().sort((a,b)=>(b.sc||0)-(a.sc||0));
   return all.filter(x=>rdCat(x)===SCOPE); }
 function subCount(name){ const k=('r/'+name).toLowerCase(); return rdAll().filter(x=>(x.sub||'').toLowerCase()===k).length; }
 function newsCard(){
-  const L=rdAll().filter(match).filter(x=>!isEcon(x)).sort((a,b)=>(b.sc||0)-(a.sc||0));
+  const L=rdAll().filter(match).sort((a,b)=>(b.sc||0)-(a.sc||0));
   if(!L.length) return '<div class="card"><div class="ch"><h2>أهم الأخبار</h2></div><div class="empty">مفيش بوستات لحد دلوقتي.</div></div>';
   return '<div class="card"><div class="ch"><h2>أهم الأخبار</h2><span class="sub">ريديت · أعلى الأسبوع</span>'+stmp((D.reddit||{}).upd)+'</div>'+
    L.slice(0,6).map(x=>'<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div><div class="t">'+x.n+'</div>'+
@@ -199,7 +199,7 @@ function newsCats(){
   const R=D&&D.reddit;
   const base=['الكل','الاقتصاد','مصر','العراق','عالمي'];
   const all=rdAll().filter(match);
-  const cnt=function(c){ if(c==='الكل') return all.filter(x=>!isEcon(x)).length;
+  const cnt=function(c){ if(c==='الكل') return all.length;
     return all.filter(x=>rdCat(x)===c).length; };
   const rest=((R&&R.cats)||[]).filter(c=>base.indexOf(c)<0);
   const restOn=rest.map(c=>[c,cnt(c)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
@@ -280,14 +280,25 @@ function jpRow(x){
    '<div class="jpr">'+(x.req||'')+'</div>'+
    '<div class="jpbtn"><a class="jbtn" href="'+x.u+'" target="_blank" rel="noopener">قدم على هذه الوظيفة →</a></div></div>';
 }
+let JTAB='wz';
 function renderJobs(){
   const j=D&&D.jobs;
   const head='<h1 class="sec">الوظايف</h1>';
-  if(!j||!j.rows) return head+'<div class="card"><div class="empty">قائمة الوظايف بتتحدث مع تقرير الصباح.</div></div>';
-  return head+'<div class="sub2">'+j.src+' · آخر تحديث '+hm(new Date(j.upd))+' · '+age(j.upd)+'</div>'+
-   '<h2 class="gh">أفضل ٥ بالملاءمة لسيرتك</h2>'+
-   (j.intro?'<div class="note">'+j.intro+'</div>':'')+
-   '<div class="card">'+j.rows.map(jpRow).join('')+'</div>';
+  if(!j) return head+'<div class="card"><div class="empty">قائمة الوظايف بتتحدّث مع تقرير الصباح.</div></div>';
+  const wz=j.wuzzuf||j.rows||[], li=j.linkedin||[];
+  const tab=function(k,t){ return '<button class="chip" data-jtab="'+k+'" aria-pressed="'+(JTAB===k)+'">'+t+'</button>'; };
+  let body;
+  if(JTAB==='li'){
+    body = li.length? '<div class="card">'+li.map(jpRow).join('')+'</div>'
+      : '<div class="card"><div class="empty">'+(j.linkedinNote||'لينكدإن مش مقروء تلقائياً من غير جلسة مسجّلة، فمفيش أرقام من عندي.')+'</div></div>';
+  } else {
+    body = wz.length? '<div class="card">'+wz.map(jpRow).join('')+'</div>'
+      : '<div class="card"><div class="empty">مفيش إعلانات مقروءة من Wuzzuf دلوقتي.</div></div>';
+  }
+  return head+'<div class="sub2">'+((JTAB==='li')?'LinkedIn':'Wuzzuf')+' · آخر تحديث '+hm(new Date(j.upd))+' · '+age(j.upd)+'</div>'+
+   '<div class="chips" id="jchips">'+tab('wz','Wuzzuf')+tab('li','LinkedIn')+'</div>'+
+   (JTAB==='wz'?'<h2 class="gh">مرتّبة بالملاءمة لسيرتك</h2>':'')+body+
+   '<div class="note">لينكات للإعلان الأصلي بس: مفيش تقديم، ولا فورم، ولا رسالة لأي شركة من هنا.</div>';
 }
 
 
@@ -778,6 +789,8 @@ function route(){
   if(s.k==='salary') calcSalary();
   if(s.k==='overtime') bindOT();
   if(document.getElementById('amt')) calcSalary();
+  const jch=document.getElementById('jchips');
+  if(jch) jch.onclick=function(e){ const b=e.target.closest('.chip'); if(!b)return; JTAB=b.dataset.jtab; route(); };
   if(document.getElementById('recPrev')) recsBind();
   if(s.k==='calendar') bindCal();
   window.scrollTo(0,0);
