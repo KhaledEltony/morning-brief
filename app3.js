@@ -292,6 +292,9 @@ function poster(x){ return '<a class="poster" href="'+x.u+'" target="_blank" rel
 function adhkarCard(){
   return '<div class="card"><div class="ch"><h2>أذكار</h2><span class="sub" id="adhkarWhen">حسب وقت الجهاز</span></div>'+
    '<div class="adhbox"><div id="adhkarBox" class="adhtext">—</div></div>'+
+   '<div class="adhbar"><button class="adhbtn" id="adhPrev" type="button" aria-label="الذكر السابق">›</button>'+
+   '<span class="adhpos" id="adhPos"></span>'+
+   '<button class="adhbtn" id="adhNext" type="button" aria-label="الذكر التالي">‹</button></div>'+
    '<div class="note" id="adhkarSrc">المصدر: حصن المسلم</div></div>';
 }
 function hadithCard(){
@@ -824,30 +827,28 @@ function musicBar(){
   document.addEventListener('visibilitychange', function(){ if(document.hidden){ stop(); var p=document.getElementById('mplay'); if(p) p.textContent='▶'; } });
 }
 
-let ADH=[], adhIdx=0, adhTimer=null, adhStarted=false;
+let ADH=[], adhIdx=0, adhStarted=false, adhEvening=null;
+function adhPaint(){
+  const node=document.getElementById('adhkarBox'); if(!node||!ADH.length) return;
+  const it=ADH[((adhIdx%ADH.length)+ADH.length)%ADH.length];
+  const txt=it.t+(it.n&&it.n!=='1'?'  ·  تتقال '+ar(it.n)+' مرة':'');
+  node.textContent=txt;
+  node.classList.toggle('long', txt.length>110);
+  const pos=document.getElementById('adhPos'); if(pos) pos.textContent=ar(adhIdx+1)+' / '+ar(ADH.length);
+}
+function adhStep(d){ if(!ADH.length) return; adhIdx=((adhIdx+d)%ADH.length+ADH.length)%ADH.length; adhPaint(); }
 async function adhkarStart(){
-  const el=document.getElementById('adhkarBox')||document.getElementById('tickline'); if(!el) return;
+  const el=document.getElementById('adhkarBox'); if(!el) return;
   const isEvening=(function(){ const h=parseInt(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Baghdad',hour:'2-digit',hour12:false}).format(new Date()),10); return h>=18||h<4; })();
-  if(!ADH.length){
-    try{ const r=await fetch('adhkar2.json?t='+Date.now(),{cache:'no-store'}); if(r.ok){ const j=await r.json(); ADH=(isEvening?j.evening:j.morning)||[]; if(!ADH.length) ADH=(j.items)||[]; } }catch(e){}
+  if(!ADH.length||adhEvening!==isEvening){
+    try{ const r=await fetch('adhkar2.json?t='+Date.now(),{cache:'no-store'}); if(r.ok){ const j=await r.json(); ADH=(isEvening?j.evening:j.morning)||[]; if(!ADH.length) ADH=(j.items)||[]; adhEvening=isEvening; adhIdx=0; } }catch(e){}
   }
   const lbl=document.getElementById('adhkarWhen'); if(lbl) lbl.textContent=isEvening?'أذكار المساء':'أذكار الصباح';
   if(!ADH.length){ el.textContent='أذكار الصباح والمساء'; return; }
-  if(adhStarted && el===window.__adhEl){ return; }
-  window.__adhEl=el; adhStarted=true;
-  const paint=function(){ const node=document.getElementById('adhkarBox'); if(!node) return;
-    const it=ADH[adhIdx%ADH.length]; const first=(adhIdx===0);
-    node.style.opacity='0';
-    setTimeout(function(){
-      const txt=it.t+(it.n&&it.n!=='1'?'  ·  تتقال '+ar(it.n)+' مرة':'');
-      node.textContent=txt;
-      node.classList.toggle('long', txt.length>110);
-      node.style.opacity='1';
-    }, first?900:1400);
-    adhIdx++; };
-  paint();
-  if(adhTimer) clearInterval(adhTimer);
-  adhTimer=setInterval(paint, 15000);
+  const pb=document.getElementById('adhPrev'), nb=document.getElementById('adhNext');
+  if(pb) pb.onclick=function(){ adhStep(-1); };
+  if(nb) nb.onclick=function(){ adhStep(1); };
+  adhPaint();
 }
 
 function theme(init){
