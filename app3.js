@@ -944,7 +944,7 @@ function recsBind(){
   const doBtn=document.getElementById('recDo');
   if(doBtn) doBtn.onclick=async function(){
     const c=cur(); if(!c) return;
-    const line='نفذ: '+c.t+' [id: '+c.id+']';
+    const line='نفذ: '+c.t.replace(/^اقتراح:\s*/,'')+' [id: '+c.id+']';
     let okc=false;
     try{ await navigator.clipboard.writeText(line); okc=true; }
     catch(e){ try{ const ta=document.createElement('textarea'); ta.value=line; document.body.appendChild(ta); ta.select(); okc=document.execCommand('copy'); ta.remove(); }catch(e2){} }
@@ -1020,7 +1020,7 @@ function iqHtml(){
   }
   if(IQ.phase==='res'){
     const set=IQ_BANK[IQ.lv], sc=iqScore(), pct=sc/set.length;
-    const read = pct>=0.9?'نتيجة عالية: التسلسلات والمنطق مضبوطين. جرّب المستوى الأصعب.'
+    const read = pct>=0.9?(IQ.lv==='hard'?'نتيجة عالية على أصعب مستوى هنا: التسلسلات والمنطق مضبوطين.':'نتيجة عالية: التسلسلات والمنطق مضبوطين. جرّب المستوى الأصعب.')
       : pct>=0.7?'نتيجة كويسة: الأساسيات ثابتة، والغلط في الأنماط اللي محتاجة نظرة تانية.'
       : pct>=0.5?'نتيجة متوسطة: فيه نمط واضح في الغلطات، راجع شرح كل سؤال تحت.'
       :'محتاج تدريب: ابدأ بالمستوى السهل وراجع شرح كل سؤال.';
