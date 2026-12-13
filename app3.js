@@ -539,13 +539,14 @@ function flCard(r){
   const ret=r.ret_date?(' · والعودة '+lat(r.ret_date)):'';
   const usdTxt=numL(r.usd,2)+'$', iqTxt=numL(iq,0)+' دينار', egTxt=numL(eg,0)+' جنيه';
   const capIQ='مركزي العراق '+numL(iqRate,0), capEG='مركزي مصر '+numL(egRate,4);
+  const capIQd=capIQ+' · 13 ديسمبر', capEGd=capEG+' · 10 ديسمبر';
   return '<div class="card" style="margin-bottom:12px">'+
     '<div class="ch"><h2 style="font-size:15px">'+r.dir+'</h2><span class="sub">'+r.typ+'</span></div>'+
     '<div class="fmeta"><span class="ftrip">'+r.trip+'</span><span class="fbase">'+base+'</span></div>'+
     '<table class="ftab"><colgroup><col style="width:13%"><col style="width:21%"><col style="width:13%"><col style="width:13%"><col style="width:14%"><col style="width:14%"><col style="width:12%"></colgroup>'+
       '<thead>'+
       '<tr><th>التاريخ</th><th>الشركة</th><th>الوقت</th><th>دولار</th><th>دينار</th><th>مصري</th><th>التغيير</th></tr>'+
-      '<tr class="rrow"><th></th><th></th><th></th><th>سعر التذكرة</th><th>'+capIQ+'</th><th>'+capEG+'</th><th></th></tr>'+
+      '<tr class="rrow"><th></th><th></th><th></th><th>سعر التذكرة</th><th>'+capIQd+'</th><th>'+capEGd+'</th><th></th></tr>'+
       '</thead><tbody><tr>'+
       '<td><b>'+dt+'</b><div class="fsm">'+wd+ret+'</div></td>'+
       '<td><b>'+r.al+'</b><div class="fsm"><span dir="ltr" class="ltr">'+r.code+'</span></div></td>'+
