@@ -533,10 +533,10 @@ function flCard(r){
     '<table class="ftab"><colgroup><col style="width:19%"><col style="width:29%"><col style="width:19%"><col style="width:19%"><col style="width:14%"></colgroup>'+
       '<thead><tr><th>التاريخ</th><th>الشركة</th><th>الوقت</th><th>السعر</th><th>التغيير</th></tr></thead><tbody><tr>'+
       '<td><b>'+dt+'</b><div class="fsm">'+wd+'</div></td>'+
-      '<td><b>'+r.al+'</b><div class="fsm">'+r.code+'</div></td>'+
-      '<td><b>'+r.dep+'</b><div class="fsm">وصول '+r.arr+'</div></td>'+
-      '<td><b>'+num(r.usd,2)+'$</b><div class="fsm">'+num(iq,0)+' دينار</div></td>'+
-      '<td class="fch">'+chHtml+'</td>'+
+      '<td><b>'+r.al+'</b><div class="fsm"><span dir="ltr" class="ltr">'+r.code+'</span></div></td>'+
+      '<td><b>'+r.dep+'</b><div class="fsm">وصول<br>'+r.arr+'</div></td>'+
+      '<td><b><span dir="ltr" class="ltr">'+num(r.usd,2)+'$</span></b><div class="fsm">'+num(iq,0)+' دينار</div></td>'+
+      '<td class="fch"><span dir="ltr" class="ltr">'+chHtml+'</span></td>'+
     '</tr></tbody></table>'+
     '<div class="fbtns2"><a class="jbtn" href="'+gfUrl(r.o,r.d)+'" target="_blank" rel="noopener">احجز الآن →</a></div>'+
    '</div>';
