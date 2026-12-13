@@ -15,7 +15,7 @@ function moneySub(v,from){ const u=toUsd(Number(v),from); if(u===null) return ''
   const others=['IQD','EGP','USD'].filter(function(c){return c!==CUR;});
   const c=others[0]; const m=fromUsd(u,c); return m===null?'':num(m,curDec(c))+' '+curSym(c); }
 function rateLine(){ const q=curRate(); if(!q.iq||!q.eg) return '';
-  return 'سعر التحويل: ١٠٠ دولار = '+num(q.iq100||q.iq*100,0)+' دينار (موازي بغداد) · ١ دولار = '+num(q.eg,2)+' جنيه'+(q.upd?(' · آخر تحديث '+hm(new Date(q.upd))):''); }
+  return 'سعر التحويل: 100 دولار = '+num(q.iq100||q.iq*100,0)+' دينار (موازي بغداد) · 1 دولار = '+num(q.eg,2)+' جنيه'+(q.upd?(' · آخر تحديث '+hm(new Date(q.upd))):''); }
 // ستايل بيتحمّل مع النسخة نفسها عشان يتجاوز كاش الصفحة على الموبايل
 (function(){ try{ var st=document.createElement('style'); st.id='vstyle';
  st.textContent='nav.tabs{flex-wrap:wrap !important;overflow:visible !important;row-gap:4px}'+
@@ -35,45 +35,11 @@ const SECTIONS=[
  {k:'recs',   t:'التوصيات', i:'💡', r:renderRecs}
 ];
 const AR='٠١٢٣٤٥٦٧٨٩';
-const ar=s=>String(s).replace(/[0-9]/g,d=>AR[+d]);
+const ar=s=>String(s);
 const $=s=>document.querySelector(s);
 let D=null,h24=false,Q='',SCOPE='الكل',SUB='',SUBSHOW=false,ESUB='cur',CSUB='films',CTAB='now',CUR='IQD',SCUR='IQD';
 function num(n,dec){ if(n===null||n===undefined||isNaN(n))return '—';
-  const s=Number(n).toLocaleString('en-US',{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0});
-  return ar(s.replace(/,/g,'٬')); }
-function numL(n,dec){ if(n===null||n===undefined||isNaN(n))return '—';
   return Number(n).toLocaleString('en-US',{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0}); }
-function lat(s){ return String(s==null?'':s).replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c);}); }
-function hm(d){let h=d.getHours(),m=d.getMinutes();
-  if(!h24){const ap=h<12?'ص':'م';h=h%12||12;return ar(h)+':'+ar(String(m).padStart(2,'0'))+' '+ap;}
-  return ar(String(h).padStart(2,'0'))+':'+ar(String(m).padStart(2,'0'));}
-function age(ts){ if(!ts)return ''; const d=(Date.now()-new Date(ts))/1000;
-  if(d<0) return 'لسه'; if(d<90)return 'دلوقتي';
-  if(d<3600) return 'قبل '+ar(Math.round(d/60))+' دقيقة';
-  if(d<86400) return 'قبل '+ar(Math.round(d/3600))+' ساعة';
-  if(d<86400*30) return 'قبل '+ar(Math.round(d/86400))+' يوم'; return '';}
-function pct(now,prev){ if(!now||!prev)return null; const p=(now-prev)/prev*100; return p; }
-function pctHtml(p){ if(p===null)return '<span class="c">—</span>';
-  if(Math.abs(p)<0.005) return '<span class="c" style="color:#a1a1a6">ثابت</span>';
-  const up=p>0, s=(up?'▲ ':'▼ ')+ar(Math.abs(p).toFixed(2))+'٪';
-  return '<span class="c '+(up?'up':'dn')+'">'+s+'</span>';}
-function spark(arr,w,h){ w=w||64;h=h||22; const v=(arr||[]).map(p=>p.v).filter(x=>typeof x==='number');
-  if(v.length<2) return '<svg class="spark" viewBox="0 0 '+w+' '+h+'"><line x1="1" y1="'+(h/2)+'" x2="'+(w-1)+'" y2="'+(h/2)+'" stroke="#d2d2d7" stroke-width="1.4" stroke-dasharray="3 3"/></svg>';
-  const mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),rng=(mx-mn)||1;
-  const pts=v.map((x,i)=>((i/(v.length-1))*w).toFixed(1)+','+(h-2-((x-mn)/rng)*(h-4)).toFixed(1)).join(' ');
-  const col=v[v.length-1]>=v[0]?'#c0392b':'#1a7f37';
-  return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none"><polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="1.6"/></svg>';}
-function chart7(arr,w,h){ w=w||92;h=h||26;
-  const pts=(arr||[]).filter(p=>p&&typeof p.v==='number'&&p.d).map(p=>({d:new Date(p.d+'T00:00:00Z').getTime(),v:p.v})).sort((a,b)=>a.d-b.d);
-  if(pts.length<2) return '';
-  const t0=pts[0].d, t1=pts[pts.length-1].d, span=(t1-t0)||1;
-  const vs=pts.map(p=>p.v), mn=Math.min.apply(null,vs), mx=Math.max.apply(null,vs), rng=(mx-mn)||1;
-  const px=p=>(2+((p.d-t0)/span)*(w-6)).toFixed(1), py=p=>(h-4-((p.v-mn)/rng)*(h-9)).toFixed(1);
-  return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none">'+
-    '<line x1="2" y1="'+(h-1)+'" x2="'+(w-2)+'" y2="'+(h-1)+'" stroke="#d2d2d7" stroke-width="1"/>'+
-    '<polyline points="'+pts.map(p=>px(p)+','+py(p)).join(' ')+'" fill="none" stroke="#8e8e93" stroke-width="1.6" stroke-linejoin="round"/>'+
-    '<circle cx="'+px(pts[pts.length-1])+'" cy="'+py(pts[pts.length-1])+'" r="2.6" fill="#0071e3"/></svg>';
-}
 function histDays(){ const h=(D&&D.hist)||{}; let all=[];
   ['eg','iq','gold'].forEach(function(k){ (h[k]||[]).forEach(function(p){ if(p&&p.t) all.push(new Date(p.t).getTime()); }); });
   if(!all.length) return 0; return (Math.max.apply(null,all)-Math.min.apply(null,all))/864e5; }
@@ -104,7 +70,7 @@ function ratesTable(full){
      eg:[mxCell(r.eg,'EGP',2)+'<div class="src">سوق · مجمع أسعار عالمي · '+t(r.egUpd)+'</div>', mxCell(null)],
      iq:[mxCell(r.cbiUsd,'IQD',0)+'<div class="src">رسمي · البنك المركزي العراقي · '+t(r.cbiUpd)+'</div>', mxCell(r.iqUsd,'IQD',0)+'<div class="src">موازي · سعر الصرف الموازي · '+t(r.iqUpd)+'</div>'],
      us:[mxCell(1,'USD',0)+'<div class="src">الأساس</div>']},
-    {k:'دهب عيار ٢١',
+    {k:'دهب عيار 21',
      eg:[mxCell(r.gold,'EGP',0)+'<div class="src">محسوب من الأونصة × سعر الدولار · سعر الذهب العالمي · '+t(r.goldUpd)+'</div>'],
      iq:[mxCell(null)],
      us:[mxCell(r.goldOz,'USD',0)+'<div class="src">الأونصة · سعر الذهب العالمي · '+t(r.goldUpd)+'</div>']},
@@ -150,8 +116,8 @@ function renderEcon(){
   return head+'<div class="sub2">'+stampRates()+' · المصادر: مجمع أسعار عالمي · سعر الصرف الموازي · سعر الذهب العالمي · تاريخ من ياهو فاينانس</div>'+chips+
    '<div class="card">'+ratesTable(true)+'</div>'+alertCard()+
    '<div class="card" style="margin-top:14px"><div class="ch"><h2>حاسبة المرتب</h2><span class="sub">تاب لوحده فوق</span></div>'+
-   '<div class="salbox"><div class="k">١٦٥٠ مقابل الموازي في بغداد</div><div class="v">'+num(r.iqUsd,0)+' دينار للدولار في السوق</div>'+
-   '<div class="t">١٢٥٠ دولار = '+num((D.sal||{}).amount,0)+' دينار · الحساب الكامل في تاب المرتب.</div></div>'+
+   '<div class="salbox"><div class="k">1650 مقابل الموازي في بغداد</div><div class="v">'+num(r.iqUsd,0)+' دينار للدولار في السوق</div>'+
+   '<div class="t">1250 دولار = '+num((D.sal||{}).amount,0)+' دينار · الحساب الكامل في تاب المرتب.</div></div>'+
    '<a class="more" href="#salary">افتح حاسبة المرتب →</a></div>';
 }
 
@@ -306,7 +272,7 @@ function renderJobs(){
 // ---------- السينما
 function poster(x){ return '<a class="poster" href="'+x.u+'" target="_blank" rel="noopener">'+
   (x.img?'<img src="'+x.img+'" alt="" loading="lazy">':'')+
-  '<div class="t">'+x.t+'</div>'+(x.r?'<div class="r"><span class="star">★</span> '+ar(x.r)+' / ١٠</div>':'')+'</a>';}
+  '<div class="t">'+x.t+'</div>'+(x.r?'<div class="r"><span class="star">★</span> '+ar(x.r)+' / 10</div>':'')+'</a>';}
 function adhkarCard(){
   return '<div class="card"><div class="ch"><h2>أذكار</h2><span class="sub" id="adhkarWhen">حسب وقت الجهاز</span></div>'+
    '<div class="adhbox"><div id="adhkarBox" class="adhtext">—</div></div>'+
@@ -642,14 +608,14 @@ function renderFlights(){
 function salaryCard(){ const r=D.rates||{},s=D.sal||{};
   const below=(s.par&&s.base)?((s.base/s.par)*100):null;
   return '<div class="card"><div class="ch"><h2>سطر المرتب</h2><span class="sub">بالحساب مش بالتوصية</span></div>'+
-   '<div class="salbox"><div class="k">١٦٥٠ مقابل الموازي في بغداد</div><div class="v">'+(below?ar((100-below).toFixed(2))+'٪ تحت الموازي':'—')+'</div>'+
-   '<div class="t">١٢٥٠ دولار = '+num(s.amount,0)+' دينار · الموازي '+num(r.iqUsd,0)+' للدولار</div></div>'+
+   '<div class="salbox"><div class="k">1650 مقابل الموازي في بغداد</div><div class="v">'+(below?ar((100-below).toFixed(2))+'٪ تحت الموازي':'—')+'</div>'+
+   '<div class="t">1250 دولار = '+num(s.amount,0)+' دينار · الموازي '+num(r.iqUsd,0)+' للدولار</div></div>'+
    link('salary','حاسبة المرتب')+'</div>';}
 function renderSalary(){
   const r=D.rates||{}, egp=r.eg||54.3;
   return '<h1 class="sec">حاسبة المرتب</h1><div class="sub2">الدولار في مصر اليوم '+num(egp,2)+' جنيه · سعر السوق · مجمع أسعار عالمي'+(r.egUpd?(' · '+hm(new Date(r.egUpd))):'')+'</div>'+
    '<div class="card"><div class="ch"><h2>المبلغ اللي استلمته (دينار)</h2></div>'+
-   '<input class="amt" id="amt" inputmode="numeric" value="٢٬٠٦٢٬٥٠٠">'+
+   '<input class="amt" id="amt" inputmode="numeric" value="2,062,500">'+
    '<div class="note">اكتب المبلغ بالدينار والنتيجة بتتحدث على طول</div></div>'+
    '<div id="res"></div>';
 }
@@ -660,8 +626,8 @@ function calcSalary(){
   const v=parseFloat((inp.value||'').replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/[^0-9.]/g,''))||0;
   const usd=v/per, egpAll=usd*egp;
   out.innerHTML='<div class="res">'+
-   '<div class="b"><div class="l">المرتب بالدولار · على ١٦٥٠</div><div class="v">'+num(usd,0)+' دولار</div>'+
-     '<div class="s"><span dir="ltr">'+num(Math.round(v),0)+' ÷ ١٦٥٠ = '+num(usd,2)+'</span></div></div>'+
+   '<div class="b"><div class="l">المرتب بالدولار · على 1650</div><div class="v">'+num(usd,0)+' دولار</div>'+
+     '<div class="s"><span dir="ltr">'+num(Math.round(v),0)+' ÷ 1650 = '+num(usd,2)+'</span></div></div>'+
    '<div class="b"><div class="l">بالجنيه المصري · بسعر مصر</div><div class="v">'+num(Math.round(egpAll),0)+' جنيه</div>'+
      '<div class="s"><span dir="ltr">'+num(usd,2)+' × '+num(egp,2)+' = '+num(egpAll,2)+'</span></div></div>'+
    '<div class="b"><div class="l">سعر الدولار المستخدم في مصر</div><div class="v">'+num(egp,2)+' جنيه</div>'+
@@ -687,7 +653,7 @@ function calGrid(){
     cells.push('<span class="cd'+(t?' today':'')+'">'+ar(d)+'</span>');
   }
   let mn='';
-  try{ mn=new Intl.DateTimeFormat('ar-EG',{month:'long',year:'numeric'}).format(base); }catch(e){}
+  try{ mn=new Intl.DateTimeFormat('ar-EG-u-nu-latn',{month:'long',year:'numeric'}).format(base); }catch(e){}
   return '<div class="cal"><div class="calh"><button class="cbtn" data-d="-1" aria-label="الشهر اللي فات">‹</button>'+
     '<span>'+mn+'</span><button class="cbtn" data-d="1" aria-label="الشهر الجاي">›</button></div>'+
     '<div class="calw">'+ini.map(function(x){return '<span>'+x+'</span>';}).join('')+'</div>'+
@@ -696,8 +662,8 @@ function calGrid(){
 function calendarCard(){
   const now=new Date();
   let greg='',hij='';
-  try{ greg=new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);}catch(e){}
-  try{ hij=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(now).replace(/\s*هـ\s*$/,'');}catch(e){}
+  try{ greg=new Intl.DateTimeFormat('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);}catch(e){}
+  try{ hij=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(now).replace(/\s*هـ\s*$/,'');}catch(e){}
   return '<div class="card"><div class="ch"><h2>التقويم</h2><span class="sub">'+(hij?hij+' هـ':'')+'</span></div>'+
     '<div class="calclock" id="calclk">'+hm(now)+'</div>'+
     '<div class="caldate">'+greg+'</div>'+calGrid()+'</div>';
@@ -711,8 +677,8 @@ function bindCal(){
 function renderCalendar(){
   const now=new Date();
   let greg='—',hij='—';
-  try{ greg=new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);}catch(e){}
-  try{ hij=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(now).replace(/\s*هـ\s*$/,'');}catch(e){}
+  try{ greg=new Intl.DateTimeFormat('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);}catch(e){}
+  try{ hij=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(now).replace(/\s*هـ\s*$/,'');}catch(e){}
   return '<h1 class="sec">التقويم</h1><div class="sub2">الساعة والتاريخ · بيتحدث لوحده مع كل فتحة للصفحة</div>'+
    '<div class="card" style="text-align:center;padding:30px 16px">'+
    '<div id="bigclk" style="font-size:46px;font-weight:800;letter-spacing:-1.5px">'+hm(now)+'</div>'+
@@ -732,7 +698,7 @@ const IDEAS=[
 let RECI=0;
 function salaryCard(){
   return '<div class="card"><div class="ch"><h2>حساب المرتب</h2><span class="sub">دينار ← دولار ← جنيه</span></div>'+
-   '<input class="amt" id="amt" inputmode="numeric" value="٢٬٠٦٢٬٥٠٠">'+
+   '<input class="amt" id="amt" inputmode="numeric" value="2,062,500">'+
    '<div class="note">اكتب المبلغ بالدينار والنتيجة بتتحدث على طول</div><div id="res"></div></div>';
 }
 function otCard(){ return '<div class="otwrap">'+renderOT(1).replace('<h2>الأرقام</h2>','<h2>الأوفر تايم</h2>')+'</div>'; }
@@ -795,8 +761,8 @@ function route(){
   if(s.k==='calendar') bindCal();
   window.scrollTo(0,0);
 }
-function baghDate(){ try{ return new Intl.DateTimeFormat('ar-EG',{timeZone:'Asia/Baghdad',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date()); }catch(e){ return D.date||''; } }
-function baghDateShort(){ try{ return new Intl.DateTimeFormat('ar-EG',{timeZone:'Asia/Baghdad',weekday:'long',day:'numeric',month:'numeric'}).format(new Date()); }catch(e){ return D.date||''; } }
+function baghDate(){ try{ return new Intl.DateTimeFormat('ar-EG-u-nu-latn',{timeZone:'Asia/Baghdad',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date()); }catch(e){ return D.date||''; } }
+function baghDateShort(){ try{ return new Intl.DateTimeFormat('ar-EG-u-nu-latn',{timeZone:'Asia/Baghdad',weekday:'long',day:'numeric',month:'numeric'}).format(new Date()); }catch(e){ return D.date||''; } }
 function hdHTML(){ return '<span class="dL">'+baghDate()+'</span><span class="dS">'+baghDateShort()+'</span>'; }
 function hmHTML(d){ const s=hm(d), m=s.match(/^(.*?)\s(ص|م)$/); return m? m[1]+' <span class="ap">'+m[2]+'</span>' : s; }
 function clocks(){
@@ -809,7 +775,7 @@ function clocks(){
   const fd=$('#fdate'); if(fd) fd.textContent=baghDate();
   const hj=$('#hijri'); if(hj) hj.textContent=baghHijri();
 }
-function baghHijri(){ try{ return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{timeZone:'Asia/Baghdad',day:'numeric',month:'long',year:'numeric'}).format(new Date()).replace(/\s*هـ\s*$/,'')+' هـ'; }catch(e){ return ''; } }
+function baghHijri(){ try{ return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{timeZone:'Asia/Baghdad',day:'numeric',month:'long',year:'numeric'}).format(new Date()).replace(/\s*هـ\s*$/,'')+' هـ'; }catch(e){ return ''; } }
 function wxTop(){
   const w=(D.wx||{}).bag; if(!w){ $('#wxTop').textContent='—'; return; }
   const ic=w.code===0?'☀️':w.code<4?'🌤️':w.code<50?'☁️':w.code<70?'🌧️':w.code<80?'🌦️':'⛈️';
@@ -917,7 +883,7 @@ function apply(t,quiet){
 }
 function boot(){
   $('#tabs').innerHTML=SECTIONS.filter(s=>s.nav!==0).map(s=>'<a href="#'+s.k+'" data-k="'+s.k+'"><i class="ti">'+(s.i||'')+'</i>'+s.t+'</a>').join('');
-  $('#tog').onclick=()=>{h24=!h24;const b=$('#tog');b.textContent=h24?'🕐':'🕧';b.setAttribute('aria-label',h24?'ساعة ٢٤':'ساعة ١٢');b.title=h24?'٢٤ ساعة':'١٢ ساعة';clocks();};
+  $('#tog').onclick=()=>{h24=!h24;const b=$('#tog');b.textContent=h24?'🕐':'🕧';b.setAttribute('aria-label',h24?'ساعة 24':'ساعة 12');b.title=h24?'24 ساعة':'12 ساعة';clocks();};
   (function(){ const sb=$('#sbtn'), box=document.querySelector('.sbox'), qi=$('#q');
     if(sb&&box&&qi){ sb.onclick=function(){ box.classList.add('open'); qi.focus(); };
       qi.addEventListener('blur', function(){ setTimeout(function(){ if(!qi.value) box.classList.remove('open'); },120); }); } })();
@@ -937,9 +903,13 @@ function otLoad(){ try{ const o=JSON.parse(localStorage.getItem('khal-ot')||'nul
 function otSave(o){ try{ localStorage.setItem('khal-ot',JSON.stringify(o)); }catch(e){} }
 function otCalc(o){
   const salary=+o.salary||0, md=+o.monthDays||0, wd=+o.workDays||0, dh=+o.dayHours||0, oth=+o.otHours||0, m=+o.mult||0;
-  const denom=wd*dh, hourly=denom>0?salary/denom:null, otHour=hourly===null?null:hourly*m,
-        otVal=otHour===null?null:oth*otHour, total=otVal===null?null:salary+otVal;
-  return {salary:salary,md:md,wd:wd,dh:dh,oth:oth,m:m,denom:denom,hourly:hourly,otHour:otHour,otVal:otVal,total:total};
+  const dayRate = md>0 ? salary/md : null;
+  const payable = dayRate===null ? null : dayRate*wd;
+  const hourly = (dayRate===null || dh<=0) ? null : dayRate/dh;
+  const otHour = hourly===null ? null : hourly*m;
+  const otVal = otHour===null ? null : oth*otHour;
+  const total = (payable===null||otVal===null) ? null : payable+otVal;
+  return {salary:salary,md:md,wd:wd,dh:dh,oth:oth,m:m,dayRate:dayRate,payable:payable,hourly:hourly,otHour:otHour,otVal:otVal,total:total};
 }
 function renderOT(home){
   const o=otLoad();
@@ -952,9 +922,9 @@ function renderOT(home){
    '<div class="card"><div class="ch"><h2>الأرقام</h2><span class="sub">أرقام تجريبية</span></div>'+
      '<div class="otgrid">'+
        f('salary','الراتب الشهري (دينار)','بالدينار')+
-       f('monthDays','أيام الشهر','افتراضي 30')+
-       f('workDays','أيام العمل','الجُمَع مدفوعة ومش بتتحسب عمل')+
-       f('dayHours','ساعات اليوم','افتراضي 10 · ممكن 9')+
+       f('monthDays','أيام الشهر','أيام الشهر كلها')+
+       f('workDays','الأيام اللي اشتغلتها فعلاً','مش لازم 26 · ممكن 10')+
+       f('dayHours','ساعات العمل في اليوم','افتراضي 10 · ممكن 9')+
        f('otHours','ساعات الأوفر تايم في الشهر','صفر لو مفيش أوفر تايم')+
        f('mult','معامل ساعة الأوفر تايم','1.5 = ساعة ونص')+
      '</div>'+
@@ -965,31 +935,33 @@ function renderOT(home){
 }
 function otText(o){
   const r=otCalc(o);
-  if(r.hourly===null) return 'أيام العمل أو ساعات اليوم صفر، مفيش حساب.';
+  if(r.total===null) return 'أيام الشهر أو ساعات العمل صفر، مفيش حساب.';
   const L=['حاسبة المرتب والأوفر تايم (أرقام تجريبية)',
-    'الراتب: '+numL(r.salary,0)+' دينار',
-    'أيام العمل × ساعات اليوم: '+numL(r.wd,0)+' × '+numL(r.dh,0)+' = '+numL(r.denom,0)+' ساعة',
-    'أجر الساعة: '+numL(r.hourly,2)+' دينار',
-    'أجر ساعة الأوفر تايم (× '+numL(r.m,2)+'): '+numL(r.otHour,2)+' دينار',
-    'ساعات الأوفر تايم: '+numL(r.oth,0)+' ساعة',
-    'قيمة الأوفر تايم: '+numL(r.otVal,0)+' دينار',
-    'الإجمالي: '+numL(r.total,0)+' دينار'];
+    'الراتب الشهري: '+numL(r.salary,0)+' دينار',
+    'أجر اليوم: '+numL(r.salary,0)+' ÷ '+numL(r.md,0)+' = '+numL(r.dayRate,2)+' دينار',
+    'المستحق عن أيام العمل: '+numL(r.dayRate,2)+' × '+numL(r.wd,0)+' = '+numL(r.payable,2)+' دينار',
+    'أجر الساعة: '+numL(r.dayRate,2)+' ÷ '+numL(r.dh,0)+' = '+numL(r.hourly,2)+' دينار',
+    'أجر ساعة الأوفر تايم: '+numL(r.hourly,2)+' × '+numL(r.m,2)+' = '+numL(r.otHour,2)+' دينار',
+    'قيمة الأوفر تايم: '+numL(r.oth,0)+' × '+numL(r.otHour,2)+' = '+numL(r.otVal,2)+' دينار',
+    'الإجمالي: '+numL(r.payable,2)+' + '+numL(r.otVal,2)+' = '+numL(r.total,2)+' دينار'];
   return L.join('\n');
 }
 function otPaint(){
   const out=document.getElementById('otout'); if(!out) return;
   const o=otLoad(), r=otCalc(o);
-  if(r.hourly===null){ out.innerHTML='<div class="empty">أيام العمل أو ساعات اليوم لازم تكون أكبر من صفر.</div>'; return; }
+  if(r.total===null){ out.innerHTML='<div class="empty">أيام الشهر وساعات العمل لازم يكونوا أكبر من صفر.</div>'; return; }
   const step=function(n,l,fml,v){ return '<div class="ostep"><div class="onum">'+ar(n)+'</div><div class="obody">'+
      '<div class="olab">'+l+'</div><div class="ofml">'+fml+'</div></div><div class="oval">'+v+'</div></div>'; };
   out.innerHTML='<div class="ottotal"><div class="ottl">الإجمالي المتوقع</div>'+
    '<div class="ottv" id="ottv">'+num(r.total,0)+' <span>دينار</span></div>'+
-   '<div class="otts">الراتب '+num(r.salary,0)+' + أوفر تايم '+num(r.otVal,0)+' · '+num(r.oth,0)+' ساعة × '+num(r.otHour,2)+'</div></div>'+
+   '<div class="otts">المستحق عن أيام العمل '+num(r.payable,0)+' + قيمة الأوفر تايم '+num(r.otVal,0)+'</div></div>'+
    '<div class="otsteps">'+
-    step(1,'أجر الساعة','الراتب ÷ (أيام العمل × ساعات اليوم) = '+num(r.salary,0)+' ÷ ('+num(r.wd,0)+' × '+num(r.dh,0)+')',num(r.hourly,2)+' <span class="ou">دينار/ساعة</span>')+
-    step(2,'أجر ساعة الأوفر تايم','أجر الساعة × '+num(r.m,2),num(r.otHour,2)+' <span class="ou">دينار/ساعة</span>')+
-    step(3,'قيمة الأوفر تايم','ساعات الأوفر تايم × أجر ساعة الأوفر تايم = '+num(r.oth,0)+' × '+num(r.otHour,2),num(r.otVal,0)+' <span class="ou">دينار</span>')+
-    step(4,'الإجمالي','الراتب + قيمة الأوفر تايم = '+num(r.salary,0)+' + '+num(r.otVal,0),num(r.total,0)+' <span class="ou">دينار</span>')+
+    step(1,'أجر اليوم','الراتب الشهري ÷ أيام الشهر = '+num(r.salary,0)+' ÷ '+num(r.md,0),num(r.dayRate,2)+' <span class="ou">دينار</span>')+
+    step(2,'المستحق عن أيام العمل','أجر اليوم × الأيام اللي اشتغلتها = '+num(r.dayRate,2)+' × '+num(r.wd,0),num(r.payable,0)+' <span class="ou">دينار</span>')+
+    step(3,'أجر الساعة','أجر اليوم ÷ ساعات العمل في اليوم = '+num(r.dayRate,2)+' ÷ '+num(r.dh,0),num(r.hourly,2)+' <span class="ou">دينار</span>')+
+    step(4,'أجر ساعة الأوفر تايم','أجر الساعة × المعامل = '+num(r.hourly,2)+' × '+num(r.m,2),num(r.otHour,2)+' <span class="ou">دينار</span>')+
+    step(5,'قيمة الأوفر تايم','ساعات الأوفر × أجر ساعة الأوفر = '+num(r.oth,0)+' × '+num(r.otHour,2),num(r.otVal,0)+' <span class="ou">دينار</span>')+
+    step(6,'الإجمالي','المستحق عن أيام العمل + قيمة الأوفر تايم = '+num(r.payable,0)+' + '+num(r.otVal,0),num(r.total,0)+' <span class="ou">دينار</span>')+
    '</div>';
 }
 function bindOT(){
