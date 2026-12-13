@@ -625,7 +625,7 @@ function salaryCard(){ const r=D.rates||{},s=D.sal||{};
    link('salary','حاسبة المرتب')+'</div>';}
 function renderSalary(){
   const r=D.rates||{}, egp=r.eg||54.3;
-  return '<h1 class="sec">حاسبة المرتب</h1><div class="sub2">الدولار في مصر اليوم '+num(egp,2)+' جنيه · البنك المركزي المصري'+(r.egUpd?(' · '+hm(new Date(r.egUpd))):'')+'</div>'+
+  return '<h1 class="sec">حاسبة المرتب</h1><div class="sub2">الدولار في مصر اليوم '+num(egp,2)+' جنيه · سعر السوق · مجمع أسعار عالمي'+(r.egUpd?(' · '+hm(new Date(r.egUpd))):'')+'</div>'+
    '<div class="card"><div class="ch"><h2>المبلغ اللي استلمته (دينار)</h2></div>'+
    '<input class="amt" id="amt" inputmode="numeric" value="٢٬٠٦٢٬٥٠٠">'+
    '<div class="note">اكتب المبلغ بالدينار والنتيجة بتتحدث على طول</div></div>'+
@@ -643,7 +643,7 @@ function calcSalary(){
    '<div class="b"><div class="l">بالجنيه المصري · بسعر مصر</div><div class="v">'+num(Math.round(egpAll),0)+' جنيه</div>'+
      '<div class="s"><span dir="ltr">'+num(usd,2)+' × '+num(egp,2)+' = '+num(egpAll,2)+'</span></div></div>'+
    '<div class="b"><div class="l">سعر الدولار المستخدم في مصر</div><div class="v">'+num(egp,2)+' جنيه</div>'+
-     '<div class="s">البنك المركزي المصري · سعر البيع'+(r.egUpd?(' · '+hm(new Date(r.egUpd))):'')+'</div></div>'+
+     '<div class="s">سعر السوق · مجمع أسعار عالمي'+(r.egUpd?(' · '+hm(new Date(r.egUpd))):'')+'</div></div>'+
    '</div>';
   inp.oninput=calcSalary;
 }
