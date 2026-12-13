@@ -239,6 +239,20 @@ body{padding-bottom:56px}
 .ti{font-style:normal;font-size:12px;margin-inline-end:4px;color:var(--grey);opacity:.55;filter:grayscale(1)}
 .top3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:14px}
 .top2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-bottom:14px}
+.home1{display:grid;grid-template-columns:1fr;gap:18px;margin-bottom:18px;align-items:start}
+.home1 #res{margin-top:12px}
+.home1 #res .res{grid-template-columns:repeat(3,1fr);gap:10px}
+.home1 #res .b{padding:14px 16px}
+.home1 .salsteps{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}
+.home1 .otwrap>.card{min-width:0}
+@media(min-width:700px){.home1 .otgrid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){
+ .home1 .otsteps{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+ .home1 .otsteps .ostep{border-top:0 !important;padding:9px 0}
+ .home1 .otsteps .ostep:nth-child(n+3){border-top:1px solid var(--line) !important}
+ .home1 .salsteps{display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+ .home1 .salsteps .ostep+.ostep{border-top:0}
+}
 .grid2{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:14px}
 .grid2>.card{display:flex;flex-direction:column}
 .grid2 #res{margin-top:12px}
@@ -515,4 +529,4 @@ nav.tabs{justify-content:center}
   <main id="view"></main>
   <footer><span id="fdate"></span> · <span id="fgen"></span><br>خالد بورتال · مفيش توصية، أرقام بس.</footer>
 </div>
-<script src="app3.js?v=20261213-1700"></script></body></html>
+<script src="app3.js?v=20261213-1710"></script></body></html>
