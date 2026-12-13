@@ -897,12 +897,15 @@ function renderCalendar(){
 
 // ---------- الرئيسية
 const IDEAS=[
-  'اقتراح: نضيف عمود «آخر تحديث» لكل بلوك عشان تعرف الأرقام عمرها كام قبل ما تعتمد عليها.',
-  'اقتراح: نضيف صفحة واحدة لكل دار عرض فيها مواعيد اليوم بدل ما تتكتب في الكارت.',
-  'اقتراح: نضيف تنبيه على الموبايل لما سعر الدولار الموازي يتحرك أكتر من نسبة تحددها.',
-  'اقتراح: نضيف مقارنة أسبوعية للدهب جنب جدول العملات.'
+  {id:'rec-upd-col',t:'اقتراح: نضيف عمود «آخر تحديث» لكل بلوك عشان تعرف الأرقام عمرها كام قبل ما تعتمد عليها.'},
+  {id:'rec-cinema-day',t:'اقتراح: نضيف صفحة واحدة لكل دار عرض فيها مواعيد اليوم بدل ما تتكتب في الكارت.'},
+  {id:'rec-usd-alert',t:'اقتراح: نضيف تنبيه على الموبايل لما سعر الدولار الموازي يتحرك أكتر من نسبة تحددها.'},
+  {id:'rec-gold-week',t:'اقتراح: نضيف مقارنة أسبوعية للدهب جنب جدول العملات.'}
 ];
 let RECI=0;
+function recRej(){ try{ return JSON.parse(localStorage.getItem('recRej')||'[]')||[]; }catch(e){ return []; } }
+function recSaveRej(x){ try{ localStorage.setItem('recRej',JSON.stringify(x)); }catch(e){} }
+function recVisible(){ const r=recRej(); return IDEAS.filter(function(x){ return r.indexOf(x.id)<0; }); }
 function salaryCard(){
   return '<div class="card"><div class="ch"><h2>حساب المرتب</h2><span class="sub">دينار ← دولار ← جنيه</span></div>'+
    '<input class="amt" id="amt" inputmode="numeric" value="2,062,500">'+
@@ -910,24 +913,167 @@ function salaryCard(){
 }
 function otCard(){ return '<div class="otwrap">'+renderOT(1).replace('<h2>الأرقام</h2>','<h2>الأوفر تايم</h2>')+'</div>'; }
 function recsCard(){
-  const n=IDEAS.length; RECI=((RECI%n)+n)%n;
+  const vis=recVisible();
+  if(!vis.length){
+    return '<div class="card"><div class="ch"><h2>التوصيات والمقترحات</h2><span class="sub">اقتراح واحد كل مرة</span></div>'+
+     '<div class="empty">كل الاقتراحات اترفضت على الجهاز ده.</div></div>';
+  }
+  RECI=((RECI%vis.length)+vis.length)%vis.length;
+  const cur=vis[RECI];
   return '<div class="card"><div class="ch"><h2>التوصيات والمقترحات</h2><span class="sub">اقتراح واحد كل مرة</span></div>'+
-   '<div class="adhbox" style="min-height:84px"><div class="adhtext" style="font-size:14px;max-width:32em" id="recTxt">'+IDEAS[RECI]+'</div></div>'+
+   '<div class="adhbox" style="min-height:84px"><div class="adhtext" style="font-size:14px;max-width:32em" id="recTxt">'+cur.t+'</div></div>'+
    '<div class="adhbar"><button class="adhbtn" id="recPrev" type="button" aria-label="الاقتراح السابق">›</button>'+
-   '<span class="adhpos" id="recPos">'+ar(RECI+1)+' من '+ar(n)+'</span>'+
+   '<span class="adhpos" id="recPos">'+ar(RECI+1)+' من '+ar(vis.length)+'</span>'+
    '<button class="adhbtn" id="recNext" type="button" aria-label="الاقتراح التالي">‹</button></div>'+
+   '<div class="recacts"><button class="recdo" type="button" id="recDo">نفذ</button>'+
+   '<button class="recno" type="button" id="recNo">مش عايزا</button></div>'+
+   '<div class="recok" id="recOk" hidden></div>'+
    '<div class="note"><a href="#recs" style="color:var(--blue);font-weight:800;text-decoration:none">كل التوصيات والمصادر →</a></div></div>';
 }
 function recsBind(){
   const pv=document.getElementById('recPrev'), nx=document.getElementById('recNext');
   if(!pv||!nx) return;
-  const paint=function(){ const n=IDEAS.length; RECI=((RECI%n)+n)%n;
-    const t=document.getElementById('recTxt'); if(t) t.textContent=IDEAS[RECI];
-    const p=document.getElementById('recPos'); if(p) p.textContent=ar(RECI+1)+' من '+ar(n); };
+  const cur=function(){ const v=recVisible(); if(!v.length) return null; RECI=((RECI%v.length)+v.length)%v.length; return v[RECI]; };
+  const paint=function(){ const v=recVisible(); if(!v.length) return;
+    RECI=((RECI%v.length)+v.length)%v.length;
+    const t=document.getElementById('recTxt'); if(t) t.textContent=v[RECI].t;
+    const p=document.getElementById('recPos'); if(p) p.textContent=ar(RECI+1)+' من '+ar(v.length);
+    const ok=document.getElementById('recOk'); if(ok){ ok.hidden=true; ok.textContent=''; } };
   pv.onclick=function(){ RECI--; paint(); };
   nx.onclick=function(){ RECI++; paint(); };
+  const doBtn=document.getElementById('recDo');
+  if(doBtn) doBtn.onclick=async function(){
+    const c=cur(); if(!c) return;
+    const line='نفذ: '+c.t+' [id: '+c.id+']';
+    let okc=false;
+    try{ await navigator.clipboard.writeText(line); okc=true; }
+    catch(e){ try{ const ta=document.createElement('textarea'); ta.value=line; document.body.appendChild(ta); ta.select(); okc=document.execCommand('copy'); ta.remove(); }catch(e2){} }
+    const el=document.getElementById('recOk');
+    if(el){ el.hidden=false; el.textContent=okc?'اتنسخ، الصقه لنور في الشات':'مقدرتش أنسخ، جرّب تاني'; }
+  };
+  const noBtn=document.getElementById('recNo');
+  if(noBtn) noBtn.onclick=function(){
+    const c=cur(); if(!c) return;
+    const r=recRej(); if(r.indexOf(c.id)<0) r.push(c.id); recSaveRej(r);
+    const y=window.scrollY; route(); window.scrollTo(0,y);
+  };
 }
-const HOME_IDS=['cal','adh','econ','sal','ot','recs','alert'];
+
+// ---------- اختبار ذكاء
+const IQ_NAMES={easy:'سهل',med:'متوسط',hard:'صعب'};
+const IQ_BANK={
+ easy:[
+  {q:'كمّل التسلسل: 2، 4، 6، 8، ؟',o:['9','10','11','12'],a:1,w:'كل رقم بيزيد 2 عن اللي قبله.'},
+  {q:'كمّل التسلسل: 1، 3، 5، 7، ؟',o:['8','9','10','11'],a:1,w:'أرقام فردية بزيادة 2 كل مرة.'},
+  {q:'كمّل التسلسل: 5، 10، 20، 40، ؟',o:['50','60','70','80'],a:3,w:'كل رقم ضعف اللي قبله: 40 × 2 = 80.'},
+  {q:'إيه المختلف: قطة، كلب، عصفور، حصان؟',o:['قطة','كلب','عصفور','حصان'],a:2,w:'العصفور هو الوحيد اللي بيطير وعنده ريش.'},
+  {q:'إيه المختلف: تفاح، موز، جزر، عنب؟',o:['تفاح','موز','جزر','عنب'],a:2,w:'الجزر خضار، والباقي فاكهة.'},
+  {q:'كمّل التسلسل: 100، 90، 80، ؟',o:['60','65','70','75'],a:2,w:'بينقص 10 كل مرة: 80 − 10 = 70.'},
+  {q:'كل الطلاب في الفصل عندهم كتب، وأحمد طالب في الفصل. إذن:',o:['أحمد عنده كتب','أحمد مش عنده كتب','مش معروف','أحمد مش طالب'],a:0,w:'لو كل الطلاب عندهم كتب، وأحمد طالب، لازم يكون عنده كتب.'},
+  {q:'لو النهارده الثلاثاء، بعد 3 أيام يكون:',o:['الخميس','الجمعة','السبت','الأربعاء'],a:1,w:'الأربعاء يوم 1، الخميس يوم 2، الجمعة يوم 3.'},
+  {q:'كمّل التسلسل: 3، 6، 12، 24، ؟',o:['30','36','42','48'],a:3,w:'كل رقم ضعف اللي قبله: 24 × 2 = 48.'},
+  {q:'القلم للكتابة زي السكين لـ:',o:['الطبخ','التقطيع','الأكل','الغسل'],a:1,w:'السكين أداة تقطيع زي ما القلم أداة كتابة.'}
+ ],
+ med:[
+  {q:'كمّل التسلسل: 1، 4، 9، 16، ؟',o:['20','24','25','36'],a:2,w:'مربعات 1، 2، 3، 4 — فالتالي 5 × 5 = 25.'},
+  {q:'كمّل التسلسل: 2، 3، 5، 8، 13، ؟',o:['18','20','21','26'],a:2,w:'كل رقم = مجموع الرقمين اللي قبله: 8 + 13 = 21.'},
+  {q:'كمّل التسلسل: 3، 7، 15، 31، ؟',o:['47','55','62','63'],a:3,w:'اضرب في 2 وزود 1: 31 × 2 + 1 = 63.'},
+  {q:'إيه المختلف: 4، 9، 16، 20، 25؟',o:['4','9','16','20'],a:3,w:'20 مش مربع كامل، والباقي 2² و3² و4² و5².'},
+  {q:'كل المهندسين في الشركة بيتكلموا إنجليزي، وخالد ما بيتكلمش إنجليزي. إذن:',o:['خالد مهندس','خالد مش مهندس في الشركة','خالد مش في الشركة','مش معروف'],a:1,w:'لو كان مهندس كان لازم يتكلم إنجليزي، فهو مش مهندس فيها.'},
+  {q:'الكتاب للمكتبة زي اللوحة لـ:',o:['المتحف','الورق','الحيطة','الرسام'],a:0,w:'المكتبة بتحفظ الكتب والمتحف بيحفظ اللوحات.'},
+  {q:'كمّل التسلسل: 7، 14، 28، 56، ؟',o:['84','96','112','120'],a:2,w:'كل رقم ضعف اللي قبله: 56 × 2 = 112.'},
+  {q:'سارة أطول من منى، ومنى أطول من هدى. مين الأقصر؟',o:['سارة','منى','هدى','كلهم نفس الطول'],a:2,w:'الترتيب من الأطول: سارة ثم منى ثم هدى.'},
+  {q:'كمّل التسلسل: 1، 2، 6، 24، ؟',o:['48','96','120','144'],a:2,w:'×2 ثم ×3 ثم ×4 ثم ×5: 24 × 5 = 120.'},
+  {q:'إيه المختلف: 121، 144، 169، 180؟',o:['121','144','169','180'],a:3,w:'121 = 11²، 144 = 12²، 169 = 13²، لكن 180 مش مربع كامل.'}
+ ],
+ hard:[
+  {q:'كمّل التسلسل: 2، 5، 11، 23، 47، ؟',o:['89','93','95','99'],a:2,w:'اضرب في 2 وزود 1: 47 × 2 + 1 = 95.'},
+  {q:'كمّل التسلسل: 1، 1، 2، 3، 5، 8، 13، ؟',o:['18','20','21','24'],a:2,w:'متسلسلة فيبوناتشي: كل رقم مجموع اللي قبله، 8 + 13 = 21.'},
+  {q:'كمّل التسلسل: 8، 27، 64، 125، ؟',o:['196','206','216','225'],a:2,w:'مكعبات: 2³ = 8 لحد 5³ = 125، فالتالي 6³ = 216.'},
+  {q:'كمّل التسلسل: 4، 9، 19، 39، 79، ؟',o:['149','155','159','163'],a:2,w:'اضرب في 2 وزود 1: 79 × 2 + 1 = 159.'},
+  {q:'إيه المختلف: 2، 3، 5، 7، 9، 11؟',o:['2','3','5','9'],a:3,w:'9 = 3 × 3 مش عدد أولي، والباقي أعداد أولية.'},
+  {q:'تلات صناديق A و B و C، الجائزة في واحد منهم. مكتوب على A: «الجائزة هنا»، وعلى B: «الجائزة مش هنا»، وعلى C: «الجائزة مش في A». عبارة واحدة بس صحيحة. الجائزة فين؟',o:['A','B','C','مش معروف'],a:1,w:'لو الجائزة في B: عبارة A غلط، وعبارة B غلط، وعبارة C صح — واحدة بس صحيحة.'},
+  {q:'بخيل ضد كريم زي جبان ضد:',o:['خايف','شجاع','ضعيف','هادي'],a:1,w:'المطلوب ضد الكلمة: ضد الجبن الشجاعة.'},
+  {q:'كمّل التسلسل: 5، 6، 12، 13، 26، 27، ؟',o:['40','52','54','56'],a:2,w:'زود 1 ثم اضرب في 2 بالتبادل: 27 × 2 = 54.'},
+  {q:'5 عمال يخلصوا شغل في 12 يوم. 10 عمال بنفس السرعة يخلصوه في:',o:['3 أيام','6 أيام','9 أيام','24 يوم'],a:1,w:'ضاعفنا عدد العمال، فالمدة تبقى النص: 6 أيام.'},
+  {q:'إيه المختلف: 111، 222، 333، 345؟',o:['111','222','333','345'],a:3,w:'345 أرقامه مختلفة، والباقي كل رقم مكرر تلات مرات.'}
+ ]
+};
+let IQ={lv:null,i:0,ans:[],phase:'idle'};
+function iqLast(){ try{ return JSON.parse(localStorage.getItem('iqLast')||'null'); }catch(e){ return null; } }
+function iqSaveLast(o){ try{ localStorage.setItem('iqLast',JSON.stringify(o)); }catch(e){} }
+function iqScore(){ const set=IQ_BANK[IQ.lv]; let s=0; for(let j=0;j<set.length;j++){ if(IQ.ans[j]===set[j].a) s++; } return s; }
+function iqHtml(){
+  if(IQ.phase==='q'){
+    const set=IQ_BANK[IQ.lv], q=set[IQ.i], picked=IQ.ans[IQ.i];
+    const answered=(picked!==undefined&&picked!==null);
+    return '<div class="iqprog"><span>سؤال '+num(IQ.i+1,0)+' من '+num(set.length,0)+'</span>'+
+      '<span class="iqbar"><i style="width:'+Math.round(((IQ.i+1)/set.length)*100)+'%"></i></span></div>'+
+      '<div class="iqqtxt">'+q.q+'</div>'+
+      '<div class="iqopts">'+q.o.map(function(t,k){
+        let cls='iqopt';
+        if(answered){ if(k===q.a) cls+=' ok'; else if(k===picked) cls+=' no'; }
+        return '<button class="'+cls+'" type="button" data-iqopt="'+k+'"'+(answered?' disabled':'')+'>'+t+'</button>';
+      }).join('')+'</div>'+
+      (answered?('<div class="iqfb '+(picked===q.a?'ok':'no')+'">'+(picked===q.a?'صح':'غلط')+' — '+q.w+'</div>'+
+        '<div class="iqnav"><button class="iqbtn" type="button" id="iqNext">'+(IQ.i+1<set.length?'السؤال اللي بعده':'اعرض النتيجة')+'</button></div>'):'');
+  }
+  if(IQ.phase==='res'){
+    const set=IQ_BANK[IQ.lv], sc=iqScore(), pct=sc/set.length;
+    const read = pct>=0.9?'نتيجة عالية: التسلسلات والمنطق مضبوطين. جرّب المستوى الأصعب.'
+      : pct>=0.7?'نتيجة كويسة: الأساسيات ثابتة، والغلط في الأنماط اللي محتاجة نظرة تانية.'
+      : pct>=0.5?'نتيجة متوسطة: فيه نمط واضح في الغلطات، راجع شرح كل سؤال تحت.'
+      :'محتاج تدريب: ابدأ بالمستوى السهل وراجع شرح كل سؤال.';
+    return '<div class="iqprog"><span>النتيجة · '+IQ_NAMES[IQ.lv]+'</span><span class="iqbar"><i style="width:100%"></i></span></div>'+
+      '<div class="iqscore">'+num(sc,0)+' من '+num(set.length,0)+'</div>'+
+      '<div class="iqread">'+read+'</div>'+
+      '<div class="iqnav"><button class="iqbtn" type="button" id="iqAgain">أعد الاختبار</button>'+
+      '<button class="recno" type="button" id="iqChange">غيّر الصعوبة</button></div>'+
+      '<div class="iqrev">'+set.map(function(q,j){
+        const p=IQ.ans[j], ok=(p===q.a);
+        return '<div class="iqrevrow"><div class="iqrq">'+num(j+1,0)+'. '+q.q+'</div>'+
+          '<div class="iqra">إجابتك: <b class="'+(ok?'iqgood':'iqbad')+'">'+q.o[p]+'</b> · الصح: <b class="iqgood">'+q.o[q.a]+'</b></div>'+
+          '<div class="iqra">'+q.w+'</div></div>';
+      }).join('')+'</div>';
+  }
+  const last=iqLast();
+  return '<div class="iqintro">عشرة أسئلة قصيرة في التسلسلات والأنماط والمنطق. اختار الصعوبة الأول وبعدين ابدأ.</div>'+
+   '<div class="iqlv">'+['easy','med','hard'].map(function(k){
+     return '<button class="iqchip'+(IQ.lv===k?' on':'')+'" type="button" data-iqlv="'+k+'">'+IQ_NAMES[k]+'</button>';
+   }).join('')+'</div>'+
+   '<div class="iqnav"><button class="iqbtn" type="button" id="iqStart"'+(IQ.lv?'':' disabled')+'>ابدأ الاختبار</button></div>'+
+   (last?('<div class="iqlast">آخر نتيجة على الجهاز ده: '+num(last.score,0)+' من '+num(last.total,0)+' · '+IQ_NAMES[last.lv]+'</div>'):'');
+}
+function iqBody(){
+  const b=document.getElementById('iqbody'); if(!b) return;
+  b.innerHTML=iqHtml(); iqBind();
+}
+function iqBind(){
+  const b=document.getElementById('iqbody'); if(!b) return;
+  b.querySelectorAll('[data-iqlv]').forEach(function(x){ x.onclick=function(){ IQ.lv=x.dataset.iqlv; iqBody(); }; });
+  const st=document.getElementById('iqStart');
+  if(st) st.onclick=function(){ if(!IQ.lv) return; const lv=IQ.lv; IQ={lv:lv,i:0,ans:[],phase:'q'}; iqBody(); };
+  b.querySelectorAll('[data-iqopt]').forEach(function(x){ x.onclick=function(){
+    const k=parseInt(x.dataset.iqopt,10);
+    if(IQ.ans[IQ.i]!==undefined&&IQ.ans[IQ.i]!==null) return;
+    IQ.ans[IQ.i]=k; iqBody(); }; });
+  const nx=document.getElementById('iqNext');
+  if(nx) nx.onclick=function(){
+    const set=IQ_BANK[IQ.lv];
+    if(IQ.i+1<set.length){ IQ.i++; }
+    else { IQ.phase='res'; iqSaveLast({lv:IQ.lv,score:iqScore(),total:set.length}); }
+    iqBody();
+  };
+  const ag=document.getElementById('iqAgain');
+  if(ag) ag.onclick=function(){ const lv=IQ.lv; IQ={lv:lv,i:0,ans:[],phase:'q'}; iqBody(); };
+  const ch=document.getElementById('iqChange');
+  if(ch) ch.onclick=function(){ const lv=IQ.lv; IQ={lv:lv,i:0,ans:[],phase:'idle'}; iqBody(); };
+}
+function iqCard(){
+  return '<div class="card"><div class="ch"><h2>اختبار ذكاء</h2><span class="sub">عشرة أسئلة · تلات مستويات</span></div>'+
+   '<div id="iqbody">'+iqHtml()+'</div></div>';
+}
+const HOME_IDS=['cal','adh','econ','sal','ot','recs','iq','alert'];
 function homeCfg(){ try{ return JSON.parse(localStorage.getItem('homeCfg')||'{}')||{}; }catch(e){ return {}; } }
 function homeSave(c){ try{ localStorage.setItem('homeCfg',JSON.stringify(c)); }catch(e){} }
 function homeCards(){
@@ -938,6 +1084,7 @@ function homeCards(){
     {id:'sal',n:'حساب المرتب',h:salaryCard()},
     {id:'ot',n:'الأوفر تايم',h:otCard()},
     {id:'recs',n:'التوصيات والمقترحات',h:recsCard()},
+    {id:'iq',n:'اختبار ذكاء',h:iqCard()},
     {id:'alert',n:'تنبيه الدولار الموازي',h:alertCard()}
   ];
 }
@@ -977,7 +1124,7 @@ function bindHomeCtl(){
   },true);
 }
 function renderHome(){
-  setTimeout(function(){ bindCal(); bindHomeCtl(); },0);
+  setTimeout(function(){ bindCal(); recsBind(); iqBind(); bindHomeCtl(); },0);
   const def=homeCards(), ids=def.map(function(x){ return x.id; });
   const cfg=homeCfg();
   let order=(cfg.order||[]).filter(function(i){ return ids.indexOf(i)>=0; });
