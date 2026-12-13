@@ -430,7 +430,7 @@ html[data-theme=dark] .tick{background:linear-gradient(90deg,rgba(48,209,88,.16)
 .hdrow .brand{display:inline-flex;align-items:center;gap:6px;font-size:16px;font-weight:800;letter-spacing:-.4px;margin:0;text-decoration:none;color:var(--ink);margin-inline-end:0;flex:none}
 .hdrow .brand:hover{opacity:.85}
 .logo{display:inline-flex;flex:none}
-.metabox{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;border-radius:0;padding:0;margin:0;width:auto;max-width:none;min-width:0;box-shadow:none;white-space:nowrap;flex:none}
+.metabox{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;border-radius:0;padding:0;margin:0;margin-inline-start:auto;width:auto;max-width:none;min-width:0;box-shadow:none;white-space:nowrap;flex:none}
 .metabox .mdate{font-size:11px;color:var(--grey);font-weight:700;white-space:nowrap;line-height:1.35}
 .metabox .mdate::after{content:"·";margin-inline-start:6px;color:#c7c7cc;font-weight:700}
 .metabox{overflow:visible}
@@ -536,8 +536,9 @@ nav.tabs{justify-content:center}
 .iqbar{flex:1;height:6px;border-radius:999px;background:var(--line);overflow:hidden;display:block;min-width:60px}
 .iqbar i{display:block;height:100%;background:var(--blue);border-radius:999px}
 .iqqtxt{font-size:15px;font-weight:800;margin-top:12px;line-height:1.6;max-width:58ch}
-.iqopts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;max-width:680px}
-.iqopt{font:inherit;font-size:13px;font-weight:700;text-align:start;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent}
+.iqopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;max-width:680px}
+.iqm{direction:ltr;unicode-bidi:isolate}
+.iqopt{font:inherit;font-size:13px;font-weight:700;text-align:start;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
 .iqopt[disabled]{cursor:default;opacity:1}
 .iqopt.ok{border-color:var(--green);color:var(--green);background:rgba(26,127,55,.08)}
 .iqopt.no{border-color:var(--red);color:var(--red);background:rgba(192,57,43,.08)}
@@ -575,4 +576,4 @@ nav.tabs{justify-content:center}
   <main id="view"></main>
   <footer><span id="fdate"></span> · <span id="fgen"></span><br>خالد بورتال · مفيش توصية، أرقام بس.</footer>
 </div>
-<script src="app3.js?v=20261213-1750"></script></body></html>
+<script src="app3.js?v=20261213-1755"></script></body></html>
