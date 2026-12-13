@@ -959,8 +959,8 @@ function renderOT(home){
        f('mult','معامل ساعة الأوفر تايم','1.5 = ساعة ونص')+
      '</div>'+
      '<div class="otbtns"><button class="tog" id="otReset">رجّع الأرقام التجريبية</button><button class="tog" id="otCopy">انسخ النتيجة</button></div>'+
-   '</div>'+
    '<div id="otout"></div>'+
+   '</div>'+
    '<div class="note">مفيش رقم بتكتبه بيتحفظ في الموقع أو بيترفع على أي سيرفر: الحساب في متصفحك، والقيم بتتخزن في ذاكرة المتصفح عندك بس.</div>';
 }
 function otText(o){
