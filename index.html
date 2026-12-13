@@ -239,11 +239,16 @@ body{padding-bottom:56px}
 .ti{font-style:normal;font-size:12px;margin-inline-end:4px;color:var(--grey);opacity:.55;filter:grayscale(1)}
 .top3{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:14px}
 @media(min-width:900px){.top3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));direction:ltr}.top3>*{direction:rtl}}
-.ftrip{display:inline-block;background:var(--card);border:1px solid var(--line);color:var(--grey);font-size:11px;font-weight:700;border-radius:8px;padding:3px 9px;margin:0 0 8px}
-.ftab{width:100%;border-collapse:collapse;font-size:11px;line-height:1.45}
-.ftab th{font-size:10px;font-weight:700;color:var(--grey);text-align:right;padding:4px 3px;border-bottom:1px solid var(--line);white-space:nowrap}
-.ftab td{font-size:11px;padding:5px 3px;vertical-align:top;color:var(--ink)}
-.ftab .fsm{font-size:9.5px;color:var(--grey);font-weight:400}
+.fmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.ftrip{background:var(--card);border:1px solid var(--line);color:var(--grey);font-size:11px;font-weight:700;border-radius:8px;padding:3px 9px;white-space:nowrap}
+.fbase{font-size:10px;color:var(--grey);white-space:nowrap}
+.ftab{width:100%;table-layout:fixed;border-collapse:collapse;font-size:11px;line-height:1.4}
+.ftab th{font-size:10px;font-weight:700;color:var(--grey);text-align:right;padding:4px 2px;border-bottom:1px solid var(--line);white-space:nowrap}
+.ftab td{font-size:11px;padding:5px 2px;vertical-align:top;color:var(--ink);overflow-wrap:anywhere}
+.ftab td b{font-weight:600}
+.ftab .fsm{font-size:9px;color:var(--grey);font-weight:400;white-space:normal}
+.ftab .fch{white-space:nowrap;font-size:10.5px}
+@media(max-width:430px){.ftab{font-size:10px}.ftab td{font-size:10px;padding:4px 1px}.ftab .fsm{font-size:8.5px}.ftab .fch{font-size:10px}}
 .fbig{font-size:24px;font-weight:800;line-height:1.15;letter-spacing:-.3px;margin:2px 0 2px;color:var(--ink)}
 .fbig .cu{font-size:10px;font-weight:700;color:var(--grey)}
 .adhbox{min-height:120px;display:flex;align-items:center;justify-content:center;padding:6px 2px}
@@ -327,4 +332,4 @@ html[data-theme=dark] .tick{background:linear-gradient(90deg,rgba(48,209,88,.16)
   <main id="view"></main>
   <footer><span id="fdate"></span> · <span id="fgen"></span><br>خالد بورتال · مفيش توصية، أرقام بس.</footer>
 </div>
-<script src="app3.js?v=20261213-0220"></script></body></html>
+<script src="app3.js?v=20261213-0230"></script></body></html>
