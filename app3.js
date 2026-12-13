@@ -36,7 +36,7 @@ const SECTIONS=[
 const AR='٠١٢٣٤٥٦٧٨٩';
 const ar=s=>String(s).replace(/[0-9]/g,d=>AR[+d]);
 const $=s=>document.querySelector(s);
-let D=null,h24=false,Q='',SCOPE='الكل',SUB='',SUBSHOW=false,ESUB='cur',CSUB='films',CUR='IQD',SCUR='IQD';
+let D=null,h24=false,Q='',SCOPE='الكل',SUB='',SUBSHOW=false,ESUB='cur',CSUB='films',CTAB='now',CUR='IQD',SCUR='IQD';
 function num(n,dec){ if(n===null||n===undefined||isNaN(n))return '—';
   const s=Number(n).toLocaleString('en-US',{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0});
   return ar(s.replace(/,/g,'٬')); }
@@ -121,7 +121,7 @@ function ratesTable(full){
 
 
 function econCard(){
-  return '<div class="card"><div class="ch"><h2>أسعار العملات والدهب</h2><span class="sub">بغداد</span>'+stmp((D.rates||{}).iqUpd)+'</div>'+
+  return '<div class="card wide"><div class="ch"><h2>أسعار العملات والدهب</h2><span class="sub">بغداد</span>'+stmp((D.rates||{}).iqUpd)+'</div>'+
    ratesTable(false)+link('econ','كل الأرقام')+'</div>';
 }
 function alertCard(){
@@ -227,12 +227,9 @@ function econRow(x){
 }
 function econBlocks(){
   const sp=econRedditSplit();
-  const r=D.rates||{};
-  return '<h2 class="gh" style="margin-top:18px">العملات والدهب</h2>'+
-   '<div class="sub2">'+stampRates()+' · المصادر: مجمع أسعار عالمي · البنك المركزي العراقي · سعر الصرف الموازي · سعر الذهب العالمي</div>'+
-   '<div class="card">'+ratesTable(true)+'</div>'+alertCard()+
-   '<h2 class="gh" style="margin-top:18px">اقتصاد ريديت</h2>'+
-   '<div class="card"><div class="ch"><h2 style="font-size:15px">الاقتصاد المصري</h2></div>'+
+  return '<h2 class="gh" style="margin-top:18px">الاقتصاد</h2>'+
+   '<div class="sub2">أخبار اقتصاد بس · مفيش عملات ولا دهب هنا، الأسعار في الصفحة الرئيسية</div>'+
+   '<div class="card" style="margin-top:8px"><div class="ch"><h2 style="font-size:15px">الاقتصاد المصري</h2></div>'+
      (sp.eg.length?sp.eg.map(econRow).join(''):'<div class="empty">مفيش بوستات مصرية اقتصادية محفوظة الأسبوع ده.</div>')+'</div>'+
    '<div class="card" style="margin-top:12px"><div class="ch"><h2 style="font-size:15px">الاقتصاد العالمي والباقي</h2></div>'+
      (sp.gl.length?sp.gl.map(econRow).join(''):'<div class="empty">مفيش بوستات عالمية اقتصادية محفوظة الأسبوع ده.</div>')+'</div>';
@@ -388,21 +385,39 @@ function renderCinema(){
   ['series','now','soon','box'].forEach(function(k){ ((tb&&tb[k])||[]).forEach(function(x){ if(x.u&&x.img) PM[x.u]=x.img; }); });
   window.__posters=PM; window.__works=(s.works||{});
   const head='<h1 class="sec">السينما</h1><div class="sub2">'+srcAr(s.src)+' · '+stamp(s)+'</div>';
-  const rank={}; ((tb&&tb.box)||[]).forEach(function(x,i){ rank[x.u]=i; });
-  const seen={}, now=[];
-  ['iq','eg'].forEach(function(k){ (cs[k]||[]).forEach(function(c){ (c.films||[]).forEach(function(f){
-    if(seen[f.u]||!f.times||!f.times.length||!isFilm(f.u)) return; seen[f.u]=1;
-    now.push({t:f.t,u:f.u,img:PM[f.u],cin:(c.nAr||c.n),times:f.times}); }); }); });
-  now.sort(function(a,b){ const ra=(rank[a.u]===undefined?999:rank[a.u]), rb=(rank[b.u]===undefined?999:rank[b.u]); return ra-rb; });
-  const soon=((tb&&tb.soon)||[]).filter(function(x){ return isFilm(x.u); });
-  const out=[head];
-  out.push('<h2 class="gh">يعرض حاليًا</h2>');
-  out.push(now.length?('<div class="card">'+now.map(filmCard).join('')+'</div>')
-    :'<div class="card"><div class="empty">مفيش مواعيد عرض منشورة دلوقتي.</div></div>');
-  out.push('<h2 class="gh" style="margin-top:18px">يعرض قريبًا</h2>');
-  out.push(soon.length?posterGrid(soon):'<div class="card"><div class="empty">مفيش أفلام قريبة منشورة دلوقتي.</div></div>');
+  const TT=[['now','حالياً'],['soon','قريباً'],['imdb','IMDb']];
+  const chips='<div class="chips" id="chips">'+TT.map(function(t){ return '<button class="chip" data-ctab="'+t[0]+'" aria-pressed="'+(CTAB===t[0])+'">'+t[1]+'</button>'; }).join('')+'</div>';
+  let body='';
+  if(CTAB==='imdb'){ body=imdbTab(); }
+  else if(CTAB==='soon'){
+    const soon=((tb&&tb.soon)||[]).filter(function(x){ return isFilm(x.u); });
+    body=soon.length?posterGrid(soon):'<div class="card"><div class="empty">مفيش أفلام قريبة منشورة دلوقتي.</div></div>';
+  } else {
+    const rank={}; ((tb&&tb.box)||[]).forEach(function(x,i){ rank[x.u]=i; });
+    const seen={}, now=[];
+    ['iq','eg'].forEach(function(k){ (cs[k]||[]).forEach(function(c){ (c.films||[]).forEach(function(f){
+      if(seen[f.u]||!f.times||!f.times.length||!isFilm(f.u)) return; seen[f.u]=1;
+      now.push({t:f.t,u:f.u,img:PM[f.u],cin:(c.nAr||c.n),times:f.times}); }); }); });
+    now.sort(function(a,b){ const ra=(rank[a.u]===undefined?999:rank[a.u]), rb=(rank[b.u]===undefined?999:rank[b.u]); return ra-rb; });
+    body=now.length?('<div class="card">'+now.map(filmCard).join('')+'</div>'):'<div class="card"><div class="empty">مفيش مواعيد عرض منشورة دلوقتي.</div></div>';
+  }
   setTimeout(function(){ document.querySelectorAll('#view .like').forEach(function(b){ b.onclick=function(){ toggleLike(b.dataset.id); }; }); bindNotify(); },0);
-  return out.join('');
+  return head+chips+body;
+}
+function imdbTab(){
+  const s=sec('cinema'), M=s.imdb||{}, L=M.items||[];
+  if(!L.length) return '<div class="card"><div class="empty">مفيش بيانات أفلام عالمية محفوظة.</div></div>';
+  const rows=L.map(function(x){
+    const g=(x.g||[]).join(' · '), c=(x.c||[]).join(' · ');
+    const r=x.r?('<span class="imr">★ '+numL(x.r,1)+'</span>'+(x.v?'<span class="imv">'+numL(x.v)+' تقييم</span>':'')):'<span class="imv">مفيش تقييم IMDb لسه</span>';
+    return '<div class="imrow"><div class="imp">'+(x.img?'<img src="'+x.img+'" alt="" loading="lazy">':'<div class="ph">'+String(x.tar||x.t).slice(0,1)+'</div>')+'</div>'+
+      '<div class="imb"><div class="imt">'+(x.tar||x.t)+(x.y?' <span class="imy">'+numL(x.y,0)+'</span>':'')+'</div>'+
+      '<div class="imr2">'+r+'</div>'+
+      (g?'<div class="imm">'+g+'</div>':'')+
+      (c?'<div class="imm">البطولة: '+c+'</div>':'')+
+      (x.p?'<div class="imp2">'+x.p+'</div>':'')+
+      '<a class="jbtn2" href="'+x.u+'" target="_blank" rel="noopener">صفحة الفيلم على IMDb →</a></div></div>'; }).join('');
+  return '<div class="card">'+rows+'<div class="note">التقييم من IMDb وقت آخر تحديث ('+hm(new Date(M.upd))+') · النوع والبطولة والقصة من elcinema.</div></div>';
 }
 
 
@@ -698,7 +713,7 @@ function renderHome(){
   setTimeout(bindCal,0);
   const _h=hadithCard();
   return '<div class="top3">'+calendarCard()+_h+adhkarCard()+'</div>'+
-   '<div class="grid">'+econCard()+newsCard()+jobsCard()+cinemaCard()+flightsCard()+'</div>';
+   '<div class="stack">'+econCard()+alertCard()+newsCard()+jobsCard()+cinemaCard()+flightsCard()+'</div>';
 }
 
 // ---------- التوجيه والتحديث
@@ -721,6 +736,7 @@ function route(){
         const conv=(nv==='USD')?usd:(nv==='EGP')?usd*egp:usd*par;
         SCUR=nv; route(); const i2=document.getElementById('amt'); if(i2) i2.value=num(Math.round(conv),0); if(typeof calcSalary==='function') calcSalary(); return; }
       SCUR=nv; route(); return; }
+    if(b.dataset.ctab){ CTAB=b.dataset.ctab; route(); return; }
     if(b.dataset.esub){ ESUB=b.dataset.esub; route(); return; }
     if(b.id==='moreSubs'){ SUBSHOW=!SUBSHOW; route(); return; }
     if(b.dataset.sub){ const v=b.dataset.sub; SUB=(SUB===v)?'':v; SUBSHOW=false; route(); return; }
@@ -862,3 +878,6 @@ function boot(){
   load(); setInterval(load,15*60*1000);
 }
 boot();
+
+// brand language switch (?en=1)
+(function(){ try{ if(/[?&]en=1\b/.test(location.search)){ var b=document.getElementById('brandTxt'); if(b) b.textContent='Khaled Portal'; document.title='Khaled Portal'; } }catch(e){} })();
