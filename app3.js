@@ -1309,13 +1309,14 @@ function adhPaint(){
   node.textContent=txt;
   node.classList.toggle('long', txt.length>110);
   adhFit();
+  if(node.scrollHeight>node.clientHeight+1){ ADH_FITH=node.scrollHeight; node.style.height=ADH_FITH+'px'; }
   const pos=document.getElementById('adhPos'); if(pos) pos.innerHTML='<bdi>'+ar(adhIdx+1)+'</bdi> من <bdi>'+ar(ADH.length)+'</bdi>';
 }
 function adhFit(){
   const node=document.getElementById('adhkarBox'); if(!node||!ADH.length) return;
-  node.style.height='auto'; node.style.minHeight='0';
-  const cs=getComputedStyle(node);
-  const w=Math.round(node.clientWidth-parseFloat(cs.paddingLeft||0)-parseFloat(cs.paddingRight||0)); if(!w) return;
+  const w=Math.round(node.clientWidth); if(!w) return;
+  if(ADH_FITW===w && ADH_FITH){ node.style.height=ADH_FITH+'px'; return; }
+  node.style.height='auto';
   const probe=document.createElement('div');
   probe.className='adhtext adhprobe';
   probe.style.width=w+'px';
@@ -1330,8 +1331,9 @@ function adhFit(){
     if(h>max) max=h;
   }
   probe.remove();
-  if(max>0){ node.style.height=max+'px'; node.style.minHeight=max+'px'; }
+  if(max>0){ ADH_FITW=w; ADH_FITH=max; node.style.height=max+'px'; }
 }
+let ADH_FITW=null, ADH_FITH=null;
 let ADH_RT=null;
 function adhFitLater(){ clearTimeout(ADH_RT); ADH_RT=setTimeout(adhFit,150); }
 function adhStep(d){ if(!ADH.length) return; adhIdx=((adhIdx+d)%ADH.length+ADH.length)%ADH.length; adhPaint(); }
