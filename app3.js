@@ -834,7 +834,7 @@ function adhPaint(){
   const txt=it.t+(it.n&&it.n!=='1'?'  ·  تتقال '+ar(it.n)+' مرة':'');
   node.textContent=txt;
   node.classList.toggle('long', txt.length>110);
-  const pos=document.getElementById('adhPos'); if(pos) pos.textContent=ar(adhIdx+1)+' / '+ar(ADH.length);
+  const pos=document.getElementById('adhPos'); if(pos) pos.textContent=ar(adhIdx+1)+' من '+ar(ADH.length);
 }
 function adhStep(d){ if(!ADH.length) return; adhIdx=((adhIdx+d)%ADH.length+ADH.length)%ADH.length; adhPaint(); }
 async function adhkarStart(){
