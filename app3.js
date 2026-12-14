@@ -602,7 +602,7 @@ function posterGrid(list){
       '<span class="nm">'+(((window.__works||{})[x.u]||{}).title_ar||x.t||'بدون عنوان')+'</span></a>'; }).join('')+'</div></div>';
 }
 function renderCinema(){
-  const s=sec('cinema'), cs=s.cinemas||{}, tb=s.tabs||null;
+  const s=(window.__cinema&&window.__cinema.cinemas)?window.__cinema:sec('cinema'), cs=s.cinemas||{}, tb=s.tabs||null;
   const PM={}; (s.items||[]).forEach(function(x){ if(x.u&&x.img) PM[x.u]=x.img; });
   ['series','now','soon','box'].forEach(function(k){ ((tb&&tb[k])||[]).forEach(function(x){ if(x.u&&x.img) PM[x.u]=x.img; }); });
   window.__posters=PM; window.__works=(s.works||{});
@@ -1366,6 +1366,7 @@ async function load(){
   try{ const rw=await fetch('worknews.json?t='+Date.now(),{cache:'no-store'}); if(rw.ok) D.worknews=await rw.json(); }catch(e){}
   try{ const rn=await fetch('news_reddit.json?t='+Date.now(),{cache:'no-store'}); if(rn.ok) D.reddit=await rn.json(); }catch(e){}
   try{ const rg=await fetch('news_global.json?t='+Date.now(),{cache:'no-store'}); if(rg.ok) D.gnews=await rg.json(); }catch(e){}
+  try{ const rc=await fetch('cinema.json?t='+Date.now(),{cache:'no-store'}); if(rc.ok){ const j=await rc.json(); if(j&&j.cinemas) window.__cinema=j; } }catch(e){}
   try{ const rf=await fetch('flights.json?t='+Date.now(),{cache:'no-store'}); if(rf.ok) D.flights=await rf.json(); }catch(e){}
   try{ const rj=await fetch('jobs_pdf.json?t='+Date.now(),{cache:'no-store'}); if(rj.ok) D.jobs=await rj.json(); }catch(e){}
   try{ const rp2=await fetch('problems.json?t='+Date.now(),{cache:'no-store'}); if(rp2.ok) window.__problems=await rp2.json(); }catch(e){}
