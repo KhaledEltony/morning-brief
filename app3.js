@@ -282,8 +282,8 @@ function ratesTable(full){
      '<div class="mcc">'+(x.eg?x.eg.join(''):'<span class="unk">غير معروف</span>')+'</div>'+
      '<div class="mcc">'+(x.iq?x.iq.join(''):'<span class="unk">غير معروف</span>')+'</div>'+
      '<div class="mcc">'+(x.us?x.us.join(''):'<span class="unk">غير معروف</span>')+'</div></div>'; }).join('')+'</div>';
-  return head+(full?'<div class="note">كل رقم بمصدره ووقته. مفيش تحويل سعر من سوق لسوق: سعر مصر من مصدر مصري، والعراق من مصدرين عراقيين، والأونصة عالمية. خانة الذهب بالعراق «غير معروف» لأن مفيش مصدر عراقي منشور للجرام عندنا.</div>'
-    :'<div class="note">الأسعار بتتحدث كل ساعة'+((chartNote()||'').trim()&&(chartNote()||'').trim()!=='—'?(' · '+chartNote()):'')+'</div>');
+  return head+(full?'<div class="note">كل رقم بمصدره ووقته. مفيش تحويل سعر من سوق لسوق: سعر مصر من مصدر مصري، والعراق من مصدرين عراقيين، والأونصة عالمية. خانة الذهب بالعراق «غير معروف» لأن مفيش مصدر عراقي منشور للجرام عندنا. الدولار والدهب بيتسحبوا لحظة التحميل؛ الموازي في بغداد آخر لقطة مسجّلة.</div>'
+    :'<div class="note">الدولار والدهب بيتجابوا من المصدر لحظة ما تفتح الصفحة أو تعمل ريفريش. الموازي في بغداد آخر لقطة مسجّلة (موقعه مش بيسمح بالسحب من المتصفح)، ووقته مكتوب جنبه.</div>');
 }
 
 
@@ -1351,6 +1351,29 @@ function bindTasks(){
   };
 }
 
+async function ratesLive(){
+  // سحب لحظي وقت فتح الصفحة/الريفريش — المصادر اللي بتسمح بالنداء من المتصفح بس
+  try{
+    const now=new Date();
+    const [a,b]=await Promise.all([
+      fetch('https://open.er-api.com/v6/latest/USD',{cache:'no-store'}).then(function(r){return r.json();}),
+      fetch('https://api.gold-api.com/price/XAU',{cache:'no-store'}).then(function(r){return r.json();})
+    ]);
+    const eg=parseFloat(a&&a.rates&&a.rates.EGP), iqd=parseFloat(a&&a.rates&&a.rates.IQD), oz=parseFloat(b&&b.price);
+    if(!(eg>0)||!(oz>0)) return;
+    D.rates=Object.assign({},D.rates||{},{
+      eg:Math.round(eg*100)/100, egUsd:Math.round(eg*100)/100,
+      iqOfficial:Math.round(iqd*100)/100,
+      goldOz:Math.round(oz*100)/100, gold:Math.round(oz/31.1035*0.875*eg),
+      egUpd:now.toISOString(), goldUpd:now.toISOString(),
+      live:1, liveAt:now.toISOString()
+    });
+    window.__ratesLive=now.toISOString();
+    const k=(location.hash||'#home').slice(1);
+    if(k==='home'||k==='salary'||k==='econ'){ const y=window.scrollY; route(); window.scrollTo(0,y); }
+  }catch(e){ /* المصدر مش متاح: نسيب آخر أرقام معروفة بطابعها */ }
+}
+
 async function load(){
   try{
     const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});
@@ -1385,6 +1408,7 @@ async function load(){
     nv.appendChild(b);
     if(typeof tkBadge==='function') tkBadge();
   })();
+  if(typeof ratesLive==='function') ratesLive();
 }
 // ---------- شريط الصوت (مطر وريح بالكامل في المتصفح، بدون ملفات)
 function musicBar(){
