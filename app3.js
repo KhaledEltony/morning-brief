@@ -1367,6 +1367,7 @@ async function load(){
   try{ const rn=await fetch('news_reddit.json?t='+Date.now(),{cache:'no-store'}); if(rn.ok) D.reddit=await rn.json(); }catch(e){}
   try{ const rg=await fetch('news_global.json?t='+Date.now(),{cache:'no-store'}); if(rg.ok) D.gnews=await rg.json(); }catch(e){}
   try{ const rc=await fetch('cinema.json?t='+Date.now(),{cache:'no-store'}); if(rc.ok){ const j=await rc.json(); if(j&&j.cinemas) window.__cinema=j; } }catch(e){}
+  try{ const rr3=await fetch('rates.json?t='+Date.now(),{cache:'no-store'}); if(rr3.ok){ const j=await rr3.json(); if(j&&(j.iq||j.eg)){ D.rates=Object.assign({},D.rates||{},j); window.__rates=j; } } }catch(e){}
   try{ const rf=await fetch('flights.json?t='+Date.now(),{cache:'no-store'}); if(rf.ok) D.flights=await rf.json(); }catch(e){}
   try{ const rj=await fetch('jobs_pdf.json?t='+Date.now(),{cache:'no-store'}); if(rj.ok) D.jobs=await rj.json(); }catch(e){}
   try{ const rp2=await fetch('problems.json?t='+Date.now(),{cache:'no-store'}); if(rp2.ok) window.__problems=await rp2.json(); }catch(e){}
