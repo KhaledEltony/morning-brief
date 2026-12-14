@@ -394,6 +394,7 @@ function renderNews(){
   const R=D&&D.reddit, G=D&&D.gnews, GL=gnAll();
   const cats=newsCats();
   const pills=['الكل'].concat(GL.length?['مصادر عالمية']:[]).concat(cats.filter(c=>c!=='الكل'));
+  const pillHTML=function(x){ const left=(x==='مصادر عالمية'); return '<button class="chip'+(left?' chipL':'')+'" data-v="'+x+'" aria-pressed="'+(x===SCOPE&&!SUB)+'">'+x+'</button>'; };
   if(pills.indexOf(SCOPE)<0) SCOPE='الكل';
   const L=rdList();
   const stamps=[];
@@ -409,7 +410,7 @@ function renderNews(){
   const body=(SCOPE==='مصادر عالمية')?(showG?gnCard(true):''):((showG?gnCard(false):'')+redditCard);
   return '<h1 class="sec">الأخبار</h1>'+
    '<div class="sub2">'+(newest?('ريديت + مصادر عالمية عربية · آخر تحديث '+hm(new Date(newest))+' · '+age(newest)):'ريديت · لسه مفيش تحديث')+'</div>'+
-   '<div class="chips" id="chips">'+pills.map(x=>'<button class="chip" data-v="'+x+'" aria-pressed="'+(x===SCOPE&&!SUB)+'">'+x+'</button>').join('')+
+   '<div class="chips" id="chips">'+pills.map(pillHTML).join('')+
    (SUB?'<button class="chip" data-sub="'+SUB+'" aria-pressed="true">r/'+SUB+' ✕</button>':'')+'</div>'+
    body+
    (((SCOPE==='الاقتصاد'||SCOPE==='الكل')&&!SUB)?econBlocks():'');
@@ -1242,6 +1243,7 @@ function route(){
   if(document.getElementById('recPrev')) recsBind();
   if(s.k==='calendar') bindCal();
   latinize(document.body);
+  if(typeof tkBadge==='function') tkBadge();
   window.scrollTo(0,0);
 }
 function baghDate(){ try{ return new Intl.DateTimeFormat('ar-EG-u-nu-latn',{timeZone:'Asia/Baghdad',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date()); }catch(e){ return D.date||''; } }
@@ -1268,6 +1270,12 @@ function wxTop(){
 const TK_KEY='khal-tasks';
 function tkLoad(){ try{ return JSON.parse(localStorage.getItem(TK_KEY)||'[]')||[]; }catch(e){ return []; } }
 function tkSave(a){ try{ localStorage.setItem(TK_KEY,JSON.stringify(a)); }catch(e){} }
+function tkOpenCount(){ return tkLoad().filter(function(x){ return !x.done; }).length; }
+function tkBadge(){ const b=document.getElementById('tkBtn'); if(!b) return;
+  const n=tkOpenCount(); let s=b.querySelector('.tkbadge');
+  if(!s){ s=document.createElement('span'); s.className='tkbadge'; b.appendChild(s); }
+  s.textContent=String(n); s.style.display=n? 'inline-grid':'none'; }
+function tkPlural(n){ if(n===0) return 'مفيش مهام مفتوحة'; if(n===1) return 'مهمة واحدة لسه مفتوحة'; if(n===2) return 'مهمتين لسه مفتوحين'; if(n<=10) return n+' مهام لسه مفتوحة'; return n+' مهمة لسه مفتوحة'; }
 function tkId(){ return 't'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
 const TK_COLS=['','#fff3cd','#d7f0e0','#dbe7ff','#f6d9e0'];
 function tkCard(x){
@@ -1291,6 +1299,7 @@ function tkCard(x){
 function renderTasks(){
   setTimeout(bindTasks,0);
   const a=tkLoad();
+  const open=a.filter(function(x){ return !x.done; }).length;
   const q=(window.__tkq||'').trim();
   let L=a.filter(function(x){ if(!q) return true;
     const s=(x.t||'')+' '+(x.steps||[]).map(function(z){return z.t;}).join(' ');
@@ -1298,6 +1307,7 @@ function renderTasks(){
   L.sort(function(p,q2){ if(!!q2.pin!==!!p.pin) return q2.pin?1:-1; if(!!q2.done!==!!p.done) return q2.done?1:-1; return (q2.at||0)-(p.at||0); });
   return '<div class="tk">'+
     '<h1 class="sec">المهام</h1>'+
+    (a.length?('<div class="tkcount'+(open?'':' ok')+'"><b>'+open+'</b><span>'+tkPlural(open)+'</span></div>'):'')+
     '<div class="sub2">مهامك على الجهاز ده بس · مش بتتزامن بين الموبايل واللابتوب</div>'+
     '<div class="tkadd"><input id="tkNew" placeholder="اكتب مهمة واضغط Enter" autocomplete="off"><button id="tkAdd" type="button" aria-label="إضافة مهمة">+</button></div>'+
     '<input class="tksearch" id="tkSearch" placeholder="دوّر في المهام" value="'+(window.__tkq||'')+'">'+
@@ -1366,6 +1376,7 @@ async function load(){
     var b=document.createElement('button'); b.id='tkBtn'; b.type='button'; b.className='tog tkbtn'; b.textContent='🗒️ المهام';
     b.onclick=function(){ location.hash='#tasks'; };
     nv.appendChild(b);
+    if(typeof tkBadge==='function') tkBadge();
   })();
 }
 // ---------- شريط الصوت (مطر وريح بالكامل في المتصفح، بدون ملفات)
