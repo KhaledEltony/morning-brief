@@ -645,6 +645,7 @@ function imdbTab(){
 function renderProblems(){
   const P=window.__problems;
   const head='<h1 class="sec">مشاكل وحلول</h1>'+
+   '<div class="sub2">ريديت · '+(P&&P.upd?('آخر تحديث '+hm(new Date(P.upd))+' · '+age(P.upd)):'آخر تحديث مش مسجّل في الملف')+'</div>'+
    '<div class="note">مشاكل حقيقية كتبها أصحابها على ريديت، والحلول اللي الناس جربتها في التعليقات. كل واحدة بلينك البوست وصبّه وعدد التفاعل. الفكرة إنك تطلع منها مشروع، مش إنك تقرا حكاية.</div>';
   if(!P||!P.items||!P.items.length) return head+'<div class="card"><div class="empty">مفيش مشاكل محفوظة لسه.</div></div>';
   return head+P.items.map(function(x){
