@@ -25,7 +25,8 @@ header.hd{background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(2
 .dot{width:4px;height:4px;border-radius:50%;background:#c7c7cc}
 .wx{color:var(--grey);font-weight:700}
 .tog{border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 10px;cursor:pointer}
-nav.tabs{display:flex;flex-wrap:wrap;gap:4px;overflow:visible;padding:6px 0 0}
+nav.tabs{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:4px;overflow:visible;padding:6px 0 0}
+nav.tabs #tkBtn{margin-inline-start:auto;align-self:center;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;white-space:nowrap}
 nav.tabs::-webkit-scrollbar{display:none}
 nav.tabs a{flex:none;font-size:13px;font-weight:700;color:var(--grey);text-decoration:none;padding:7px 12px;border-radius:999px}
 nav.tabs a.on{color:var(--ink);background:var(--bg)}
@@ -169,6 +170,7 @@ footer{font-size:11px;color:var(--grey);border-top:1px solid var(--line);padding
 @media(max-width:430px){
  nav.tabs{flex-wrap:wrap;overflow:visible;gap:4px;padding:6px 0 4px}
  nav.tabs a{padding:6px 10px;font-size:12.5px}
+ nav.tabs #tkBtn{font-size:11px;padding:4px 9px}
  .chips{gap:5px}
  .chip{padding:5px 10px;font-size:11.5px}
 }
@@ -583,4 +585,4 @@ nav.tabs{justify-content:center}
   <main id="view"></main>
   <footer><span id="fdate"></span> · <span id="fgen"></span><br>خالد بورتال · مفيش توصية، أرقام بس.</footer>
 </div>
-<script src="app3.js?v=20261213-1850"></script></body></html>
+<script src="app3.js?v=20261214-0845"></script></body></html>
