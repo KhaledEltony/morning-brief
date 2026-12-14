@@ -491,6 +491,7 @@ function renderJobs(){
   return head+'<div class="sub2">'+((JTAB==='li')?('LinkedIn · آخر قائمة محفوظة '+hm(new Date(j.liUpd||j.upd))+' · '+age(j.liUpd||j.upd)):('Wuzzuf · آخر تحديث '+hm(new Date(j.upd))+' · '+age(j.upd)))+'</div>'+
    '<div class="chips" id="jchips">'+tab('wz','Wuzzuf')+tab('li','LinkedIn')+'</div>'+
    (JTAB==='wz'?'<h2 class="gh">مرتّبة بالملاءمة لسيرتك</h2>':'')+body+
+   '<div class="note">التحديث مش تلقائي: Wuzzuf بيتقري بسكريبت عند الطلب، ولينكدإن محتاج جلسة مسجّلة — عشان كده الطابع فوق بيقول آخر قراءة فعلية.</div>'+
    '<div class="note">لينكات للإعلان الأصلي بس: مفيش تقديم، ولا فورم، ولا رسالة لأي شركة من هنا.</div>';
 }
 
@@ -827,6 +828,7 @@ function renderFlights(){
   const rt=(f.rt||[]).map(function(x){ return {label:x.label, rows:[{al:x.al,code:x.code,typ:x.typ+' · رجوع '+x.rdep,dep:x.dep,arr:x.arr,usd:x.usd,prev:x.prev,o:x.o,d:x.d}]}; });
   return '<h1 class="sec">الطيران</h1><div class="sub2">'+srcAr(f.src)+' · آخر تحديث '+hm(new Date(f.upd))+'</div>'+
    '<div class="note">'+f.note+'</div>'+
+   '<div class="note">التحديث مش تلقائي: كل بحث Duffel بياخد من رصيد بحوث الحساب، فالسعر بيتجدد لما تطلب رحلة معيّنة — والطابع فوق بيقول آخر بحث فعلي، مش النهاردة.</div>'+
    '<h2 class="sec2">ذهاب فقط</h2>'+flBlock('ذهاب فقط',days)+
    (rt.length?('<h2 class="sec2">ذهاب وعودة</h2>'+flBlock('ذهاب وعودة',rt)):'');
 }
