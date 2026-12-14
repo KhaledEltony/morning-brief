@@ -46,7 +46,7 @@ function hm(d){let h=d.getHours(),m=d.getMinutes();
 function age(ts){ if(!ts)return ''; const d=(Date.now()-new Date(ts))/1000;
   if(d<0) return 'لسه'; if(d<90)return 'دلوقتي';
   if(d<3600) return 'قبل '+ar(Math.round(d/60))+' دقيقة';
-  if(d<86400) return 'قبل '+ar(Math.round(d/3600))+' ساعة';
+  if(d<86400*2) return 'قبل '+ar(Math.round(d/3600))+' ساعة';
   if(d<86400*30) return 'قبل '+ar(Math.round(d/86400))+' يوم'; return '';}
 function pct(now,prev){ if(!now||!prev)return null; const p=(now-prev)/prev*100; return p; }
 function pctHtml(p){ if(p===null)return '<span class="c">—</span>';
