@@ -590,6 +590,16 @@ def main():
         pass
     cin["tabs"] = cinema_tabs()
     cin["works"] = work_details(_urls[:40])
+    # السينما بقت بتتبني في cinema_update.py (تحديث كل 3 ساعات + cinema.json).
+    # البناء ده مبيلمسهاش: بناخد قسم السينما اللي في الملف الحالي زي ما هو بدل ما نعيد بناءه ناقص.
+    try:
+        _prev = json.load(open(OUT, encoding="utf-8"))
+        _pc = ((_prev.get("sections") or {}).get("cinema"))
+        if _pc and (_pc.get("cinemas")):
+            cin = _pc
+            print("cinema: carried over from existing file")
+    except Exception as _e:
+        print("cinema carry-over skipped:", _e, file=sys.stderr)
     D = {
         "hist": hist,
         "hist7": hist7(),
