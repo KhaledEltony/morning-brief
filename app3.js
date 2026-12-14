@@ -581,7 +581,7 @@ function filmCard(x){
     (wd.r?'<div class="fmeta">التقييم ★ '+ar(wd.r)+'</div>':'')+
     ((wd.year||(wd.genres_ar&&wd.genres_ar.length))?'<div class="fmeta">'+(wd.year?ar(wd.year):'')+((wd.year&&wd.genres_ar&&wd.genres_ar.length)?' · ':'')+((wd.genres_ar&&wd.genres_ar.length)?wd.genres_ar.join(' · '):'')+'</div>':'')+
     (wd.cast_ar&&wd.cast_ar.length?'<div class="fmeta">البطولة: '+wd.cast_ar.slice(0,3).join(' · ')+'</div>':'')+
-    (wd.plot_ar?'<div class="fplot">'+wd.plot_ar+'</div>':'<div class="fplot nf">القصة مش منشورة في قاعدة البيانات لهذا الفيلم.</div>')+
+    (wd.plot_ar?'<div class="fplot">'+wd.plot_ar+'</div>':'')+
     '<div class="fbtns2"><a class="jbtn" href="'+(wd.ar_url||x.u)+'" target="_blank" rel="noopener">المواعيد والأسعار والتفاصيل →</a></div>'+
    '</div></div>';
 }
@@ -612,13 +612,13 @@ function renderCinema(){
   let body='';
   if(CTAB==='imdb'){ body=imdbTab(); }
   else if(CTAB==='soon'){
-    const soon=((tb&&tb.soon)||[]).filter(function(x){ return isFilm(x.u) && hasPlot(x.u); });
+    const soon=((tb&&tb.soon)||[]).filter(function(x){ return isFilm(x.u); });
     body=soon.length?posterGrid(soon):'<div class="card"><div class="empty">مفيش أفلام قريبة منشورة دلوقتي.</div></div>';
   } else {
     const rank={}; ((tb&&tb.box)||[]).forEach(function(x,i){ rank[x.u]=i; });
     const seen={}, now=[];
     ['iq','eg'].forEach(function(k){ (cs[k]||[]).forEach(function(c){ (c.films||[]).forEach(function(f){
-      if(seen[f.u]||!f.times||!f.times.length||!isFilm(f.u)||!hasPlot(f.u)) return; seen[f.u]=1;
+      if(seen[f.u]||!f.times||!f.times.length||!isFilm(f.u)) return; seen[f.u]=1;
       now.push({t:f.t,u:f.u,img:PM[f.u],cin:(c.nAr||c.n),times:f.times}); }); }); });
     now.sort(function(a,b){ const ra=(rank[a.u]===undefined?999:rank[a.u]), rb=(rank[b.u]===undefined?999:rank[b.u]); return ra-rb; });
     body=now.length?('<div class="card">'+now.map(filmCard).join('')+'</div>'):'<div class="card"><div class="empty">مفيش مواعيد عرض منشورة دلوقتي.</div></div>';
@@ -638,8 +638,8 @@ function imdbTab(){
       (g?'<div class="imm">'+g+'</div>':'')+
       (c?'<div class="imm">البطولة: '+c+'</div>':'')+
       (x.p?'<div class="imp2">'+x.p+'</div>':'')+
-      '<a class="jbtn2" href="'+x.u+'" target="_blank" rel="noopener">صفحة الفيلم على IMDb →</a></div></div>'; }).join('');
-  return '<div class="card">'+rows+'<div class="note">التقييم من IMDb وقت آخر تحديث ('+hm(new Date(M.upd))+' · '+age(M.upd)+') · النوع والبطولة والقصة من elcinema.</div></div>';
+      (x.u?'<a class="jbtn2" href="'+x.u+'" target="_blank" rel="noopener">صفحة الفيلم على IMDb →</a>':'')+'</div></div>'; }).join('');
+  return '<div class="card">'+rows+'<div class="note">'+(M.src?srcAr(M.src)+' · ':'')+'آخر سحب من IMDb '+hm(new Date(M.upd))+' · '+age(M.upd)+' — العناوين والتقييمات وعدد المقيّمين زي ما IMDb بتنشرهم.</div></div>';
 }
 
 
