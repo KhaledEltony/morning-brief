@@ -1275,7 +1275,7 @@ function tkBadge(){ const b=document.getElementById('tkBtn'); if(!b) return;
   const n=tkOpenCount(); let s=b.querySelector('.tkbadge');
   if(!s){ s=document.createElement('span'); s.className='tkbadge'; b.appendChild(s); }
   s.textContent=String(n); s.style.display=n? 'inline-grid':'none'; }
-function tkPlural(n){ if(n===0) return 'مفيش مهام مفتوحة'; if(n===1) return 'مهمة واحدة لسه مفتوحة'; if(n===2) return 'مهمتين لسه مفتوحين'; if(n<=10) return n+' مهام لسه مفتوحة'; return n+' مهمة لسه مفتوحة'; }
+function tkPlural(n){ if(n===0) return 'مفيش مهام مفتوحة'; if(n===1) return 'مهمة لسه مفتوحة'; return 'مهام لسه مفتوحة'; }
 function tkId(){ return 't'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
 const TK_COLS=['','#fff3cd','#d7f0e0','#dbe7ff','#f6d9e0'];
 function tkCard(x){
