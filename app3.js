@@ -599,7 +599,7 @@ function cinemaTabs(s){
 function posterGrid(list){
   return '<div class="card"><div class="pgrid" style="grid-template-columns:repeat(3,1fr)">'+list.map(function(x){
     return '<a class="pc" href="'+x.u+'" target="_blank" rel="noopener">'+(x.img?'<img src="'+x.img+'" alt="" loading="lazy">':'')+
-      '<span class="nm">'+(((window.__works||{})[x.u]||{}).title_ar||(/[\u0600-\u06FF]/.test(x.t||'')?x.t:'بدون اسم عربي'))+'</span></a>'; }).join('')+'</div></div>';
+      '<span class="nm">'+(((window.__works||{})[x.u]||{}).title_ar||x.t||'بدون عنوان')+'</span></a>'; }).join('')+'</div></div>';
 }
 function renderCinema(){
   const s=sec('cinema'), cs=s.cinemas||{}, tb=s.tabs||null;
