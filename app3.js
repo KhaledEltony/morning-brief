@@ -393,8 +393,12 @@ function gnCard(all){
 function renderNews(){
   const R=D&&D.reddit, G=D&&D.gnews, GL=gnAll();
   const cats=newsCats();
-  const pills=['الكل'].concat(GL.length?['مصادر عالمية']:[]).concat(cats.filter(c=>c!=='الكل'));
-  const pillHTML=function(x){ const left=(x==='مصادر عالمية'); return '<button class="chip'+(left?' chipL':'')+'" data-v="'+x+'" aria-pressed="'+(x===SCOPE&&!SUB)+'">'+x+'</button>'; };
+  const pills=(GL.length?['مصادر عالمية']:[]).concat(cats.filter(c=>c!=='الكل'));
+  const pillHTML=function(x){
+    const left=(x==='مصادر عالمية');
+    const label=left?x:(x+' <span class="chiprd">ريديت</span>');
+    return '<button class="chip'+(left?' chipL':'')+'" data-v="'+x+'" aria-pressed="'+(x===SCOPE&&!SUB)+'">'+label+'</button>';
+  };
   if(pills.indexOf(SCOPE)<0) SCOPE='الكل';
   const L=rdList();
   const stamps=[];
@@ -1233,7 +1237,7 @@ function route(){
     if(b.dataset.esub){ ESUB=b.dataset.esub; route(); return; }
     if(b.id==='moreSubs'){ SUBSHOW=!SUBSHOW; route(); return; }
     if(b.dataset.sub){ const v=b.dataset.sub; SUB=(SUB===v)?'':v; SUBSHOW=false; route(); return; }
-    SCOPE=b.dataset.v; SUB=''; route();};
+    const nv=b.dataset.v; SCOPE=(SCOPE===nv)?'الكل':nv; SUB=''; route();};
   const vw=document.getElementById('view');
   if(vw&&!vw.__gnBound){ vw.__gnBound=1; vw.addEventListener('click',function(e){ const g=e.target.closest('[data-gn]'); if(!g) return; e.preventDefault(); SCOPE='مصادر عالمية'; SUB=''; route(); }); }
   if(s.k==='salary') calcSalary();
