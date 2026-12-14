@@ -571,7 +571,7 @@ function hasPlot(u){ const w=(window.__works||{})[u]; return !!(w&&String(w.plot
 function filmCard(x){
   const wd=(window.__works||{})[x.u]||{};
   const pm=x.img||wd.img;
-  const nm=wd.title_ar||(/[\u0600-\u06FF]/.test(x.t||'')?x.t:'فيلم من غير اسم عربي منشور');
+  const nm=wd.title_ar||x.t||'بدون عنوان';
   const bell=(function(){ try{ return JSON.parse(localStorage.getItem('khal-notify')||'{}')[x.u]?1:0; }catch(e){ return 0; } })();
   return '<div class="fcard">'+
    '<div class="fposter">'+(pm?'<img src="'+pm+'" alt="" loading="lazy">':'<div class="ph">'+nm.slice(0,1)+'</div>')+'</div>'+
