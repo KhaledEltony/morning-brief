@@ -32,7 +32,8 @@ const SECTIONS=[
  {k:'salary', t:'المرتب',   i:'🧮', r:renderSalary, nav:0},
  {k:'overtime',t:'أوفر تايم', i:'⏱️', r:renderOT, nav:0},
  {k:'problems',t:'مشاكل وحلول', i:'🧩', r:renderProblems},
- {k:'recs',   t:'التوصيات', i:'💡', r:renderRecs, nav:0}
+ {k:'recs',   t:'التوصيات', i:'💡', r:renderRecs, nav:0},
+ {k:'tasks',  t:'المهام',   i:'🗒️', r:renderTasks, nav:0}
 ];
 const AR='٠١٢٣٤٥٦٧٨٩';
 const ar=s=>String(s);
@@ -1234,6 +1235,78 @@ function wxTop(){
   const ic=w.code===0?'☀️':w.code<4?'🌤️':w.code<50?'☁️':w.code<70?'🌧️':w.code<80?'🌦️':'⛈️';
   $('#wxTop').textContent=ic+' '+ar(w.t)+'°';
 }
+// ---------- المهام (Google Keep-style, local per device)
+const TK_KEY='khal-tasks';
+function tkLoad(){ try{ return JSON.parse(localStorage.getItem(TK_KEY)||'[]')||[]; }catch(e){ return []; } }
+function tkSave(a){ try{ localStorage.setItem(TK_KEY,JSON.stringify(a)); }catch(e){} }
+function tkId(){ return 't'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+const TK_COLS=['','#fff3cd','#d7f0e0','#dbe7ff','#f6d9e0'];
+function tkCard(x){
+  const steps=(x.steps||[]).map(function(s,i){
+    return '<li class="'+(s.done?'on':'')+'"><input type="checkbox" data-tkstep="'+x.id+'" data-i="'+i+'"'+(s.done?' checked':'')+'>'+
+      '<span>'+s.t+'</span><button class="tkmini" data-tkdelstep="'+x.id+'" data-i="'+i+'">✕</button></li>';
+  }).join('');
+  const bg=x.col?('background:'+x.col):'';
+  return '<div class="tkcard'+(x.pin?' pin':'')+(x.done?' done':'')+'" data-tkid="'+x.id+'" style="'+bg+'">'+
+    '<div class="tkt">'+x.t+'</div>'+
+    (steps?'<ul class="tksteps">'+steps+'</ul>':'')+
+    '<div class="tkrow">'+
+      '<button class="tkmini" data-tkaddstep="'+x.id+'">+ خطوة</button>'+
+      '<input class="tkdue" type="date" value="'+(x.due||'')+'" data-tkdue="'+x.id+'">'+
+      '<div class="tkcolors">'+TK_COLS.map(function(c){ return '<span class="tkc" data-tkcol="'+x.id+'" data-c="'+c+'" style="background:'+(c||'var(--card)')+'"></span>'; }).join('')+'</div>'+
+      '<button class="tkmini" data-tkpin="'+x.id+'">'+(x.pin?'📌':'📍')+'</button>'+
+      '<button class="tkmini" data-tkdone="'+x.id+'">'+(x.done?'↩':'✓')+'</button>'+
+      '<button class="tkmini" data-tkdel="'+x.id+'">🗑</button>'+
+    '</div></div>';
+}
+function renderTasks(){
+  setTimeout(bindTasks,0);
+  const a=tkLoad();
+  const q=(window.__tkq||'').trim();
+  let L=a.filter(function(x){ if(!q) return true;
+    const s=(x.t||'')+' '+(x.steps||[]).map(function(z){return z.t;}).join(' ');
+    return s.indexOf(q)>=0; });
+  L.sort(function(p,q2){ if(!!q2.pin!==!!p.pin) return q2.pin?1:-1; if(!!q2.done!==!!p.done) return q2.done?1:-1; return (q2.at||0)-(p.at||0); });
+  return '<div class="tk">'+
+    '<h1 class="sec">المهام</h1>'+
+    '<div class="sub2">مهامك على الجهاز ده بس · مش بتتزامن بين الموبايل واللابتوب</div>'+
+    '<div class="tkadd"><input id="tkNew" placeholder="اكتب مهمة واضغط Enter" autocomplete="off"><button id="tkAdd" type="button" aria-label="إضافة مهمة">+</button></div>'+
+    '<input class="tksearch" id="tkSearch" placeholder="دوّر في المهام" value="'+(window.__tkq||'')+'">'+
+    (L.length?'<div class="tkgrid">'+L.map(tkCard).join('')+'</div>':'<div class="card"><div class="empty">مفيش مهام لسه. اكتب أول واحدة فوق.</div></div>')+
+    '</div>';
+}
+function bindTasks(){
+  const add=document.getElementById('tkAdd'), inp=document.getElementById('tkNew');
+  function doAdd(){
+    const v=(inp&&inp.value||'').trim(); if(!v) return;
+    const a=tkLoad(); a.push({id:tkId(),t:v,steps:[],due:'',col:'',pin:0,done:0,at:Date.now()}); tkSave(a);
+    window.__tkq=''; route();
+    const n=document.getElementById('tkNew'); if(n) n.focus();
+  }
+  if(add) add.onclick=doAdd;
+  if(inp) inp.onkeydown=function(e){ if(e.key==='Enter'){ e.preventDefault(); doAdd(); } };
+  const se=document.getElementById('tkSearch');
+  if(se) se.oninput=function(){ window.__tkq=se.value; const y=window.scrollY; route(); window.scrollTo(0,y);
+    const s2=document.getElementById('tkSearch'); if(s2){ s2.focus(); s2.setSelectionRange(s2.value.length,s2.value.length); } };
+  const g=document.getElementById('view');
+  if(!g) return;
+  g.onclick=function(ev){
+    const t=ev.target, a=tkLoad(); const y=window.scrollY;
+    function save(){ tkSave(a); route(); window.scrollTo(0,y); }
+    if(t.dataset.tkaddstep){ const id=t.dataset.tkaddstep; const s=prompt('الخطوة:'); if(s&&s.trim()){ const c=a.find(function(x){return x.id===id;}); if(c){ c.steps=c.steps||[]; c.steps.push({t:s.trim(),done:0}); } save(); } return; }
+    if(t.dataset.tkdelstep){ const id=t.dataset.tkdelstep, i=+t.dataset.i; const c=a.find(function(x){return x.id===id;}); if(c&&c.steps){ c.steps.splice(i,1); } save(); return; }
+    if(t.dataset.tkcol!==undefined&&t.dataset.tkcol){ const id=t.dataset.tkcol, col=t.dataset.c||''; const c=a.find(function(x){return x.id===id;}); if(c){ c.col=col; } save(); return; }
+    if(t.dataset.tkpin){ const c=a.find(function(x){return x.id===t.dataset.tkpin;}); if(c){ c.pin=c.pin?0:1; } save(); return; }
+    if(t.dataset.tkdone){ const c=a.find(function(x){return x.id===t.dataset.tkdone;}); if(c){ c.done=c.done?0:1; } save(); return; }
+    if(t.dataset.tkdel){ if(!confirm('تحذف المهمة دي؟')) return; const id=t.dataset.tkdel; const b=a.filter(function(x){return x.id!==id;}); tkSave(b); route(); window.scrollTo(0,y); return; }
+  };
+  g.onchange=function(ev){
+    const t=ev.target;
+    if(t.dataset.tkstep){ const a=tkLoad(); const c=a.find(function(x){return x.id===t.dataset.tkstep;}); if(c&&c.steps&&c.steps[+t.dataset.i]){ c.steps[+t.dataset.i].done=t.checked?1:0; tkSave(a); } }
+    if(t.dataset.tkdue){ const a=tkLoad(); const c=a.find(function(x){return x.id===t.dataset.tkdue;}); if(c){ c.due=t.value; tkSave(a); } }
+  };
+}
+
 async function load(){
   try{
     const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});
@@ -1259,6 +1332,11 @@ async function load(){
   route();
   musicBar();
   curInit();
+  (function(){ if(document.getElementById('tkBtn')) return; var h=document.querySelector('header.hd'); if(!h) return;
+    var b=document.createElement('button'); b.id='tkBtn'; b.type='button'; b.className='tog tkbtn'; b.textContent='🗒️ المهام';
+    b.onclick=function(){ location.hash='#tasks'; };
+    var anchor=h.querySelector('.tog')||h.lastElementChild; if(anchor&&anchor.parentNode) anchor.parentNode.insertBefore(b,anchor); else h.appendChild(b);
+  })();
 }
 // ---------- شريط الصوت (مطر وريح بالكامل في المتصفح، بدون ملفات)
 function musicBar(){
@@ -1462,4 +1540,4 @@ function bindOT(){
 // brand language switch (?en=1)
 (function(){ try{ if(/[?&]en=1\b/.test(location.search)){ var b=document.getElementById('brandTxt'); if(b) b.textContent='Khaled Portal'; document.title='Khaled Portal'; } }catch(e){} })();
 /* iq steps css (self-installed) */
-(function(){try{if(document.getElementById('iqcss'))return;var s=document.createElement('style');s.id='iqcss';s.textContent=".adhbtn{direction:ltr;unicode-bidi:isolate}.adhpos{direction:rtl;unicode-bidi:isolate}.adhprobe{position:absolute!important;visibility:hidden!important;left:-9999px!important;top:0!important}.home1{grid-template-columns:repeat(2,minmax(0,1fr))}.home1>.hcard{grid-column:span 2;min-width:0}.home1>.hcard.half{grid-column:span 1;align-self:stretch;display:flex;flex-direction:column}.home1>.hcard.half>.card{flex:1 1 auto}.home1>.hfoot{grid-column:span 2}@media(max-width:760px){.home1>.hcard.half{grid-column:1 / span 1}}.why,.more,.recok,.jbtn2{color:var(--amber)}:root{--amber:#8D6B04}html[data-theme=dark]{--amber:#F9C937}.iqsteps{direction:ltr;display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;margin:7px 0 2px;max-width:100%}.iqstep{direction:ltr;unicode-bidi:isolate;font-weight:700;font-size:12px;line-height:1.5;background:var(--bg);border-radius:6px;padding:2px 7px;white-space:nowrap;font-variant-numeric:tabular-nums}.iqsep{direction:ltr;unicode-bidi:isolate;color:var(--grey);font-size:10.5px;line-height:1}.iqseq{margin:4px 0 0}.iqseq .iqstep{background:transparent;padding:0;font-size:13px}.iqrule{font-size:12px;color:var(--grey);line-height:1.75;margin-top:7px;max-width:58ch}.iqnote{font-size:12px;color:var(--grey);line-height:1.75;margin-top:2px;max-width:58ch}";document.head.appendChild(s);}catch(e){}})();
+(function(){try{if(document.getElementById('iqcss'))return;var s=document.createElement('style');s.id='iqcss';s.textContent=".tk{max-width:1008px;margin:0 auto}.tkbtn{font-weight:800}.tkadd{display:flex;gap:8px;margin:0 0 10px}.tkadd input{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;font:inherit;font-size:14px;color:var(--ink)}.tkadd button{width:46px;height:46px;border-radius:14px;border:0;background:var(--blue);color:#fff;font-size:22px;font-weight:700;cursor:pointer}.tksearch{width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 13px;font:inherit;font-size:13px;color:var(--ink);margin:0 0 12px}.tkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;align-items:start}.tkcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 13px;min-width:0}.tkcard.pin{border-color:var(--blue);box-shadow:0 0 0 2px rgba(0,113,227,.18)}.tkcard.done{opacity:.65}.tkcard.done .tkt{text-decoration:line-through}.tkt{font-size:13.5px;font-weight:800;line-height:1.5;word-break:break-word}.tksteps{list-style:none;margin:8px 0 0;padding:0}.tksteps li{display:flex;gap:6px;align-items:flex-start;font-size:12.5px;padding:2px 0;line-height:1.5}.tksteps li.on span{text-decoration:line-through;color:var(--grey)}.tkrow{display:flex;gap:5px;align-items:center;margin-top:9px;flex-wrap:wrap}.tkdue{font:inherit;font-size:11px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:3px 6px}.tkmini{border:0;background:transparent;color:var(--grey);font:inherit;font-size:12px;cursor:pointer;padding:4px 3px}.tkcolors{display:flex;gap:4px}.tkc{width:15px;height:15px;border-radius:50%;border:1px solid var(--line);cursor:pointer;display:inline-block}.adhbtn{direction:ltr;unicode-bidi:isolate}.adhpos{direction:rtl;unicode-bidi:isolate}.adhprobe{position:absolute!important;visibility:hidden!important;left:-9999px!important;top:0!important}.home1{grid-template-columns:repeat(2,minmax(0,1fr))}.home1>.hcard{grid-column:span 2;min-width:0}.home1>.hcard.half{grid-column:span 1;align-self:stretch;display:flex;flex-direction:column}.home1>.hcard.half>.card{flex:1 1 auto}.home1>.hfoot{grid-column:span 2}@media(max-width:760px){.home1>.hcard.half{grid-column:1 / span 1}}.why,.more,.recok,.jbtn2{color:var(--amber)}:root{--amber:#8D6B04}html[data-theme=dark]{--amber:#F9C937}.iqsteps{direction:ltr;display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;margin:7px 0 2px;max-width:100%}.iqstep{direction:ltr;unicode-bidi:isolate;font-weight:700;font-size:12px;line-height:1.5;background:var(--bg);border-radius:6px;padding:2px 7px;white-space:nowrap;font-variant-numeric:tabular-nums}.iqsep{direction:ltr;unicode-bidi:isolate;color:var(--grey);font-size:10.5px;line-height:1}.iqseq{margin:4px 0 0}.iqseq .iqstep{background:transparent;padding:0;font-size:13px}.iqrule{font-size:12px;color:var(--grey);line-height:1.75;margin-top:7px;max-width:58ch}.iqnote{font-size:12px;color:var(--grey);line-height:1.75;margin-top:2px;max-width:58ch}";document.head.appendChild(s);}catch(e){}})();
