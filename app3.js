@@ -406,7 +406,7 @@ function renderNews(){
      (x.y?'<div class="why">ليه يهمك: '+x.y+'</div>':'')+
      '</div></a>').join('')+'</div>'):'';
   const showG=(SCOPE==='الكل'||SCOPE==='مصادر عالمية')&&!SUB;
-  const body=(SCOPE==='مصادر عالمية')?(showG?gnCard(true):''):(redditCard+(showG?gnCard(false):''));
+  const body=(SCOPE==='مصادر عالمية')?(showG?gnCard(true):''):((showG?gnCard(false):'')+redditCard);
   return '<h1 class="sec">الأخبار</h1>'+
    '<div class="sub2">'+(newest?('ريديت + مصادر عالمية عربية · آخر تحديث '+hm(new Date(newest))+' · '+age(newest)):'ريديت · لسه مفيش تحديث')+'</div>'+
    '<div class="chips" id="chips">'+pills.map(x=>'<button class="chip" data-v="'+x+'" aria-pressed="'+(x===SCOPE&&!SUB)+'">'+x+'</button>').join('')+
