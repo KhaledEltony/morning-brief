@@ -253,7 +253,8 @@ function srcAr(t){ let x=String(t||''); SRCMAP.forEach(function(p){ x=x.replace(
 function stamp(s){ if(!s.upd) return 'لسه ما اتحدثش';
   return 'آخر تحديث '+hm(new Date(s.upd))+' · '+age(s.upd)+(s.stale?' · الأرقام دي من آخر تحديث ناجح':'');}
 function stampRates(){ const r=D.rates||{};
-  const u=[r.egUpd,r.goldUpd,r.iqUpd].filter(Boolean).sort().pop();
+  const L=[r.egUpd,r.goldUpd,r.iqUpd].filter(Boolean); let u=null;
+  L.forEach(function(x){ if(!u||new Date(x).getTime()>new Date(u).getTime()) u=x; });
   return u?('آخر تحديث للأسعار '+hm(new Date(u))+' · '+age(u)):'آخر تحديث للأسعار —';}
 function stmp(iso,label){ if(!iso) return '<span class="stamp">'+(label||'آخر تحديث')+' —</span>';
   return '<span class="stamp">'+(label||'آخر تحديث')+' '+hm(new Date(iso))+' · '+age(iso)+'</span>'; }
@@ -287,7 +288,8 @@ function ratesTable(full){
 }
 
 
-function ratesUpd(){ const r=D.rates||{}; const u=[r.egUpd,r.goldUpd,r.iqUpd,r.cbiUpd].filter(Boolean).sort().pop(); return u||null; }
+function ratesUpd(){ const r=D.rates||{}; const L=[r.egUpd,r.goldUpd,r.iqUpd,r.cbiUpd].filter(Boolean); if(!L.length) return null;
+  let best=L[0]; L.forEach(function(x){ if(new Date(x).getTime()>new Date(best).getTime()) best=x; }); return best; }
 function econCard(){
   return '<div class="card wide"><div class="ch"><h2>أسعار العملات والدهب</h2><span class="sub">بغداد</span>'+stmp(ratesUpd(),'آخر تحديث للأسعار')+'</div>'+
    ratesTable(false)+link('econ','كل الأرقام')+'</div>';
