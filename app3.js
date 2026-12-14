@@ -373,20 +373,45 @@ function newsCats(){
   const restOn=rest.map(c=>[c,cnt(c)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
   return base.filter(c=>c==='الكل'||cnt(c)>0).concat(restOn);
 }
+function gnAll(){ const G=D&&D.gnews; return (G&&G.items)||[]; }
+function gnAge(dt){ if(!dt) return ''; const d=new Date(dt); return isNaN(d)?'':age(d.toISOString()); }
+function gnRow(x){
+  return '<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div>'+
+    '<div class="t">'+x.n+'</div>'+
+    '<div class="m">'+x.sub+(gnAge(x.dt)?' · '+gnAge(x.dt):'')+'</div>'+
+    (x.y?'<div class="why">ليه يهمك: '+x.y+'</div>':'')+
+    '</div></a>';
+}
+function gnCard(all){
+  const G=D&&D.gnews, L=gnAll();
+  if(!L.length) return '';
+  const S=(G&&G.srcs&&G.srcs.length)?G.srcs.join(' · '):'مصادر عربية عالمية';
+  return '<div class="card"><div class="ch"><h2>مصادر عالمية</h2><span class="sub">'+S+'</span>'+stmp(G&&G.upd)+'</div>'+
+    (all?L:L.slice(0,8)).map(gnRow).join('')+
+    (all?'':'<a class="more" href="#news" data-gn="1">عرض كل الأخبار العالمية →</a>')+'</div>';
+}
 function renderNews(){
-  const R=D&&D.reddit;
+  const R=D&&D.reddit, G=D&&D.gnews, GL=gnAll();
   const cats=newsCats();
-  if(cats.indexOf(SCOPE)<0) SCOPE='الكل';
+  const pills=['الكل'].concat(GL.length?['مصادر عالمية']:[]).concat(cats.filter(c=>c!=='الكل'));
+  if(pills.indexOf(SCOPE)<0) SCOPE='الكل';
   const L=rdList();
-  return '<h1 class="sec">الأخبار</h1>'+
-   '<div class="sub2">'+(R?(srcAr(R.src)+' · آخر تحديث '+hm(new Date(R.upd))+' · '+age(R.upd)):'ريديت · لسه مفيش تحديث')+'</div>'+
-   '<div class="chips" id="chips">'+cats.map(x=>'<button class="chip" data-v="'+x+'" aria-pressed="'+(x===SCOPE&&!SUB)+'">'+x+'</button>').join('')+
-   (SUB?'<button class="chip" data-sub="'+SUB+'" aria-pressed="true">r/'+SUB+' ✕</button>':'')+'</div>'+
-   (L.length?('<div class="card">'+L.map(x=>'<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div>'+
+  const stamps=[];
+  if(R&&R.upd) stamps.push(new Date(R.upd).getTime());
+  if(G&&G.upd) stamps.push(new Date(G.upd).getTime());
+  const newest=stamps.length?new Date(Math.max.apply(null,stamps)).toISOString():'';
+  const redditCard=L.length?('<div class="card">'+L.map(x=>'<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div>'+
      '<div class="t">'+x.n+'</div>'+
      '<div class="m">'+subAr(x.sub)+' · '+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق</div>'+
      (x.y?'<div class="why">ليه يهمك: '+x.y+'</div>':'')+
-     '</div></a>').join('')+'</div>'):'')+
+     '</div></a>').join('')+'</div>'):'';
+  const showG=(SCOPE==='الكل'||SCOPE==='مصادر عالمية')&&!SUB;
+  const body=(SCOPE==='مصادر عالمية')?(showG?gnCard(true):''):(redditCard+(showG?gnCard(false):''));
+  return '<h1 class="sec">الأخبار</h1>'+
+   '<div class="sub2">'+(newest?('ريديت + مصادر عالمية عربية · آخر تحديث '+hm(new Date(newest))+' · '+age(newest)):'ريديت · لسه مفيش تحديث')+'</div>'+
+   '<div class="chips" id="chips">'+pills.map(x=>'<button class="chip" data-v="'+x+'" aria-pressed="'+(x===SCOPE&&!SUB)+'">'+x+'</button>').join('')+
+   (SUB?'<button class="chip" data-sub="'+SUB+'" aria-pressed="true">r/'+SUB+' ✕</button>':'')+'</div>'+
+   body+
    (((SCOPE==='الاقتصاد'||SCOPE==='الكل')&&!SUB)?econBlocks():'');
 }
 function econRedditSplit(){
@@ -1205,6 +1230,8 @@ function route(){
     if(b.id==='moreSubs'){ SUBSHOW=!SUBSHOW; route(); return; }
     if(b.dataset.sub){ const v=b.dataset.sub; SUB=(SUB===v)?'':v; SUBSHOW=false; route(); return; }
     SCOPE=b.dataset.v; SUB=''; route();};
+  const vw=document.getElementById('view');
+  if(vw&&!vw.__gnBound){ vw.__gnBound=1; vw.addEventListener('click',function(e){ const g=e.target.closest('[data-gn]'); if(!g) return; e.preventDefault(); SCOPE='مصادر عالمية'; SUB=''; route(); }); }
   if(s.k==='salary') calcSalary();
   if(s.k==='overtime') bindOT();
   if(document.getElementById('amt')) calcSalary();
@@ -1321,6 +1348,7 @@ async function load(){
   try{ const rp=await fetch('products.json?t='+Date.now(),{cache:'no-store'}); if(rp.ok) D.products=await rp.json(); }catch(e){}
   try{ const rw=await fetch('worknews.json?t='+Date.now(),{cache:'no-store'}); if(rw.ok) D.worknews=await rw.json(); }catch(e){}
   try{ const rn=await fetch('news_reddit.json?t='+Date.now(),{cache:'no-store'}); if(rn.ok) D.reddit=await rn.json(); }catch(e){}
+  try{ const rg=await fetch('news_global.json?t='+Date.now(),{cache:'no-store'}); if(rg.ok) D.gnews=await rg.json(); }catch(e){}
   try{ const rf=await fetch('flights.json?t='+Date.now(),{cache:'no-store'}); if(rf.ok) D.flights=await rf.json(); }catch(e){}
   try{ const rj=await fetch('jobs_pdf.json?t='+Date.now(),{cache:'no-store'}); if(rj.ok) D.jobs=await rj.json(); }catch(e){}
   try{ const rp2=await fetch('problems.json?t='+Date.now(),{cache:'no-store'}); if(rp2.ok) window.__problems=await rp2.json(); }catch(e){}
@@ -1332,10 +1360,10 @@ async function load(){
   route();
   musicBar();
   curInit();
-  (function(){ if(document.getElementById('tkBtn')) return; var h=document.querySelector('header.hd'); if(!h) return;
+  (function(){ if(document.getElementById('tkBtn')) return; var nv=document.getElementById('tabs')||document.querySelector('nav.tabs'); if(!nv) return;
     var b=document.createElement('button'); b.id='tkBtn'; b.type='button'; b.className='tog tkbtn'; b.textContent='🗒️ المهام';
     b.onclick=function(){ location.hash='#tasks'; };
-    var anchor=h.querySelector('.tog')||h.lastElementChild; if(anchor&&anchor.parentNode) anchor.parentNode.insertBefore(b,anchor); else h.appendChild(b);
+    nv.appendChild(b);
   })();
 }
 // ---------- شريط الصوت (مطر وريح بالكامل في المتصفح، بدون ملفات)
