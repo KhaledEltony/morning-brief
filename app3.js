@@ -389,37 +389,26 @@ function gnCard(all){
   if(!L.length) return '';
   const S=(G&&G.srcs&&G.srcs.length)?G.srcs.join(' · '):'مصادر عربية عالمية';
   return '<div class="card"><div class="ch"><h2>مصادر عالمية</h2><span class="sub">'+S+'</span>'+stmp(G&&G.upd)+'</div>'+
-    (all?L:L.slice(0,8)).map(gnRow).join('')+
-    (all?'':'<a class="more" href="#news" data-gn="1">عرض كل الأخبار العالمية →</a>')+'</div>';
+    L.map(gnRow).join('')+'</div>';
 }
 function renderNews(){
+  // صفحة الأخبار: بلوك مصادر عالمية فوق، وبلوك ريديت تحته مرتب بالأصوات. مفيش فلاتر ولا تبويبات.
   const R=D&&D.reddit, G=D&&D.gnews, GL=gnAll();
-  const cats=newsCats();
-  const pills=(GL.length?['مصادر عالمية']:[]).concat(cats.filter(c=>c!=='الكل'));
-  const pillHTML=function(x){
-    const left=(x==='مصادر عالمية');
-    const label=left?x:(x+' <span class="chiprd">ريديت</span>');
-    return '<button class="chip'+(left?' chipL':'')+'" data-v="'+x+'" aria-pressed="'+(x===SCOPE&&!SUB)+'">'+label+'</button>';
-  };
-  if(pills.indexOf(SCOPE)<0) SCOPE='الكل';
-  const L=rdList();
+  const L=(rdAll()||[]).slice().sort(function(a,b){ return (b.sc||0)-(a.sc||0); });
   const stamps=[];
   if(R&&R.upd) stamps.push(new Date(R.upd).getTime());
   if(G&&G.upd) stamps.push(new Date(G.upd).getTime());
   const newest=stamps.length?new Date(Math.max.apply(null,stamps)).toISOString():'';
-  const redditCard=L.length?('<div class="card">'+L.map(x=>'<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div>'+
-     '<div class="t">'+x.n+'</div>'+
-     '<div class="m">'+subAr(x.sub)+' · '+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق</div>'+
-     (x.y?'<div class="why">ليه يهمك: '+x.y+'</div>':'')+
-     '</div></a>').join('')+'</div>'):'';
-  const showG=(SCOPE==='الكل'||SCOPE==='مصادر عالمية')&&!SUB;
-  const body=(SCOPE==='مصادر عالمية')?(showG?gnCard(true):''):((showG?gnCard(false):'')+redditCard);
+  const redditCard=L.length?('<div class="card">'+L.map(function(x){
+     return '<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div>'+
+       '<div class="t">'+x.n+'</div>'+
+       '<div class="m">'+subAr(x.sub)+' · '+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق</div>'+
+       (x.y?'<div class="why">ليه يهمك: '+x.y+'</div>':'')+
+       '</div></a>'; }).join('')+'</div>'):'';
   return '<h1 class="sec">الأخبار</h1>'+
    '<div class="sub2">'+(newest?('ريديت + مصادر عالمية عربية · آخر تحديث '+hm(new Date(newest))+' · '+age(newest)):'ريديت · لسه مفيش تحديث')+'</div>'+
-   '<div class="chips" id="chips">'+pills.map(pillHTML).join('')+
-   (SUB?'<button class="chip" data-sub="'+SUB+'" aria-pressed="true">r/'+SUB+' ✕</button>':'')+'</div>'+
-   body+
-   (((SCOPE==='الاقتصاد'||SCOPE==='الكل')&&!SUB)?econBlocks():'');
+   (GL.length?gnCard(true):'')+
+   redditCard;
 }
 function econRedditSplit(){
   const R=D&&D.reddit;
@@ -1240,8 +1229,7 @@ function route(){
     if(b.id==='moreSubs'){ SUBSHOW=!SUBSHOW; route(); return; }
     if(b.dataset.sub){ const v=b.dataset.sub; SUB=(SUB===v)?'':v; SUBSHOW=false; route(); return; }
     const nv=b.dataset.v; SCOPE=(SCOPE===nv)?'الكل':nv; SUB=''; route();};
-  const vw=document.getElementById('view');
-  if(vw&&!vw.__gnBound){ vw.__gnBound=1; vw.addEventListener('click',function(e){ const g=e.target.closest('[data-gn]'); if(!g) return; e.preventDefault(); SCOPE='مصادر عالمية'; SUB=''; route(); }); }
+
   if(s.k==='salary') calcSalary();
   if(s.k==='overtime') bindOT();
   if(document.getElementById('amt')) calcSalary();
