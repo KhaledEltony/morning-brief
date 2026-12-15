@@ -314,7 +314,7 @@ function renderEcon(){
     const L=rdAll().filter(x=>(x.sub||'').toLowerCase()==='r/economics').filter(match).sort((a,b)=>(b.sc||0)-(a.sc||0));
     return head+'<div class="sub2">ريديت · الاقتصاد · أعلى الأسبوع · آخر تحديث '+hm(new Date((D.reddit&&D.reddit.upd)||Date.now()))+(((D.reddit||{}).upd)?(' · '+age(D.reddit.upd)):'')+'</div>'+chips+
      '<div class="card">'+(L.length?L.map(x=>'<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div><div class="t">'+x.n+'</div>'+
-       '<div class="m"><span class="srcm rd"><i>r</i>ريديت</span>'+subAr(x.sub)+' · '+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق</div>'+
+       '<div class="m"><span class="srcbadge">من ريديت</span>'+subAr(x.sub)+' · '+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق</div>'+
        (x.y?'<div class="why">ليه يهمك: '+x.y+'</div>':'')+'</div></a>').join(''):'<div class="empty">مفيش بوستات اقتصادية محفوظة الأسبوع ده.</div>')+'</div>';
   }
   return head+'<div class="sub2">'+stampRates()+' · المصادر: مجمع أسعار عالمي · سعر الصرف الموازي · سعر الذهب العالمي · تاريخ من ياهو فاينانس</div>'+chips+
@@ -380,7 +380,7 @@ function gnAge(dt){ if(!dt) return ''; const d=new Date(dt); return isNaN(d)?'':
 function gnRow(x){
   return '<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div>'+
     '<div class="t">'+x.n+'</div>'+
-    '<div class="m"><span class="srcm gl">🌐</span>'+x.sub+(gnAge(x.dt)?' · '+gnAge(x.dt):'')+'</div>'+
+    '<div class="m"><span class="srcbadge">من '+x.sub+'</span>'+(gnAge(x.dt)?gnAge(x.dt):'')+'</div>'+
     (x.y?'<div class="why">ليه يهمك: '+x.y+'</div>':'')+
     '</div></a>';
 }
