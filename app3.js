@@ -402,7 +402,7 @@ function renderNews(){
   const redditCard=L.length?('<div class="card">'+L.map(function(x){
      return '<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div>'+
        '<div class="t">'+x.n+'</div>'+
-       '<div class="m"><span class="srcbadge">من ريديت</span>'+subAr(x.sub)+' · '+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق</div>'+
+       '<div class="m"><span class="srcbadge">من ريديت</span>'+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق'+(gnAge(x.dt)?(' · '+gnAge(x.dt)):'')+'</div>'+
        (x.y?'<div class="why">ليه يهمك: '+x.y+'</div>':'')+
        '</div></a>'; }).join('')+'</div>'):'';
   return '<h1 class="sec">الأخبار</h1>'+
