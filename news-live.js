@@ -86,8 +86,13 @@
     }).join('')+'</div>'):'';
     return head+card()+(GL.length?gnCard(true):'')+redditCard;
   };
+  // جدول الأقسام في app3.js محتفظ بالدالة الأصلية وقت التحميل، فلازم نستبدلها جواه كمان
+  try{
+    if(typeof SECTIONS!=='undefined'){
+      for(var i=0;i<SECTIONS.length;i++){ if(SECTIONS[i] && SECTIONS[i].k==='news') SECTIONS[i].r=window.renderNews; }
+    }
+  }catch(e){}
   function kick(){
-    if(typeof window.liveNews!=='function') return;
     window.liveNews().then(function(p){
       if(!p) return;
       try{
