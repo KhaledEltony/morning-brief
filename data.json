@@ -631,14 +631,9 @@
    ]
   },
   "cinema": {
-   "upd": "2026-12-16T20:08:36+03:00",
+   "upd": "2026-12-16T23:08:37+03:00",
    "src": "elcinema · السينمات ومواعيد العرض في العراق ومصر",
    "items": [
-    {
-     "t": "Dune",
-     "u": "https://elcinema.com/en/work/2056979/",
-     "img": "https://media0110.elcinema.com/uploads/_315x420_a768e2c9730252ab169f73c4d044c14e5051be6c78dc3ccb001eef3c6fe0d80e.jpg"
-    },
     {
      "t": "Dune: Part Two",
      "u": "https://elcinema.com/en/work/2078310/",
@@ -650,9 +645,9 @@
      "img": "https://media0110.elcinema.com/uploads/_315x420_fa1e7b04e234e71aecf044e5e3aceea42b7fcdbf661260cb760e5d64318792df.jpg"
     },
     {
-     "t": "The Hunger Games: Sunrise on the Reaping",
-     "u": "https://elcinema.com/en/work/2095116/",
-     "img": "https://media0110.elcinema.com/uploads/_315x420_a4c693a0a968c378a3a0bcafec28b847d9d95031378dded71391acf503af3efd.jpg"
+     "t": "Dune",
+     "u": "https://elcinema.com/en/work/2056979/",
+     "img": "https://media0110.elcinema.com/uploads/_315x420_a768e2c9730252ab169f73c4d044c14e5051be6c78dc3ccb001eef3c6fe0d80e.jpg"
     },
     {
      "t": "Focker In-Law",
@@ -660,24 +655,9 @@
      "img": "https://media0110.elcinema.com/uploads/_315x420_c00cfba519505cd5d313f725608072ce02c357aab5d0d720f91ecedc7a85dbfa.jpg"
     },
     {
-     "t": "Maserati: The Brothers",
-     "u": "https://elcinema.com/en/work/2095523/",
-     "img": "https://media0110.elcinema.com/uploads/_315x420_bd42c10ee669baaff50a64d8482c0030bf29d09754e110f034b3f9c293cb7fb1.jpg"
-    },
-    {
-     "t": "Lela Bazit Khalis",
-     "u": "https://elcinema.com/en/work/2100835/",
-     "img": "https://media0110.elcinema.com/uploads/_315x420_96933f6883f235c3bafd444b42123319e9e2fb3b4efdd783bc0cfd9f366c9d72.jpg"
-    },
-    {
      "t": "Hadoota",
      "u": "https://elcinema.com/en/work/2100998/",
      "img": "https://media0110.elcinema.com/uploads/_315x420_596701d14c53a993b3ad19eb5314a0dda6731e4a586a36f279ba4638b89a5095.jpg"
-    },
-    {
-     "t": "Hexed",
-     "u": "https://elcinema.com/en/work/2099110/",
-     "img": "https://media0110.elcinema.com/uploads/_315x420_9f288bc6e4200501a2a0eedbc2b1196371446fbb46a866ccf1a91451562d23ab.jpg"
     },
     {
      "t": "Avengers: Doomsday",
@@ -685,14 +665,34 @@
      "img": "https://media0110.elcinema.com/uploads/_315x420_335b56b222af8505c2af29584c9794d099af73ae868d2fda1e37a14387f93f78.jpg"
     },
     {
-     "t": "Clayface",
-     "u": "https://elcinema.com/en/work/2098155/",
-     "img": "https://media0110.elcinema.com/uploads/_315x420_0b7bbc4c6fa9f71f6958b4bd14da95e2ce4bef6dfb0ff1c01915e5255a152b68.jpg"
+     "t": "The Hunger Games: Sunrise on the Reaping",
+     "u": "https://elcinema.com/en/work/2095116/",
+     "img": "https://media0110.elcinema.com/uploads/_315x420_a4c693a0a968c378a3a0bcafec28b847d9d95031378dded71391acf503af3efd.jpg"
+    },
+    {
+     "t": "Lela Bazit Khalis",
+     "u": "https://elcinema.com/en/work/2100835/",
+     "img": "https://media0110.elcinema.com/uploads/_315x420_96933f6883f235c3bafd444b42123319e9e2fb3b4efdd783bc0cfd9f366c9d72.jpg"
     },
     {
      "t": "The Cat in the Hat",
      "u": "https://elcinema.com/en/work/2095318/",
      "img": "https://media0110.elcinema.com/uploads/_315x420_d97980457cc225355373602a2dc24093878799b87bfee2acb83135a583f1e3c2.jpg"
+    },
+    {
+     "t": "Clayface",
+     "u": "https://elcinema.com/en/work/2098155/",
+     "img": "https://media0110.elcinema.com/uploads/_315x420_0b7bbc4c6fa9f71f6958b4bd14da95e2ce4bef6dfb0ff1c01915e5255a152b68.jpg"
+    },
+    {
+     "t": "Hexed",
+     "u": "https://elcinema.com/en/work/2099110/",
+     "img": "https://media0110.elcinema.com/uploads/_315x420_9f288bc6e4200501a2a0eedbc2b1196371446fbb46a866ccf1a91451562d23ab.jpg"
+    },
+    {
+     "t": "Wala Kan Ala El-Bal",
+     "u": "https://elcinema.com/en/work/2099773/",
+     "img": "https://media0110.elcinema.com/uploads/_315x420_c2259345b6e390e156fad302be44c8ed805265cd00474c3d17f0fbb603652c6c.jpg"
     }
    ],
    "cinemas": {
@@ -954,6 +954,21 @@
         "cur": "IQD"
        },
        {
+        "t": "Hadoota",
+        "b": null,
+        "u": "https://elcinema.com/en/work/2100998/",
+        "times": [
+         "12:00 pm",
+         "02:15 pm",
+         "04:30 pm",
+         "07:00 pm",
+         "07:45 pm",
+         "09:30 pm"
+        ],
+        "p": "10000",
+        "cur": "IQD"
+       },
+       {
         "t": "Avengers: Doomsday",
         "b": null,
         "u": "https://elcinema.com/en/work/2097036/",
@@ -968,21 +983,6 @@
          "09:30 pm"
         ],
         "p": "12000",
-        "cur": "IQD"
-       },
-       {
-        "t": "Hadoota",
-        "b": null,
-        "u": "https://elcinema.com/en/work/2100998/",
-        "times": [
-         "12:00 pm",
-         "02:15 pm",
-         "04:30 pm",
-         "07:00 pm",
-         "07:45 pm",
-         "09:30 pm"
-        ],
-        "p": "10000",
         "cur": "IQD"
        },
        {
@@ -1006,164 +1006,6 @@
          "01:45 pm",
          "07:45 pm",
          "09:30 pm"
-        ],
-        "p": "10000",
-        "cur": "IQD"
-       }
-      ]
-     },
-     {
-      "n": "IC Baghdad Mall Cinema",
-      "city": "Baghdad‎‏",
-      "u": "https://elcinema.com/en/theater/3101390/",
-      "films": [
-       {
-        "t": "Hadoota",
-        "b": null,
-        "u": "https://elcinema.com/en/work/2100998/",
-        "times": [
-         "11:30 am",
-         "01:00 pm",
-         "03:30 pm",
-         "06:00 pm",
-         "08:30 pm",
-         "12:00 pm"
-        ],
-        "p": "10000",
-        "cur": "IQD"
-       },
-       {
-        "t": "Avengers: Doomsday",
-        "b": null,
-        "u": "https://elcinema.com/en/work/2097036/",
-        "times": [
-         "01:00 pm",
-         "03:45 pm",
-         "04:15 pm",
-         "07:00 pm",
-         "07:30 pm",
-         "10:15 pm",
-         "10:45 pm",
-         "12:15 pm"
-        ],
-        "p": "20000",
-        "cur": "IQD"
-       },
-       {
-        "t": "Detective Conan: Fallen Angel of the Highway",
-        "b": null,
-        "u": "https://elcinema.com/en/work/2101061/",
-        "times": [
-         "12:00 pm"
-        ],
-        "p": "10000",
-        "cur": "IQD"
-       },
-       {
-        "t": "Train to Busan",
-        "b": null,
-        "u": "https://elcinema.com/en/work/2044050/",
-        "times": [
-         "12:45 pm",
-         "05:00 pm",
-         "09:45 pm"
-        ],
-        "p": "10000",
-        "cur": "IQD"
-       },
-       {
-        "t": "The Hunger Games: Sunrise on the Reaping",
-        "b": null,
-        "u": "https://elcinema.com/en/work/2095116/",
-        "times": [
-         "02:00 pm",
-         "07:15 pm"
-        ],
-        "p": "10000",
-        "cur": "IQD"
-       },
-       {
-        "t": "Jumbo",
-        "b": null,
-        "u": "https://elcinema.com/en/work/2096705/",
-        "times": [
-         "02:15 pm"
-        ],
-        "p": "10000",
-        "cur": "IQD"
-       }
-      ]
-     },
-     {
-      "n": "IC Zayoona Mall Cinema",
-      "city": "Baghdad‎‏",
-      "u": "https://elcinema.com/en/theater/3101391/",
-      "films": [
-       {
-        "t": "Detective Conan: Fallen Angel of the Highway",
-        "b": null,
-        "u": "https://elcinema.com/en/work/2101061/",
-        "times": [
-         "11:30 am"
-        ],
-        "p": "10000",
-        "cur": "IQD"
-       },
-       {
-        "t": "Scorpion",
-        "b": null,
-        "u": "https://elcinema.com/en/work/2103227/",
-        "times": [
-         "12:00 pm",
-         "08:15 pm"
-        ],
-        "p": "10000",
-        "cur": "IQD"
-       },
-       {
-        "t": "Avengers: Doomsday",
-        "b": null,
-        "u": "https://elcinema.com/en/work/2097036/",
-        "times": [
-         "12:00 pm",
-         "03:00 pm",
-         "03:45 pm",
-         "06:00 pm",
-         "06:30 pm",
-         "06:45 pm",
-         "09:00 pm",
-         "09:30 pm"
-        ],
-        "p": "10000",
-        "cur": "IQD"
-       },
-       {
-        "t": "Above the Below",
-        "b": null,
-        "u": "https://elcinema.com/en/work/2099962/",
-        "times": [
-         "12:15 pm"
-        ],
-        "p": "10000",
-        "cur": "IQD"
-       },
-       {
-        "t": "Sophia",
-        "b": null,
-        "u": "https://elcinema.com/en/work/2097637/",
-        "times": [
-         "12:30 pm",
-         "06:00 pm"
-        ],
-        "p": "10000",
-        "cur": "IQD"
-       },
-       {
-        "t": "Violent Night 2",
-        "b": null,
-        "u": "https://elcinema.com/en/work/2099776/",
-        "times": [
-         "01:30 pm"
         ],
         "p": "10000",
         "cur": "IQD"
@@ -1320,6 +1162,160 @@
          "03:15 pm",
          "07:30 pm",
          "09:45 pm"
+        ],
+        "p": "10000",
+        "cur": "IQD"
+       }
+      ]
+     },
+     {
+      "n": "IC Alharith Mall‎ Cinema",
+      "city": "Karbala",
+      "u": "https://elcinema.com/en/theater/3101604/",
+      "films": [
+       {
+        "t": "Avengers: Doomsday",
+        "b": null,
+        "u": "https://elcinema.com/en/work/2097036/",
+        "times": [
+         "12:00 pm",
+         "03:15 pm",
+         "06:30 pm",
+         "09:30 pm",
+         "02:00 pm",
+         "05:15 pm",
+         "08:30 pm",
+         "11:30 am"
+        ],
+        "p": "12000",
+        "cur": "IQD"
+       },
+       {
+        "t": "Train to Busan",
+        "b": null,
+        "u": "https://elcinema.com/en/work/2044050/",
+        "times": [
+         "11:45 am"
+        ],
+        "p": "20000",
+        "cur": "IQD"
+       },
+       {
+        "t": "Above the Below",
+        "b": null,
+        "u": "https://elcinema.com/en/work/2099962/",
+        "times": [
+         "02:15 pm",
+         "06:15 pm"
+        ],
+        "p": "10000",
+        "cur": "IQD"
+       },
+       {
+        "t": "Bury the Devil",
+        "b": null,
+        "u": "https://elcinema.com/en/work/2101205/",
+        "times": [
+         "02:45 pm"
+        ],
+        "p": "10000",
+        "cur": "IQD"
+       },
+       {
+        "t": "Detective Conan: Fallen Angel of the Highway",
+        "b": null,
+        "u": "https://elcinema.com/en/work/2101061/",
+        "times": [
+         "04:00 pm",
+         "08:00 pm",
+         "10:00 pm"
+        ],
+        "p": "10000",
+        "cur": "IQD"
+       },
+       {
+        "t": "Hadoota",
+        "b": null,
+        "u": "https://elcinema.com/en/work/2100998/",
+        "times": [
+         "04:30 pm",
+         "10:15 pm"
+        ],
+        "p": "10000",
+        "cur": "IQD"
+       }
+      ]
+     },
+     {
+      "n": "IC Zayoona Mall Cinema",
+      "city": "Baghdad‎‏",
+      "u": "https://elcinema.com/en/theater/3101391/",
+      "films": [
+       {
+        "t": "Detective Conan: Fallen Angel of the Highway",
+        "b": null,
+        "u": "https://elcinema.com/en/work/2101061/",
+        "times": [
+         "11:30 am"
+        ],
+        "p": "10000",
+        "cur": "IQD"
+       },
+       {
+        "t": "Avengers: Doomsday",
+        "b": null,
+        "u": "https://elcinema.com/en/work/2097036/",
+        "times": [
+         "12:00 pm",
+         "03:00 pm",
+         "03:45 pm",
+         "06:00 pm",
+         "06:30 pm",
+         "06:45 pm",
+         "09:00 pm",
+         "09:30 pm"
+        ],
+        "p": "10000",
+        "cur": "IQD"
+       },
+       {
+        "t": "Scorpion",
+        "b": null,
+        "u": "https://elcinema.com/en/work/2103227/",
+        "times": [
+         "12:00 pm",
+         "08:15 pm"
+        ],
+        "p": "10000",
+        "cur": "IQD"
+       },
+       {
+        "t": "Above the Below",
+        "b": null,
+        "u": "https://elcinema.com/en/work/2099962/",
+        "times": [
+         "12:15 pm"
+        ],
+        "p": "10000",
+        "cur": "IQD"
+       },
+       {
+        "t": "Sophia",
+        "b": null,
+        "u": "https://elcinema.com/en/work/2097637/",
+        "times": [
+         "12:30 pm",
+         "06:00 pm"
+        ],
+        "p": "10000",
+        "cur": "IQD"
+       },
+       {
+        "t": "Violent Night 2",
+        "b": null,
+        "u": "https://elcinema.com/en/work/2099776/",
+        "times": [
+         "01:30 pm"
         ],
         "p": "10000",
         "cur": "IQD"
@@ -1702,17 +1698,6 @@
       "u": "https://elcinema.com/en/theater/3101183/",
       "films": [
        {
-        "t": "You Can See Everything",
-        "b": null,
-        "u": "https://elcinema.com/en/work/2101718/",
-        "times": [
-         "03:30 pm",
-         "09:30 pm"
-        ],
-        "p": "150",
-        "cur": "EGP"
-       },
-       {
         "t": "Avengers: Doomsday",
         "b": null,
         "u": "https://elcinema.com/en/work/2097036/",
@@ -1720,6 +1705,17 @@
          "03:30 pm",
          "06:45 pm",
          "10:00 pm"
+        ],
+        "p": "150",
+        "cur": "EGP"
+       },
+       {
+        "t": "You Can See Everything",
+        "b": null,
+        "u": "https://elcinema.com/en/work/2101718/",
+        "times": [
+         "03:30 pm",
+         "09:30 pm"
         ],
         "p": "150",
         "cur": "EGP"
@@ -1741,14 +1737,9 @@
    "tabs": {
     "series": [
      {
-      "t": "Wild Bees",
-      "u": "https://elcinema.com/en/work/2085365/",
-      "img": "https://media0110.elcinema.com/uploads/_315x420_5b91577e55f3ea9fda68e2b920719f1c65af1c330538cc56b654e6f580b0d438.jpg"
-     },
-     {
-      "t": "Deep in Love",
-      "u": "https://elcinema.com/en/work/2096892/",
-      "img": "https://media0110.elcinema.com/uploads/_315x420_342d481865bdd99ae13d388e0d7e6a46ec2ed04451e9201761b4921d1cc283df.jpg"
+      "t": "Mr. Peabody & Sherman",
+      "u": "https://elcinema.com/en/work/2025495/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_27eb7e140f5da3c445226b1c9880133d313abfb2779b0f6a7835c2745ece50fc.jpg"
      },
      {
       "t": "You Are the One I Love S2",
@@ -1756,49 +1747,54 @@
       "img": "https://media0110.elcinema.com/uploads/_315x420_fbcf5a0b14b7bf9e98f8e4fdc2bf7e9eae79f588303b49ef6fa9d30597dbaf0b.jpg"
      },
      {
-      "t": "Different Lives",
-      "u": "https://elcinema.com/en/work/2101766/",
-      "img": "https://media0110.elcinema.com/uploads/_315x420_7845c8b5102108b3161ee3de5f9cfec558bf45a0352032359124080b72ec44e6.jpg"
+      "t": "Deep in Love",
+      "u": "https://elcinema.com/en/work/2096892/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_342d481865bdd99ae13d388e0d7e6a46ec2ed04451e9201761b4921d1cc283df.jpg"
      },
      {
-      "t": "Leh Laa 2",
-      "u": "https://elcinema.com/en/work/2068444/",
-      "img": "https://media0110.elcinema.com/uploads/_315x420_2f99aeb3b97de8f47d11f46491bd25c65daf092416dbdc8277cd6d02ec1ac764.jpg"
+      "t": "Parineetii",
+      "u": "https://elcinema.com/en/work/2091668/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_4b9430b3c17d68e17300ca3e514668bf86a5ed0d49486491b719528f12e06905.jpg"
      },
      {
-      "t": "Forsa Akheera",
-      "u": "https://elcinema.com/en/work/2061115/",
-      "img": "https://media0110.elcinema.com/uploads/_315x420_692069fd88ca71da02498a97138a5a0dd3adc14b1dcf8e083cc26f5c6214441c.jpg"
+      "t": "Californication S7",
+      "u": "https://elcinema.com/en/work/2062871/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_3e67d9248d242fa9bfab0ebfc56db272199d7dcafe97225c0153da4ba6c64219.jpg"
      },
      {
-      "t": "The Big Bang Theory S3",
-      "u": "https://elcinema.com/en/work/2009153/",
-      "img": "https://media0110.elcinema.com/uploads/_315x420_47832b1d3bc1493adee8aaa41d6689da18bca716dec9440d81008aeed4c1fa23.jpg"
+      "t": "Batal lil Nihaya",
+      "u": "https://elcinema.com/en/work/1705136/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_e72e166274efbc459196b9aaabeb93f929d441dd9715b258ef85d28067d58af3.jpg"
      },
      {
-      "t": "Al Board",
-      "u": "https://elcinema.com/en/work/2083700/",
-      "img": "https://media0110.elcinema.com/uploads/_315x420_a99932a0a3371a221b4e6027feeeb34a3cfa203ba19c7eed89123c2182fcb8d1.jpg"
+      "t": "My Spy",
+      "u": "https://elcinema.com/en/work/2057285/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_934d8b3809b8f918d504b0d45c358fe0b893d224a31a80eb07b668967d1506db.jpg"
      },
      {
-      "t": "Operation Mincemeat",
-      "u": "https://elcinema.com/en/work/2071278/",
-      "img": "https://media0110.elcinema.com/uploads/_315x420_f4cad5e0c31f8f3b518c45dc308b46bf100ad022c834ee1d1f3684847bb8b1d3.jpg"
+      "t": "Welad El Shams",
+      "u": "https://elcinema.com/en/work/2091797/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_81e616b996a020fc0a682274443da77705bcbe526f5803bc774e9be920086a72.jpg"
      },
      {
-      "t": "Women Don't Know How to Lie",
-      "u": "https://elcinema.com/en/work/2006017/",
-      "img": "https://media0110.elcinema.com/uploads/_315x420_e70d5e777fa13268ec47fc493aa6e7bde60b05e9779106ed7717670ad7cd781b.jpg"
+      "t": "Um Raja",
+      "u": "https://elcinema.com/en/work/2096717/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_ee27d89a5bb50282bd83a7a2bcc96d749eb10cfb0d3d0f6611d3a5195bd2fcc8.jpg"
      },
      {
-      "t": "Madagascar",
-      "u": "https://elcinema.com/en/work/2003083/",
-      "img": "https://media0110.elcinema.com/uploads/_315x420_f3d05fad420f07dac37cbd3e6060afd56007e5ea61cf61be6a1fc1d73c9f435c.jpg"
+      "t": "Mish Mohem Al Esm",
+      "u": "https://elcinema.com/en/work/2087137/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_57f8ac73fc38495a31215b900fd1af23ea7d92bdb70deedb00a2416583c82731.jpg"
      },
      {
-      "t": "Etnen Gherna",
-      "u": "https://elcinema.com/en/work/2096453/",
-      "img": "https://media0110.elcinema.com/uploads/_315x420_ed8967ce62a41b1bdea66ea854c82a5ab237c2f6f241d443d75da6e661bc9cd8.jpg"
+      "t": "Aşk Laftan Anlamaz",
+      "u": "https://elcinema.com/en/work/2051110/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_c01d94768bb8bc7e9c943f79144c417fee0df05885e37a88b17aefcbb654b1c9.jpg"
+     },
+     {
+      "t": "Cranberry Sorbet",
+      "u": "https://elcinema.com/en/work/2083228/",
+      "img": "https://media0110.elcinema.com/uploads/_315x420_f74f4c1d4d092ab6fb4474d30af45fabb53612cce3e17b700ab84e080d18db75.jpg"
      }
     ],
     "now": [
@@ -2605,10 +2601,37 @@
     },
     "https://elcinema.com/en/work/2096453/": {
      "title_ar": "اتنين غيرنا"
+    },
+    "https://elcinema.com/en/work/2025495/": {
+     "title_ar": "السيد بيبودي وشيرمان"
+    },
+    "https://elcinema.com/en/work/2091668/": {
+     "title_ar": "بارينتيني"
+    },
+    "https://elcinema.com/en/work/2062871/": {
+     "title_ar": "كاليفورنيكيشن ج7"
+    },
+    "https://elcinema.com/en/work/1705136/": {
+     "title_ar": "بطل للنهاية"
+    },
+    "https://elcinema.com/en/work/2057285/": {
+     "title_ar": "جاسوسي"
+    },
+    "https://elcinema.com/en/work/2091797/": {
+     "title_ar": "ولاد الشمس"
+    },
+    "https://elcinema.com/en/work/2096717/": {
+     "title_ar": "أم رجا"
+    },
+    "https://elcinema.com/en/work/2087137/": {
+     "title_ar": "مش مهم الاسم"
+    },
+    "https://elcinema.com/en/work/2083228/": {
+     "title_ar": "شراب التوت"
     }
    },
    "imdb": {
-    "upd": "2026-12-16T20:08:56+03:00",
+    "upd": "2026-12-16T23:08:57+03:00",
     "src": "IMDb · الأكثر شعبية",
     "items": [
      {
@@ -2824,4 +2847,4 @@
    ]
   }
  }
-}
+    }
