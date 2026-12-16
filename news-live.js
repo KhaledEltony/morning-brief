@@ -1,7 +1,7 @@
 /* news-live.js — الأخبار بتتسحب من المصادر نفسها لحظة ما تفتح الصفحة.
    قبل كده الصفحة كانت بتقرا ملفين ثابتين (news_reddit.json و news_global.json)
    مش بيتحدثوا غير لما حد يرفعهم، فكان الريفريش بيجيب نفس المحتوى القديم.
-   الملف ده بيضيف سحب مباشر من مصادر بتسمح بالنداء من المتصفح، وبيعرض الأحدث الأول. */
+   الشكل: بلوكين بس — «مصادر عالمية» (وفيه الأخبار الحية) و«أهم الأخبار» (ريديت). */
 (function(){
   var FEEDS=[
     {n:'CNN عربي', u:'https://arabic.cnn.com/api/v1/rss/rss.xml'},
@@ -42,49 +42,60 @@
       return pack;
     });
   };
-  function fresh(){
-    var pack=window.__live||cache(), arr=[];
-    ((pack&&pack.items)||[]).forEach(function(x){ arr.push({n:x.n,u:x.u,sub:x.sub,dt:x.dt,live:1}); });
+  function key(u){ return String(u||'').replace(/[?#].*$/,'').replace(/^https?:\/\/(www\.)?/,'').replace(/\/+$/,'').toLowerCase(); }
+  function ms(dt){ var t=dt?new Date(dt).getTime():0; return isNaN(t)?0:t; }
+  // كل الأخبار في قائمة واحدة: سحب مباشر + آخر بناء للبيانات + المصادر العالمية المحفوظة
+  function allNews(){
+    var pack=window.__live||cache(), arr=[], seen={};
+    function add(x){ var k=key(x.u); if(!k||seen[k]) return; seen[k]=1; arr.push(x); }
+    ((pack&&pack.items)||[]).forEach(function(x){ add({n:x.n,u:x.u,sub:x.sub,dt:x.dt}); });
     var sn=(typeof sec==='function')?sec('news'):{items:[]};
-    (sn.items||[]).forEach(function(x){ arr.push({n:x.t,u:x.u,sub:x.m||'خبر',dt:x.ts,y:x.y}); });
-    var seen={}, out=[];
-    arr.forEach(function(x){
-      if(!x.dt) return;
-      var k=String(x.u||'').replace(/[?#].*$/,'').replace(/^https?:\/\/(www\.)?/,'').replace(/\/+$/,'').toLowerCase();
-      if(!k||seen[k]) return; seen[k]=1; out.push(x);
-    });
-    out.sort(function(a,b){ return (b.dt?new Date(b.dt).getTime():0)-(a.dt?new Date(a.dt).getTime():0); });
-    return out;
+    (sn.items||[]).forEach(function(x){ add({n:x.t,u:x.u,sub:x.m||'خبر',dt:x.ts,y:x.y}); });
+    (gnAll()||[]).forEach(function(x){ add({n:x.n,u:x.u,sub:x.sub,dt:x.dt,y:x.y}); });
+    arr.sort(function(a,b){ return ms(b.dt)-ms(a.dt); });
+    return arr;
   }
-  function card(){
-    var L=fresh().slice(0,16);
+  function sourcesLine(){
+    var pack=window.__live||cache(), G=(typeof D!=='undefined'&&D)?D.gnews:null;
+    var out=[];
+    if(pack&&pack.src) out=out.concat(pack.src);
+    if(G&&G.srcs) G.srcs.forEach(function(s){ if(out.indexOf(s)<0) out.push(s); });
+    if(!out.length){ try{ var s=sec('news').src; if(s) out=[s]; }catch(e){} }
+    return out.join(' · ')||'مصادر الأخبار';
+  }
+  function worldCard(){
+    var L=allNews().slice(0,20);
     if(!L.length) return '';
     var pack=window.__live||cache();
-    var srcs=(pack&&pack.src&&pack.src.length)?pack.src.join(' · '):(((typeof sec==='function')&&sec('news').src)||'مصادر الأخبار');
-    return '<div class="card"><div class="ch"><h2>الأخبار دلوقتي</h2><span class="sub">'+srcs+'</span>'+stmp(L[0].dt)+'</div>'+
+    var stamp=(pack&&pack.at)?pack.at:((typeof D!=='undefined'&&D&&D.gnews&&D.gnews.upd)||null);
+    return '<div class="card"><div class="ch"><h2>مصادر عالمية</h2><span class="sub">'+sourcesLine()+'</span>'+(stamp?stmp(stamp):'')+'</div>'+
       L.map(function(x){
         return '<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div>'+
           '<div class="t">'+x.n+'</div>'+
-          '<div class="m"><span class="srcbadge">'+x.sub+'</span>'+(x.dt?age(x.dt):'')+(x.live?' · سحب مباشر':' · آخر بناء')+'</div>'+
+          '<div class="m"><span class="srcbadge">'+x.sub+'</span>'+(x.dt?age(x.dt):'')+'</div>'+
+          (x.y?'<div class="why">ليه يهمك: '+x.y+'</div>':'')+
+          '</div></a>';
+      }).join('')+'</div>';
+  }
+  function redditCard(){
+    var DD=(typeof D!=='undefined'&&D)?D:{};
+    var R=DD.reddit;
+    var L=(rdAll()||[]).slice().sort(function(a,b){ return (b.sc||0)-(a.sc||0); });
+    if(!L.length) return '';
+    return '<div class="card"><div class="ch"><h2>أهم الأخبار</h2><span class="sub">ريديت · أعلى الأسبوع</span>'+stmp(R&&R.upd)+'</div>'+
+      L.map(function(x){
+        return '<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div>'+
+          '<div class="t">'+x.n+'</div>'+
+          '<div class="m"><span class="srcbadge">من ريديت</span>'+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق'+(gnAge(x.dt)?(' · '+gnAge(x.dt)):'')+'</div>'+
           (x.y?'<div class="why">ليه يهمك: '+x.y+'</div>':'')+
           '</div></a>';
       }).join('')+'</div>';
   }
   window.renderNews=function(){
-    var DD=(typeof D!=='undefined'&&D)?D:{};
-    var R=DD.reddit, G=DD.gnews, GL=gnAll();
-    var L=(rdAll()||[]).slice().sort(function(a,b){ return (b.sc||0)-(a.sc||0); });
-    var fr=fresh();
+    var L=allNews();
     var head='<h1 class="sec">الأخبار</h1>'+
-      '<div class="sub2">'+(fr.length?('مباشر من المصادر · أحدث خبر '+age(fr[0].dt)+' · '+num(fr.length,0)+' خبر'):'لسه مفيش أخبار محمّلة — اعمل ريفريش')+'</div>';
-    var redditCard=L.length?('<div class="card"><div class="ch"><h2>أهم الأخبار</h2><span class="sub">ريديت · أعلى الأسبوع</span>'+stmp(R&&R.upd)+'</div>'+L.map(function(x){
-      return '<a class="row" href="'+x.u+'" target="_blank" rel="noopener"><div>'+
-        '<div class="t">'+x.n+'</div>'+
-        '<div class="m"><span class="srcbadge">من ريديت</span>'+num(x.sc,0)+' صوت · '+num(x.cm,0)+' تعليق'+(gnAge(x.dt)?(' · '+gnAge(x.dt)):'')+'</div>'+
-        (x.y?'<div class="why">ليه يهمك: '+x.y+'</div>':'')+
-        '</div></a>';
-    }).join('')+'</div>'):'';
-    return head+card()+(GL.length?gnCard(true):'')+redditCard;
+      '<div class="sub2">'+(L.length?('مباشر من المصادر · أحدث خبر '+age(L[0].dt)+' · '+num(L.length,0)+' خبر'):'لسه مفيش أخبار محمّلة — اعمل ريفريش')+'</div>';
+    return head+worldCard()+redditCard();
   };
   // جدول الأقسام في app3.js محتفظ بالدالة الأصلية وقت التحميل، فلازم نستبدلها جواه كمان
   try{
