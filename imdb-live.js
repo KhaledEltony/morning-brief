@@ -4,7 +4,7 @@
    مفيش أي رقم أو اسم متحسب هنا: كل بلوك بيقول مصدره ووقت السحب، ولو السحب فشل بيقول كده. */
 (function(){
   var PROXY='https://r.jina.ai/';
-  var KEY='khal-imdb-sec';
+  var KEY='khal-imdb-sec2';
   var MAXAGE=20*60*1000;
   var DATA={};
   try{ DATA=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ DATA={}; }
