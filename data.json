@@ -116,6 +116,10 @@
    {
     "t": "2026-12-17T14:28:25+03:00",
     "v": 54.2
+   },
+   {
+    "t": "2026-12-17T14:42:26+03:00",
+    "v": 54.2
    }
   ],
   "iq": [
@@ -233,6 +237,10 @@
    },
    {
     "t": "2026-12-17T14:28:25+03:00",
+    "v": 168200
+   },
+   {
+    "t": "2026-12-17T14:42:26+03:00",
     "v": 168200
    }
   ],
@@ -352,6 +360,10 @@
    {
     "t": "2026-12-17T14:28:25+03:00",
     "v": 5602
+   },
+   {
+    "t": "2026-12-17T14:42:26+03:00",
+    "v": 5606
    }
   ]
  },
@@ -387,7 +399,7 @@
    },
    {
     "d": "2026-12-17",
-    "v": 54.1
+    "v": 54.12
    }
   ],
   "gold": [
@@ -421,31 +433,31 @@
    },
    {
     "d": "2026-12-17",
-    "v": 5622
+    "v": 5624
    }
   ],
   "src": "ياهو فاينانس · إغلاق يومي",
   "asof": "2026-12-17"
  },
- "gen": "2026-12-17T14:28:25+03:00",
- "genAr": "١٤:٢٨",
+ "gen": "2026-12-17T14:42:26+03:00",
+ "genAr": "١٤:٤٢",
  "date": "الخميس ١٧ ديسمبر ٢٠٢٦",
  "rates": {
   "eg": 54.2,
   "egUsd": 54.2,
   "iqOfficial": 1516.52,
   "egUpd": "2026-12-17T03:02:32+03:00",
-  "gold": 5602,
-  "goldOz": 3674.21,
-  "goldUpd": "2026-12-17T14:28:26+03:00",
+  "gold": 5606,
+  "goldOz": 3676.73,
+  "goldUpd": "2026-12-17T14:42:26+03:00",
   "iqUsd": 1682.0,
   "iq": 168200,
   "iqBuy": 168150,
-  "iqUpd": "2026-12-17T14:28:27+03:00",
+  "iqUpd": "2026-12-17T14:42:27+03:00",
   "iqSrcOk": true,
   "prev_eg": 54.2,
-  "prev_gold": 5601,
-  "prev_iq": 168350,
+  "prev_gold": 5602,
+  "prev_iq": 168200,
   "cbiUsd": 1510.0,
   "cbiNote": "من موقع البنك المركزي"
  },
@@ -462,7 +474,7 @@
    "max": 20,
    "min": 8
   },
-  "upd": "2026-12-17T14:28:28+03:00",
+  "upd": "2026-12-17T14:42:28+03:00",
   "src": "open-meteo"
  },
  "sal": {
@@ -474,9 +486,39 @@
  },
  "sections": {
   "news": {
-   "upd": "2026-12-17T14:28:58+03:00",
+   "upd": "2026-12-17T14:43:03+03:00",
    "src": "BBC عربي · CNN عربي · RT عربي · أخبار جوجل",
    "items": [
+    {
+     "t": "طلاء روسي يتحول إلى درع عند ملامسة النار",
+     "u": "https://rtarabic.com/technology/1864670-%D8%B1%D9%88%D8%B3%D9%8A%D8%A7%D8%A7%D8%A8%D8%AA%D9%83%D8%A7%D8%B1-%D8%B7%D9%84%D8%A7%D8%A1-%D9%85%D8%AF%D8%B1%D8%B9-%D9%8A%D8%AD%D9%85%D9%8A-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%AF-%D9%85%D9%86-%D8%A7%D9%84%D8%AD%D8%B1%D8%A7%D8%A6%D9%82/",
+     "m": "RT عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-17T14:34:22+03:00",
+     "q": "ابتكر علماء جامعتي نوفوسيبيرسك وفولغوغراد الروسيتين طلاء مقاوما للحريق والحرارة، باستخدام أنابيب الكربون النانوية وحصلوا على براءة اختراع.",
+     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b23c02e4c59b75e5042e27d.png"
+    },
+    {
+     "t": "أنغولا تراهن على قطاعات جديدة لتنويع اقتصادها",
+     "u": "https://arabic.cnn.com/world/video/2026/12/17/v207230-60-second-economy-angola-southern-africa-renewable-energy",
+     "m": "CNN عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-17T14:32:45+03:00",
+     "q": "رغم هيمنة النفط على اقتصاد أنغولا، الدولة الواقعة في جنوب القارة الإفريقية، تعمل البلاد على وضع أسس لتنويع اقتصادها وتحقيق النمو. وتسعى إلى استقطاب المستثمرين للمشاركة في",
+     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/17/images/352970.jpg"
+    },
+    {
+     "t": "مقتل 4 من قوات حفظ السلام بقذيفة إسرائيلية جنوب سوريا، والشيباني يقول: أكثر من 5 آلاف انتهاك منذ عامين",
+     "u": "https://www.bbc.com/arabic/articles/c83vgqqpp92eo?at_medium=RSS&at_campaign=rss",
+     "m": "BBC عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-17T14:29:42+03:00",
+     "q": "أصابت قذيفة مدفعية إسرائيلية موقعاً لقوة \"أندوف\" في جنوب سوريا، وقال الجيش الإسرائيلي إن القذيفة أصابت الموقع \"عن طريق الخطأ\"، في حين وصفت دمشق الضربة بأنها \"اعتداء سافر\"",
+     "img": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/b2c9/live/01d9b9a0-f997-11f1-b8be-03f8355dbf57.jpg"
+    },
     {
      "t": "غرق ناقلة نفط مرتبطة بالسعودية قبالة جيبوتي وفقدان 7 من طاقمها",
      "u": "https://rtarabic.com/middle_east/1864827-%D8%BA%D8%B1%D9%82-%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%86%D9%81%D8%B7-%D9%85%D8%B1%D8%AA%D8%A8%D8%B7%D8%A9-%D8%A8%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D9%82%D8%A8%D8%A7%D9%84%D8%A9-%D8%AC%D9%8A%D8%A8%D9%88%D8%AA%D9%8A-%D9%88%D9%81%D9%82%D8%AF%D8%A7%D9%86-7-%D9%85%D9%86-%D8%B7%D8%A7%D9%82%D9%85%D9%87%D8%A7/",
@@ -558,16 +600,6 @@
      "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/x_0,y_319,w_3176,h_1787,c_crop/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/11/27/images/351097.jpg"
     },
     {
-     "t": "الدفاع الروسية تنشر لقطات لتحميل صاروخ \"يارس\" في منصة إطلاق",
-     "u": "https://rtarabic.com/videoclub/1864804-%D8%A7%D9%84%D8%AF%D9%81%D8%A7%D8%B9-%D8%A7%D9%84%D8%B1%D9%88%D8%B3%D9%8A%D8%A9-%D8%AA%D9%86%D8%B4%D8%B1-%D9%84%D9%82%D8%B7%D8%A7%D8%AA-%D9%84%D8%AA%D8%AD%D9%85%D9%8A%D9%84-%D8%B5%D8%A7%D8%B1%D9%88%D8%AE-%D9%8A%D8%A7%D8%B1%D8%B3-%D9%81%D9%8A-%D9%85%D9%86%D8%B5%D8%A9-%D8%A5%D8%B7%D9%84%D8%A7%D9%82/",
-     "m": "RT عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-17T13:58:21+03:00",
-     "q": "أعلنت وزارة الدفاع الروسية عن إجراء عملية تحميل صاروخ باليستي عابر للقارات من طراز \"يارس\" في منصة إطلاق صومعية.",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b23c0044c59b71e873894b1.png"
-    },
-    {
      "t": "الحكومة اليمنية تحذّر من \"التهديد الحوثي\" للملاحة الدولية، وغرق ناقلة قبالة سواحل جيبوتي",
      "u": "https://www.bbc.com/arabic/articles/c804wwp7dg62o?at_medium=RSS&at_campaign=rss",
      "m": "BBC عربي",
@@ -578,16 +610,6 @@
      "img": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/9534/live/0d2312c0-f9e7-11f1-857b-116d6e26972c.jpg"
     },
     {
-     "t": "مراسل CNN يمتطي صهوة حصان مثل رعاة البقر لاستكشاف طبيعة كابادوكيا الخلابة",
-     "u": "https://arabic.cnn.com/travel/video/2026/12/17/v207228-turkey-cappadocia-cowboys-spc-digvid",
-     "m": "CNN عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-17T13:46:50+03:00",
-     "q": "يترك ليروي آه بن، منتج لدى CNN، الجولات السياحية بتجربة ركوب الخيل في مزرعة \"الإخوة دالتون\" للخيول في كابادوكيا بتركيا، حيث يتعلّم أصول حياة رعاة البقر قبل الانطلاق في جو",
-     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/17/images/352968.jpg"
-    },
-    {
      "t": "وكالة الطاقة : حرب الشرق الأوسط تدفع الطلب على الفحم لمستوى قياسي",
      "u": "https://news.google.com/rss/articles/CBMi3gJBVV95cUxQUEFuMXNtLTRaNlJwcWY1NG1RRXZnMXBmYTJ1dDBYME43UGZ6dk9BVmZXSzRwYW1GV0NMZ2luVXNNSUktWnF5dUhBU283Njc2bS03TEg0QWc5RnhJZEkwb21hTUNDbVcwb0pwZHNObGdFRkRDUF9QTjdxU3E2Vjl3ZGFXQ01HVS02OW91OE1MSXJfQzRQcDJQNFFfRFBFSVNtNm1zTFJDbFFsbklHQXhFOG5pMUJ0VE92VWNUYnBoNkpWVTlyc1pmVnpoZnBRZXNtMVNpcHpCeVNySkVlRWROSVkzUV93VmI0YUR1aEM5NFRRZ0FINWJwOVg1cnhhekNGN3JOOXhGcG5VRXJndVNXVHlQb3ZpcWdPTkppdmcyYXNGY1FJaWtzZzlHY2NWcFVFSUlvMTc2MjkzODI1Sm9lOFQxa3diTmR6azZHMnpUWTFvcFVmWXRpYkhaT2dwdw?oc=5",
      "m": "جريدة المال",
@@ -596,14 +618,12 @@
      "ts": "2026-12-17T13:45:57+03:00"
     },
     {
-     "t": "“أعتقد أننا في ورطة“.. مذيع CNN يكشف مخاوفه من الذكاء الاصطناعي",
-     "u": "https://arabic.cnn.com/world/video/2026/12/17/v207229-berman-ai-officehours-vod",
-     "m": "CNN عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-17T13:12:54+03:00",
-     "q": "أعرب مذيع CNN جون بيرمان عن قلقه الشديد بشأن مستقبل الذكاء الاصطناعي، بعد تجربته في إعداد فيلم وثائقي يتناول هذه التكنولوجيا. وقال بيرمان إنه لا يثق بالأشخاص الذين يتخذون",
-     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/17/images/352969.jpg"
+     "t": "الأرصاد تكشف تفاصيل حالة الطقس: أمطار غزيرة على هذه المناطق",
+     "u": "https://news.google.com/rss/articles/CBMi7wNBVV95cUxQWnNsRW5yeVY3cElXV1lWMUZtYmw1M0hMc0N6aDZ0Yl9CWFhzekVQbUowM0hCU25tZWxUSEdLcG00U3J5TlhzOGluTDVYaW9aSTVJU05KT3dZMUYwVGQtalY4cnZlbFJPbHRNcm9wSmNObWJUcXJ1NWNCZzRDUVVtQTk4RVg1dVVnUHNMYnNHTjlWb19ZcF9sNHpCVzlaSWlxSEttOHdnUkMxak1BQllSakxNUUp3T3pxclBvdUh4cHJtR01PeWw1bHZzU0lQZFUwOHVWclRVMkc1eUJ2WEFlQ0xScXBfdnc1bE1hX2tJSHB2ZEEzLWFRZ0xHZHhjalFWSUJQLVc2NDNfYW50Z1dsNkRNd3NSOUNCU3daMWZrdWJpVHJNWVFxQVR6RHBFUjJuWXhiWTFRUEEybHRBR1VGOVFyTnVnbjlJT1Y0QnpMb2hqczdQTDB5dEJtcVVNbWEtYVVnZWpkS3ZJTU9PdVlKZGJNeGMtYmJnR19mSjV6SWFwaVNjYjJSWFdqcExDTGxjV0R2dC1VYWZEaDk3WmRyMkFsdUxhZTVaRzN2SmxMdWxfMURteXJyNThxZE9HM0N2VURFVmstMlZtYnBYOXExWW9obWJVWndHSUp1cnVrd29XWFF2ZXpDWm10UHdJLW_SAeoDQVVfeXFMTjdOYTBXU0RxNnktX2c5YWYzbnRDb2ZnZmhicWxCa3FKVTYxc1NjQlU1QlN0MmlwMGFVbEcyNEVCM1FRTm15a3VPN1NOekNQLTY0U3lfX3NHaVdOS2gyY014dEplLU5vZGdyQnJEcnhiUllxcVloMjl2UURqNHg2YXgwdVZTZEFFZ2YzUF9LVkZPTVdTbzF0bFhCUWxyTnVGbTAzMkpEaEgzM0N5OGtGMGgwUWROaldDUWN1VExWclNQZ1c4TldQQ1FJbThIQnBPR0V2cFNsZXBubF94Uk1JNHRvbVNWbV9mTHhmc2VIczFUaUNWWDktZkRJX0YwRUZrTVJBMHVPdXRtVFlYVXV6WEJYdlg4MXZ6T00zOHA4dGlGc0tNbS1uM1VVN2Z2NGFDbHZSU0I5V0xpNXhQMThpR1M4QUd4dzFSNlVObXpOanJIUjRvZjJvcXM5ZTBnVWVZQmMxQU5QdV9tX3BhQkQyTHF0NzJHRUdvWXR5WDJidDZEVEV4WW9HX1hIc2docjRTbDBkSXc0TVFXSkt5RS10OUN5VExjdHIyM2pNbFVpbVRzVURUWWJKNzhlclFzajJkLVFMTVlGRVE5VXdsYlBhMFNvdjVwYkpyZGZsTXBsQ2pmX2RBMTBaTlZsQQ?oc=5",
+     "m": "اليوم السابع",
+     "scl": "مصر",
+     "sc": "eg",
+     "ts": "2026-12-17T13:32:00+03:00"
     },
     {
      "t": "النفط يواصل الارتفاع مع تفاقم المخاوف بشأن إمدادات الشرق الأوسط",
@@ -748,14 +768,6 @@
      "scl": "العراق",
      "sc": "iq",
      "ts": "2026-12-16T16:00:00+03:00"
-    },
-    {
-     "t": "\"حديقة الحيوان\" المصرية تعود.. موعد الافتتاح وأسعار التذاكر وحقيقة تحديد مدة الزيارة",
-     "u": "https://news.google.com/rss/articles/CBMioAVBVV95cUxPUDlnbWp0b3lkenk5OFU5bm9FUjZDY0RBNERZbUl1LTNxazUwLWVZMWR3bk9jQUFCRmM0RkEwZ08ybTYzbkVEMzhDT1g4bW53cjFzVU4wUlg2TDAtb2VmdlZCUU9DZkw5dWw0Mll2ZVN3MlV5Ry1Jb0pNUWwwMVVSV2tlQ2dvZzIwaVRueExxc2xJRkVZdGNyYUxkNE01TEN0SzcyNkZtZ0VxOTJPWFFOMzlmZVJqQUNxa2J6V2x3Nm1HQXdGWkRrMHlfSzNndFJuMGRJUkJ0N3FaYjc5V1VNaG83ZU1KaXdwcXExSjluUjMyS0MtVF9uOVk0OGYtZFMtckhYM25aRGFiQkRseUMzWTJ0bjhzd0VNWkgyaVRrSXp6WTBlWlplOW1zYWJualRtcGtYZXNJUEdRcUlMYTJTTUZyLVlSZXUwVHp1RE1lNzV5SS1KNVlvWFo0NDlnZ0hnTEtubmg5dE5OR005WGVNWU1IZHUydEJhSUtleDd4eGhxUTdITEp3a1BJOFl3MEkyWW15RExCcEJWXzFhUVZnb0d0TkIzQXFtQnh4QmZ3QzJFMXU4RW1WTzZDVlkyMzgtXy1sV2F1WVR1dTVkLWpsaXJYRk9SQzRkeGtVcjlKdUtMOEpPNWJzOEZXRk5RNTlobWRjOVhlZk9YTjVWcTFUZW1aUmxpRlpaOVRnazFwZFdnTjFFUWVsLUdxcDRsWW85VGlSUDZrVFlLaU8zdldBTmdzaWtPaGQ0NlYwOUd2aHg1emV6ZVZCQlg0S3Vldy1lWnFFeTVXYVExTklZYjFucEZiRUR3Nk14b19YRW81UGZGSTNYbVhvYlROcFZIcmNacW51SGpod3NOZjFZWnNTYW5nMlhCaDVialN2eG01dVrSAaYFQVVfeXFMTjNsSDJJRmNpZ3ljeW53X1o2Nm1lN2pwSXNzTUtKMGp1eVlYMVpLRlA3RFA0RGZZSndhckF6a29iSVRTVzVwLUVLNl9QVjhVdXhVLXl6Q0VzOFRfX2NVbllCZ3ZOS2FQTHNVdFRMVTdIUVppbTdQaGJNUUhQaDVXX1c4SWh0ZVV6bEVmQjBpSDQ2WW1zYW1xRld6NmNJazBjOGhCaDd1RktMMmd6a05fY3pucWJxZkhCR0ROSmkxSXlOdHJWdnY1cXNoWEdSbno5LVVVX2VtcGl2SHROd2lTRTduVjMtZHlCYlRUeGtqemw4RnJ0MHFxN1pEdUtfNXNvRFhETGRLREs4emc5R2ZxQXI0Q2pfYXVRb2JpTVRZdUVkQTZCVWNmRkxOZlZ1Rk80RC1naDB6UUN0VzlObFFvcWlzczlaaDNzV29NSWVYLWlFTnpZYW9lZHNQTVYzTVpBb1lHUEtGRVJlNDVmR3NFbEJkdzhrT3BlZDNrYl9TSkpVQ0gySVQ3YXQ3QmZjNGJsX0lQbzdycktnalNJeDFlUkphWlNTcUFFR25BZWEwQnNoZ2NycTdyZ1hzazRqMk5oa1NZSEZRcmIwaUI5eHVudTZiZWRhUE12bFc4Y0kxeVlYSy1zTDlOVC05S3NmWG9yaC15Rl9qcm16dXAyc1d5T3AteWludHFNcHVXb1FMRWR3THRuXzR5Wk16U1phdGNMbi1MeUdCdnlhSTg0NGtzM2dTMWppREM0SUFHUkVHYVR2T0M5RXVuUWZ4Z3dNQ0prT0QwLWM2YWJqX21hckNaNjBncUwzOGt3ZTZwM3NTS2dielRUY2JiUXNPU25Xb3M1SkZFQzlLdGxLZmdtWjZpVE9Mcll1WWlhcFVkdjB3QnV1aUpXdEZn?oc=5",
-     "m": "العربية",
-     "scl": "مصر",
-     "sc": "eg",
-     "ts": "2026-12-16T13:13:00+03:00"
     },
     {
      "t": "قمة ميامي.. صفقات ترامب تزاحم التوافق وتعيد رسم النفوذ",
@@ -2945,7 +2957,7 @@
    }
   },
   "shop": {
-   "upd": "2026-12-17T14:29:04+03:00",
+   "upd": "2026-12-17T14:43:09+03:00",
    "src": "Miswag · أسعار المنتجات اللي بتشتريها",
    "items": [
     {
@@ -2998,95 +3010,88 @@
    "items": []
   },
   "jobs": {
-   "upd": "2026-12-17T14:29:05+03:00",
+   "upd": "2026-12-17T14:43:58+03:00",
    "src": "LinkedIn · وظايف مفتوحة دلوقتي (مصر والعراق)",
    "items": [
     {
-     "t": "Operations Manager",
-     "c": "The HR Game",
-     "m": "القاهرة القاهرة الجديدة مصر",
-     "d": "2026-11-19",
-     "u": "https://www.linkedin.com/jobs/view/4492421646/",
-     "q": "operations manager",
-     "req": "Bachelor's degree in Operations Management, Hospitality, Business Administration, or a related field • 3-5 years of leadership experience in Property Management, Hospitality Operations, or Short-Term Rental Management • Proven experience managing housekeeping, logistics, vendor relationships, and field operations teams • Strong financial "
+     "t": "Supply Chain Manager",
+     "c": "Sandoz Egypt",
+     "m": "القاهرة القاهرة مصر",
+     "d": "2026-12-16",
+     "u": "https://www.linkedin.com/jobs/view/4503241038/",
+     "q": "supply chain manager"
     },
     {
-     "t": "Operation Manager - (Flight Reservation - BPO)",
-     "c": "VXI Global Solutions",
-     "m": "القاهرة مصر",
-     "d": "2026-11-30",
-     "u": "https://www.linkedin.com/jobs/view/4495967645/",
-     "q": "operations manager",
-     "req": "Bachelor's degree in Business Administration or a relevant field. • 3–5+ years of experience in Operations Management within the BPO industry. • Previous experience managing large-scale customer service operations. • Flight Reservation / Travel Account experience is highly a must. • Proven experience leading multiple teams and managing Te"
-    },
-    {
-     "t": "Operations Manager - Artificial Lift",
-     "c": "Weatherford",
+     "t": "External Supply Manager - EM CHC AMET",
+     "c": "Opella",
      "m": "القاهرة القاهرة مصر",
      "d": "2026-12-08",
-     "u": "https://www.linkedin.com/jobs/view/4489749489/",
-     "q": "operations manager",
-     "req": "(demand); crew utilisation, asset utilisation and inventory management to positively affect EBITDA • Ensure that the Artificial Lift Product Line maintains its strategic focus on the provision of a quality service to customers • Ensures the organisation is optimally suited to deliver the best job execution with outstanding Service Quality"
+     "u": "https://www.linkedin.com/jobs/view/4475522429/",
+     "q": "supply chain manager"
     },
     {
-     "t": "Operations Manager",
-     "c": "IntouchCX",
-     "m": "القاهرة القاهرة مصر",
-     "d": "2026-09-17",
-     "u": "https://www.linkedin.com/jobs/view/4467803528/",
-     "q": "operations manager",
-     "req": "About IntouchCX IntouchCX is a global leader in digital customer experience management, back office processing, trust &amp; safety solutions, and AI services. For over 25 years, we’ve scaled with soul, building trusted long-term partnerships and empowering our people to drive positive change. About The Job We’re searching for an Operation"
-    },
-    {
-     "t": "Operations Manager, Fulfilment Center Operations",
+     "t": "Instock Manager, Strategic Initiatives, MENA",
      "c": "Amazon",
      "m": "القاهرة القاهرة مصر",
      "d": "2026-12-09",
-     "u": "https://www.linkedin.com/jobs/view/4480979161/",
-     "q": "operations manager",
-     "req": ", and partnering with other Leaders to load balance • Manage safety, quality, productivity, and customer delivery promises • Collaborate with all support teams including Safety, Engineering, Loss Prevention, Quality Assurance, Human Resources to develop plans to meet business objectives A day in the life As an Operations Manager, you will"
+     "u": "https://www.linkedin.com/jobs/view/4488849819/",
+     "q": "supply chain manager"
     },
     {
-     "t": "Operations Manager",
-     "c": "DiDi",
-     "m": "القاهرة القاهرة مصر",
-     "d": "2026-12-01",
-     "u": "https://www.linkedin.com/jobs/view/4488136310/",
-     "q": "operations manager",
-     "req": "of the candidate. We do not discriminate against any employee or applicant based on their gender, age, sexual orientation, nationality, marital status, pregnancy/maternity, disability, race, religion and beliefs, or any other status protected by applicable laws wherever we operate. We are committed to building inclusive and diverse teams,"
+     "t": "Planning Manager (Supply Chain)",
+     "c": "Linah Farms",
+     "m": "الجيزة الدقي مصر",
+     "d": "2026-11-17",
+     "u": "https://www.linkedin.com/jobs/view/4491568292/",
+     "q": "supply chain manager"
     },
     {
-     "t": "Business Operations Manager",
-     "c": "Foodhub",
-     "m": "الجيزة أكتوبر 6 مصر",
-     "d": "2026-12-08",
-     "u": "https://www.linkedin.com/jobs/view/4499813843/",
-     "q": "operations manager"
-    },
-    {
-     "t": "Center Operations Manager (Ain Shams)",
-     "c": "Grifols Egypt for Plasma Derivatives (GEPD)",
-     "m": "القاهرة القاهرة مصر",
-     "d": "2026-10-13",
-     "u": "https://www.linkedin.com/jobs/view/4478115476/",
-     "q": "operations manager",
-     "req": "from the donor center; ensures accurate labeling and documentation; and, authorizes final shipment. • Perform a review of the documentation of unsuitable test results and the disposition of the associated results. • Document, investigate, and perform root cause analysis for deviations and customer complaints, specifically in how they rela"
-    },
-    {
-     "t": "Mall Operation Manager",
-     "c": "KAD Commercial Property Management",
+     "t": "S&amp;OP Planning Manager",
+     "c": "EVA pharma",
      "m": "الجيزة الجيزة مصر",
-     "d": "2026-08-07",
-     "u": "https://www.linkedin.com/jobs/view/4450744111/",
-     "q": "operations manager"
+     "d": "2026-11-17",
+     "u": "https://www.linkedin.com/jobs/view/4490435706/",
+     "q": "supply chain manager"
     },
     {
-     "t": "Center Operations Manager",
-     "c": "Grifols Egypt for Plasma Derivatives (GEPD)",
+     "t": "Procurement and Supply Chain Manager Multinational",
+     "c": "PILLARS",
      "m": "القاهرة القاهرة مصر",
-     "d": "2026-10-12",
-     "u": "https://www.linkedin.com/jobs/view/4477586239/",
-     "q": "operations manager"
+     "d": "2026-11-19",
+     "u": "https://www.linkedin.com/jobs/view/4492739686/",
+     "q": "supply chain manager"
+    },
+    {
+     "t": "Instock Manager, MENA Instock Mgt",
+     "c": "Amazon",
+     "m": "القاهرة القاهرة مصر",
+     "d": "2026-12-09",
+     "u": "https://www.linkedin.com/jobs/view/4492074925/",
+     "q": "supply chain manager"
+    },
+    {
+     "t": "Supply Chain Manager – Egypt",
+     "c": "Confidential Company",
+     "m": "القاهرة مصر",
+     "d": "2026-12-13",
+     "u": "https://www.linkedin.com/jobs/view/4499585760/",
+     "q": "supply chain manager"
+    },
+    {
+     "t": "Planning Manager",
+     "c": "Givaudan",
+     "m": "القاهرة القاهرة مصر",
+     "d": "2026-12-13",
+     "u": "https://www.linkedin.com/jobs/view/4477821784/",
+     "q": "supply chain manager"
+    },
+    {
+     "t": "MRP Lead",
+     "c": "PepsiCo",
+     "m": "القاهرة القاهرة الجديدة مصر",
+     "d": "2026-12-12",
+     "u": "https://www.linkedin.com/jobs/view/4483068583/",
+     "q": "supply chain manager"
     }
    ]
   }
