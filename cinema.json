@@ -1,5 +1,5 @@
 {
- "upd": "2026-12-17T17:08:35+03:00",
+ "upd": "2026-12-17T20:08:34+03:00",
  "src": "elcinema · السينمات ومواعيد العرض في العراق ومصر",
  "items": [
   {
@@ -18,11 +18,6 @@
    "img": "https://media0110.elcinema.com/uploads/_315x420_a4c693a0a968c378a3a0bcafec28b847d9d95031378dded71391acf503af3efd.jpg"
   },
   {
-   "t": "Focker In-Law",
-   "u": "https://elcinema.com/en/work/2097394/",
-   "img": "https://media0110.elcinema.com/uploads/_315x420_c00cfba519505cd5d313f725608072ce02c357aab5d0d720f91ecedc7a85dbfa.jpg"
-  },
-  {
    "t": "Lela Bazit Khalis",
    "u": "https://elcinema.com/en/work/2100835/",
    "img": "https://media0110.elcinema.com/uploads/_315x420_96933f6883f235c3bafd444b42123319e9e2fb3b4efdd783bc0cfd9f366c9d72.jpg"
@@ -33,9 +28,9 @@
    "img": "https://media0110.elcinema.com/uploads/_315x420_596701d14c53a993b3ad19eb5314a0dda6731e4a586a36f279ba4638b89a5095.jpg"
   },
   {
-   "t": "The Cat in the Hat",
-   "u": "https://elcinema.com/en/work/2095318/",
-   "img": "https://media0110.elcinema.com/uploads/_315x420_d97980457cc225355373602a2dc24093878799b87bfee2acb83135a583f1e3c2.jpg"
+   "t": "Focker In-Law",
+   "u": "https://elcinema.com/en/work/2097394/",
+   "img": "https://media0110.elcinema.com/uploads/_315x420_c00cfba519505cd5d313f725608072ce02c357aab5d0d720f91ecedc7a85dbfa.jpg"
   },
   {
    "t": "Hexed",
@@ -43,9 +38,9 @@
    "img": "https://media0110.elcinema.com/uploads/_315x420_9f288bc6e4200501a2a0eedbc2b1196371446fbb46a866ccf1a91451562d23ab.jpg"
   },
   {
-   "t": "Grin",
-   "u": "https://elcinema.com/en/work/2103599/",
-   "img": "https://media0110.elcinema.com/uploads/_315x420_07aa010b24c28b3bc8264e2c1ea9012c4fee417eac5eb7fa89a072356cbc8b65.jpg"
+   "t": "The Cat in the Hat",
+   "u": "https://elcinema.com/en/work/2095318/",
+   "img": "https://media0110.elcinema.com/uploads/_315x420_d97980457cc225355373602a2dc24093878799b87bfee2acb83135a583f1e3c2.jpg"
   },
   {
    "t": "Ebenezer",
@@ -53,14 +48,19 @@
    "img": "https://media0110.elcinema.com/uploads/_315x420_57acc8985d757fa495dd5a19a638022f4db3df940abad4565343bed221deca02.jpg"
   },
   {
-   "t": "Paper Tiger",
-   "u": "https://elcinema.com/en/work/2096575/",
-   "img": "https://media0110.elcinema.com/uploads/_315x420_806cf32cda4ee9e9a988debd706e79d227f7157761763866c497fbe5011bf72f.jpg"
+   "t": "Grin",
+   "u": "https://elcinema.com/en/work/2103599/",
+   "img": "https://media0110.elcinema.com/uploads/_315x420_07aa010b24c28b3bc8264e2c1ea9012c4fee417eac5eb7fa89a072356cbc8b65.jpg"
   },
   {
-   "t": "Al Baraneya",
-   "u": "https://elcinema.com/en/work/2102893/",
-   "img": "https://media0110.elcinema.com/uploads/_315x420_faca38a16240db528080ae7feb205a1254a297ba74849fc4915689076274e5e2.jpg"
+   "t": "Dune",
+   "u": "https://elcinema.com/en/work/2056979/",
+   "img": "https://media0110.elcinema.com/uploads/_315x420_a768e2c9730252ab169f73c4d044c14e5051be6c78dc3ccb001eef3c6fe0d80e.jpg"
+  },
+  {
+   "t": "You Can See Everything",
+   "u": "https://elcinema.com/en/work/2101718/",
+   "img": "https://media0110.elcinema.com/uploads/_315x420_f4a8610f212ebb3a8d6c5119178682afbad55632b69a3614d6aa58be13b082bf.jpg"
   }
  ],
  "cinemas": {
@@ -751,13 +751,13 @@
       "u": "https://elcinema.com/en/work/2097036/",
       "times": [
        "10:30 am",
-       "01:30 pm",
+       "01:45 pm",
        "02:00 pm",
+       "03:45 pm",
        "05:00 pm",
        "05:30 pm",
-       "08:30 pm",
-       "09:00 pm",
-       "11:00 am"
+       "06:30 pm",
+       "07:00 pm"
       ],
       "p": "300",
       "cur": "EGP"
@@ -777,17 +777,6 @@
       "cur": "EGP"
      },
      {
-      "t": "The Hunger Games: Sunrise on the Reaping",
-      "b": null,
-      "u": "https://elcinema.com/en/work/2095116/",
-      "times": [
-       "11:00 am",
-       "02:30 pm"
-      ],
-      "p": "300",
-      "cur": "EGP"
-     },
-     {
       "t": "Hadoota",
       "b": null,
       "u": "https://elcinema.com/en/work/2100998/",
@@ -795,11 +784,11 @@
        "11:00 am",
        "01:30 pm",
        "04:00 pm",
-       "05:30 pm",
+       "05:45 pm",
        "06:45 pm",
-       "08:00 pm",
+       "08:15 pm",
        "09:30 pm",
-       "10:30 pm"
+       "10:45 pm"
       ],
       "p": "300",
       "cur": "EGP"
@@ -811,23 +800,7 @@
       "times": [
        "11:00 am",
        "01:30 pm",
-       "04:00 pm",
-       "06:45 pm",
-       "09:30 pm"
-      ],
-      "p": "300",
-      "cur": "EGP"
-     },
-     {
-      "t": "Focker In-Law",
-      "b": null,
-      "u": "https://elcinema.com/en/work/2097394/",
-      "times": [
-       "11:00 am",
-       "01:30 pm",
-       "04:00 pm",
-       "06:45 pm",
-       "09:30 pm"
+       "04:00 pm"
       ],
       "p": "300",
       "cur": "EGP"
@@ -2117,21 +2090,21 @@
   }
  },
  "imdb": {
-  "upd": "2026-12-17T17:08:57+03:00",
+  "upd": "2026-12-17T20:08:48+03:00",
   "src": "IMDb · الأكثر شعبية",
   "items": [
    {
     "t": "Bad Day",
     "tar": "Bad Day",
     "r": "5.7",
-    "v": "9.9K",
+    "v": "10K",
     "y": "2026"
    },
    {
     "t": "Avengers: Doomsday",
     "tar": "Avengers: Doomsday",
     "r": "7.1",
-    "v": "25K",
+    "v": "40K",
     "y": null
    },
    {
@@ -2145,21 +2118,21 @@
     "t": "You Can See Everything",
     "tar": "You Can See Everything",
     "r": "8.6",
-    "v": "93K",
+    "v": "94K",
     "y": "2026"
    },
    {
     "t": "Dune: Part Three",
     "tar": "Dune: Part Three",
     "r": "7.9",
-    "v": "15K",
+    "v": "19K",
     "y": null
    },
    {
     "t": "Proxies",
     "tar": "Proxies",
     "r": "7.5",
-    "v": "9K",
+    "v": "9.5K",
     "y": "2026"
    },
    {
@@ -2173,21 +2146,21 @@
     "t": "In a Holidaze",
     "tar": "In a Holidaze",
     "r": "5.6",
-    "v": "9.3K",
+    "v": "9.4K",
     "y": "2026"
    },
    {
     "t": "The Odyssey",
     "tar": "The Odyssey",
     "r": "8.3",
-    "v": "628K",
+    "v": "629K",
     "y": "2026"
    },
    {
     "t": "Clayface",
     "tar": "Clayface",
     "r": "7.3",
-    "v": "82K",
+    "v": "83K",
     "y": "2026"
    }
   ]
