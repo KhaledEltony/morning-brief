@@ -136,6 +136,10 @@
    {
     "t": "2026-12-17T19:52:33+03:00",
     "v": 54.2
+   },
+   {
+    "t": "2026-12-17T20:11:06+03:00",
+    "v": 54.2
    }
   ],
   "iq": [
@@ -273,6 +277,10 @@
    },
    {
     "t": "2026-12-17T19:52:33+03:00",
+    "v": 168200
+   },
+   {
+    "t": "2026-12-17T20:11:06+03:00",
     "v": 168200
    }
   ],
@@ -412,6 +420,10 @@
    {
     "t": "2026-12-17T19:52:33+03:00",
     "v": 5607
+   },
+   {
+    "t": "2026-12-17T20:11:06+03:00",
+    "v": 5625
    }
   ]
  },
@@ -481,31 +493,31 @@
    },
    {
     "d": "2026-12-17",
-    "v": 5626
+    "v": 5639
    }
   ],
   "src": "ياهو فاينانس · إغلاق يومي",
   "asof": "2026-12-17"
  },
- "gen": "2026-12-17T19:52:33+03:00",
- "genAr": "١٩:٥٢",
+ "gen": "2026-12-17T20:11:06+03:00",
+ "genAr": "٢٠:١١",
  "date": "الخميس ١٧ ديسمبر ٢٠٢٦",
  "rates": {
   "eg": 54.2,
   "egUsd": 54.2,
   "iqOfficial": 1516.52,
   "egUpd": "2026-12-17T03:02:32+03:00",
-  "gold": 5607,
-  "goldOz": 3677.26,
-  "goldUpd": "2026-12-17T19:52:34+03:00",
+  "gold": 5625,
+  "goldOz": 3689.09,
+  "goldUpd": "2026-12-17T20:11:06+03:00",
   "iqUsd": 1682.0,
   "iq": 168200,
   "iqBuy": 168200,
-  "iqUpd": "2026-12-17T19:52:35+03:00",
+  "iqUpd": "2026-12-17T20:11:07+03:00",
   "iqSrcOk": true,
   "iqSrc": "xeiqd usd page",
   "prev_eg": 54.2,
-  "prev_gold": 5608,
+  "prev_gold": 5607,
   "prev_iq": 168200,
   "cbiUsd": 1510.0,
   "cbiNote": "من موقع البنك المركزي"
@@ -523,7 +535,7 @@
    "max": 19,
    "min": 8
   },
-  "upd": "2026-12-17T19:52:37+03:00",
+  "upd": "2026-12-17T20:11:09+03:00",
   "src": "open-meteo"
  },
  "sal": {
@@ -535,9 +547,49 @@
  },
  "sections": {
   "news": {
-   "upd": "2026-12-17T19:53:19+03:00",
+   "upd": "2026-12-17T20:11:55+03:00",
    "src": "BBC عربي · CNN عربي · RT عربي · أخبار جوجل",
    "items": [
+    {
+     "t": "شاهد لحظة تصويت مجلس النواب الأمريكي على تجاوز فيتو ترامب بشأن ملفات إبستين",
+     "u": "https://arabic.cnn.com/world/video/2026/12/17/v207246-house-overrides-trumps-veto-on-epstein-bill-digvid",
+     "m": "CNN عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-17T20:02:32+03:00",
+     "q": "صوّت مجلس النواب الأمريكي بأغلبية ساحقة بلغت 415 صوتًا مقابل 5، لصالح تجاوز حق النقض (الفيتو) الذي استخدمه الرئيس دونالد ترامب ضد مشروع قانون يتعلق بملفات جيفري إبستين، ف",
+     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/17/images/352998.jpg"
+    },
+    {
+     "t": "السلطات العراقية تتسلم \"مسؤولية الملف الأمني\" في جرف النصر بعد انسحاب عناصر كتائب حزب الله",
+     "u": "https://www.bbc.com/arabic/articles/cmj4rry9ww7zo?at_medium=RSS&at_campaign=rss",
+     "m": "BBC عربي",
+     "scl": "العراق",
+     "sc": "iq",
+     "ts": "2026-12-17T20:00:18+03:00",
+     "q": "أعلن جهاز مكافحة الإرهاب العراقي، الخميس، ضبط 181 طائرة مسيرة وصواريخ ومعدات عسكرية خلال عملية أمنية في أطراف العاصمة بغداد.",
+     "img": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/a792/live/4515ef50-fa27-11f1-83aa-1be806eb3ef7.jpg"
+    },
+    {
+     "t": "بوتين: روسيا لا تعتزم مهاجمة أحد ومستعدة لصد أي عدوان",
+     "u": "https://rtarabic.com/world/1864957-/",
+     "m": "RT عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-17T19:54:19+03:00",
+     "q": "أكد الرئيس الروسي فلاديمير بوتين أن بلاده لا تعتزم مهاجمة أي طرف، لكنها مستعدة لصد أي عدوان يستهدفها.",
+     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b2412ba4c59b71e8738952e.jpg"
+    },
+    {
+     "t": "بيلاوسوف: مضاعفة توريد \"إس-350\" و\"إس-400\" و\"إس-500\" و\"بانتسير\" والفرط صوتي بمرتين ونصف",
+     "u": "https://rtarabic.com/world/1864960-%D8%A8%D9%8A%D9%84%D8%A7%D9%88%D8%B3%D9%88%D9%81-%D9%85%D8%B6%D8%A7%D8%B9%D9%81%D8%A9-%D8%AA%D9%88%D8%B1%D9%8A%D8%AF-%D8%A5%D8%B3-350-%D9%88%D8%A5%D8%B3-400-%D9%88%D8%A5%D8%B3-500-%D9%88%D8%A8%D8%A7%D9%86%D8%AA%D8%B3%D9%8A%D8%B1-%D9%88%D8%A7%D9%84%D9%81%D8%B1%D8%B7-%D8%B5%D9%88%D8%AA%D9%8A-%D8%A8%D9%85%D8%B1%D8%AA%D9%8A%D9%86-%D9%88%D9%86%D8%B5%D9%81/",
+     "m": "RT عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-17T19:52:28+03:00",
+     "q": "قال وزير الدفاع الروسي أندريه بيلاوسوف إن القوات ستتسلم منظومات \"إس-350\" و\"إس-400\" الحديثة والمحدثة ومنظومات \"إس-500\" الواعدة، إضافة إلى مركبات \"بانتسير\" القتالية بمدى إص",
+     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b2414144c59b733307718e8.jpg"
+    },
     {
      "t": "في تحدٍّ نادر لترامب.. مجلس النواب الأمريكي يصوّت لتجاوز الفيتو بشأن ملفات إبستين",
      "u": "https://arabic.cnn.com/world/article/2026/12/17/house-votes-override-trump-veto-epstein-bill-rare-defiance",
@@ -559,6 +611,16 @@
      "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b240fed4236044cc11fe603.jpg"
     },
     {
+     "t": "بيلاوسوف: وحدات القوات الأوكرانية مأهولة بنسبة 57% فقط",
+     "u": "https://rtarabic.com/world/1864951-%D8%A8%D9%8A%D9%84%D8%A7%D9%88%D8%B3%D9%88%D9%81-%D9%88%D8%AD%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D9%82%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%88%D9%83%D8%B1%D8%A7%D9%86%D9%8A%D8%A9-%D9%85%D8%A3%D9%87%D9%88%D9%84%D8%A9-%D8%A8%D9%86%D8%B3%D8%A8%D8%A9-57-%D9%81%D9%82%D8%B7/",
+     "m": "RT عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-17T19:23:39+03:00",
+     "q": "قال وزير الدفاع الروسي أندريه بيلاوسوف إن وحدات القوات المسلحة الأوكرانية لا تضم سوى 57% من تعداد أفرادها، وهو ما يقل بنسبة 10% عن رقم عام 2025.",
+     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b240d144c59b7339371dfc2.jpg"
+    },
+    {
      "t": "وخزة إصبع وهاتف ذكي.. تقنية واعدة لمراقبة قصور القلب من المنزل",
      "u": "https://rtarabic.com/technology/1864834-/",
      "m": "RT عربي",
@@ -577,46 +639,6 @@
      "ts": "2026-12-17T19:18:59+03:00",
      "q": "دعت المتحدثة باسم الخارجية الروسية ماريا زاخاروفا الأوكرانيين إلى مواجهة تكثيف حملات التعبئة العسكرية وتوقيف المواطنين على الطرق.",
      "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b24080d4c59b7339371dfa8.webp"
-    },
-    {
-     "t": "بوتين للغرب: اهدؤوا ولا تستفزوا روسيا",
-     "u": "https://rtarabic.com/world/1864946-/",
-     "m": "RT عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-17T19:17:34+03:00",
-     "q": "دعا الرئيس الروسي فلاديمير بوتين بعض السياسيين الغربيين إلى التحلي بالهدوء والكف عن استفزاز روسيا، محذرا إياهم من تكرار التجارب السلبية إبان الحرب الباردة.",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b240a214236044bb154a68e.jpg"
-    },
-    {
-     "t": "خطوة إماراتية جديدة تجاه أرض الصومال",
-     "u": "https://rtarabic.com/middle_east/1864942-%D8%AE%D8%B7%D9%88%D8%A9-%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA%D9%8A%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D8%AA%D8%AC%D8%A7%D9%87-%D8%A3%D8%B1%D8%B6-%D8%A7%D9%84%D8%B5%D9%88%D9%85%D8%A7%D9%84/",
-     "m": "RT عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-17T19:01:57+03:00",
-     "q": "عينت دولة الإمارات العربية المتحدة، أول ممثل لها لدى إقليم أرض الصومال الانفصالي بجمهورية الصومال الفيدرالية، حسبما ذكرت الرئاسة في الإقليم.",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b2408614236044c7a3aec49.jpg"
-    },
-    {
-     "t": "رئيس أركان هيئة الحشد الشعبي يصل إلى جرف النصر للإشراف على استبدال القطعات العسكرية",
-     "u": "https://rtarabic.com/middle_east/1864944-%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A3%D8%B1%D9%83%D8%A7%D9%86-%D9%87%D9%8A%D8%A6%D8%A9-%D8%A7%D9%84%D8%AD%D8%B4%D8%AF-%D8%A7%D9%84%D8%B4%D8%B9%D8%A8%D9%8A-%D9%8A%D8%B5%D9%84-%D8%A5%D9%84%D9%89-%D8%AC%D8%B1%D9%81-%D8%A7%D9%84%D9%86%D8%B5%D8%B1-%D9%84%D9%84%D8%A5%D8%B4%D8%B1%D8%A7%D9%81-%D8%B9%D9%84%D9%89-%D8%A7%D8%B3%D8%AA%D8%A8%D8%AF%D8%A7%D9%84-%D8%A7%D9%84%D9%82%D8%B7%D8%B9%D8%A7%D8%AA-%D8%A7%D9%84%D8%B9%D8%B3%D9%83%D8%B1%D9%8A%D8%A9/",
-     "m": "RT عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-17T18:58:36+03:00",
-     "q": "وصل رئيس أركان هيئة الحشد الشعبي عبد العزيز المحمداوي، الخميس، إلى جرف النصر للإشراف ميدانياً على تنفيذ أوامر استبدال قطعات الألوية 45 و46 و47 التابعة للحشد.",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b24082842360447dd2332d9.jpg"
-    },
-    {
-     "t": "\"أعداد كبيرة\" من عناصر كتائب حزب الله في العراق تغادر منطقة جرف النصر وتتوجه إلى مقرات محددة",
-     "u": "https://www.bbc.com/arabic/articles/cmj4rry9ww7zo?at_medium=RSS&at_campaign=rss",
-     "m": "BBC عربي",
-     "scl": "العراق",
-     "sc": "iq",
-     "ts": "2026-12-17T18:54:32+03:00",
-     "q": "أعلن جهاز مكافحة الإرهاب العراقي، الخميس، ضبط 181 طائرة مسيرة وصواريخ ومعدات عسكرية خلال عملية أمنية في أطراف العاصمة بغداد.",
-     "img": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/a792/live/4515ef50-fa27-11f1-83aa-1be806eb3ef7.jpg"
     },
     {
      "t": "\"هدية سخية للغاية\".. عقوبات أوروبية تطال مليارديرًا روسيًا ساهم في تمويل زفاف نجل ترامب",
@@ -693,16 +715,6 @@
      "img": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/3054/live/a2c95a60-fa18-11f1-857b-116d6e26972c.jpg"
     },
     {
-     "t": "\"لو منحه راحة البال كان سيلعب\".. مورينيو يهاجم وكيل أعمال لاعب ريال مدريد إندريك",
-     "u": "https://arabic.cnn.com/sport/article/2026/12/17/if-he-gave-him-peace-of-mind-mourinho-slams-endrick-agent",
-     "m": "CNN عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-17T16:47:48+03:00",
-     "q": "أكد المدرب البرتغالي جوزيه مورينيو أن البرازيلي إندريك سيظل لاعباً في صفوف ريال مدريد لما بعد شهر يناير/كانون الثاني المقبل، وذلك في ظل تقارير تتحدث عن اهتمام من نادي ميل",
-     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/x_0,y_244,w_5489,h_3088,c_crop/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/17/images/352983.jpg"
-    },
-    {
      "t": "عام الفحم القياسي.. كيف غيرت حرب الشرق الأوسط خريطة الطاقة العالمية؟",
      "u": "https://news.google.com/rss/articles/CBMie0FVX3lxTE16VXZXU1kxOUlGMC1wRW5BemhXYVdoX3E4dFVQbk9WLW9oeHg4c04xUlVNRlJTa0dCVm1vQnMtTWE1N2lBeTREMkRhRjM5OVhzem9tTThfN2lVemg2aVVSTjlKQXJ0TzZJUUE5QlFlbmRibmFVaFJVTFBibw?oc=5",
      "m": "العين الإخبارية",
@@ -727,14 +739,6 @@
      "scl": "العراق",
      "sc": "iq",
      "ts": "2026-12-17T15:23:32+03:00"
-    },
-    {
-     "t": "لمخالفة المعايير.. منصة تيك توك تحذف 16 مليون فيديو في الشرق الأوسط وإفريقيا",
-     "u": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQclk3V1o0X0loSkx0YmttRWoyN2VWYWVFaU03R0tvTGFSZjUwRnBGUnJodmtHSVBiTlg0TFpBMVZIYnNqcFo0Ql9CQi1VOGF2Tkxld2FwLUlxX3ZhVTdmQlBBdHdzQzl2ZVJFa0pvUkRBWGplNHJUNjhQNG1ScVU5dTVxaFhER3NiMjRoaGhjS2ZvNVFCX2c?oc=5",
-     "m": "الجريدة العقارية",
-     "scl": "الشرق الأوسط",
-     "sc": "me",
-     "ts": "2026-12-17T14:26:17+03:00"
     },
     {
      "t": "وكالة الطاقة : حرب الشرق الأوسط تدفع الطلب على الفحم لمستوى قياسي",
@@ -767,6 +771,14 @@
      "scl": "مصر",
      "sc": "eg",
      "ts": "2026-12-17T12:58:59+03:00"
+    },
+    {
+     "t": "النفط يواصل الارتفاع مع تفاقم المخاوف بشأن إمدادات الشرق الأوسط",
+     "u": "https://news.google.com/rss/articles/CBMi7gJBVV95cUxPV3ZDbU0wOU5CZC1BNDViX2ZRcUE1NHoxOHpueTQ4VDFMZk1jY2RDRlBCSHpqVC1GR2R0UHBHNkRNOWg5MXJzQzVrbE9XQ09VbVdzNjdMblBEemJRTm81SlNZWFlnSzFLbU5sSmZJb1cxNUpYa1R4TTJkMnk5SFBKZjZCRThYM1NnUFdHTllrZHc2NTE4UDZJTnlhdEhaMXc3OUVLZXFkMGhjUjZBeUFpSUtzVThERlJPeEtPS0lBOU1YaVF2SF9yb3ZBVl9hSndBUHd4SzRSVlNlNjloRHg1OFdMN3hQQW5SdmF6RzQtVXp0WkFzTHRxaTU0SXg1ckVOZVVXM2RubEtZNm9pV21hdGFPVndTZ2tpZzZPUURzZjJsRmVpWVVxR1VsWWxWTHZBQjBwRTg5LUo1UFNqbk0tWHQtRDBOOThnOTlhM1haekxJZWVhUHNxUWtkd2ZDeUhuS3VrNlhLeG90bVJTUlE?oc=5",
+     "m": "جريدة المال",
+     "scl": "الشرق الأوسط",
+     "sc": "me",
+     "ts": "2026-12-17T12:42:04+03:00"
     },
     {
      "t": "الصراع في الشرق الأوسط يرفع الطلب العالمي على الفحم إلى مستوى قياسي | التلفزيون العربي",
@@ -3091,7 +3103,7 @@
    }
   },
   "shop": {
-   "upd": "2026-12-17T19:53:26+03:00",
+   "upd": "2026-12-17T20:12:02+03:00",
    "src": "Miswag · أسعار المنتجات اللي بتشتريها",
    "items": [
     {
@@ -3144,7 +3156,7 @@
    "items": []
   },
   "jobs": {
-   "upd": "2026-12-17T19:54:04+03:00",
+   "upd": "2026-12-17T20:12:44+03:00",
    "src": "LinkedIn · وظايف مفتوحة دلوقتي (مصر والعراق)",
    "items": [
     {
@@ -3153,8 +3165,7 @@
      "m": "القاهرة القاهرة الجديدة مصر",
      "d": "2026-11-19",
      "u": "https://www.linkedin.com/jobs/view/4492421646/",
-     "q": "operations manager",
-     "req": "Bachelor's degree in Operations Management, Hospitality, Business Administration, or a related field • 3-5 years of leadership experience in Property Management, Hospitality Operations, or Short-Term Rental Management • Proven experience managing housekeeping, logistics, vendor relationships, and field operations teams • Strong financial "
+     "q": "operations manager"
     },
     {
      "t": "Operation Manager - (Flight Reservation - BPO)",
@@ -3162,8 +3173,7 @@
      "m": "القاهرة مصر",
      "d": "2026-11-30",
      "u": "https://www.linkedin.com/jobs/view/4495967645/",
-     "q": "operations manager",
-     "req": "Bachelor's degree in Business Administration or a relevant field. • 3–5+ years of experience in Operations Management within the BPO industry. • Previous experience managing large-scale customer service operations. • Flight Reservation / Travel Account experience is highly a must. • Proven experience leading multiple teams and managing Te"
+     "q": "operations manager"
     },
     {
      "t": "Operations Manager - Artificial Lift",
@@ -3171,8 +3181,7 @@
      "m": "القاهرة القاهرة مصر",
      "d": "2026-12-08",
      "u": "https://www.linkedin.com/jobs/view/4489749489/",
-     "q": "operations manager",
-     "req": "(demand); crew utilisation, asset utilisation and inventory management to positively affect EBITDA • Ensure that the Artificial Lift Product Line maintains its strategic focus on the provision of a quality service to customers • Ensures the organisation is optimally suited to deliver the best job execution with outstanding Service Quality"
+     "q": "operations manager"
     },
     {
      "t": "Operations Manager",
@@ -3180,8 +3189,7 @@
      "m": "القاهرة القاهرة مصر",
      "d": "2026-09-17",
      "u": "https://www.linkedin.com/jobs/view/4467803528/",
-     "q": "operations manager",
-     "req": "About IntouchCX IntouchCX is a global leader in digital customer experience management, back office processing, trust &amp; safety solutions, and AI services. For over 25 years, we’ve scaled with soul, building trusted long-term partnerships and empowering our people to drive positive change. About The Job We’re searching for an Operation"
+     "q": "operations manager"
     },
     {
      "t": "Operations Manager",
@@ -3189,8 +3197,7 @@
      "m": "الجيزة الجيزة مصر",
      "d": "2026-12-17",
      "u": "https://www.linkedin.com/jobs/view/4502007263/",
-     "q": "operations manager",
-     "req": "Proven experience in restaurant or hospitality operations management, with the ability to oversee day-to-day service and back-of-house processes. • Strong leadership skills, including staff supervision, team motivation, conflict resolution, and performance coaching. • Experience with inventory control, vendor coordination, and basic cost "
+     "q": "operations manager"
     },
     {
      "t": "Operations Manager, Fulfilment Center Operations",
@@ -3198,8 +3205,7 @@
      "m": "القاهرة القاهرة مصر",
      "d": "2026-12-09",
      "u": "https://www.linkedin.com/jobs/view/4480979161/",
-     "q": "operations manager",
-     "req": ", and partnering with other Leaders to load balance • Manage safety, quality, productivity, and customer delivery promises • Collaborate with all support teams including Safety, Engineering, Loss Prevention, Quality Assurance, Human Resources to develop plans to meet business objectives A day in the life As an Operations Manager, you will"
+     "q": "operations manager"
     },
     {
      "t": "Operations Manager",
@@ -3207,8 +3213,7 @@
      "m": "القاهرة القاهرة مصر",
      "d": "2026-12-01",
      "u": "https://www.linkedin.com/jobs/view/4488136310/",
-     "q": "operations manager",
-     "req": "of the candidate. We do not discriminate against any employee or applicant based on their gender, age, sexual orientation, nationality, marital status, pregnancy/maternity, disability, race, religion and beliefs, or any other status protected by applicable laws wherever we operate. We are committed to building inclusive and diverse teams,"
+     "q": "operations manager"
     },
     {
      "t": "Business Operations Manager",
@@ -3216,8 +3221,7 @@
      "m": "الجيزة أكتوبر 6 مصر",
      "d": "2026-12-08",
      "u": "https://www.linkedin.com/jobs/view/4499813843/",
-     "q": "operations manager",
-     "req": ". • Identify opportunities to improve processes, reduce inefficiencies, and strengthen overall business performance. 2. People Management and Leadership • Lead, manage, and develop employees across the Egypt office, fostering a positive, collaborative, and performance-driven work environment. • Set clear expectations for team leaders and "
+     "q": "operations manager"
     },
     {
      "t": "Center Operations Manager (Ain Shams)",
@@ -3225,8 +3229,7 @@
      "m": "القاهرة القاهرة مصر",
      "d": "2026-10-13",
      "u": "https://www.linkedin.com/jobs/view/4478115476/",
-     "q": "operations manager",
-     "req": "from the donor center; ensures accurate labeling and documentation; and, authorizes final shipment. • Perform a review of the documentation of unsuitable test results and the disposition of the associated results. • Document, investigate, and perform root cause analysis for deviations and customer complaints, specifically in how they rela"
+     "q": "operations manager"
     },
     {
      "t": "Mall Operation Manager",
@@ -3234,8 +3237,7 @@
      "m": "الجيزة الجيزة مصر",
      "d": "2026-08-07",
      "u": "https://www.linkedin.com/jobs/view/4450744111/",
-     "q": "operations manager",
-     "req": "KAD Commercial Property Management is seeking to hire an Operation Manager for one of the malls we manage in Cairo. Job Skills • Minimum 2 years of operation experience in a similar position, preferably in a mall or FM company • Experience in: • Facility management/ supervision of service providers, • Contract Management • Familiarity wit"
+     "q": "operations manager"
     }
    ]
   }
