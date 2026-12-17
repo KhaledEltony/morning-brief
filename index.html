@@ -1,6 +1,13 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>خالد بورتال</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="البورتال">
+<meta name="mobile-web-app-capable" content="yes">
 <style>
 :root{--bg:#f5f5f7;--card:#fff;--line:#e8e8ed;--ink:#1d1d1f;--grey:#6e6e73;--soft:#fafafa;--blue:#0071e3;--green:#1a7f37;--red:#c0392b}
 *{box-sizing:border-box}
@@ -264,6 +271,11 @@ body{padding-bottom:56px}
 .ti{font-style:normal;font-size:12px;margin-inline-end:4px;color:var(--grey);opacity:.55;filter:grayscale(1)}
 .top3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:14px}
 .top2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-bottom:14px}
+.hdrag{position:absolute;top:-11px;inset-inline-start:-11px;width:28px;height:28px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--grey);font-size:15px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;cursor:grab;z-index:4;opacity:.6;touch-action:none;-webkit-tap-highlight-color:transparent}
+.hdrag:active{cursor:grabbing}
+.hcard.dragging{opacity:.85;box-shadow:0 12px 30px rgba(0,0,0,.18);transform:scale(1.01);z-index:9}
+.hcard.dragging .hdrag{opacity:1}
+.home1.dragmode .hcard{transition:transform .12s ease}
 .hcard{position:relative}
 .hmenu-btn{position:absolute;top:-11px;inset-inline-end:-11px;width:28px;height:28px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--grey);font-size:15px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;z-index:4;opacity:.6;-webkit-tap-highlight-color:transparent}
 .hmenu-btn:hover,.hmenu-btn:focus-visible{opacity:1}
@@ -608,4 +620,12 @@ nav.tabs{justify-content:center}
   <main id="view"></main>
   <footer><span id="fdate"></span> · <span id="fgen"></span><br>خالد بورتال · مفيش توصية، أرقام بس.</footer>
 </div>
-<script src="app3.js?v=20261217-1216"></script><script src="news-live.js?v=3"></script><script src="imdb-live.js?v=8"></script></body></html>
+<script src="app3.js?v=20261217-1338"></script><script src="news-live.js?v=3"></script><script src="imdb-live.js?v=8"></script><script>
+/* PWA: تسجيل الـService Worker. الشبكة الأول، فأي تحديث بيظهر فورًا. */
+if("serviceWorker" in navigator){
+  var swRefreshing=false;
+  navigator.serviceWorker.addEventListener("controllerchange",function(){ if(swRefreshing) return; swRefreshing=true; location.reload(); });
+  window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js",{scope:"./"}).then(function(reg){ try{ reg.update(); }catch(e){} }).catch(function(){}); });
+}
+</script>
+</body></html>

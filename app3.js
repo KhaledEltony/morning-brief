@@ -1160,6 +1160,56 @@ function homeCards(){
 }
 let HOME_CTL=false;
 window.addEventListener('resize',function(){ if(typeof adhFitLater==='function') adhFitLater(); });
+let DRAG_ON=false;
+function bindDrag(){
+  if(DRAG_ON) return; DRAG_ON=true;
+  const wrap=()=>document.querySelector('.home1');
+  let cur=null,ph=null,startY=0,moved=false;
+  function cards(){ const w=wrap(); return w?Array.prototype.slice.call(w.querySelectorAll('.hcard[data-hid]')):[]; }
+  function orderNow(){ return cards().map(function(c){ return c.dataset.hid; }); }
+  function saveOrder(){
+    const cfg=homeCfg();
+    cfg.order=orderNow();
+    homeSave(cfg);
+  }
+  document.addEventListener('pointerdown',function(ev){
+    const h=ev.target.closest?ev.target.closest('.hdrag'):null;
+    if(!h) return;
+    const card=h.closest('.hcard'); if(!card) return;
+    ev.preventDefault();
+    cur=card; moved=false; startY=ev.clientY;
+    card.classList.add('dragging');
+    const w=wrap(); if(w) w.classList.add('dragmode');
+    try{ h.setPointerCapture(ev.pointerId); }catch(e){}
+  });
+  document.addEventListener('pointermove',function(ev){
+    if(!cur) return;
+    ev.preventDefault();
+    if(Math.abs(ev.clientY-startY)>6) moved=true;
+    const el=document.elementFromPoint(ev.clientX,ev.clientY);
+    if(!el) return;
+    const over=el.closest?el.closest('.hcard[data-hid]'):null;
+    if(!over||over===cur) return;
+    const r=over.getBoundingClientRect();
+    const after=ev.clientY > r.top + r.height/2;
+    if(after) over.parentNode.insertBefore(cur,over.nextSibling);
+    else over.parentNode.insertBefore(cur,over);
+  });
+  document.addEventListener('pointerup',function(){
+    if(!cur) return;
+    const c=cur; cur=null;
+    c.classList.remove('dragging');
+    const w=wrap(); if(w) w.classList.remove('dragmode');
+    if(moved) saveOrder();
+  });
+  document.addEventListener('pointercancel',function(){
+    if(!cur) return;
+    cur.classList.remove('dragging');
+    const w=wrap(); if(w) w.classList.remove('dragmode');
+    cur=null;
+  });
+}
+
 function bindHomeCtl(){
   if(HOME_CTL) return; HOME_CTL=true;
   document.addEventListener('click',function(ev){
@@ -1197,7 +1247,7 @@ function bindHomeCtl(){
   },true);
 }
 function renderHome(){
-  setTimeout(function(){ bindCal(); recsBind(); iqBind(); bindHomeCtl(); },0);
+  setTimeout(function(){ bindCal(); recsBind(); iqBind(); bindHomeCtl(); bindDrag(); },0);
   const def=homeCards(), ids=def.map(function(x){ return x.id; });
   const cfg=homeCfg();
   let order=(cfg.order||[]).filter(function(i){ return ids.indexOf(i)>=0; });
@@ -1210,6 +1260,7 @@ function renderHome(){
   order.forEach(function(id){
     if(hidden.indexOf(id)>=0) return;
     out+='<div class="hcard'+(half.indexOf(id)>=0?' half':'')+'" data-hid="'+id+'">'+
+      '<button class="hdrag" type="button" aria-label="اسحب لتغيير ترتيب الكارت">⠿</button>'+
       '<button class="hmenu-btn" type="button" aria-label="ترتيب أو إخفاء الكارت">⋯</button>'+
       '<div class="hmenus">'+
         '<button type="button" data-act="up">↑ فوق</button>'+
