@@ -108,6 +108,10 @@
    {
     "t": "2026-12-17T14:11:13+03:00",
     "v": 54.2
+   },
+   {
+    "t": "2026-12-17T14:24:30+03:00",
+    "v": 54.2
    }
   ],
   "iq": [
@@ -217,6 +221,10 @@
    },
    {
     "t": "2026-12-17T14:11:13+03:00",
+    "v": 168350
+   },
+   {
+    "t": "2026-12-17T14:24:30+03:00",
     "v": 168350
    }
   ],
@@ -328,6 +336,10 @@
    {
     "t": "2026-12-17T14:11:13+03:00",
     "v": 5607
+   },
+   {
+    "t": "2026-12-17T14:24:30+03:00",
+    "v": 5601
    }
   ]
  },
@@ -397,29 +409,29 @@
    },
    {
     "d": "2026-12-17",
-    "v": 5626
+    "v": 5620
    }
   ],
   "src": "ياهو فاينانس · إغلاق يومي",
   "asof": "2026-12-17"
  },
- "gen": "2026-12-17T14:11:13+03:00",
- "genAr": "١٤:١١",
+ "gen": "2026-12-17T14:24:30+03:00",
+ "genAr": "١٤:٢٤",
  "date": "الخميس ١٧ ديسمبر ٢٠٢٦",
  "rates": {
   "eg": 54.2,
   "egUsd": 54.2,
   "iqOfficial": 1516.52,
   "egUpd": "2026-12-17T03:02:32+03:00",
-  "gold": 5607,
-  "goldOz": 3677.58,
-  "goldUpd": "2026-12-17T14:11:14+03:00",
+  "gold": 5601,
+  "goldOz": 3673.19,
+  "goldUpd": "2026-12-17T14:24:31+03:00",
   "iqBuy": 167950,
   "iq": 168350,
   "iqUsd": 1683.5,
-  "iqUpd": "2026-12-17T14:11:15+03:00",
+  "iqUpd": "2026-12-17T14:24:32+03:00",
   "prev_eg": 54.2,
-  "prev_gold": 5609,
+  "prev_gold": 5607,
   "prev_iq": 168350,
   "cbiUsd": 1510.0,
   "cbiNote": "من موقع البنك المركزي"
@@ -427,7 +439,7 @@
  "wx": {
   "bag": {
    "t": 16,
-   "code": 2,
+   "code": 1,
    "max": 16,
    "min": 10
   },
@@ -437,7 +449,7 @@
    "max": 20,
    "min": 8
   },
-  "upd": "2026-12-17T14:11:16+03:00",
+  "upd": "2026-12-17T14:24:33+03:00",
   "src": "open-meteo"
  },
  "sal": {
@@ -449,9 +461,29 @@
  },
  "sections": {
   "news": {
-   "upd": "2026-12-17T14:11:46+03:00",
+   "upd": "2026-12-17T14:25:19+03:00",
    "src": "BBC عربي · CNN عربي · RT عربي · أخبار جوجل",
    "items": [
+    {
+     "t": "لوكاشينكو: حزب الحرب ولوبي السلاح يجنيان المليارات من مذبحة أوكرانيا",
+     "u": "https://rtarabic.com/world/1864812-%D9%84%D9%88%D9%83%D8%A7%D8%B4%D9%8A%D9%86%D9%83%D9%88-%D9%8A%D9%88%D8%AC%D9%87-%D8%B1%D8%B3%D8%A7%D9%84%D8%A9-%D8%A5%D9%84%D9%89-%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D9%88%D8%A8%D9%88%D8%AA%D9%8A%D9%86-%D9%88%D8%B2%D9%8A%D9%84%D9%8A%D9%86%D8%B3%D9%83%D9%8A/",
+     "m": "RT عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-17T14:24:05+03:00",
+     "q": "قال الرئيس البيلاروسي ألكسندر لوكاشينكو إن بلاده سئمت المواجهة الحالية ومستعدة لبذل كل ما في وسعها لإنهائها مؤكدا أن جميع الأطراف تريد إنهاء أزمة أوكرانيا.",
+     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b23c641423604203f06efc6.png"
+    },
+    {
+     "t": "كيفية علاج ضربة الشمس في البيت: الأعراض وطرق الوقاية",
+     "u": "https://arabic.cnn.com/science-and-health/article/2026/12/17/how-to-treat-heatstroke-at-home-symptoms-and-prevention-methods",
+     "m": "CNN عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-17T14:21:43+03:00",
+     "q": "يمكن لأي شخص أن يصاب بالإجهاد الحراري أو ضربة الشمس أثناء موجة حارة، أو عند ممارسة تمارين شاقة في طقس حار. ويُعد كلّ من الإجهاد الحراري وضربة الشمس حالتين قد تكونان خطيرت",
+     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/14/images/352687.jpg"
+    },
     {
      "t": "مستوطنون يحاولون إحراق مسجد في طولكرم، وليبرمان يرحب بمخطط استيطاني جديد في الضفة الغربية المحتلة",
      "u": "https://www.bbc.com/arabic/articles/crq8ll59vn5vo?at_medium=RSS&at_campaign=rss",
@@ -493,6 +525,16 @@
      "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b23c0044c59b71e873894b1.png"
     },
     {
+     "t": "7 كل يوم.. دمشق تحصي انتهاكات إسرائيل منذ سقوط الأسد",
+     "u": "https://rtarabic.com/middle_east/1864817-%D8%A7%D9%84%D8%B4%D9%8A%D8%A8%D8%A7%D9%86%D9%8A-%D9%88%D8%AB%D9%82%D9%86%D8%A7-5142-%D8%A7%D9%86%D8%AA%D9%87%D8%A7%D9%83%D8%A7-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84%D9%8A%D8%A7-%D8%AF%D8%A7%D8%AE%D9%84-%D8%A7%D9%84%D8%A3%D8%B1%D8%A7%D8%B6%D9%8A-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A%D8%A9-%D9%85%D9%86%D8%B0-%D8%B3%D9%82%D9%88%D8%B7-%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D9%85/",
+     "m": "RT عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-17T13:57:11+03:00",
+     "q": "قال وزير الخارجية السوري أسعد الشيباني إن سوريا وثقت 5142 انتهاكا إسرائيليا منذ سقوط النظام البائد، شملت توغلات وغارات وقصفا بمعدل سبعة انتهاكات يوميا.",
+     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b23c1794c59b760c863c89f.jpg"
+    },
+    {
      "t": "الحكومة اليمنية تحذّر من \"التهديد الحوثي\" للملاحة الدولية، وغرق ناقلة قبالة سواحل جيبوتي",
      "u": "https://www.bbc.com/arabic/articles/c804wwp7dg62o?at_medium=RSS&at_campaign=rss",
      "m": "BBC عربي",
@@ -503,6 +545,16 @@
      "img": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/9534/live/0d2312c0-f9e7-11f1-857b-116d6e26972c.jpg"
     },
     {
+     "t": "بطلب من رئيس الإمارات.. لوكاشينكو يكشف سر وجود أبنائه في الشرق الأوسط",
+     "u": "https://rtarabic.com/business/1864813-%D9%84%D9%88%D9%83%D8%A7%D8%B4%D9%8A%D9%86%D9%83%D9%88-%D9%8A%D9%83%D8%B4%D9%81-%D8%B3%D8%B1-%D9%88%D8%AC%D9%88%D8%AF-%D8%A3%D8%A8%D9%86%D8%A7%D8%A6%D9%87-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%82-%D8%A7%D9%84%D8%A3%D9%88%D8%B3%D8%B7-%D9%88%D9%8A%D8%AA%D8%AD%D8%AF%D8%AB-%D8%B9%D9%86-%D8%AF%D8%B1%D9%88%D8%B3-%D8%A7%D9%84%D8%AD%D8%B1%D8%A8/",
+     "m": "RT عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-17T13:54:58+03:00",
+     "q": "كشف الرئيس البيلاروسي ألكسندر لوكاشينكو سبب إشراك أبنائه في تطوير العلاقات مع دول الشرق الأوسط، معتبرا أن الحرب في المنطقة كشفت محدودية فعالية المظلات الأمنية الأجنبية.",
+     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b23c0bb4c59b7662f6a3346.jpg"
+    },
+    {
      "t": "لوكاشينكو يكشف ما وراء المواقف الأوروبية ويحذر من مذبحة سلافية جديدة",
      "u": "https://rtarabic.com/world/1864808-%D9%84%D9%88%D9%83%D8%A7%D8%B4%D9%8A%D9%86%D9%83%D9%88-%D9%8A%D9%83%D8%B4%D9%81-%D9%85%D8%A7-%D9%88%D8%B1%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D9%82%D9%81-%D8%A7%D9%84%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D9%8A%D8%A9-%D9%88%D9%8A%D8%AD%D8%B0%D8%B1-%D9%85%D9%86-%D9%85%D8%B0%D8%A8%D8%AD%D8%A9-%D8%B3%D9%84%D8%A7%D9%81%D9%8A%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/",
      "m": "RT عربي",
@@ -511,36 +563,6 @@
      "ts": "2026-12-17T13:53:38+03:00",
      "q": "حذر الرئيس البيلاروسي ألكسندر لوكاشينكو من أن الغرب يسعى لتجنيد شباب بلاده لخوض مواجهة عسكرية جديدة، مبديا مخاوفه من أن تكون واشنطن تلعب لعبة مزدوجة.",
      "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b23bec6423604203f06efb7.jpg"
-    },
-    {
-     "t": "الصين تمنح رقائق السيليكون خلايا دماغية حية",
-     "u": "https://rtarabic.com/it/1864792-%D8%A7%D9%84%D8%B5%D9%8A%D9%86-%D8%A8%D8%AF%D8%A1-%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9-%D8%AE%D9%84%D8%A7%D9%8A%D8%A7-%D8%AF%D9%85%D8%A7%D8%BA%D9%8A%D8%A9-%D9%84%D8%AA%D8%B7%D9%88%D9%8A%D8%B1-%D8%AD%D9%88%D8%A7%D8%B3%D8%A8-%D8%AD%D9%8A%D8%A9/",
-     "m": "RT عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-17T13:50:07+03:00",
-     "q": "يزرع علماء صينيون خلايا دماغ بشرية على رقائق سيليكون لتطوير أنظمة حوسبة حية قد تشكل في المستقبل أساسا للذكاء الاصطناعي من جيل جديد، حسب صحيفة South China Morning Post.",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b23b6334c59b760c863c888.jpg"
-    },
-    {
-     "t": "ثلاثة طرق غير واضحة للحفاظ على صفاء الذهن بعد الستين",
-     "u": "https://rtarabic.com/health/1864667-%D8%AB%D9%84%D8%A7%D8%AB-%D8%B7%D8%B1%D9%82-%D8%BA%D9%8A%D8%B1-%D9%88%D8%A7%D8%B6%D8%AD%D8%A9-%D9%84%D9%84%D8%AD%D9%81%D8%A7%D8%B8-%D8%B9%D9%84%D9%89-%D8%B5%D9%81%D8%A7%D8%A1-%D8%A7%D9%84%D8%B0%D9%87%D9%86-%D8%A8%D8%B9%D8%AF-%D8%A7%D9%84%D8%B3%D8%AA%D9%8A%D9%86/",
-     "m": "RT عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-17T13:48:56+03:00",
-     "q": "أشار الطبيب أندريه إيلنيتسكي أخصائي طب الشيخوخة إلى أن هناك العديد من الطرق البسيطة لتعزيز الصحة الإدراكية للمسنين، ولفت إلى ثلاثة طرق واضحة لذلك.",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b238e594236041d6264e662.jpg"
-    },
-    {
-     "t": "ما حقيقة \"الفيروس الغامض\" الذي يتحدث عنه الأمريكيون؟",
-     "u": "https://rtarabic.com/health/1864809-/",
-     "m": "RT عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-17T13:47:31+03:00",
-     "q": "أظهرت بيانات مراكز السيطرة على الأمراض والوقاية منها ارتفاع مستويات الإصابة بالفيروس الغدي على مستوى الولايات المتحدة منذ أواخر أغسطس.",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b23bc304c59b7623b2443c5.jpg"
     },
     {
      "t": "مراسل CNN يمتطي صهوة حصان مثل رعاة البقر لاستكشاف طبيعة كابادوكيا الخلابة",
@@ -571,16 +593,6 @@
      "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/17/images/352969.jpg"
     },
     {
-     "t": "بعد شجار على طريقة المصارعة.. لاعب نابولي يوجه رسالة لمدافع فيورنتينا",
-     "u": "https://arabic.cnn.com/sport/article/2026/12/17/mctominay-and-brazilian-viery-both-go-head-to-head",
-     "m": "CNN عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-17T13:07:38+03:00",
-     "q": "وجه اللاعب الإسكتلندي لنادي نابولي الإيطالي، سكوت مكتوميناي، اعتذارًا للجماهير بعد عراك بالأيدي مع نظيره في نادي فيورنتينا البرازيلي فييري فيرنانديز، في المباراة الي جمعت",
-     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/x_0,y_19,w_6414,h_3608,c_crop/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/17/images/352967.jpg"
-    },
-    {
      "t": "النفط يواصل الارتفاع مع تفاقم المخاوف بشأن إمدادات الشرق الأوسط",
      "u": "https://news.google.com/rss/articles/CBMi7gJBVV95cUxPV3ZDbU0wOU5CZC1BNDViX2ZRcUE1NHoxOHpueTQ4VDFMZk1jY2RDRlBCSHpqVC1GR2R0UHBHNkRNOWg5MXJzQzVrbE9XQ09VbVdzNjdMblBEemJRTm81SlNZWFlnSzFLbU5sSmZJb1cxNUpYa1R4TTJkMnk5SFBKZjZCRThYM1NnUFdHTllrZHc2NTE4UDZJTnlhdEhaMXc3OUVLZXFkMGhjUjZBeUFpSUtzVThERlJPeEtPS0lBOU1YaVF2SF9yb3ZBVl9hSndBUHd4SzRSVlNlNjloRHg1OFdMN3hQQW5SdmF6RzQtVXp0WkFzTHRxaTU0SXg1ckVOZVVXM2RubEtZNm9pV21hdGFPVndTZ2tpZzZPUURzZjJsRmVpWVVxR1VsWWxWTHZBQjBwRTg5LUo1UFNqbk0tWHQtRDBOOThnOTlhM1haekxJZWVhUHNxUWtkd2ZDeUhuS3VrNlhLeG90bVJTUlE?oc=5",
      "m": "جريدة المال",
@@ -595,6 +607,14 @@
      "scl": "مصر",
      "sc": "eg",
      "ts": "2026-12-17T12:32:00+03:00"
+    },
+    {
+     "t": "العراق.. انسحاب مقاتلين من كتائب حزب الله من 3 مناطق",
+     "u": "https://news.google.com/rss/articles/CBMiigNBVV95cUxPcTZMaEhZR19MWjVxdVVYY0RodWRaSS1mTG1vaWFFU1AtSkFLbjJ0NGRJbjRhMks2cmtVT19ocnZTT21FWnZYUk5BMEpxaVhiTjMzRmxFSEhIeTBFODlpZE54UHdac2NnRXpscWhHeDFhTmtkSE5mS09FWlhkOXR3VFB6ZDZ1U0MtQzR0MU1Ia3VzN3FDRm9Fc0JhZm9uRUJPeTdmTDN0X2I5M2FNU3JNUWhIRmFEel9uOTlWT1l1YnNlQ1U3a0hoMlNheXhETzZJVS10QlVxcmx0bnltQkk1SkVtczhZRXV3YzFvNVlIQjNNQzVmalMtdXdLZWpzRG84ZklBa2hDTnBwZkNkQXFoQm9hNlZrZ2N1UkxKcmdBZEN5N0xidHFxUXNEZS1ObGQ0OFQtZENGZ0FicXRIQjNCNlYwekxMUTZ5c2h4YTY1S3Y3ZnZTb19nLWV5R0FtYXVyaEl0VWtoM3JZY1NxdHY1N2JqeG8zUUhPcjRWdEdTTEJaTTh4TVJDSW1B0gGPA0FVX3lxTE1DZ1g2ZU8wNUp4Q09yaHRCRkp0VWJaX04yZFBPRVF0QVJCY196d3FvRzl0bTYzOXFsTUZaalMtMW02Z3VsT19lbzhfelJRUXBhVy1YUHNCM3lTQm1oYk12RmVmeFpwRE5xQXdCcUFQZXVETXpxNmx5TENFZWFDZFcwcEotbW8zU25FRmlzUFhMT09yck5PbXFvUGZfN3JCS3BUTVR1SzVqSVkxaXozQXZxQ3BoeGs5Z1FuREt1ZWZrU210UDVvRkxtSjlTdVdXUVZzc0RaSGE2aEZxREJtV0ZXSDVPLWxOT1BvdHlJOE9laVlDamswVkpMUUQyZmNUb05ja1RnZXMwaUdIN2M0bV9WUU9sd2tMWDZXQURHYlhTYW9xN3ZnNzdmUFEyOVZzTmdCcEJNT0tDNzNQNVFpeU54cHlBYTFXeEFMY0xwbFJIX05jVjY3U2M4TjFlazB1M0VIT0NkYS1FLUxrUmlyUW5HRlBqeEJSdzNQOEpSLXB1YndiNmFSN2xOWHlMcXZQRQ?oc=5",
+     "m": "سكاي نيوز عربية",
+     "scl": "العراق",
+     "sc": "iq",
+     "ts": "2026-12-17T11:06:48+03:00"
     },
     {
      "t": "مستوى قياسي جديد لاستهلاك الفحم في 2026 بفعل النزاع في الشرق الأوسط (وكالة الطاقة الدولية)",
@@ -653,14 +673,6 @@
      "ts": "2026-12-17T00:24:01+03:00"
     },
     {
-     "t": "الزيدي يأمر بتحرك الفرقة المدرعة التاسعة باتجاه جرف النصر",
-     "u": "https://news.google.com/rss/articles/CBMi8gNBVV95cUxOS3NPYUY4d1FuS3k3NjdXbXc3Wmo3TGRiUElwREFuSXFHRmN1eldwX051WXdCdDh5eUh0V0gzd0ZUS0VibE0yMldTR19USldxNHZvUzdZMjhaVjRmNk1TU2JnZ0tiUVRkS2hVRV9oQW9nMEJOU1FZc2l2MjZSQ0VKZHVmdlNhTlJsX1NScnFFaFpSSGJabzZmV1V6TEF6bFdDdUxxc0VqSGE1V0FIUzRLcG1yQUNNdkxUQTR5cTFFLXBxbk4waVlTejRweThWNXVPZ3FoOG81MmEzdkxaLTRZWEJ6Ry1NeGVnQnNOSWNHTlI0cUJVMVY3aFIwMVJFVGJ0dzJIZVJEUWdBZ1BmM1QwRVpIX0d1dGJ5X0YtZ0JJMGVNU2hHQTlZUS00em92alRjZU9xZ3BDS1NPZk1zM2ZPZFpERVYwS0xZUlA4aXFsYldRbi1GNjJDWGhzeHJvU3g2ajNBMnNJT3hiZzFySWRWWmEtcmJkT1Y2bWdjb2FRcW5zSU9zSzNWTkxSa1dRWF9sVG43RzcyaFVYWE5vU3lhd0F1ZjNmeS1rRWN3ekdlSmg5LU1oSnBfdlUyRlVBZFVidjZtYnBTSFZmUUh2Z3ktTnRlXzl4Z1VfYzhYMGY0bzZLV2ZkUU50OHRvSTZqWExBN3fSAfcDQVVfeXFMTjNucEpOMzRCenIwOXAxZ0RJM3NTczVKSjNTLWp6clFJakhFdmxBbExrV1FuR3B3dmgtWUplM0NLMkIwejRLZ2tNeVNFbnRfSlpZNkNGcW1VLWhWNkZyTktJSWJkV1lfbVlPWDdFR2lhd0dlWEwzRks4emd3U1pKT3luWHFYazVjc0hQT1M1Rm1JRVR2aUVxeDZMOWZNb2JCNmpscWpsUGoxRjQxR0h0V284TmdaSHM5XzFjelhESnlVTVF4NzRXdUFfMFN6ZlRIaFR2VVNXaUI2M1kya183WFFHVmltUTJ1bGM4LVRYTUMzZUZiQ3pIVDdYeDd1dzZUQW5BNUJTcFNqSkw5aU1LRU53QkV1bTVjVGltUm9ZTjBDU1k0LUtVR2c3b003Z01la2xkcmVXRlliUmQzSGNWbTk3YmNVejY0d1VhcGFWQzlLanlYLW11aVRRWjFmWGFiWTdKcjk2WmliV3F4eDJpZ1VtM1VHb0lOZFItUFV0aE1FQ2t2aHFyRXV0emZXX1YxMVF3d2plOExtQUt4VUt0Y1VYMUZjZElxaDRHX2xycWY3Q3UwTzI4NUgyeGlmamNKeUlxLUx3cVpDNkFDMFZDUnhQemI0b0RwV3gzRWlSNzRJZFpnNXJ2anQ1ZDBJY0dvT3VaeGlaNDg?oc=5",
-     "m": "سكاي نيوز عربية",
-     "scl": "العراق",
-     "sc": "iq",
-     "ts": "2026-12-16T23:59:35+03:00"
-    },
-    {
      "t": "ارتفاع عدد قتلى قوات حفظ السلام بقذيفة إسرائيلية جنوب سوريا إلى أربعة",
      "u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE00cWZQTFZaT2NFZm1pMW9jeF80NU13Z1ZQcm1zcVBWVkFDNHQzWkk4N3FDamZBcjZyYTlmQXF6WnNKRGZZMEZhQlhRRFpKOFFYLThqYmNzWUFsVWVSTVHSAWNBVV95cUxORThObVNTclkxald4b21GUng2Qm0xS0w1ZGNpdW9jRXZFbGNOREZjX0JGUlpTc1hWOUJEa2JYRWpBYW1oYUlNb2dpS192YnpETGprS3dMUkZXVnFWN293THlxYzQ?oc=5",
      "m": "BBC",
@@ -709,20 +721,12 @@
      "ts": "2026-12-16T17:46:13+03:00"
     },
     {
-     "t": "زلزال أم تكوينات جيولوجية؟.. متخصصون يكشفون سر هبوط أرضي ضخم في مصر",
-     "u": "https://news.google.com/rss/articles/CBMiowVBVV95cUxPc2Y2SjBubzFJUlNvb1BDaUlWSmk1Ym1MbmFTSF9XZWFRZ3JLVkhsNnl3ZzNJN0hobWxSUzZQSU9sNDdkeGdZMFhROUR1eWI4dHFSdk1MU05VSkpOWEZCQTJvVGg0T2pUMDBUUnZvWmhBMktRa2VoSFlVNVhQU0JtRkZoWGlMS1pXTHF4THFHcWpSYmFIamFWRmpQWEFMbnk1WWUwaVpQQWNnU1V6M2xPNjZCcTZfNWt2ajd2OU5nakFCRmh2d2hueWg5QjBuWnY1MklxWXFDUXBOQWZzN1lObGp5Zm5FSlpqZUFYaUU5SXhLUnd4d1RhU3VCOFRpcHBMOHAwZHNkTUNNUk5tVW51VjJrSThpOFpzanNoME5DYTNhR1NPb2s5WTgtQ3dYa0l3TDNaVmV3bHFjd19IaWpTVm5OeFNyVlFNclFINWhNWmNlbVRHMG9fNkM2MWRIVG5TWEZVY010WlhQN3FtNE5yUlU2ZE1EN3lZZVp5djdvSUd5Mm00SElZLXVOQkNYVTNKTXhwUXNhVjYzWlJtRElPa1plTTR2WXdFN0pTSzJ4WWdhbktVSGotdnN1QndRN3BHVElfTEoxVkhFTmdETDMzU3FFdmtfbFZkanppdE9KUl91U0NWUVR2RXV6TnNqT0hNUnNDSjBpSkJ1ZUVXcDBrckVwNEl4UlpWNHk2V0JHMWJlY3pnRWVPeEJTZ3VuS2F1b1hBQVEtbnBVTkU3UGdON2xpU255WkNZaU9pU3JadEU3cS0zYXVpY3R5WXctZXNzX3VBWWg0ZTBtUjgzV3hHMzVQanVfUmptNFVMZV9qUjBXOUFjdjlOYWhqbk5jZkdYX2UzX2tWM2J6VkRWVHhkUUtRS1dUOFFJVi04QXNzR2ZwenfSAagFQVVfeXFMTUxwaERjcU42UFJQa2VYSFJyYzJmR0tRTkU3bHRvS1RwQWJwMkhvNVZjcS1ORlZDcU1uclRxcnVnTFNMaGIwN21kNUt1U2ZobWtWcGhvSEJYemhkNG5LNUVpX2tEYkhXa21WYnAySWxoc1BwcklHZVMzLTEwNF90NU8zdDVWbVZvbkVUR0JwTlBxZkZJVmxQVmlpREFaUEl5T0E2N2JDOHhoRTQyTGNGNkRzSUE4bFVSNGZmWjFNSHNycG9uWW5ORHNwSDlsS0RIZkNONDRaRU9kLS1MWjQ4OUJ0WHdhUFlJTm1JQjZTNGhyUFhUT3B0TWpPczdQOWxuVVFQYUJTUU0wclFGMm5VZElhR2N3OTNRVzhPYUJXS0d3M09iS1VnUUZnZHlHWVZ1T2Q3TUdJS1pyNE5TbXh6Z25IR3c4ZTJJM0JRQklaWkhpODBpSmo3d0hYb2J3VGFFT2c5eWhmYzBZc0t1OFllZlFWRVJUaG84N0tCSU1Lc3ZWRzJsaGpiUC1wMEY3dS1naVpaOVNOV25DejB4NW4xeXR1MXNYTllBYXJ4VzlqTXlGcnZWSDVOanZMU29ySG8xajllS0JzX2RuU0F3c3BLNHp1Mlk5Q2JpUTdvUjhWaU5oSmVUY3pqWkhESTdDc2FFS0xsbVJPRU5lOXdjbW1vTG1FZUF5S3RLalBYejlfX0NtU0doMXlmalNuZnFLVGVFak1xYkxXOVlScXVOUE5WX2VBWHRza3FvWE53TmN5amphLTFpTFBueUlrZXdnRU9FeUNUMjBUMG91RTFjOEVzbUdteFQ5MzNwZlRFUlVYWGdsNzJJcThGZ3M2M0xPWVB2YTd1VHBHemIxNVlsZGZmLXZOM0VFTjdCMjFmWjNVSE43MTZZWTVsdUw?oc=5",
-     "m": "العربية",
+     "t": "متى تنتهي موجة الصقيع؟.. «الأرصاد» تكشف موعد عودة الدفء واستقرار الطقس",
+     "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBLSGgyME5LM1JhUm9DTER4cjdBSzlJZEVMYjhZb0RVZTBqV08xTFdjX0MxTTdjTWZRNUxMNktIQkEyNm1jcm83aExadVZCNk1rd0FsZkltdHl0N2JlUElz?oc=5",
+     "m": "المصري اليوم",
      "scl": "مصر",
      "sc": "eg",
-     "ts": "2026-12-16T16:22:00+03:00"
-    },
-    {
-     "t": "أسعار الذهب اليوم فى مصر تواصل التراجع.. عيار 21 ينخفض 40 جنيها",
-     "u": "https://news.google.com/rss/articles/CBMisgNBVV95cUxOVFlDWmkxTE9UUjJiRE1vMHVHeVBKMU5VTkM2d3B4empDbWFvdWttU2M2MEFQZjlvblhYbUhvYlRSX2N3cDFoY0wzNFAxU2xyTU42bFJuSzNHcmtzNHo1eF9RdVRwbEFBSmhvMkxZSE16X0JaSVpXeWNNbEl5ci04WkNTbnFJaXVzUWljMjZaZVllczlyeGdjNzNfSGRsZUx0UDNJdEtEendZMDdMQmtmeVlIOHpseEl3YnhCb1pTRVVXSmJMaG1WS0tqQ0hwajNMc0daeS1aYUNhMUVHRXUyMmdmMFZ6Q0hUeTJ5X2NvRXB3UmNUcEZob2ZHSzJsckJqZHBEUGk1TzlQVnZsZGNLWnJtbnVIVksyMGFHNk5YYnF5OTJyd3JHeW9UbHFTVDJVVWU5UnNnMjJ5THk0SjExQjd3MlBTRFNBYWNTbk9VSDVXaThDbzdPLVZMX2J5ZVlQYUlqUjVNcWtMeHEzb1Q0OHFZZGlLU3NXdFhBa1hmOExNRTU5dDNiTWlBUTV6VEFNZkNjcXZOQWVnQlFMM3Vodl9OY1F3Zm1zN3lIRnk4bDRKUdIBrANBVV95cUxOLU5FSE1hSVlfNmc3ZHBKRTU1RF9FZFFWZk5wNFFwUkpRR0xaLWhGZG5wcV9uUWdMZnVVallhVGU5ejROOTNJWmh0V25DNDYxb0F3ak9CVzVUSmRlMEh4NzFZQjRCUENnN25BUHl5TDMtNlhiNFRwRXBpNWdKRDBnUzBUVEo3b1hQaG1kY2JvNW4yNERTWU9UZ2F2dHREUVBGTE52c0lzbnVWQzhucHUzQXFzRkJyanp1QV83aFFyYkFJdi00cFVXSTFscjY1QjhGVm1PRXFtbE5mT1hwZ3UzZFFCbUlsOUljWnVwd1BvNlV3elJ1LVJCa3h0dDR0R0ZGQ0h3anlkY09tX2pDX09lMzJQYzAwb3huUUdoQV8tOHhveFJiX01GMjIyNHFfbm1ua0pKeUFkZTJnWWg0TTNxT1lza3hJd205YjZOY2M5WXhNb0tvZHRtMjdaSEFPWUpNYkh3RTNUM2lURmFfVEZIc2R6RTlJeF85ZFU3ejlvajEwVmVtWkRaN1RySU9CX2dBOW13QldJbmNXZ2VlWjNDTlZHTHBJZzJVRDhTVw?oc=5",
-     "m": "اليوم السابع",
-     "scl": "العراق",
-     "sc": "iq",
-     "ts": "2026-12-16T16:00:00+03:00"
+     "ts": "2026-12-16T16:17:00+03:00"
     },
     {
      "t": "\"حديقة الحيوان\" المصرية تعود.. موعد الافتتاح وأسعار التذاكر وحقيقة تحديد مدة الزيارة",
@@ -763,6 +767,14 @@
      "scl": "العراق",
      "sc": "iq",
      "ts": "2026-12-16T10:29:00+03:00"
+    },
+    {
+     "t": "سعر الذهب اليوم الأربعاء 16- 12- 2026 في مصر صباحًا",
+     "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9VeXR0SHd2ZElRUWVmUHpCWmduSEcycko4QXhsN1B4WTJRaUtjSjg2TFlwTDRRelQ1WjliTndMcng4Y0tsS3ZuWDBYZDNxdE9MWUFrQkJB?oc=5",
+     "m": "بوابة الأهرام",
+     "scl": "العراق",
+     "sc": "iq",
+     "ts": "2026-12-16T09:00:00+03:00"
     },
     {
      "t": "اختتام أعمال قمة مجموعة العشرين، وترامب يقول إن بوتين يريد عقد اتفاق، لكن زيلينسكي لا يريد ذلك",
@@ -2920,7 +2932,7 @@
    }
   },
   "shop": {
-   "upd": "2026-12-17T14:11:52+03:00",
+   "upd": "2026-12-17T14:25:26+03:00",
    "src": "Miswag · أسعار المنتجات اللي بتشتريها",
    "items": [
     {
@@ -2973,7 +2985,7 @@
    "items": []
   },
   "jobs": {
-   "upd": "2026-12-17T14:12:21+03:00",
+   "upd": "2026-12-17T14:26:00+03:00",
    "src": "LinkedIn · وظايف مفتوحة دلوقتي (مصر والعراق)",
    "items": [
     {
