@@ -144,6 +144,10 @@
    {
     "t": "2026-12-17T22:17:42+03:00",
     "v": 54.2
+   },
+   {
+    "t": "2026-12-17T23:11:44+03:00",
+    "v": 54.2
    }
   ],
   "iq": [
@@ -290,6 +294,10 @@
    {
     "t": "2026-12-17T22:17:42+03:00",
     "v": 168250
+   },
+   {
+    "t": "2026-12-17T23:11:44+03:00",
+    "v": 168175
    }
   ],
   "gold": [
@@ -436,6 +444,10 @@
    {
     "t": "2026-12-17T22:17:42+03:00",
     "v": 5657
+   },
+   {
+    "t": "2026-12-17T23:11:44+03:00",
+    "v": 5656
    }
   ]
  },
@@ -505,49 +517,37 @@
    },
    {
     "d": "2026-12-17",
-    "v": 5670
+    "v": 5683
    }
   ],
   "src": "ياهو فاينانس · إغلاق يومي",
   "asof": "2026-12-17"
  },
- "gen": "2026-12-17T22:17:42+03:00",
- "genAr": "٢٢:١٧",
+ "gen": "2026-12-17T23:11:44+03:00",
+ "genAr": "٢٣:١١",
  "date": "الخميس ١٧ ديسمبر ٢٠٢٦",
  "rates": {
   "eg": 54.2,
   "egUsd": 54.2,
   "iqOfficial": 1516.52,
   "egUpd": "2026-12-17T03:02:32+03:00",
-  "gold": 5657,
-  "goldOz": 3710.29,
-  "goldUpd": "2026-12-17T22:17:43+03:00",
-  "iqUsd": 1682.5,
-  "iq": 168250,
-  "iqBuy": 168250,
-  "iqUpd": "2026-12-17T22:17:46+03:00",
+  "gold": 5656,
+  "goldOz": 3709.3,
+  "goldUpd": "2026-12-17T23:11:44+03:00",
+  "iqUsd": 1681.75,
+  "iq": 168175,
+  "iqBuy": 168175,
+  "iqUpd": "2026-12-17T23:11:46+03:00",
   "iqSrcOk": true,
   "iqSrc": "xeiqd usd page",
   "prev_eg": 54.2,
-  "prev_gold": 5625,
-  "prev_iq": 168200,
+  "prev_gold": 5657,
+  "prev_iq": 168250,
   "cbiUsd": 1510.0,
   "cbiNote": "من موقع البنك المركزي"
  },
  "wx": {
-  "bag": {
-   "t": 12,
-   "code": 3,
-   "max": 17,
-   "min": 10
-  },
-  "cai": {
-   "t": 14,
-   "code": 0,
-   "max": 19,
-   "min": 8
-  },
-  "upd": "2026-12-17T22:17:47+03:00",
+  "upd": "2026-12-17T23:11:47+03:00",
   "src": "open-meteo"
  },
  "sal": {
@@ -555,13 +555,82 @@
   "base": 1650,
   "amount": 2062500,
   "out": 1520,
-  "par": 1682.5
+  "par": 1681.75
  },
  "sections": {
   "news": {
-   "upd": "2026-12-17T22:18:22+03:00",
+   "upd": "2026-12-17T23:12:33+03:00",
    "src": "BBC عربي · CNN عربي · RT عربي · أخبار جوجل",
    "items": [
+    {
+     "t": "من غزة لإيران.. آيزنكوت يلتزم بخطط ترامب",
+     "u": "https://rtarabic.com/prg/%D9%85%D9%86-%D8%BA%D8%B2%D8%A9-%D9%84%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D8%A2%D9%8A%D8%B2%D9%86%D9%83%D9%88%D8%AA-%D9%8A%D9%84%D8%AA%D8%B2%D9%85-%D8%A8%D8%AE%D8%B7%D8%B7-%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-1865003/%D8%A7%D8%B3%D8%A3%D9%84-%D8%A3%D9%83%D8%AB%D8%B1/",
+     "m": "RT عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-17T23:03:47+03:00",
+     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b243f7c42360449131e50b1.jpg"
+    },
+    {
+     "t": "الحكومة العراقية تتسلم جرف الصخر من كتائب حزب الله",
+     "u": "https://rtarabic.com/features/1865002-%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A%D8%A9-%D8%AA%D8%AA%D8%B3%D9%84%D9%85-%D8%AC%D8%B1%D9%81-%D8%A7%D9%84%D8%B5%D8%AE%D8%B1-%D9%85%D9%86-%D9%83%D8%AA%D8%A7%D8%A6%D8%A8-%D8%AD%D8%B2%D8%A8-%D8%A7%D9%84%D9%84%D9%87/",
+     "m": "RT عربي",
+     "scl": "العراق",
+     "sc": "iq",
+     "ts": "2026-12-17T23:03:04+03:00",
+     "q": "أعلنت هيئة الحشد الشعبي انتشار اللواء 72 في منطقة جرف الصخر كجزء من عملية استبدال القوات.",
+     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b243fc64236044ced34dfea.png"
+    },
+    {
+     "t": "بوتين: قواتنا تحافظ عـلى المبادرة الاستراتيجية بالمحاور كافة",
+     "u": "https://rtarabic.com/features/1865000-%D8%A8%D9%88%D8%AA%D9%8A%D9%86-%D9%82%D9%88%D8%A7%D8%AA%D9%86%D8%A7-%D8%AA%D8%AD%D8%A7%D9%81%D8%B8-%D8%B9%D9%80%D9%84%D9%89-%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%AF%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%D9%8A%D8%AC%D9%8A%D8%A9-%D8%A8%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%88%D8%B1-%D9%83%D8%A7%D9%81%D8%A9/",
+     "m": "RT عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-17T23:01:07+03:00",
+     "q": "أكد الرئيس الروسي فلاديمير بوتين في اجتماع مع قيادات هيئات وزارة الدفاع الروسية، أن روسيا ماضية في خطط تطوير ثالوثها النووي..",
+     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b243ec94c59b731fb1e649e.png"
+    },
+    {
+     "t": "تحليل: أراد البيت الأبيض احتواء أزمة \"إنفيديا\".. فكيف وسّع وزير التجارة الأمريكي نطاقها؟",
+     "u": "https://arabic.cnn.com/world/article/2026/12/17/white-house-hoped-lutnick-would-contain-nvidia-fallout",
+     "m": "CNN عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-17T22:49:22+03:00",
+     "q": "قبيل مثول وزير التجارة الأمريكي، هوارد لوتنيك، أمام لجنة الشؤون المصرفية بمجلس الشيوخ الأمريكي، كان البيت الأبيض يأمل ألّا تسفر شهادته عن مزيد من التداعيات داخل الإدارة ا",
+     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/17/images/353010.jpg"
+    },
+    {
+     "t": "\"في الجانب الصحيح من التاريخ\".. نائب جمهوري يوجه رسالة لزملائه بشأن ملفات إبستين",
+     "u": "https://arabic.cnn.com/world/video/2026/12/17/v207253-massie-accountability-epstein-survivors-digvid",
+     "m": "CNN عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-17T22:48:38+03:00",
+     "q": "دعا النائب الجمهوري عن ولاية كنتاكي، توماس ماسي، إلى تحقيق العدالة للناجين من الاعتداءات الجنسية في قضية جيفري إبستين، مؤكدًا أنه لن يشعر بالرضا حتى يُساق المتورطون في ال",
+     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/17/images/353012.jpg"
+    },
+    {
+     "t": "حزمة العقوبات الـ22.. الاتحاد الأوروبي يضيق الخناق على الرياضة الروسية",
+     "u": "https://rtarabic.com/sport/1864997-%D8%AD%D8%B2%D9%85%D8%A9-%D8%A7%D9%84%D8%B9%D9%82%D9%88%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D9%8022-%D8%A7%D9%84%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF-%D8%A7%D9%84%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D9%8A-%D9%8A%D8%B6%D9%8A%D9%82-%D8%A7%D9%84%D8%AE%D9%86%D8%A7%D9%82-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6%D8%A9-%D8%A7%D9%84%D8%B1%D9%88%D8%B3%D9%8A%D8%A9/",
+     "m": "RT عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-17T22:32:56+03:00",
+     "q": "أعلن مجلس الاتحاد الأوروبي فرض قيود جديدة على مشاركة الرياضيين الروس في المنافسات الرياضية التي تقام داخل أراضي دول الاتحاد وذلك ضمن الحزمة الـ22 من العقوبات المفروضة على",
+     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b2439e34c59b7339371dff7.jpg"
+    },
+    {
+     "t": "بعد احتفالهم بأغنية روسية.. منتخب إستونيا للشباب يُحرم من مكافآت التتويج بكأس العالم",
+     "u": "https://rtarabic.com/sport/1864994-%D8%A8%D8%B9%D8%AF-%D8%A7%D8%AD%D8%AA%D9%81%D8%A7%D9%84%D9%87%D9%85-%D8%A8%D8%A3%D8%BA%D9%86%D9%8A%D8%A9-%D8%B1%D9%88%D8%B3%D9%8A%D8%A9-%D9%85%D9%86%D8%AA%D8%AE%D8%A8-%D8%A5%D8%B3%D8%AA%D9%88%D9%86%D9%8A%D8%A7-%D9%84%D9%84%D8%B4%D8%A8%D8%A7%D8%A8-%D9%8A%D8%AD%D8%B1%D9%85-%D9%85%D9%86-%D9%85%D9%83%D8%A7%D9%81%D8%A2%D8%AA-%D8%A7%D9%84%D8%AA%D8%AA%D9%88%D9%8A%D8%AC-%D8%A8%D9%83%D8%A3%D8%B3-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85/",
+     "m": "RT عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-17T22:17:15+03:00",
+     "q": "لن يحصل لاعبو منتخب إستونيا للشباب لهوكي الجليد على مكافآت مالية رغم تتويجهم للمرة الأولى ببطولة العالم للمجموعة الثانية ضمن منافسات الدرجة الأولى.",
+     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b2436844c59b730d476e974.jpg"
+    },
     {
      "t": "\"Doomsday\".. الوداع الأخير لـ \"البروفيسور إكس\" باتريك ستيوارت",
      "u": "https://arabic.cnn.com/entertainment/article/2026/12/17/doomsday-the-final-farewell-to-professor-x-patrick-stewart",
@@ -583,6 +652,16 @@
      "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/17/images/353007.jpg"
     },
     {
+     "t": "هل تنتهي ظاهرة \"مؤثري المدرجات\"؟.. أندية ألمانية تفرض قيودا جديدة وتمنع تصوير المحتوى التجاري",
+     "u": "https://rtarabic.com/sport/1864985-%D9%87%D9%84-%D8%AA%D9%86%D8%AA%D9%87%D9%8A-%D8%B8%D8%A7%D9%87%D8%B1%D8%A9-%D9%85%D8%A4%D8%AB%D8%B1%D9%8A-%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%AC%D8%A7%D8%AA-%D8%A3%D9%86%D8%AF%D9%8A%D8%A9-%D8%A3%D9%84%D9%85%D8%A7%D9%86%D9%8A%D8%A9-%D8%AA%D9%81%D8%B1%D8%B6-%D9%82%D9%8A%D9%88%D8%AF%D8%A7-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%88%D8%AA%D9%85%D9%86%D8%B9-%D8%AA%D8%B5%D9%88%D9%8A%D8%B1-%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A/",
+     "m": "RT عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-17T21:53:02+03:00",
+     "q": "أصبح دينامو دريسدن وهيرتا برلين أول ناديين في كرة القدم الألمانية يمنعان تصوير مدونات الفيديو التجارية داخل ملعبيهما، في خطوة تهدف إلى تنظيم نشاط صناع المحتوى خلال المبار",
+     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b242fec4c59b7326465a7a2.png"
+    },
+    {
      "t": "السعودية تعلن اعتراض مسيرتين استهدفتا الرياض، وتأجيل منتدى دولي للمعادن في المملكة",
      "u": "https://www.bbc.com/arabic/articles/c804wwp7dg62o?at_medium=RSS&at_campaign=rss",
      "m": "BBC عربي",
@@ -591,15 +670,6 @@
      "ts": "2026-12-17T21:39:31+03:00",
      "q": "حذّرت وزيرة الخارجية اليمنية من تداعيات هجمات الحوثيين على الملاحة في البحر الأحمر وباب المندب، في حين أعلن التحالف بقيادة السعودية اعتراض صاروخين باليستيين أُطلقا باتجاه",
      "img": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/4778/live/34d83550-fa48-11f1-857b-116d6e26972c.jpg"
-    },
-    {
-     "t": "هل انقلب الزيدي على الإطار التنسيقي؟",
-     "u": "https://rtarabic.com/prg/%D9%87%D9%84-%D8%A7%D9%86%D9%82%D9%84%D8%A8-%D8%A7%D9%84%D8%B2%D9%8A%D8%AF%D9%8A-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D8%AA%D9%86%D8%B3%D9%8A%D9%82%D9%8A-1864984/%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC_%D9%82%D8%B5%D8%A7%D8%B1%D9%89_%D8%A7%D9%84%D9%82%D9%88%D9%84/",
-     "m": "RT عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-17T21:38:16+03:00",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b242b964c59b730d476e968.jpg"
     },
     {
      "t": "\"دعني أتحدث\".. سيناتور ديمقراطي يطالب وزير التجارة الأمريكي بالاستقالة خلال سجال حاد",
@@ -622,16 +692,6 @@
      "img": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/2961/live/3e011ce0-fa3f-11f1-9bf3-3358e77b22d3.jpg"
     },
     {
-     "t": "بوليانسكي: زيلينسكي عاد إلى ممارسة الابتزاز النووي",
-     "u": "https://rtarabic.com/world/1864941-/",
-     "m": "RT عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-17T21:27:52+03:00",
-     "q": "صرح مندوب روسيا الدائم لدى منظمة الأمن والتعاون في أوروبا دميتري بوليانسكي بأن فلاديمير زيلينسكي عاد إلى ممارسة الابتزاز النووي وإثارة مسألة حصول أوكرانيا على أسلحة نووية",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b2407d94c59b731ee4fddd4.webp"
-    },
-    {
      "t": "السلطات العراقية تتسلم \"مسؤولية الملف الأمني\" في جرف النصر بعد انسحاب عناصر كتائب حزب الله",
      "u": "https://www.bbc.com/arabic/articles/cmj4rry9ww7zo?at_medium=RSS&at_campaign=rss",
      "m": "BBC عربي",
@@ -642,82 +702,12 @@
      "img": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/a792/live/4515ef50-fa27-11f1-83aa-1be806eb3ef7.jpg"
     },
     {
-     "t": "مجلس النواب الأمريكي يتجاوز \"فيتو\" ترامب بشأن مشروع قانون كشف المزيد من وثائق إبستين",
-     "u": "https://rtarabic.com/world/1864972-%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D9%86%D9%88%D8%A7%D8%A8-%D8%A7%D9%84%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A-%D9%8A%D8%AA%D8%AC%D8%A7%D9%88%D8%B2-%D9%81%D9%8A%D8%AA%D9%88-%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D8%A8%D8%B4%D8%A3%D9%86-%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D9%82%D8%A7%D9%86%D9%88%D9%86-%D9%83%D8%B4%D9%81-%D8%A7%D9%84%D9%85%D8%B2%D9%8A%D8%AF-%D9%85%D9%86-%D9%88%D8%AB%D8%A7%D8%A6%D9%82-%D8%A5%D8%A8%D8%B3%D8%AA%D9%8A%D9%86/",
-     "m": "RT عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-17T20:45:14+03:00",
-     "q": "صوّت مجلس النواب الأمريكي لصالح تجاوز حق النقض الذي استخدمه الرئيس دونالد ترامب ضد مشروع قانون يضيف ضمانات للكشف عن وثائق تتعلق بقضية جيفري إبستين.",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b2420644236044c2468f1fd.jpg"
-    },
-    {
-     "t": "ما الذي يميز الجنيه العربي السعودي المصنوع من الذهب البنفسجي النادر؟",
-     "u": "https://www.bbc.com/arabic/articles/cmn802ejgv91o?at_medium=RSS&at_campaign=rss",
-     "m": "BBC عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-17T20:38:43+03:00",
-     "q": "قدّم محافظ البنك المركزي السعودي أيمن بن محمد السياري لولي العهد نسخة الجنيه البنفسجي النادر والأول من نوعه في العالم ...",
-     "img": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/b141/live/c9923db0-eff0-11f1-99b6-a35a62fa4264.png"
-    },
-    {
-     "t": "مصر.. الحكومة ترد على مخاوف المواطنين من موجة غلاء قبيل رمضان",
-     "u": "https://rtarabic.com/middle_east/1864973-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%AA%D8%B1%D8%AF-%D8%B9%D9%84%D9%89-%D9%85%D8%AE%D8%A7%D9%88%D9%81-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86%D9%8A%D9%86-%D9%85%D9%86-%D9%85%D9%88%D8%AC%D8%A9-%D8%BA%D9%84%D8%A7%D8%A1-%D9%82%D8%A8%D9%84-%D8%B1%D9%85%D8%B6%D8%A7%D9%86/",
-     "m": "RT عربي",
-     "scl": "مصر",
-     "sc": "eg",
-     "ts": "2026-12-17T20:35:05+03:00",
-     "q": "مع اقتراب شهر رمضان، تتزايد مخاوف المصريين من ارتفاع أسعار السلع الغذائية، وسط تحركات حكومية بالتنسيق مع التجار والقطاع الخاص لضمان توافر المنتجات والحد من الزيادات السعر",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b2420634236044b8b760370.jpg"
-    },
-    {
-     "t": "مصر.. هل تقف متحورات كورونا وراء ارتفاع عدد الإصابات؟",
-     "u": "https://rtarabic.com/health/1864970-%D9%85%D8%B5%D8%B1-%D9%87%D9%84-%D8%AA%D9%82%D9%81-%D9%85%D8%AA%D8%AD%D9%88%D8%B1%D8%A7%D8%AA-%D9%83%D9%88%D8%B1%D9%88%D9%86%D8%A7-%D9%88%D8%B1%D8%A7%D8%A1-%D8%A7%D9%84%D8%A5%D8%B5%D8%A7%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B1%D8%AA%D9%81%D8%B9%D8%A9/",
-     "m": "RT عربي",
-     "scl": "مصر",
-     "sc": "eg",
-     "ts": "2026-12-17T20:31:05+03:00",
-     "q": "تشهد مصر انتشارا ملحوظا للفيروسات التنفسية مع دخول فصل الشتاء، وسط متابعة صحية للتحورات الفيروسية ومعدلات انتشار العدوى، خاصة بين الأطفال.",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b241ca342360448be2bf742.jpg"
-    },
-    {
-     "t": "غزة.. أزمة النازحين داخل البيوت المدمرة",
-     "u": "https://rtarabic.com/features/1864912-%D8%BA%D8%B2%D8%A9-%D8%A3%D8%B2%D9%85%D8%A9-%D8%A7%D9%84%D9%86%D8%A7%D8%B2%D8%AD%D9%8A%D9%86-%D8%AF%D8%A7%D8%AE%D9%84-%D8%A7%D9%84%D8%A8%D9%8A%D9%88%D8%AA-%D8%A7%D9%84%D9%85%D8%AF%D9%85%D8%B1%D8%A9/",
-     "m": "RT عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-17T20:30:44+03:00",
-     "q": "حذر الدفاع ع المدني في غزة آلاف الأسر النازحة من العيش في أبنيةٍ آيلة للسقوط لا سيما مع تأثير المنخفض الجوي والأمطار وغرق المئات من مخيمات النزوح.",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b241bb342360447dd233301.png"
-    },
-    {
-     "t": "\"أفكّر في الأمر بجدية\".. كامالا هاريس تتحدث عن احتمال ترشحها للرئاسة الأمريكية في 2028",
-     "u": "https://arabic.cnn.com/world/article/2026/12/17/kamala-harris-actively-thinking-2028-run",
-     "m": "CNN عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-17T20:22:21+03:00",
-     "q": "كشفت نائب الرئيس الأمريكي السابقة، كامالا هاريس، في مقابلتين نُشرتا هذا الأسبوع، أنها لم تحسم بعد قرارها بشأن الترشح للرئاسة عام 2028، مضيفة أن على المرشحين الديمقراطيين ",
-     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/x_0,y_543,w_5173,h_2909,c_crop/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/17/images/353001.jpg"
-    },
-    {
-     "t": "شلقم: لقاء ودّي أخير مع القذافي... وبوتفليقة نقل تهديداً من بوش",
-     "u": "https://news.google.com/rss/articles/CBMikwVBVV95cUxPNWhFR3A1NWRwbDNSY3I2N1lFa2dzeG1GQVdRU0FyNjdxQmxXWTVZRGp2QVZSbmJOSWZ1ZmF2eHlYc0FnRTVNdDZ4SUVyR3hYTDVyYjZhUUQtM216QkRfR3VCQmpIQ0VYcS1uM25td2REejRwa042WmNyNU96ejZmQ0FyTGRmZHU2XzJCellreWVDOEN3bDZaQjlINE5QNGNMSHhMSHlRZmhEbURpa1B2Y0M5MWdZMno4dU5uUTlBMG9ZRXBMRWxUTExBWjRZakNIZndyX1FoLXd6MTdvM25ReG1URjVEOXIxaEtUdG5NbkxMNjRSSi1TUTd5ejlzZFZsZXhMVG5KY2dmR1R1Nm1kMDJuYzdqVDBsT2Q3MEtyNkRhRGl2bDV3R29oaDZxQ2JoR0h3aHZWWDItUm92aXpjbF9RTVM1b0RzNFdweVIzUGRTek5taDV0aGJsR2pWdHRlWFphYmJMWW80dHQwdEdxZkwtYlVqOHF6RUFNbF8zYjctUkhNbk45YVFXU2tkR1hNN3U0aUc5QTVweG9rSDV4UldDbWx6a25tX3FUd0dXaTBNRUwtRmZXVnpJSlJTOFFhTjVmT3F2YTNvQzJZSE1RRU4zXzgyaDVkZE13RjU3bGRxTHRObzRyMFV0YjI3YklaVzJxZUgzYmJWeUZKcWtUeW5wR3YwM1BiU1FSMXFpdzRTUDVSQ2F4OHdKd21GcVR1OGRrQXMzWDI1anhpWHo2czhKakE0SDBrRTRPMGxkcnR1NndsWVFYTG85MUtaWEN5RHpaanVqWUpTUmcyRkY3Y1VpVXdoRXAwNUs0YlJCeUpqZjVGd1NsNlhidFptSVA5NVB3MFd2UVdzNnFjMGdaQm8zNA?oc=5",
-     "m": "الشرق الأوسط",
-     "scl": "الشرق الأوسط",
-     "sc": "me",
-     "ts": "2026-12-17T20:05:18+03:00"
-    },
-    {
-     "t": "شاهد لحظة تصويت مجلس النواب الأمريكي على تجاوز فيتو ترامب بشأن ملفات إبستين",
-     "u": "https://arabic.cnn.com/world/video/2026/12/17/v207246-house-overrides-trumps-veto-on-epstein-bill-digvid",
-     "m": "CNN عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-17T20:02:32+03:00",
-     "q": "صوّت مجلس النواب الأمريكي بأغلبية ساحقة بلغت 415 صوتًا مقابل 5، لصالح تجاوز حق النقض (الفيتو) الذي استخدمه الرئيس دونالد ترامب ضد مشروع قانون يتعلق بملفات جيفري إبستين، ف",
-     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/17/images/352998.jpg"
+     "t": "تعرف على أسباب تثبيت أسعار الفائدة عند 20% للإيداع و21% للإقراض",
+     "u": "https://news.google.com/rss/articles/CBMirANBVV95cUxONW10MHNyZE9UWVJWYTJjb0EtNzNvR09na082NU95Rk9vRGo4QWRaT1ZWQXdxMVdTRkNmLXVDZFZkQWVMSy1rNFpVMUVaSU8yenRJamp2RnlXUjRDNFFKaFN3NFVIck5sUjZGTzZwODZJcXhUREtaTmprNXVrdEl6RzdJajNQMlhhQVd4OGxNR05sd0h6WHZPWkVieWJrNkhjRlRkWWlYdlpaa1k4bHJnYVlfMVFCbm5neWpka3dNTnFQZXI0ZjFwVGt5Zmh6Y01Da3hoU3k3bl9YUFYyT2hIQ1JfdGMwX1FIVGItblNtY1VnOGZmallmVVNfejNxbV83NzYtNE4zVDNpVHpTOW9yWllEZU94a3ppMERBajMzM2plcFNkb1IxbGpOWW1TbWlmQTJoc1lzbHd1aWtFbG14NWJuQjdWemV0WmV4SEtNbm9uMm9mQ1g4TXU3RnlCbUU0N0Zja0VnMUxuLTdvbC1GeVdwZG1HaXJIek11aWhlMnliaUg5U2EyWldHN0U0ZzR1RnUzTGxKakZsa3QtcVlRWmFzdXhCOE81MjdKZNIBpwNBVV95cUxPemxWOTktR1hyY2pnZ2NySXhIdVNfa3o1MmNuX3hsaUZQZENTUEpIX19tYllBVzBySER0dFBrcXg5cl9RN05RczdEUmdkcXEzQkMyT1MxMndab3V5bUZLaFZhRkg1dUNPQXBNVVJWaGhmY0x1Y2FLM1A5Z3F6WkkzdC11WXpGS3F0M2p0ajFXYllCMXEtV2pYYTBxaXZtMF9jYldmN2FOX1ZlSVB5Vzl0Z3ZjdWdBTm1JSzFIYmhqQkcwU0NrY3RmRk1fSHdiTUg0QnUyUGNib1hzOEZKdzVodmh6U0RWVFhBQ2ZoTVlMcXMwTjRSYUNjS3NBY1lVTHY5ZjctNmgzdDVwQTBSWVNBOVdfbW5xaURSVF80ZE9OeU1md2hmX09aZnQwc1JENjBoMlhNMmpjSDVRYzJGbWs4S2ZMYnpQRFA0SUJWb21SZTRJeHAyRFBoLXVMaUdHNGNITl9hWDdmZE1RZHdLYlRoUjhkdTJESDZVdU05bHRFc0xzbmhLcGIyV0tockZyMnpwbThtOGZkLV9OM0lxU085LVIzdFFKYlU?oc=5",
+     "m": "اليوم السابع",
+     "scl": "العراق",
+     "sc": "iq",
+     "ts": "2026-12-17T21:11:00+03:00"
     },
     {
      "t": "تعرف على سعر الذهب فى مصر بعد قرار البنك المركزى الأخير",
@@ -728,6 +718,14 @@
      "ts": "2026-12-17T20:00:00+03:00"
     },
     {
+     "t": "هل ستخسر إيرانُ العراقَ ولبنانَ؟",
+     "u": "https://news.google.com/rss/articles/CBMizwJBVV95cUxQNU1hYTVRdDMydmRxZ05TLVFXb0NIYnRqV3ZYS2FZQXBsZTNEN3JwaDdqOHRvbTJER0JpY0xSS01aVVR0bEJXRWxtTGlWcUVWNEtjNkw3OUpJd0xWWnN4ZW40aUhCMC00TnBiMzFDM1k3ZFdWdWlPb3ZSZ0RnSGlzczlvWC1QMkRvMnUwYU9QQm9EUkl1MWZfeVNfVThuZjNxV1RHWnVtdlc1OER5Y1hNNTZOWThPRzVJWElCSUgxa3BJMlhjdjE3VXgxdmI2cGlfSWxTUjdVY1pQVG1jZmNMYkYyYU5QaVlWbEQxVjljM3loUExzLUE1NVh6OUtCbWxDckFXVENIaGtoODJia3NNS0hFTlQtQjNyb3d1OTVKVDZvM09FZENxOGw2dllXUlU3VzROeWJOanFMbnZZRm1KNmtxQ2NSdlE3clhteF91cw?oc=5",
+     "m": "الشرق الأوسط",
+     "scl": "الشرق الأوسط",
+     "sc": "me",
+     "ts": "2026-12-17T19:05:53+03:00"
+    },
+    {
      "t": "محافظ القاهرة يعتمد جدول امتحانات الفصل الدراسي الأول 2026 - 2027",
      "u": "https://news.google.com/rss/articles/CBMi4gNBVV95cUxOcjhzMFpyZi11MjBQMUhXU0N2cDJtMUNWaWgxR3ppUjhaRG14eXRJNTlUT3ZZTjdoeG1hRDd0R1lFb0FaeUlUOGdsemQtOTByQXBSM1hzQTc5aG50bkUxSFhnQ1NNeF9ncUkxSE9mUFVwY0pZTjg2a09XbTdMd1BQazM0S0g5Y0haTWdHTnB4Z0NHZllTQzJlN0JFb0JuWjJEZGNFRUpyaUxCY3lYMTJSMTB2YzBTTW8tT29ZYmNReVV5VjM3YWxkeUNieDFWc1otbWpjbXpoT0UtYnhUY1BoQURpcmhfVkxDSVpmVjRhdkw0dElselF4ajB1NjBOcU1uek1ka2FwaDBXMF8tSjdhU1hlV3ZKNUQyZ21WbGlDQ05kMkxfU0h1NVBFcVhuT09QYzZ5SDVEMWluNXJ5cThKalV1SmdRM2ZDYkw4Vmg0ZWFRMWlPdkhmZTZ4dmxJWlM0OUhyZDQ5MDUySVp3dXQ3WTFpRWZYQzNmTGo4VnNoenZfNkg1cUN2WnRKU1ZDMndoSWdtRmdsaGttZkRwMjZnLUVPUnFHS2hDaGlQSWl6bWZYT2NSMnRWYktJU01qWnkwRUFMZjFHNjMzRGFFVk9MQWVPem1SOFliLVJ5aU9DTVFfd9IB3ANBVV95cUxQbHlOY2JUSXBWR0NuQjR0Tng0U3pLUUJlQjdoY1BFd3RjZjJpamE3UXduUklQNFo4c3NGVmNpeTNfZm5Vc3ZUbHFZRHdyd1AyVWYtTFFRSlRsRUF0UzdKcTAzdU1Yc2E4RzVqSEhGdFRxUDRXVXI5dmo4Vy1sR2ZxUGRzeWp0akh0QmJNRWQ1TV9vRWw4eS1YajJDU2tJVjdpUEY5UkpQVTFaWjZpU1AzVC1QcmVxSjRpUUNwenRob1ZxbG9EUlc4Z0V6N0tCZ1R3LXlfQlZaZC1ad0xsNks4WnMyb1FtcXpjMGJ2SzYwemRheUlpSWdIaUtqRlZnMGFxRUFSdTRvblV3OEhRTUpLaElZa0w0TzhqUnI2ekkwenNpSnYtejZYOU1LZ25fUHVPcURiNHdpSlZxNkV5ekpJUlA0NU9FVnlySUpTbVlzNHBaWFRoWTlxd3hsSjg1QmtGOWk2ZUlNc25GeG14amVhQThDeXJpU21RT3ZJMVdxRzRpdGRaWEVaT3RpS0liYkdGSjNkVDQ3X0pPcFZkX2U4bzd0WWp0b29uOEkyNVpGNmpmQVRtdU5ENEc4V1EwRGQ2ZXVGdkdXbkFiZDZIc1YzWWtPVEJXMlBTc2ZGNQ?oc=5",
      "m": "اليوم السابع",
@@ -736,28 +734,12 @@
      "ts": "2026-12-17T18:16:00+03:00"
     },
     {
-     "t": "البنك المركزى يقرر تثبيت أسعار الفائدة عند 20% للإيداع و21% للإقراض",
-     "u": "https://news.google.com/rss/articles/CBMizANBVV95cUxPZVJUUlRxNEZDQVhWN05ZcVlBSTl3X090Y3dxV3JVU0dtbXJaMGZOWUF0RUdzVW5hbFFkQVZKSVBxTVQzOVVwcnYtcklJbzZ2WWxXQUJkQ0ptaGo2ekM0bXdjX1RwV2hFeGdUQmpPajNDR2tJdTFIYUpOVEt3azJGbmxMay03UXhFMU0xbldreHg0N2QzYl9EMWVQY1JmVkRaN0ktWjFraTNJZm50NFhaT1hNSnZJakJDM05vRjlnVklSMHpRQ0hoc09vT05FWENQcUJicFJaNHJTWEttX0NiRlUwdW5aYjZVUFpCZXNVTkNvWFBwVW9ZZjlrV0lxUFZwamdPbEFOcUI1TDBSVHkwOS03YW5XU18tSmNYemVYMGIzaUgtREh3QkJrS1VReW5GenMtRkxfQU91Rmt0c09NYlJHTVlmNmlyclRQSnNUWWZqc25KR2tSd01rOWhaZ05XQlNCQ1dIM0l4bWdXaEJLOVhyWmMwYVFROXF3Y2dKWmduUVZtRGhKNENPdzJwUkpVc3EwR0hScmE3czdxR09LckNTTWFiTWliQkxPLTdYVFhFVkRVeElLTE5oeWw3M3FOLXhOdy1oYnRXWFhs0gHHA0FVX3lxTFBfWW1BNklYRWFGcnlISUtRNElGSWI2QTNfdGJ6MXQtZ1ZjUS1lLUNMeUpwZkFsNzlheU8wMUo4aWZDajlXLXZKZ2xuSzJtT3lIVGRYcVd4R2ozcXpobXNrSFlRRnJNclhabU5hd0hGUEp0dndnLWdfTXBRTnFxRndsVVJmT0xtLUZEMGkwaTBRRXdJdklsNk9GMXhUcl9Lbk9UUmdhUGxfQldhS0pKVlE3a2lndzJYTEtwR1E2U1JlWHZ4UlNZSHBqQnk1c1pLa0xrX0JmZ2tSM0RqUVZfTEZBVVlVc2dUZUI5MWxWZ2pIQ2VfbEdyNmZZbVZEMDB1R1hQcktxUUZUTHJxUXkzYXhDdFpWWkJqYXNUOVlpRW5qUVlCSjRERG4zd0dhcWVWWnNCN0cwMEFRd0dwbFN6dkJNdVVZYk0xRmt2cnYyVkVjYnJSQW1ITTk2UTVBbmdKM090NzJKWFJmanZqNW5LUmNVUWxtYThWMkpDM00wcjhGMFNiTHdqb2U1cXRUS3J3UU02N01adXpOTE9TZHFZNkdnSG40eXZhc08yRkgyQTVqMzFoSG5fVUFMSm1DRXI2Y2I5N1pvX0k0?oc=5",
-     "m": "اليوم السابع",
-     "scl": "العراق",
-     "sc": "iq",
-     "ts": "2026-12-17T17:29:00+03:00"
-    },
-    {
      "t": "الأسهم السعودية تتجه لأكبر خسارة أسبوعية منذ أكتوبر",
      "u": "https://news.google.com/rss/articles/CBMiywJBVV95cUxPQm96QkNVR0YxbXZpMzFENWVlb0RvcFl2VlFxSkNZTng5bGRicnU4R0Z3SWRvRmVKUzlJQkRRZER4bVh5UGVlRmZlNnhlNE0wSlVxQ1RNeXBvSWViUjNPMjVhTzlMZUxkUk9xZ1YybXg0LVItMldpT1dlLTZ5LTJuWUlTWEVtdDhsQS11QjlGR1U2YjFKOF84aVNuT1NDcXc0MTl6LU1HeFR0OThHR1M4ZWFNQlV2cW0tR1JPaDlDY19jOC1GaEt4WVZYS19CRVFSeUNWek5xeWdkMEtJUDNvaV9BaDFPQ1lFajBIRnR2d24xb09JVThyWVpkX2xuWnJQUHhtWjJBX2E5QVhQVnlBV3VoSDRCQjVGYWhXSHdpQVhpaEowU1UxbVZhdnpvcXQ4d1BzN3Ftei1TSFI0VDJqcldzTlBWNEN5QWRn?oc=5",
      "m": "الشرق بلومبرغ",
      "scl": "العراق",
      "sc": "iq",
      "ts": "2026-12-17T17:24:10+03:00"
-    },
-    {
-     "t": "عام الفحم القياسي.. كيف غيرت حرب الشرق الأوسط خريطة الطاقة العالمية؟",
-     "u": "https://news.google.com/rss/articles/CBMie0FVX3lxTE16VXZXU1kxOUlGMC1wRW5BemhXYVdoX3E4dFVQbk9WLW9oeHg4c04xUlVNRlJTa0dCVm1vQnMtTWE1N2lBeTREMkRhRjM5OVhzem9tTThfN2lVemg2aVVSTjlKQXJ0TzZJUUE5QlFlbmRibmFVaFJVTFBibw?oc=5",
-     "m": "العين الإخبارية",
-     "scl": "الشرق الأوسط",
-     "sc": "me",
-     "ts": "2026-12-17T16:23:04+03:00"
     },
     {
      "t": "وكالة الطاقة : حرب الشرق الأوسط تدفع الطلب على الفحم لمستوى قياسي",
@@ -846,6 +828,14 @@
      "scl": "الشرق الأوسط",
      "sc": "me",
      "ts": "2026-12-17T10:44:46+03:00"
+    },
+    {
+     "t": "عام الفحم القياسي.. كيف غيرت حرب الشرق الأوسط خريطة الطاقة العالمية؟",
+     "u": "https://news.google.com/rss/articles/CBMie0FVX3lxTE16VXZXU1kxOUlGMC1wRW5BemhXYVdoX3E4dFVQbk9WLW9oeHg4c04xUlVNRlJTa0dCVm1vQnMtTWE1N2lBeTREMkRhRjM5OVhzem9tTThfN2lVemg2aVVSTjlKQXJ0TzZJUUE5QlFlbmRibmFVaFJVTFBibw?oc=5",
+     "m": "العين الإخبارية",
+     "scl": "الشرق الأوسط",
+     "sc": "me",
+     "ts": "2026-12-17T10:43:32+03:00"
     },
     {
      "t": "\"الطاقة الدولية\": حرب الشرق الأوسط تدفع طلب الفحم لمستوى قياسي في 2026",
@@ -942,6 +932,14 @@
      "scl": "الشرق الأوسط",
      "sc": "me",
      "ts": "2026-12-15T00:21:04+03:00"
+    },
+    {
+     "t": "تقديم Vivo V80 FE الجديد بالفئة المتوسطة في مصر",
+     "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE14MUo5eXE4WUlNOWdPd0ZURkY3UV9jUjZjU0ptYndjeWc0MWFHZ0lzSDN5M1lNSFQwdENEQ0pnYnNsa1oydE4ybkxHdEtaVmpJT0F2a09n?oc=5",
+     "m": "موبيزل",
+     "scl": "العراق",
+     "sc": "iq",
+     "ts": "2026-12-14T12:29:01+03:00"
     }
    ]
   },
@@ -3144,7 +3142,7 @@
    }
   },
   "shop": {
-   "upd": "2026-12-17T22:18:26+03:00",
+   "upd": "2026-12-17T23:12:39+03:00",
    "src": "Miswag · أسعار المنتجات اللي بتشتريها",
    "items": [
     {
@@ -3197,7 +3195,7 @@
    "items": []
   },
   "jobs": {
-   "upd": "2026-12-17T22:18:56+03:00",
+   "upd": "2026-12-17T23:12:41+03:00",
    "src": "LinkedIn · وظايف مفتوحة دلوقتي (مصر والعراق)",
    "items": [
     {
@@ -3262,7 +3260,8 @@
      "m": "القاهرة القاهرة مصر",
      "d": "2026-10-13",
      "u": "https://www.linkedin.com/jobs/view/4478115476/",
-     "q": "operations manager"
+     "q": "operations manager",
+     "req": "from the donor center; ensures accurate labeling and documentation; and, authorizes final shipment. • Perform a review of the documentation of unsuitable test results and the disposition of the associated results. • Document, investigate, and perform root cause analysis for deviations and customer complaints, specifically in how they rela"
     },
     {
      "t": "Mall Operation Manager",
@@ -3273,11 +3272,11 @@
      "q": "operations manager"
     },
     {
-     "t": "Terminal Operations Manager",
-     "c": "Gulftainer",
-     "m": "محافظة البصرة أم قصر العراق",
-     "d": "2026-11-19",
-     "u": "https://www.linkedin.com/jobs/view/4491380086/",
+     "t": "Center Operations Manager",
+     "c": "Grifols Egypt for Plasma Derivatives (GEPD)",
+     "m": "القاهرة القاهرة مصر",
+     "d": "2026-10-12",
+     "u": "https://www.linkedin.com/jobs/view/4477586239/",
      "q": "operations manager"
     }
    ]
