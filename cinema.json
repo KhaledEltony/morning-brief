@@ -1,5 +1,5 @@
 {
- "upd": "2026-12-17T08:08:33+03:00",
+ "upd": "2026-12-17T11:09:12+03:00",
  "src": "elcinema · السينمات ومواعيد العرض في العراق ومصر",
  "items": [
   {
@@ -18,11 +18,6 @@
    "img": "https://media0110.elcinema.com/uploads/_315x420_fa1e7b04e234e71aecf044e5e3aceea42b7fcdbf661260cb760e5d64318792df.jpg"
   },
   {
-   "t": "Lela Bazit Khalis",
-   "u": "https://elcinema.com/en/work/2100835/",
-   "img": "https://media0110.elcinema.com/uploads/_315x420_96933f6883f235c3bafd444b42123319e9e2fb3b4efdd783bc0cfd9f366c9d72.jpg"
-  },
-  {
    "t": "Avengers: Doomsday",
    "u": "https://elcinema.com/en/work/2097036/",
    "img": "https://media0110.elcinema.com/uploads/_315x420_335b56b222af8505c2af29584c9794d099af73ae868d2fda1e37a14387f93f78.jpg"
@@ -31,6 +26,11 @@
    "t": "Hexed",
    "u": "https://elcinema.com/en/work/2099110/",
    "img": "https://media0110.elcinema.com/uploads/_315x420_9f288bc6e4200501a2a0eedbc2b1196371446fbb46a866ccf1a91451562d23ab.jpg"
+  },
+  {
+   "t": "Hadoota",
+   "u": "https://elcinema.com/en/work/2100998/",
+   "img": "https://media0110.elcinema.com/uploads/_315x420_596701d14c53a993b3ad19eb5314a0dda6731e4a586a36f279ba4638b89a5095.jpg"
   },
   {
    "t": "The Cat in the Hat",
@@ -48,9 +48,9 @@
    "img": "https://media0110.elcinema.com/uploads/_315x420_bd42c10ee669baaff50a64d8482c0030bf29d09754e110f034b3f9c293cb7fb1.jpg"
   },
   {
-   "t": "Hadoota",
-   "u": "https://elcinema.com/en/work/2100998/",
-   "img": "https://media0110.elcinema.com/uploads/_315x420_596701d14c53a993b3ad19eb5314a0dda6731e4a586a36f279ba4638b89a5095.jpg"
+   "t": "Lela Bazit Khalis",
+   "u": "https://elcinema.com/en/work/2100835/",
+   "img": "https://media0110.elcinema.com/uploads/_315x420_96933f6883f235c3bafd444b42123319e9e2fb3b4efdd783bc0cfd9f366c9d72.jpg"
   },
   {
    "t": "Focker In-Law",
@@ -58,9 +58,9 @@
    "img": "https://media0110.elcinema.com/uploads/_315x420_c00cfba519505cd5d313f725608072ce02c357aab5d0d720f91ecedc7a85dbfa.jpg"
   },
   {
-   "t": "Grin",
-   "u": "https://elcinema.com/en/work/2103599/",
-   "img": "https://media0110.elcinema.com/uploads/_315x420_07aa010b24c28b3bc8264e2c1ea9012c4fee417eac5eb7fa89a072356cbc8b65.jpg"
+   "t": "Wala Kan Ala El-Bal",
+   "u": "https://elcinema.com/en/work/2099773/",
+   "img": "https://media0110.elcinema.com/uploads/_315x420_c2259345b6e390e156fad302be44c8ed805265cd00474c3d17f0fbb603652c6c.jpg"
   }
  ],
  "cinemas": {
@@ -141,6 +141,70 @@
        "08:30 pm"
       ],
       "p": "14000",
+      "cur": "IQD"
+     }
+    ]
+   },
+   {
+    "n": "IC Cairo Mall Cinema",
+    "city": "Baghdad‎‏",
+    "u": "https://elcinema.com/en/theater/3101580/",
+    "films": [
+     {
+      "t": "Avengers: Doomsday",
+      "b": null,
+      "u": "https://elcinema.com/en/work/2097036/",
+      "times": [
+       "11:15 am",
+       "12:15 pm",
+       "02:00 pm",
+       "03:00 pm",
+       "05:45 pm",
+       "07:15 pm",
+       "08:30 pm",
+       "09:30 pm"
+      ],
+      "p": "10000",
+      "cur": "IQD"
+     },
+     {
+      "t": "Hadoota",
+      "b": null,
+      "u": "https://elcinema.com/en/work/2100998/",
+      "times": [
+       "11:30 am",
+       "01:30 pm",
+       "05:00 pm",
+       "08:00 pm",
+       "10:00 pm"
+      ],
+      "p": "10000",
+      "cur": "IQD"
+     },
+     {
+      "t": "Dune: Part Three",
+      "b": null,
+      "u": "https://elcinema.com/en/work/2096404/",
+      "times": [
+       "11:45 am",
+       "02:30 pm",
+       "04:45 pm",
+       "05:15 pm",
+       "07:00 pm",
+       "10:00 pm",
+       "07:45 pm"
+      ],
+      "p": "10000",
+      "cur": "IQD"
+     },
+     {
+      "t": "A Mouse Hunt for Christmas",
+      "b": null,
+      "u": "https://elcinema.com/en/work/2102003/",
+      "times": [
+       "03:30 pm"
+      ],
+      "p": "10000",
       "cur": "IQD"
      }
     ]
@@ -234,39 +298,25 @@
     ]
    },
    {
-    "n": "IC Cairo Mall Cinema",
+    "n": "IC Iraq Gate Boulevard Cinema",
     "city": "Baghdad‎‏",
-    "u": "https://elcinema.com/en/theater/3101580/",
+    "u": "https://elcinema.com/en/theater/3101620/",
     "films": [
      {
       "t": "Avengers: Doomsday",
       "b": null,
       "u": "https://elcinema.com/en/work/2097036/",
       "times": [
-       "11:15 am",
-       "12:15 pm",
-       "02:00 pm",
-       "03:00 pm",
-       "05:45 pm",
+       "12:45 pm",
+       "04:00 pm",
        "07:15 pm",
-       "08:30 pm",
-       "09:30 pm"
-      ],
-      "p": "10000",
-      "cur": "IQD"
-     },
-     {
-      "t": "Hadoota",
-      "b": null,
-      "u": "https://elcinema.com/en/work/2100998/",
-      "times": [
-       "11:30 am",
-       "01:30 pm",
+       "10:30 pm",
+       "02:00 pm",
        "05:00 pm",
-       "08:00 pm",
-       "10:00 pm"
+       "08:15 pm",
+       "02:45 pm"
       ],
-      "p": "10000",
+      "p": "12000",
       "cur": "IQD"
      },
      {
@@ -274,13 +324,35 @@
       "b": null,
       "u": "https://elcinema.com/en/work/2096404/",
       "times": [
-       "11:45 am",
+       "02:15 pm",
+       "05:00 pm",
+       "07:45 pm",
+       "10:30 pm",
+       "06:00 pm"
+      ],
+      "p": "25000",
+      "cur": "IQD"
+     },
+     {
+      "t": "Hadoota",
+      "b": null,
+      "u": "https://elcinema.com/en/work/2100998/",
+      "times": [
+       "02:15 pm",
+       "06:15 pm",
+       "08:30 pm",
+       "10:45 pm"
+      ],
+      "p": "10000",
+      "cur": "IQD"
+     },
+     {
+      "t": "Nikola Tesla 19hz",
+      "b": null,
+      "u": "https://elcinema.com/en/work/2103872/",
+      "times": [
        "02:30 pm",
-       "04:45 pm",
-       "05:15 pm",
-       "07:00 pm",
-       "10:00 pm",
-       "07:45 pm"
+       "06:15 pm"
       ],
       "p": "10000",
       "cur": "IQD"
@@ -290,92 +362,19 @@
       "b": null,
       "u": "https://elcinema.com/en/work/2102003/",
       "times": [
-       "03:30 pm"
-      ],
-      "p": "10000",
-      "cur": "IQD"
-     }
-    ]
-   },
-   {
-    "n": "IC Baghdad Mall Cinema",
-    "city": "Baghdad‎‏",
-    "u": "https://elcinema.com/en/theater/3101390/",
-    "films": [
-     {
-      "t": "Avengers: Doomsday",
-      "b": null,
-      "u": "https://elcinema.com/en/work/2097036/",
-      "times": [
-       "11:30 am",
-       "12:30 pm",
-       "02:30 pm",
-       "03:45 pm",
-       "05:30 pm",
-       "07:00 pm",
-       "08:30 pm",
-       "10:15 pm"
-      ],
-      "p": "20000",
-      "cur": "IQD"
-     },
-     {
-      "t": "Dune: Part Three",
-      "b": null,
-      "u": "https://elcinema.com/en/work/2096404/",
-      "times": [
-       "11:30 am",
-       "02:30 pm",
-       "05:30 pm",
+       "02:45 pm",
+       "04:30 pm",
        "08:30 pm"
       ],
       "p": "10000",
       "cur": "IQD"
      },
      {
-      "t": "Hadoota",
+      "t": "Above the Below",
       "b": null,
-      "u": "https://elcinema.com/en/work/2100998/",
+      "u": "https://elcinema.com/en/work/2099962/",
       "times": [
-       "11:45 am",
-       "02:15 pm",
-       "04:45 pm",
-       "07:15 pm",
-       "09:45 pm"
-      ],
-      "p": "10000",
-      "cur": "IQD"
-     },
-     {
-      "t": "A Mouse Hunt for Christmas",
-      "b": null,
-      "u": "https://elcinema.com/en/work/2102003/",
-      "times": [
-       "12:00 pm",
-       "06:15 pm",
-       "08:00 pm"
-      ],
-      "p": "10000",
-      "cur": "IQD"
-     },
-     {
-      "t": "Train to Busan",
-      "b": null,
-      "u": "https://elcinema.com/en/work/2044050/",
-      "times": [
-       "12:15 pm",
-       "05:00 pm",
-       "09:45 pm"
-      ],
-      "p": "10000",
-      "cur": "IQD"
-     },
-     {
-      "t": "Detective Conan: Fallen Angel of the Highway",
-      "b": null,
-      "u": "https://elcinema.com/en/work/2101061/",
-      "times": [
-       "01:45 pm"
+       "04:30 pm"
       ],
       "p": "10000",
       "cur": "IQD"
@@ -528,94 +527,6 @@
     ]
    },
    {
-    "n": "IC - Mansour Mall Cinema",
-    "city": "Mansour Mall Cinema",
-    "u": "https://elcinema.com/en/theater/3101387/",
-    "films": [
-     {
-      "t": "Avengers: Doomsday",
-      "b": null,
-      "u": "https://elcinema.com/en/work/2097036/",
-      "times": [
-       "12:00 pm",
-       "03:00 pm",
-       "06:00 pm",
-       "09:00 pm",
-       "11:30 am",
-       "04:30 pm",
-       "09:30 pm"
-      ],
-      "p": "10000",
-      "cur": "IQD"
-     },
-     {
-      "t": "Bury the Devil",
-      "b": null,
-      "u": "https://elcinema.com/en/work/2101205/",
-      "times": [
-       "11:30 am",
-       "05:45 pm",
-       "09:30 pm"
-      ],
-      "p": "10000",
-      "cur": "IQD"
-     },
-     {
-      "t": "Dune: Part Three",
-      "b": null,
-      "u": "https://elcinema.com/en/work/2096404/",
-      "times": [
-       "11:45 am",
-       "02:45 pm",
-       "05:45 pm",
-       "08:45 pm"
-      ],
-      "p": "10000",
-      "cur": "IQD"
-     },
-     {
-      "t": "Hadoota",
-      "b": null,
-      "u": "https://elcinema.com/en/work/2100998/",
-      "times": [
-       "11:45 am",
-       "02:00 pm",
-       "04:30 pm",
-       "05:30 pm",
-       "07:00 pm",
-       "09:30 pm",
-       "02:15 pm",
-       "07:15 pm"
-      ],
-      "p": "10000",
-      "cur": "IQD"
-     },
-     {
-      "t": "Detective Conan: Fallen Angel of the Highway",
-      "b": null,
-      "u": "https://elcinema.com/en/work/2101061/",
-      "times": [
-       "12:00 pm",
-       "04:30 pm"
-      ],
-      "p": "10000",
-      "cur": "IQD"
-     },
-     {
-      "t": "A Mouse Hunt for Christmas",
-      "b": null,
-      "u": "https://elcinema.com/en/work/2102003/",
-      "times": [
-       "12:00 pm",
-       "03:45 pm",
-       "07:45 pm"
-      ],
-      "p": "10000",
-      "cur": "IQD"
-     }
-    ]
-   },
-   {
     "n": "Cinema Salim Cinema",
     "city": "",
     "u": "https://elcinema.com/en/theater/3101494/",
@@ -628,6 +539,90 @@
        "12:00 pm",
        "02:30 pm",
        "05:00 pm"
+      ],
+      "p": "10000",
+      "cur": "IQD"
+     }
+    ]
+   },
+   {
+    "n": "IC Zayoona Mall Cinema",
+    "city": "Baghdad‎‏",
+    "u": "https://elcinema.com/en/theater/3101391/",
+    "films": [
+     {
+      "t": "Avengers: Doomsday",
+      "b": null,
+      "u": "https://elcinema.com/en/work/2097036/",
+      "times": [
+       "09:30 am",
+       "10:00 am",
+       "12:00 pm",
+       "01:00 pm",
+       "03:00 pm",
+       "04:00 pm",
+       "06:00 pm",
+       "07:00 pm"
+      ],
+      "p": "10000",
+      "cur": "IQD"
+     },
+     {
+      "t": "A Mouse Hunt for Christmas",
+      "b": null,
+      "u": "https://elcinema.com/en/work/2102003/",
+      "times": [
+       "12:00 pm",
+       "01:15 pm",
+       "03:00 pm"
+      ],
+      "p": "10000",
+      "cur": "IQD"
+     },
+     {
+      "t": "Dune: Part Three",
+      "b": null,
+      "u": "https://elcinema.com/en/work/2096404/",
+      "times": [
+       "12:45 pm",
+       "03:45 pm",
+       "06:45 pm",
+       "09:45 pm"
+      ],
+      "p": "10000",
+      "cur": "IQD"
+     },
+     {
+      "t": "Hadoota",
+      "b": null,
+      "u": "https://elcinema.com/en/work/2100998/",
+      "times": [
+       "12:45 pm",
+       "03:00 pm",
+       "05:15 pm",
+       "07:30 pm",
+       "09:45 pm"
+      ],
+      "p": "10000",
+      "cur": "IQD"
+     },
+     {
+      "t": "Train to Busan",
+      "b": null,
+      "u": "https://elcinema.com/en/work/2044050/",
+      "times": [
+       "04:45 pm"
+      ],
+      "p": "10000",
+      "cur": "IQD"
+     },
+     {
+      "t": "Sophia",
+      "b": null,
+      "u": "https://elcinema.com/en/work/2097637/",
+      "times": [
+       "07:00 pm",
+       "09:15 pm"
       ],
       "p": "10000",
       "cur": "IQD"
@@ -953,9 +948,22 @@
       "cur": "EGP"
      },
      {
-      "t": "Lela Bazit Khalis",
+      "t": "Dune: Part Three",
       "b": null,
-      "u": "https://elcinema.com/en/work/2100835/",
+      "u": "https://elcinema.com/en/work/2096404/",
+      "times": [
+       "11:00 am",
+       "02:15 pm",
+       "05:30 pm",
+       "08:45 pm"
+      ],
+      "p": "100",
+      "cur": "EGP"
+     },
+     {
+      "t": "Ebenezer",
+      "b": null,
+      "u": "https://elcinema.com/en/work/2099108/",
       "times": [
        "11:00 am",
        "01:30 pm",
@@ -967,17 +975,14 @@
       "cur": "EGP"
      },
      {
-      "t": "Hadoota",
+      "t": "Hexed",
       "b": null,
-      "u": "https://elcinema.com/en/work/2100998/",
+      "u": "https://elcinema.com/en/work/2099110/",
       "times": [
        "11:00 am",
-       "01:45 pm",
-       "04:30 pm",
-       "07:15 pm",
-       "08:30 pm",
-       "10:00 pm",
-       "11:00 pm"
+       "01:30 pm",
+       "03:45 pm",
+       "06:00 pm"
       ],
       "p": "100",
       "cur": "EGP"
@@ -997,27 +1002,15 @@
       "cur": "EGP"
      },
      {
-      "t": "Dune: Part Three",
+      "t": "Lela Bazit Khalis",
       "b": null,
-      "u": "https://elcinema.com/en/work/2096404/",
-      "times": [
-       "11:00 am",
-       "02:15 pm",
-       "05:30 pm",
-       "08:45 pm"
-      ],
-      "p": "100",
-      "cur": "EGP"
-     },
-     {
-      "t": "Hexed",
-      "b": null,
-      "u": "https://elcinema.com/en/work/2099110/",
+      "u": "https://elcinema.com/en/work/2100835/",
       "times": [
        "11:00 am",
        "01:30 pm",
-       "03:45 pm",
-       "06:00 pm"
+       "04:00 pm",
+       "06:45 pm",
+       "09:30 pm"
       ],
       "p": "100",
       "cur": "EGP"
@@ -1999,7 +1992,7 @@
   }
  },
  "imdb": {
-  "upd": "2026-12-17T08:08:56+03:00",
+  "upd": "2026-12-17T11:09:27+03:00",
   "src": "IMDb · الأكثر شعبية",
   "items": [
    {
