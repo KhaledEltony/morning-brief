@@ -640,12 +640,12 @@ function imdbTab(){
 function renderProblems(){
   const P=window.__problems;
   const head='<h1 class="sec">مشاكل وحلول</h1>'+
-   '<div class="sub2">ريديت · '+(P&&P.upd?('آخر تحديث '+hm(new Date(P.upd))+' · '+age(P.upd)):'آخر تحديث مش مسجّل في الملف')+'</div>'+
+   '<div class="sub2">ريديت · '+(P&&P.items?num(P.items.length,0)+' مشكلة · ':'')+(P&&P.upd?('آخر تحديث '+hm(new Date(P.upd))+' · '+age(P.upd)):'آخر تحديث مش مسجّل في الملف')+'</div>'+
    '<div class="note">مشاكل حقيقية كتبها أصحابها على ريديت، والحلول اللي الناس جربتها في التعليقات. كل واحدة بلينك البوست وصبّه وعدد التفاعل. الفكرة إنك تطلع منها مشروع، مش إنك تقرا حكاية.</div>';
   if(!P||!P.items||!P.items.length) return head+'<div class="card"><div class="empty">مفيش مشاكل محفوظة لسه.</div></div>';
   return head+P.items.map(function(x){
     return '<div class="card" style="margin-bottom:12px">'+
-      '<div class="ch"><h2 style="font-size:15px">'+x.title+'</h2><span class="sub">'+x.sub+' · '+num(x.score,0)+' صوت · '+num(x.comments,0)+' تعليق · '+x.when+'</span></div>'+
+      '<div class="ch"><h2 style="font-size:15px">'+x.title+'</h2><span class="sub">'+x.sub+' · '+num(x.score,0)+' صوت · '+num(x.comments,0)+' تعليق · '+(x.dt?age(x.dt):(x.when||''))+'</span></div>'+
       '<div class="row"><div><div class="t">المشكلة</div><div class="m">'+x.problem+'</div></div></div>'+
       '<div class="row"><div><div class="t">ليه تهمك</div><div class="m">'+x.why+'</div></div></div>'+
       '<div class="row"><div><div class="t">اللي الناس جربته والنتيجة</div><div class="m">'+x.tried+'</div></div></div>'+
