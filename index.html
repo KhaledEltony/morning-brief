@@ -43,8 +43,9 @@ main{padding:16px 0 40px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 16px 12px;box-shadow:0 1px 2px rgba(0,0,0,.03),0 8px 24px rgba(0,0,0,.03)}
 .ch{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
 .ch h2{font-size:16px;font-weight:800;margin:0;letter-spacing:-.2px}
+.card .ch h2,.card .row>div,.card .row .t,.card .row .m,.card .more{min-width:0;max-width:100%;overflow-wrap:anywhere;word-break:break-word}
 .ch .sub{font-size:11px;color:var(--grey);font-weight:600}
-@media(max-width:600px){.card .ch{flex-wrap:wrap;justify-content:flex-start;gap:2px 8px}.card .ch h2{flex:1 0 100%;white-space:nowrap}.card .ch .sub{font-size:10.5px}}
+@media(max-width:600px){.card .ch{flex-wrap:wrap;justify-content:flex-start;gap:2px 8px}.card .ch h2{flex:1 1 100%;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:break-word}.card .ch .sub{font-size:10.5px;min-width:0;overflow-wrap:anywhere}}
 table.cur{width:100%;border-collapse:collapse;font-size:13px}
 table.cur th{font-size:11px;color:var(--grey);font-weight:700;text-align:start;padding:0 0 6px}
 table.cur td{padding:9px 0;border-top:1px solid var(--line);vertical-align:middle}
