@@ -80,6 +80,10 @@
    {
     "t": "2026-12-17T12:17:38+03:00",
     "v": 54.2
+   },
+   {
+    "t": "2026-12-17T12:31:29+03:00",
+    "v": 54.2
    }
   ],
   "iq": [
@@ -161,6 +165,10 @@
    },
    {
     "t": "2026-12-17T12:17:38+03:00",
+    "v": 168400
+   },
+   {
+    "t": "2026-12-17T12:31:29+03:00",
     "v": 168400
    }
   ],
@@ -244,6 +252,10 @@
    {
     "t": "2026-12-17T12:17:38+03:00",
     "v": 5606
+   },
+   {
+    "t": "2026-12-17T12:31:29+03:00",
+    "v": 5611
    }
   ]
  },
@@ -279,7 +291,7 @@
    },
    {
     "d": "2026-12-17",
-    "v": 54.22
+    "v": 54.28
    }
   ],
   "gold": [
@@ -313,27 +325,27 @@
    },
    {
     "d": "2026-12-17",
-    "v": 5634
+    "v": 5648
    }
   ],
   "src": "ياهو فاينانس · إغلاق يومي",
   "asof": "2026-12-17"
  },
- "gen": "2026-12-17T12:17:38+03:00",
- "genAr": "١٢:١٧",
+ "gen": "2026-12-17T12:31:29+03:00",
+ "genAr": "١٢:٣١",
  "date": "الخميس ١٧ ديسمبر ٢٠٢٦",
  "rates": {
   "eg": 54.2,
   "egUsd": 54.2,
   "iqOfficial": 1516.52,
   "egUpd": "2026-12-17T03:02:32+03:00",
-  "gold": 5606,
-  "goldOz": 3676.83,
-  "goldUpd": "2026-12-17T12:17:39+03:00",
+  "gold": 5611,
+  "goldOz": 3679.99,
+  "goldUpd": "2026-12-17T12:31:30+03:00",
   "iqBuy": 167900,
   "iq": 168400,
   "iqUsd": 1684.0,
-  "iqUpd": "2026-12-17T12:17:40+03:00",
+  "iqUpd": "2026-12-17T12:31:31+03:00",
   "prev_eg": 54.2,
   "prev_gold": 5606,
   "prev_iq": 168400,
@@ -348,12 +360,12 @@
    "min": 10
   },
   "cai": {
-   "t": 17,
+   "t": 18,
    "code": 2,
    "max": 20,
    "min": 8
   },
-  "upd": "2026-12-17T12:17:44+03:00",
+  "upd": "2026-12-17T12:31:33+03:00",
   "src": "open-meteo"
  },
  "sal": {
@@ -365,9 +377,29 @@
  },
  "sections": {
   "news": {
-   "upd": "2026-12-17T12:18:22+03:00",
+   "upd": "2026-12-17T12:32:15+03:00",
    "src": "BBC عربي · CNN عربي · RT عربي · أخبار جوجل",
    "items": [
+    {
+     "t": "ماذا تخفي الحكة المستمرة؟",
+     "u": "https://rtarabic.com/health/1864671-%D8%A7%D9%84%D8%AD%D9%83%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%85%D8%B1%D8%A9-%D9%82%D8%AF-%D8%AA%D8%B4%D9%8A%D8%B1-%D8%A5%D9%84%D9%89-%D8%A3%D9%85%D8%B1%D8%A7%D8%B6-%D9%81%D9%8A-%D8%A7%D9%84%D8%A3%D8%B9%D8%B6%D8%A7%D8%A1-%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%D8%A9/",
+     "m": "RT عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-17T12:25:46+03:00",
+     "q": "أوضحت طبيبة الأمراض الجلدية والتجميل إيرينا كوتوفا أن الحكة المستمرة قد تتجاوز كونها مشكلة جلدية، لتشكل مؤشرا على الإصابة بأمراض داخلية تستدعي التشخيص والعلاج.",
+     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b23aa264236041c7c740935.png"
+    },
+    {
+     "t": "في إسرائيل.. 24 صحافيا ينتظرون تهمة",
+     "u": "https://rtarabic.com/world/1864774-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84-%D8%AA%D8%AA%D8%B5%D8%AF%D8%B1-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85-%D9%81%D9%8A-%D8%A7%D8%AD%D8%AA%D8%AC%D8%A7%D8%B2-%D8%A7%D9%84%D8%B5%D8%AD%D8%A7%D9%81%D9%8A%D9%8A%D9%86-%D8%A8%D9%84%D8%A7-%D8%AA%D9%87%D9%85-%D9%88%D8%AA%D8%AD%D9%84-%D8%AB%D8%A7%D9%86%D9%8A%D8%A9-%D9%81%D9%8A-%D8%A5%D8%AC%D9%85%D8%A7%D9%84%D9%8A-%D8%B9%D8%AF%D8%AF%D9%87%D9%85/",
+     "m": "RT عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-17T12:20:22+03:00",
+     "q": "تصدرت إسرائيل قائمة دول العالم في احتجاز الصحافيين من دون توجيه تهم، إذ تحتجز 24 صحافيا فلسطينيا رهن الاعتقال الإداري بلا لوائح اتهام أو محاكمة، تليها إريتريا بـ16 صحافيا",
+     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b23a9c8423604203f06ef98.jpg"
+    },
     {
      "t": "جنود من طين يتحدون الزمن في موسكو",
      "u": "https://rtarabic.com/culture/1864740-%D9%85%D8%AD%D8%A7%D8%B1%D8%A8%D9%88-%D8%A7%D9%84%D8%AA%D8%B1%D8%A7%D9%83%D9%88%D8%AA%D8%A7-%D8%A7%D9%84%D8%B5%D9%8A%D9%86%D9%8A%D9%88%D9%86-%D9%85%D9%88%D8%B3%D9%83%D9%88/",
@@ -409,24 +441,14 @@
      "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b23a79e4c59b74045403ba9.jpg"
     },
     {
-     "t": "لغز جنرالين فرنسيين في أوكرانيا يقود إلى أوديسا",
-     "u": "https://rtarabic.com/world/1864709-%D8%AE%D8%A8%D9%8A%D8%B1-%D9%81%D8%B1%D9%86%D8%B3%D9%8A-%D9%8A%D8%B1%D8%AC%D8%AD-%D9%85%D9%82%D8%AA%D9%84-%D8%AC%D9%86%D8%B1%D8%A7%D9%84%D9%8A%D9%86-%D9%85%D9%81%D9%82%D9%88%D8%AF%D9%8A%D9%86-%D9%81%D9%8A-%D8%A3%D9%88%D9%83%D8%B1%D8%A7%D9%86%D9%8A%D8%A7/",
+     "t": "خارطة طريق عسكرية تجمع مصر وتركيا",
+     "u": "https://rtarabic.com/middle_east/1864770-%D9%85%D8%B5%D8%B1-%D9%88%D8%AA%D8%B1%D9%83%D9%8A%D8%A7-%D8%AA%D9%88%D9%82%D8%B9%D8%A7%D9%86-%D8%A7%D8%AA%D9%81%D8%A7%D9%82%D9%8A%D8%A9-%D8%B9%D8%B3%D9%83%D8%B1%D9%8A%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/",
      "m": "RT عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-17T12:07:00+03:00",
-     "q": "رجح الضابط المظلي الفرنسي المتقاعد كزافييه مورو أن يكون الجنرالين الفرنسيين المفقودين قد قتلا بضربة روسية في مقاطعة أوديسا جنوب غرب أوكرانيا.",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b23892f4c59b743fb35ac60.jpg"
-    },
-    {
-     "t": "إيران تبدد أحلام بحارة \"جورج بوش\" باليابسة",
-     "u": "https://rtarabic.com/world/1864717-%D8%A8%D8%B3%D8%A8%D8%A8-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D8%A7%D8%B3%D8%AA%D9%85%D8%B1%D8%A7%D8%B1-%D9%85%D8%B9%D8%A7%D9%86%D8%A7%D8%A9-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A%D8%A9-%D9%85%D9%86-%D8%B9%D8%AF%D9%85-%D8%A7%D9%84%D8%AA%D9%88%D9%82%D9%81-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D9%86%D8%A6/",
-     "m": "RT عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-17T12:04:58+03:00",
-     "q": "نقلت شبكة \"إم إس ناو\" الأمريكية عن عائلات العسكريين على متن حاملة الطائرات \"جورج بوش\" أن الحاملة ألغت توقفها الذي كان مقررا هذا الشهر في ميناء تايلاندي.",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b23917f4c59b760bd69205c.jpg"
+     "scl": "مصر",
+     "sc": "eg",
+     "ts": "2026-12-17T12:09:58+03:00",
+     "q": "وقّعت مصر وتركيا \"خارطة طريق للتعاون في المجال الدفاعي\" تستهدف تطوير وتعميق التعاون العسكري بين البلدين.",
+     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b23a76e4c59b760bd69207c.jpg"
     },
     {
      "t": "تسليم عنصر سابق في مشاة البحرية الأمريكية إلى الولايات المتحدة بعد اتهامه بتدريب طيارين عسكريين صينيين",
@@ -437,16 +459,6 @@
      "ts": "2026-12-17T12:02:31+03:00",
      "q": "سُلِّم عنصر سابق في مشاة البحرية الأمريكية (المارينز)، متهم بتدريب طيارين عسكريين صينيين، إلى الولايات المتحدة لمواجهة تهم جنائية؛ وهو ما يضع حداً لمعركة قانونية خاضتها ع",
      "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/17/images/352962.jpg"
-    },
-    {
-     "t": "هل يرى الوحيدون العالم بطريقة مختلفة؟",
-     "u": "https://rtarabic.com/technology/1864666-%D8%B7%D8%B1%D9%8A%D9%82%D8%A9-%D8%B9%D9%85%D9%84-%D8%A3%D8%AF%D9%85%D8%BA%D8%A9-%D8%A7%D9%84%D8%A3%D8%B4%D8%AE%D8%A7%D8%B5-%D8%A7%D9%84%D9%88%D8%AD%D9%8A%D8%AF%D9%8A%D9%86-%D9%85%D8%AE%D8%AA%D9%84%D9%81%D8%A9/",
-     "m": "RT عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-17T12:01:35+03:00",
-     "q": "حلل العلماء نشاط أدمغة متطوعين أثناء مشاهدة مقاطع فيديو، واتضح أن الأشخاص الوحيدين يقسمون التجارب إلى حلقات بشكل مختلف. فكيف يرتبط هذا بمشاعر العزلة الاجتماعية؟",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b238685423604676e35c459.jpg"
     },
     {
      "t": "بعد إجراء عملية دقيقة.. السيسي يطمئن على حالة محمود الخطيب ويوجه وزير الصحة بمتابعتها",
@@ -503,7 +515,7 @@
      "scl": "عالمي",
      "sc": "wd",
      "ts": "2026-12-17T11:19:05+03:00",
-     "q": "تناقش الصحف البريطانية الجدل بشأن مستقبل تمويل بي بي سي، وانتقادات لقمة مجموعة العشرين التي استضافها ترامب، وتقارير عن رفض طلب هاري وميغان الإقامة في أحد القصور الملكية.",
+     "q": "تناقش الصحف البريطانية الجدل بشأن مستقبل تمويل بي بي سي، وانتقادات لقمّة مجموعة العشرين التي استضافها ترامب، وتقارير عن رفض طلب هاري وميغان الإقامة في أحد القصور الملكية.",
      "img": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/c05d/live/2e9a1010-f9ed-11f1-83aa-1be806eb3ef7.jpg"
     },
     {
@@ -515,6 +527,16 @@
      "ts": "2026-12-17T11:09:40+03:00",
      "q": "يُعدّ جراد البحر من الأطعمة الفاخرة التي تحظى بشعبية كبيرة في مختلف أنحاء العالم، فهو لا يتمتّع بمذاق شهيّ وقوام مُميّز فحسب، بل يُعرف أيضًا بفوائده العديدة لجسم الإنسان.",
      "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/15/images/352832.jpg"
+    },
+    {
+     "t": "ما دور قوات اليونيفيل في جنوب لبنان؟",
+     "u": "https://www.bbc.com/arabic/articles/c4g94qvp95lo?at_medium=RSS&at_campaign=rss",
+     "m": "BBC عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-17T10:58:51+03:00",
+     "q": "المراقبة، الردع، الدعم هي المهام الرئيسية الثلاث لقوات يونيفيل الأممية التي تواصل انتشارها لنحو نصف قرن جنوبي لبنان",
+     "img": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/771d/live/93d10740-858c-11ef-83dd-fbf1b9732cf0.jpg"
     },
     {
      "t": "مستوى قياسي جديد لاستهلاك الفحم في 2026 بفعل النزاع في الشرق الأوسط (وكالة الطاقة الدولية)",
@@ -605,20 +627,20 @@
      "ts": "2026-12-16T23:06:33+03:00"
     },
     {
+     "t": "المتن الشمالي والحوثي وطائر الحُبَارَى",
+     "u": "https://news.google.com/rss/articles/CBMi_wJBVV95cUxPQi1HZ3ZfRDA5TGZzQ0ZZc2pDV09uWmloMTBwM0ktQVR6cEJsNEV0ZzlPRWs4OHd5Z2VMNEszdzVmOXFQRklETFA1WnFBU0RJYzFLc0xaNGZlbTBFRkNmUWpBZ3hackdOeFNpcHNiWDdIY0VqTUJENWdpREtHRTQ0OHNneHlscmd6ZUFUek5NR2lEV2hTM3QxeThBcGxvb0V2SlZDVU5UVFdRNUNoLVdFVFFrZFc5MDJCLWMwR3VjU002LTFzNm9iOFVOMzE0eEhqaHFRelBjWXliN3hBT0tvMGx1U0FmemVSdS02MkNjN1BNaGxPZURQQkwwYktLcFgzXzcwd1JNLU9VeG5Objk1QjVoUkRYRTA2ZzNrMkU1bk9RdGhBMG5wa041dmJibWhpTVRrenQ0dzRTcklqREc1bkMzQnJ0eWtUT19xS1ktMWg0SWFGbWJld2s4ajFQbWtkYmphR0VYeERVRThQMjJ6dzVPSW0tUFZ0MFh4S0ktcw?oc=5",
+     "m": "الشرق الأوسط",
+     "scl": "الشرق الأوسط",
+     "sc": "me",
+     "ts": "2026-12-16T23:06:17+03:00"
+    },
+    {
      "t": "وزيرة التضامن: استبعاد 139 ألفًا من تكافل وكرامة لامتلاكهم سيارات ومعدات زراعية",
      "u": "https://news.google.com/rss/articles/CBMigwVBVV95cUxPZ0luWjN2RlpvU29SeWVoaGoweGFoV19jbGg1NGl6enViTGxqVkt5aVp0a0F4eU82M2hXcTVjTVRia1lwclJvMFg1MEtlRk5FVjZyZmVpT21Pb2lzeHdnaEt6NW5xeEtJbnlza1RHYjEtSW5seUppb3puNTY3VzRtd0J2TmZ5bnJONUpXY3QtejNiZ2FDTV9pMVdPak9TY0tFX1V3TnVqMmJvQ2xDNzg1WW9tLWdZU1JTQUJYSGdaVnhEeTcxbnRPa2RqbFZRWXpSYUVUQXFaYWt4akxfb3NSUVpNaEl6TE5WaGhmUFNGNDlfT016UXNBUW5PeVl2OXJXcFctWFpUUXhLOTBJQWhjZVFGMkhKWUZMbkZBMW9sa3JhZUdwMmdDX0lQeTJJWXVFYW5FRHFXV19jc2JfbWw1VFI1bDJfNEUxN1ZsQldjdWdESVA5N2FoU3h5TWk2YjNHcWxYMGJRZExUb25QTzI0QlhWTWlHbWxsUjdFMXFnTjRfdHAtU0pnY1lfak9OMUt1VWdfQVljaVpMX1RDeE8xNjVOUVFYMlhFdi1CZzd2UG4xdjVKWnFUNXJqcElrckRaTUJlWGtiREh3dXRWSTZhamtVcGFHeGxVT2h4QmJPV0VCSW1KWWx1cElqVW1IRWJFWnI5YlpoT3lWX2picnJycW05Q2VmQklrbXhsUzkzYlZJM1NqY2NUakRDV2d0UWJvSmhvRzdUb2hUZ3VxTGhqUENWWlVYX1RiLW5oZ0NaRkFNa3FDQXNsQ3oyRU5sa3dWQWpNTlRNWlNRUGlvbkNTM3lOZzFiU3liTEJWSEdrbzVRMGI5UGRMcnVLSHZ0bTZYbXZj0gGIBUFVX3lxTE9Ddi1KYnVSWVByb2lEZHVQN254NTJ0czZESDk0d1NpM1ZXeDZ2empYR1pNWW1JLUc1ZHM0NmdYWjZkOE5QMGpHd2R2dlZHeUZPMjE0NlhPYkQ0ZlhTVUNWVEk3OUJGTHE0SVVxZ2czSXc5MXBYOVNiZUZGcmhiVFZrOFNObEczSTZoVW5MWTBmdS1INmJXeUpSbHI0NVE5V3pRaS1ubUNNb1ktT251SkhRUTFMY0Zha1FYSl9rWXNXSWM3Zy10NGQ0bmlrLTFyY25JbXFVZXlpY0Fwal9pb05uRm1qV01ET3N0MzRnT0FBMVpUUng3dHkxRXdsdnBhQ1NmNHNkOF9qMXdsRG16NlFHUTZSMDQtRzJjS0dwZGhDc3JodllNVnBBWTVnTFJBUmR4NWktangtYnI5SFYzWi11VTVQV2phZVhGblRKUnRYZURHSzhSZE9XdDNQU2U4bVYyemtNMW5FWUFMYjBFQ0JNNHFLcEJNcXU2VTVPbDJVeDg3SjhFRzYzeVItWTV6U3ItVXdkY240MHBvdmQtYkhhT0RVME9KR0VNdnZjaWtISEV1b1ZhX3NobHdxLUtabHRfT1B1VWFkNWwtSVdDbkRxMlFoMW1aTGVkOXpPbHJsRVE0S2VLV2FtRGFHM09jOF91eWl1WXl6dW90YjJWRExYbnlrVl9XV1REdlJYVkE3ME8zckl6YnJiYW5senl6VGNvalVsM0VjYmNJSzV1M2o5R0pRWERtX2JENnlYejRzWUVSWjljQnZDa2tHV1J4aW92NC03eFZOT1R5TmNVdk9qLURRa0ozcThSZW8wMW5Wc0NrR2J6WEZMTms4SG5od1dtcTJkLWk5eQ?oc=5",
      "m": "Masrawy",
      "scl": "مصر",
      "sc": "eg",
      "ts": "2026-12-16T21:34:33+03:00"
-    },
-    {
-     "t": "هل ستخسر إيرانُ العراقَ ولبنانَ؟",
-     "u": "https://news.google.com/rss/articles/CBMizwJBVV95cUxQNU1hYTVRdDMydmRxZ05TLVFXb0NIYnRqV3ZYS2FZQXBsZTNEN3JwaDdqOHRvbTJER0JpY0xSS01aVVR0bEJXRWxtTGlWcUVWNEtjNkw3OUpJd0xWWnN4ZW40aUhCMC00TnBiMzFDM1k3ZFdWdWlPb3ZSZ0RnSGlzczlvWC1QMkRvMnUwYU9QQm9EUkl1MWZfeVNfVThuZjNxV1RHWnVtdlc1OER5Y1hNNTZOWThPRzVJWElCSUgxa3BJMlhjdjE3VXgxdmI2cGlfSWxTUjdVY1pQVG1jZmNMYkYyYU5QaVlWbEQxVjljM3loUExzLUE1NVh6OUtCbWxDckFXVENIaGtoODJia3NNS0hFTlQtQjNyb3d1OTVKVDZvM09FZENxOGw2dllXUlU3VzROeWJOanFMbnZZRm1KNmtxQ2NSdlE3clhteF91cw?oc=5",
-     "m": "الشرق الأوسط",
-     "scl": "الشرق الأوسط",
-     "sc": "me",
-     "ts": "2026-12-16T21:27:55+03:00"
     },
     {
      "t": "عاجل: خسائر الذهب تتجاوز الـ 2.1% ويسقط نحو 3600 دولار بعد بيانات هامة",
@@ -715,14 +737,6 @@
      "scl": "العراق",
      "sc": "iq",
      "ts": "2026-12-16T03:38:00+03:00"
-    },
-    {
-     "t": "الكشف عن شعار وتميمة دورة الألعاب الإفريقية مصر 2027",
-     "u": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE8wTlRnTEJYbW5hT0FtREpkcjhmZTBSNWo5aWZDRDZhSHhzdTItaWQ5SkhXVEEwcWZqTVdfcXhNQmlfbkFobVRUc2pORENWSjYx0gGnA0FVX3lxTFBEQ0tYNFNpeGk5MVpVZFp2akI2cUFEemY2aXI4ZlE1UEdDbTJQQnlFdTZ0Rllnc2hiaFRrX2pDZ0VJLVkybjZuNFJvRmJGLVdXMUJmOVNCYm1FTGNodWkxUlJCekdSTVhBTC1USHJlZ3N2Mm1NeE9hUDNLMmt4TnU3dTlnOVNkV1llRHRqSnJVUEZIUmctdmpHdENoTFdCWlZlcmU5djgyX1BnTzI5TUxOSUJJRDFSanZLdkNKM043V0txRzNNZG5WZ0JXZXRtTlFxVVo2dWhVREx4OThuOV93MDZ3UmtLcjlFNlRyeTVya0o5eHo5RFZ3VXM0M09sRjF2WG5kLU9tYzMzOGlfc2IyVkhuTXFiWDFiZ0lEV001d3VFM2NCaGhKQlB0U3VlclN3OUVkWXppeE1nU1NOLXdnR1dEOVd0QndxUmVWNklRY1BITFVoRFc4cVhEV1JscXpRMElUUGdJQ3FXU1dKcjFXUGNKUXhGbnJjWE1kdjQyVDd6bUgxUmFZbzJtWE1kSWxTUWdiQVpaaTNrNU01YUhPRjJrM20xMA?oc=5",
-     "m": "FilGoal",
-     "scl": "مصر",
-     "sc": "eg",
-     "ts": "2026-12-16T00:10:00+03:00"
     },
     {
      "t": "لماذا تراجعت الدبلوماسية الأمريكية في الشرق الأوسط؟",
@@ -2821,7 +2835,7 @@
    }
   },
   "shop": {
-   "upd": "2026-12-17T12:18:29+03:00",
+   "upd": "2026-12-17T12:32:21+03:00",
    "src": "Miswag · أسعار المنتجات اللي بتشتريها",
    "items": [
     {
@@ -2874,7 +2888,7 @@
    "items": []
   },
   "jobs": {
-   "upd": "2026-12-17T12:19:23+03:00",
+   "upd": "2026-12-17T12:32:50+03:00",
    "src": "LinkedIn · وظايف مفتوحة دلوقتي (مصر والعراق)",
    "items": [
     {
@@ -2883,8 +2897,7 @@
      "m": "القاهرة القاهرة الجديدة مصر",
      "d": "2026-11-19",
      "u": "https://www.linkedin.com/jobs/view/4492421646/",
-     "q": "operations manager",
-     "req": "Bachelor's degree in Operations Management, Hospitality, Business Administration, or a related field • 3-5 years of leadership experience in Property Management, Hospitality Operations, or Short-Term Rental Management • Proven experience managing housekeeping, logistics, vendor relationships, and field operations teams • Strong financial "
+     "q": "operations manager"
     },
     {
      "t": "Operations Manager",
@@ -2892,8 +2905,7 @@
      "m": "القاهرة مصر",
      "d": "2026-12-08",
      "u": "https://www.linkedin.com/jobs/view/4499855624/",
-     "q": "operations manager",
-     "req": "Required * Bachelor’s degree in Business Administration, Operations Management, Logistics, or a related field. MBA is highly desirable. * Minimum of 2-4 years of experience in operations management, with at least 2 years in a leadership role. * Proven experience in e-commerce, automotive, logistics, or fintech sectors. * Proficiency in CR"
+     "q": "operations manager"
     },
     {
      "t": "Operation Manager - (Flight Reservation - BPO)",
@@ -2909,8 +2921,7 @@
      "m": "القاهرة القاهرة مصر",
      "d": "2026-12-08",
      "u": "https://www.linkedin.com/jobs/view/4489749489/",
-     "q": "operations manager",
-     "req": "(demand); crew utilisation, asset utilisation and inventory management to positively affect EBITDA • Ensure that the Artificial Lift Product Line maintains its strategic focus on the provision of a quality service to customers • Ensures the organisation is optimally suited to deliver the best job execution with outstanding Service Quality"
+     "q": "operations manager"
     },
     {
      "t": "Operations Manager",
@@ -2918,8 +2929,15 @@
      "m": "القاهرة القاهرة مصر",
      "d": "2026-09-17",
      "u": "https://www.linkedin.com/jobs/view/4467803528/",
-     "q": "operations manager",
-     "req": "About IntouchCX IntouchCX is a global leader in digital customer experience management, back office processing, trust &amp; safety solutions, and AI services. For over 25 years, we’ve scaled with soul, building trusted long-term partnerships and empowering our people to drive positive change. About The Job We’re searching for an Operation"
+     "q": "operations manager"
+    },
+    {
+     "t": "Operations Manager",
+     "c": "A TEN",
+     "m": "القاهرة مصر",
+     "d": "2026-12-17",
+     "u": "https://www.linkedin.com/jobs/view/4503451522/",
+     "q": "operations manager"
     },
     {
      "t": "Operations Manager, Fulfilment Center Operations",
@@ -2951,14 +2969,6 @@
      "m": "القاهرة القاهرة مصر",
      "d": "2026-10-13",
      "u": "https://www.linkedin.com/jobs/view/4478115476/",
-     "q": "operations manager"
-    },
-    {
-     "t": "Mall Operation Manager",
-     "c": "KAD Commercial Property Management",
-     "m": "الجيزة الجيزة مصر",
-     "d": "2026-08-07",
-     "u": "https://www.linkedin.com/jobs/view/4450744111/",
      "q": "operations manager"
     }
    ]
