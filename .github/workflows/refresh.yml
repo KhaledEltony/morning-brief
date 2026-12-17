@@ -2,6 +2,11 @@ name: refresh-portal-data
 on:
   schedule:
     - cron: "*/20 * * * *"
+  # أي دفعة على الفرع بتشغّل تحديث، لأن جدولة GitHub بتسيب معظم الجلسات
+  # (اتأكد 17 ديسمبر 2026: كل 20 دقيقة في الملف، بس نفّذ 3 مرات في 24 ساعة).
+  # دفعات البوت نفسها مش بتولّد تشغيل تاني لأنها بـGITHUB_TOKEN.
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: write
