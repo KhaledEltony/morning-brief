@@ -151,6 +151,7 @@
     for(var i=0;i<md.length;i++){
       var m=md[i].match(/^\[([^\]]{15,200})\]\((https?:\/\/(?!www\.imdb\.com)[^)]+)\)\s*$/);
       if(!m) continue;
+      if(/^see full article/i.test(m[1].trim())) continue;
       var d='',src='';
       for(var k=i+1;k<Math.min(md.length,i+25);k++){
         var a=md[k].match(/^\*\s+(\d{1,2}\/\d{1,2}\/\d{4})/); if(a&&!d) d=a[1];
