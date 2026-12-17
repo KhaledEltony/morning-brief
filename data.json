@@ -112,6 +112,10 @@
    {
     "t": "2026-12-17T14:24:30+03:00",
     "v": 54.2
+   },
+   {
+    "t": "2026-12-17T14:28:25+03:00",
+    "v": 54.2
    }
   ],
   "iq": [
@@ -226,6 +230,10 @@
    {
     "t": "2026-12-17T14:24:30+03:00",
     "v": 168350
+   },
+   {
+    "t": "2026-12-17T14:28:25+03:00",
+    "v": 168200
    }
   ],
   "gold": [
@@ -340,6 +348,10 @@
    {
     "t": "2026-12-17T14:24:30+03:00",
     "v": 5601
+   },
+   {
+    "t": "2026-12-17T14:28:25+03:00",
+    "v": 5602
    }
   ]
  },
@@ -375,7 +387,7 @@
    },
    {
     "d": "2026-12-17",
-    "v": 54.09
+    "v": 54.1
    }
   ],
   "gold": [
@@ -409,29 +421,30 @@
    },
    {
     "d": "2026-12-17",
-    "v": 5620
+    "v": 5622
    }
   ],
   "src": "ياهو فاينانس · إغلاق يومي",
   "asof": "2026-12-17"
  },
- "gen": "2026-12-17T14:24:30+03:00",
- "genAr": "١٤:٢٤",
+ "gen": "2026-12-17T14:28:25+03:00",
+ "genAr": "١٤:٢٨",
  "date": "الخميس ١٧ ديسمبر ٢٠٢٦",
  "rates": {
   "eg": 54.2,
   "egUsd": 54.2,
   "iqOfficial": 1516.52,
   "egUpd": "2026-12-17T03:02:32+03:00",
-  "gold": 5601,
-  "goldOz": 3673.19,
-  "goldUpd": "2026-12-17T14:24:31+03:00",
-  "iqBuy": 167950,
-  "iq": 168350,
-  "iqUsd": 1683.5,
-  "iqUpd": "2026-12-17T14:24:32+03:00",
+  "gold": 5602,
+  "goldOz": 3674.21,
+  "goldUpd": "2026-12-17T14:28:26+03:00",
+  "iqUsd": 1682.0,
+  "iq": 168200,
+  "iqBuy": 168150,
+  "iqUpd": "2026-12-17T14:28:27+03:00",
+  "iqSrcOk": true,
   "prev_eg": 54.2,
-  "prev_gold": 5607,
+  "prev_gold": 5601,
   "prev_iq": 168350,
   "cbiUsd": 1510.0,
   "cbiNote": "من موقع البنك المركزي"
@@ -449,7 +462,7 @@
    "max": 20,
    "min": 8
   },
-  "upd": "2026-12-17T14:24:33+03:00",
+  "upd": "2026-12-17T14:28:28+03:00",
   "src": "open-meteo"
  },
  "sal": {
@@ -457,13 +470,33 @@
   "base": 1650,
   "amount": 2062500,
   "out": 1520,
-  "par": 1683.5
+  "par": 1682.0
  },
  "sections": {
   "news": {
-   "upd": "2026-12-17T14:25:19+03:00",
+   "upd": "2026-12-17T14:28:58+03:00",
    "src": "BBC عربي · CNN عربي · RT عربي · أخبار جوجل",
    "items": [
+    {
+     "t": "غرق ناقلة نفط مرتبطة بالسعودية قبالة جيبوتي وفقدان 7 من طاقمها",
+     "u": "https://rtarabic.com/middle_east/1864827-%D8%BA%D8%B1%D9%82-%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D9%86%D9%81%D8%B7-%D9%85%D8%B1%D8%AA%D8%A8%D8%B7%D8%A9-%D8%A8%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D9%82%D8%A8%D8%A7%D9%84%D8%A9-%D8%AC%D9%8A%D8%A8%D9%88%D8%AA%D9%8A-%D9%88%D9%81%D9%82%D8%AF%D8%A7%D9%86-7-%D9%85%D9%86-%D8%B7%D8%A7%D9%82%D9%85%D9%87%D8%A7/",
+     "m": "RT عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-17T14:28:15+03:00",
+     "q": "أعلنت رئاسة جيبوتي أن ناقلة نفط مرتبطة بالمملكة العربية السعودية غرقت بعد تعرضها لهجوم في خليج عدن قبالة سواحل جيبوتي، مما أسفر عن فقدان 7 أشخاص من طاقمها.",
+     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b23c5cc42360422394aa8a5.jpg"
+    },
+    {
+     "t": "لوكاشينكو: التجارة مع الأمريكيين ممكنة",
+     "u": "https://rtarabic.com/world/1864821-%D9%84%D9%88%D9%83%D8%A7%D8%B4%D9%8A%D9%86%D9%83%D9%88-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D9%85%D8%B9-%D8%A7%D9%84%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A%D9%8A%D9%86-%D9%85%D9%85%D9%83%D9%86%D8%A9/",
+     "m": "RT عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-17T14:27:10+03:00",
+     "q": "كشف الرئيس البيلاروسي ألكسندر لوكاشينكو عن إرسال عدة سفن محملة بالأسمدة البوتاسية إلى الولايات المتحدة، مؤكدا أن بلاده باعتها بالأسعار العالمية.",
+     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b23c6cd4c59b760bd6920ac.jpg"
+    },
     {
      "t": "لوكاشينكو: حزب الحرب ولوبي السلاح يجنيان المليارات من مذبحة أوكرانيا",
      "u": "https://rtarabic.com/world/1864812-%D9%84%D9%88%D9%83%D8%A7%D8%B4%D9%8A%D9%86%D9%83%D9%88-%D9%8A%D9%88%D8%AC%D9%87-%D8%B1%D8%B3%D8%A7%D9%84%D8%A9-%D8%A5%D9%84%D9%89-%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D9%88%D8%A8%D9%88%D8%AA%D9%8A%D9%86-%D9%88%D8%B2%D9%8A%D9%84%D9%8A%D9%86%D8%B3%D9%83%D9%8A/",
@@ -483,6 +516,16 @@
      "ts": "2026-12-17T14:21:43+03:00",
      "q": "يمكن لأي شخص أن يصاب بالإجهاد الحراري أو ضربة الشمس أثناء موجة حارة، أو عند ممارسة تمارين شاقة في طقس حار. ويُعد كلّ من الإجهاد الحراري وضربة الشمس حالتين قد تكونان خطيرت",
      "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/14/images/352687.jpg"
+    },
+    {
+     "t": "لافروف يشكر سريلانكا على موقفها المتوازن من أزمة أوكرانيا",
+     "u": "https://rtarabic.com/world/1864822-%D9%84%D8%A7%D9%81%D8%B1%D9%88%D9%81-%D9%8A%D8%B4%D9%83%D8%B1-%D8%B3%D8%B1%D9%8A%D9%84%D8%A7%D9%86%D9%83%D8%A7-%D8%B9%D9%84%D9%89-%D9%85%D9%88%D9%82%D9%81%D9%87%D8%A7-%D8%A7%D9%84%D9%85%D8%AA%D9%88%D8%A7%D8%B2%D9%86-%D9%85%D9%86-%D8%A3%D8%B2%D9%85%D8%A9-%D8%A3%D9%88%D9%83%D8%B1%D8%A7%D9%86%D9%8A%D8%A7/",
+     "m": "RT عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-17T14:05:10+03:00",
+     "q": "أعرب وزير الخارجية الروسي سيرغي لافروف عن امتنان موسكو لسريلانكا إزاء موقفها المتوازن من الأزمة الأوكرانية ورفضها الانخراط في محاولات «أوكرنة» جدول أعمال الأمم المتحدة.",
+     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b23c3144c59b760c863c8b1.jpg"
     },
     {
      "t": "مستوطنون يحاولون إحراق مسجد في طولكرم، وليبرمان يرحب بمخطط استيطاني جديد في الضفة الغربية المحتلة",
@@ -525,16 +568,6 @@
      "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b23c0044c59b71e873894b1.png"
     },
     {
-     "t": "7 كل يوم.. دمشق تحصي انتهاكات إسرائيل منذ سقوط الأسد",
-     "u": "https://rtarabic.com/middle_east/1864817-%D8%A7%D9%84%D8%B4%D9%8A%D8%A8%D8%A7%D9%86%D9%8A-%D9%88%D8%AB%D9%82%D9%86%D8%A7-5142-%D8%A7%D9%86%D8%AA%D9%87%D8%A7%D9%83%D8%A7-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84%D9%8A%D8%A7-%D8%AF%D8%A7%D8%AE%D9%84-%D8%A7%D9%84%D8%A3%D8%B1%D8%A7%D8%B6%D9%8A-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A%D8%A9-%D9%85%D9%86%D8%B0-%D8%B3%D9%82%D9%88%D8%B7-%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D9%85/",
-     "m": "RT عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-17T13:57:11+03:00",
-     "q": "قال وزير الخارجية السوري أسعد الشيباني إن سوريا وثقت 5142 انتهاكا إسرائيليا منذ سقوط النظام البائد، شملت توغلات وغارات وقصفا بمعدل سبعة انتهاكات يوميا.",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b23c1794c59b760c863c89f.jpg"
-    },
-    {
      "t": "الحكومة اليمنية تحذّر من \"التهديد الحوثي\" للملاحة الدولية، وغرق ناقلة قبالة سواحل جيبوتي",
      "u": "https://www.bbc.com/arabic/articles/c804wwp7dg62o?at_medium=RSS&at_campaign=rss",
      "m": "BBC عربي",
@@ -543,26 +576,6 @@
      "ts": "2026-12-17T13:55:24+03:00",
      "q": "حذّرت وزيرة الخارجية اليمنية من تداعيات هجمات الحوثيين على الملاحة في البحر الأحمر وباب المندب، في حين أعلن التحالف بقيادة السعودية اعتراض صاروخين باليستيين أُطلقا باتجاه",
      "img": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/9534/live/0d2312c0-f9e7-11f1-857b-116d6e26972c.jpg"
-    },
-    {
-     "t": "بطلب من رئيس الإمارات.. لوكاشينكو يكشف سر وجود أبنائه في الشرق الأوسط",
-     "u": "https://rtarabic.com/business/1864813-%D9%84%D9%88%D9%83%D8%A7%D8%B4%D9%8A%D9%86%D9%83%D9%88-%D9%8A%D9%83%D8%B4%D9%81-%D8%B3%D8%B1-%D9%88%D8%AC%D9%88%D8%AF-%D8%A3%D8%A8%D9%86%D8%A7%D8%A6%D9%87-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%82-%D8%A7%D9%84%D8%A3%D9%88%D8%B3%D8%B7-%D9%88%D9%8A%D8%AA%D8%AD%D8%AF%D8%AB-%D8%B9%D9%86-%D8%AF%D8%B1%D9%88%D8%B3-%D8%A7%D9%84%D8%AD%D8%B1%D8%A8/",
-     "m": "RT عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-17T13:54:58+03:00",
-     "q": "كشف الرئيس البيلاروسي ألكسندر لوكاشينكو سبب إشراك أبنائه في تطوير العلاقات مع دول الشرق الأوسط، معتبرا أن الحرب في المنطقة كشفت محدودية فعالية المظلات الأمنية الأجنبية.",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b23c0bb4c59b7662f6a3346.jpg"
-    },
-    {
-     "t": "لوكاشينكو يكشف ما وراء المواقف الأوروبية ويحذر من مذبحة سلافية جديدة",
-     "u": "https://rtarabic.com/world/1864808-%D9%84%D9%88%D9%83%D8%A7%D8%B4%D9%8A%D9%86%D9%83%D9%88-%D9%8A%D9%83%D8%B4%D9%81-%D9%85%D8%A7-%D9%88%D8%B1%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D9%82%D9%81-%D8%A7%D9%84%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D9%8A%D8%A9-%D9%88%D9%8A%D8%AD%D8%B0%D8%B1-%D9%85%D9%86-%D9%85%D8%B0%D8%A8%D8%AD%D8%A9-%D8%B3%D9%84%D8%A7%D9%81%D9%8A%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/",
-     "m": "RT عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-17T13:53:38+03:00",
-     "q": "حذر الرئيس البيلاروسي ألكسندر لوكاشينكو من أن الغرب يسعى لتجنيد شباب بلاده لخوض مواجهة عسكرية جديدة، مبديا مخاوفه من أن تكون واشنطن تلعب لعبة مزدوجة.",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b23bec6423604203f06efb7.jpg"
     },
     {
      "t": "مراسل CNN يمتطي صهوة حصان مثل رعاة البقر لاستكشاف طبيعة كابادوكيا الخلابة",
@@ -729,6 +742,14 @@
      "ts": "2026-12-16T16:17:00+03:00"
     },
     {
+     "t": "أسعار الذهب اليوم فى مصر تواصل التراجع.. عيار 21 ينخفض 40 جنيها",
+     "u": "https://news.google.com/rss/articles/CBMisgNBVV95cUxOVFlDWmkxTE9UUjJiRE1vMHVHeVBKMU5VTkM2d3B4empDbWFvdWttU2M2MEFQZjlvblhYbUhvYlRSX2N3cDFoY0wzNFAxU2xyTU42bFJuSzNHcmtzNHo1eF9RdVRwbEFBSmhvMkxZSE16X0JaSVpXeWNNbEl5ci04WkNTbnFJaXVzUWljMjZaZVllczlyeGdjNzNfSGRsZUx0UDNJdEtEendZMDdMQmtmeVlIOHpseEl3YnhCb1pTRVVXSmJMaG1WS0tqQ0hwajNMc0daeS1aYUNhMUVHRXUyMmdmMFZ6Q0hUeTJ5X2NvRXB3UmNUcEZob2ZHSzJsckJqZHBEUGk1TzlQVnZsZGNLWnJtbnVIVksyMGFHNk5YYnF5OTJyd3JHeW9UbHFTVDJVVWU5UnNnMjJ5THk0SjExQjd3MlBTRFNBYWNTbk9VSDVXaThDbzdPLVZMX2J5ZVlQYUlqUjVNcWtMeHEzb1Q0OHFZZGlLU3NXdFhBa1hmOExNRTU5dDNiTWlBUTV6VEFNZkNjcXZOQWVnQlFMM3Vodl9OY1F3Zm1zN3lIRnk4bDRKUdIBrANBVV95cUxOLU5FSE1hSVlfNmc3ZHBKRTU1RF9FZFFWZk5wNFFwUkpRR0xaLWhGZG5wcV9uUWdMZnVVallhVGU5ejROOTNJWmh0V25DNDYxb0F3ak9CVzVUSmRlMEh4NzFZQjRCUENnN25BUHl5TDMtNlhiNFRwRXBpNWdKRDBnUzBUVEo3b1hQaG1kY2JvNW4yNERTWU9UZ2F2dHREUVBGTE52c0lzbnVWQzhucHUzQXFzRkJyanp1QV83aFFyYkFJdi00cFVXSTFscjY1QjhGVm1PRXFtbE5mT1hwZ3UzZFFCbUlsOUljWnVwd1BvNlV3elJ1LVJCa3h0dDR0R0ZGQ0h3anlkY09tX2pDX09lMzJQYzAwb3huUUdoQV8tOHhveFJiX01GMjIyNHFfbm1ua0pKeUFkZTJnWWg0TTNxT1lza3hJd205YjZOY2M5WXhNb0tvZHRtMjdaSEFPWUpNYkh3RTNUM2lURmFfVEZIc2R6RTlJeF85ZFU3ejlvajEwVmVtWkRaN1RySU9CX2dBOW13QldJbmNXZ2VlWjNDTlZHTHBJZzJVRDhTVw?oc=5",
+     "m": "اليوم السابع",
+     "scl": "العراق",
+     "sc": "iq",
+     "ts": "2026-12-16T16:00:00+03:00"
+    },
+    {
      "t": "\"حديقة الحيوان\" المصرية تعود.. موعد الافتتاح وأسعار التذاكر وحقيقة تحديد مدة الزيارة",
      "u": "https://news.google.com/rss/articles/CBMioAVBVV95cUxPUDlnbWp0b3lkenk5OFU5bm9FUjZDY0RBNERZbUl1LTNxazUwLWVZMWR3bk9jQUFCRmM0RkEwZ08ybTYzbkVEMzhDT1g4bW53cjFzVU4wUlg2TDAtb2VmdlZCUU9DZkw5dWw0Mll2ZVN3MlV5Ry1Jb0pNUWwwMVVSV2tlQ2dvZzIwaVRueExxc2xJRkVZdGNyYUxkNE01TEN0SzcyNkZtZ0VxOTJPWFFOMzlmZVJqQUNxa2J6V2x3Nm1HQXdGWkRrMHlfSzNndFJuMGRJUkJ0N3FaYjc5V1VNaG83ZU1KaXdwcXExSjluUjMyS0MtVF9uOVk0OGYtZFMtckhYM25aRGFiQkRseUMzWTJ0bjhzd0VNWkgyaVRrSXp6WTBlWlplOW1zYWJualRtcGtYZXNJUEdRcUlMYTJTTUZyLVlSZXUwVHp1RE1lNzV5SS1KNVlvWFo0NDlnZ0hnTEtubmg5dE5OR005WGVNWU1IZHUydEJhSUtleDd4eGhxUTdITEp3a1BJOFl3MEkyWW15RExCcEJWXzFhUVZnb0d0TkIzQXFtQnh4QmZ3QzJFMXU4RW1WTzZDVlkyMzgtXy1sV2F1WVR1dTVkLWpsaXJYRk9SQzRkeGtVcjlKdUtMOEpPNWJzOEZXRk5RNTlobWRjOVhlZk9YTjVWcTFUZW1aUmxpRlpaOVRnazFwZFdnTjFFUWVsLUdxcDRsWW85VGlSUDZrVFlLaU8zdldBTmdzaWtPaGQ0NlYwOUd2aHg1emV6ZVZCQlg0S3Vldy1lWnFFeTVXYVExTklZYjFucEZiRUR3Nk14b19YRW81UGZGSTNYbVhvYlROcFZIcmNacW51SGpod3NOZjFZWnNTYW5nMlhCaDVialN2eG01dVrSAaYFQVVfeXFMTjNsSDJJRmNpZ3ljeW53X1o2Nm1lN2pwSXNzTUtKMGp1eVlYMVpLRlA3RFA0RGZZSndhckF6a29iSVRTVzVwLUVLNl9QVjhVdXhVLXl6Q0VzOFRfX2NVbllCZ3ZOS2FQTHNVdFRMVTdIUVppbTdQaGJNUUhQaDVXX1c4SWh0ZVV6bEVmQjBpSDQ2WW1zYW1xRld6NmNJazBjOGhCaDd1RktMMmd6a05fY3pucWJxZkhCR0ROSmkxSXlOdHJWdnY1cXNoWEdSbno5LVVVX2VtcGl2SHROd2lTRTduVjMtZHlCYlRUeGtqemw4RnJ0MHFxN1pEdUtfNXNvRFhETGRLREs4emc5R2ZxQXI0Q2pfYXVRb2JpTVRZdUVkQTZCVWNmRkxOZlZ1Rk80RC1naDB6UUN0VzlObFFvcWlzczlaaDNzV29NSWVYLWlFTnpZYW9lZHNQTVYzTVpBb1lHUEtGRVJlNDVmR3NFbEJkdzhrT3BlZDNrYl9TSkpVQ0gySVQ3YXQ3QmZjNGJsX0lQbzdycktnalNJeDFlUkphWlNTcUFFR25BZWEwQnNoZ2NycTdyZ1hzazRqMk5oa1NZSEZRcmIwaUI5eHVudTZiZWRhUE12bFc4Y0kxeVlYSy1zTDlOVC05S3NmWG9yaC15Rl9qcm16dXAyc1d5T3AteWludHFNcHVXb1FMRWR3THRuXzR5Wk16U1phdGNMbi1MeUdCdnlhSTg0NGtzM2dTMWppREM0SUFHUkVHYVR2T0M5RXVuUWZ4Z3dNQ0prT0QwLWM2YWJqX21hckNaNjBncUwzOGt3ZTZwM3NTS2dielRUY2JiUXNPU25Xb3M1SkZFQzlLdGxLZmdtWjZpVE9Mcll1WWlhcFVkdjB3QnV1aUpXdEZn?oc=5",
      "m": "العربية",
@@ -767,14 +788,6 @@
      "scl": "العراق",
      "sc": "iq",
      "ts": "2026-12-16T10:29:00+03:00"
-    },
-    {
-     "t": "سعر الذهب اليوم الأربعاء 16- 12- 2026 في مصر صباحًا",
-     "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9VeXR0SHd2ZElRUWVmUHpCWmduSEcycko4QXhsN1B4WTJRaUtjSjg2TFlwTDRRelQ1WjliTndMcng4Y0tsS3ZuWDBYZDNxdE9MWUFrQkJB?oc=5",
-     "m": "بوابة الأهرام",
-     "scl": "العراق",
-     "sc": "iq",
-     "ts": "2026-12-16T09:00:00+03:00"
     },
     {
      "t": "اختتام أعمال قمة مجموعة العشرين، وترامب يقول إن بوتين يريد عقد اتفاق، لكن زيلينسكي لا يريد ذلك",
@@ -2932,7 +2945,7 @@
    }
   },
   "shop": {
-   "upd": "2026-12-17T14:25:26+03:00",
+   "upd": "2026-12-17T14:29:04+03:00",
    "src": "Miswag · أسعار المنتجات اللي بتشتريها",
    "items": [
     {
@@ -2985,7 +2998,7 @@
    "items": []
   },
   "jobs": {
-   "upd": "2026-12-17T14:26:00+03:00",
+   "upd": "2026-12-17T14:29:05+03:00",
    "src": "LinkedIn · وظايف مفتوحة دلوقتي (مصر والعراق)",
    "items": [
     {
@@ -3048,8 +3061,7 @@
      "m": "الجيزة أكتوبر 6 مصر",
      "d": "2026-12-08",
      "u": "https://www.linkedin.com/jobs/view/4499813843/",
-     "q": "operations manager",
-     "req": ". • Identify opportunities to improve processes, reduce inefficiencies, and strengthen overall business performance. 2. People Management and Leadership • Lead, manage, and develop employees across the Egypt office, fostering a positive, collaborative, and performance-driven work environment. • Set clear expectations for team leaders and "
+     "q": "operations manager"
     },
     {
      "t": "Center Operations Manager (Ain Shams)",
@@ -3066,8 +3078,7 @@
      "m": "الجيزة الجيزة مصر",
      "d": "2026-08-07",
      "u": "https://www.linkedin.com/jobs/view/4450744111/",
-     "q": "operations manager",
-     "req": "KAD Commercial Property Management is seeking to hire an Operation Manager for one of the malls we manage in Cairo. Job Skills • Minimum 2 years of operation experience in a similar position, preferably in a mall or FM company • Experience in: • Facility management/ supervision of service providers, • Contract Management • Familiarity wit"
+     "q": "operations manager"
     },
     {
      "t": "Center Operations Manager",
@@ -3075,8 +3086,7 @@
      "m": "القاهرة القاهرة مصر",
      "d": "2026-10-12",
      "u": "https://www.linkedin.com/jobs/view/4477586239/",
-     "q": "operations manager",
-     "req": "from the donor center; ensures accurate labeling and documentation; and, authorizes final shipment. Perform a review of the documentation of unsuitable test results and the disposition of the associated results. Document, investigate, and perform root cause analysis for deviations and customer complaints, specifically, in how they relate "
+     "q": "operations manager"
     }
    ]
   }
