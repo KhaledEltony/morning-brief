@@ -29,6 +29,7 @@
     if(!PMAP) return x;
     var id=tid(x.u), hit=id?(PMAP.by_id||{})[id]:null;
     if(!hit){ var k=normT(x.t)+'|'+String(x.y||''); var id2=(PMAP.by_title||{})[k]; if(id2) hit=(PMAP.by_id||{})[id2]; }
+    if(!hit){ var id3=(PMAP.by_title_any||{})[normT(x.t)]; if(id3) hit=(PMAP.by_id||{})[id3]; }
     if(hit){ x.img=hit.img; if(!x.u&&hit.id) x.u='https://www.imdb.com/title/'+hit.id+'/'; }
     return x;
   }
@@ -78,6 +79,7 @@
       if(!m) continue;
       var t=m[1].trim();
       if(/^\d+:\d+$/.test(t)) continue;
+      if(/^see full article/i.test(t)) continue;
       var key=m[2].split('?')[0];
       if(seen[key]) continue;
       seen[key]=1;
@@ -243,7 +245,7 @@
         save(); rerender();
       })
       .catch(function(e){ DATA[s.k]={at:new Date().toISOString(),items:[],fail:(e&&e.message)?e.message:'فشل السحب'}; save(); rerender(); })
-      .then(function(){ BUSY[s.k]=0; });
+      .then(function(){ BUSY[s.k]=0; if(i>=SECS.length) setTimeout(lazyPosters,800); });
   }
   function all(){
     var i=0;
