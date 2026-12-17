@@ -29,6 +29,7 @@ const SECTIONS=[
  {k:'cinema', t:'السينما',  i:'🎬', r:renderCinema},
  {k:'flights',t:'الطيران',  i:'✈️', r:renderFlights},
  {k:'jobs',   t:'الوظايف',  i:'💼', r:renderJobs},
+ {k:'freelance',t:'العمل الحر', i:'💻', r:renderFreelance},
  {k:'salary', t:'المرتب',   i:'🧮', r:renderSalary, nav:0},
  {k:'overtime',t:'أوفر تايم', i:'⏱️', r:renderOT, nav:0},
  {k:'problems',t:'مشاكل وحلول', i:'🧩', r:renderProblems},
@@ -38,6 +39,7 @@ const SECTIONS=[
 const AR='٠١٢٣٤٥٦٧٨٩';
 const ar=s=>String(s);
 const $=s=>document.querySelector(s);
+let FPLAT='الكل',FTAG='';
 let D=null,h24=false,Q='',SCOPE='الكل',SUB='',SUBSHOW=false,ESUB='cur',CSUB='films',CTAB='now',CUR='IQD',SCUR='IQD';
 function num(n,dec){ if(n===null||n===undefined||isNaN(n))return '—';
   return Number(n).toLocaleString('en-US',{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0}); }
@@ -636,6 +638,37 @@ function imdbTab(){
 
 
 
+// ---------- فرص العمل الحر
+function renderFreelance(){
+  const F=window.__free||{items:[]};
+  const all=F.items||[];
+  const plats=['الكل'].concat(Array.from(new Set(all.map(function(x){return x.platform;}))));
+  const tags=['الكل'].concat(Array.from(new Set([].concat.apply([],all.map(function(x){return x.tags||[];})))));
+  let L=all.filter(function(x){ return FPLAT==='الكل'||x.platform===FPLAT; });
+  if(FTAG) L=L.filter(function(x){ return (x.tags||[]).indexOf(FTAG)>-1; });
+  L=L.slice().sort(function(a,b){
+    const f=(b.fit_rank||0)-(a.fit_rank||0); if(f) return f;
+    return (a.bids_rank||999)-(b.bids_rank||999);
+  });
+  const head='<h1 class="sec">فرص العمل الحر</h1>'+
+   '<div class="sub2">'+num(all.length,0)+' فرصة · مستقل وUpwork · آخر تحديث '+(F.upd?(hm(new Date(F.upd))+' · '+age(F.upd)):'—')+'</div>'+
+   '<div class="note">فرص منشورة على مستقل وUpwork قريبة من شغلك: SAP Business One، إكسل، مخزون وجرد، مطابقات، إدخال بيانات. الترتيب بالأقرب لمهاراتك والأقل عروض، مش الأحدث. الميزانية وعدد العروض والوقت مكتوبين زي ما المنصة بتقولهم، ومفيش رقم متحسب هنا.</div>';
+  if(!all.length) return head+'<div class="card"><div class="empty">مفيش فرص محفوظة لسه.</div></div>';
+  const chips='<div id="chips" style="margin-top:12px">'+
+   '<div class="chips">'+plats.map(function(p){ return '<button class="chip" data-fplat="'+p+'" aria-pressed="'+(FPLAT===p)+'">'+p+'</button>'; }).join('')+'</div>'+
+   '<div class="chips">'+tags.map(function(t){ return '<button class="chip" data-ftag="'+t+'" aria-pressed="'+(((FTAG||'الكل')===t)?'true':'false')+'">'+t+'</button>'; }).join('')+'</div></div>';
+  const cards=L.map(function(x){
+    return '<div class="card" style="margin-bottom:12px">'+
+      '<div class="ch"><h2 style="font-size:15px">'+x.title+'</h2><span class="sub">'+x.platform+' · '+x.posted+'</span></div>'+
+      '<div class="m" style="margin-top:2px"><span class="srcbadge">'+x.budget+'</span>'+x.bids+(x.budget_kind?(' · '+x.budget_kind):'')+'</div>'+
+      '<div class="row"><div><div class="t">ليه مناسبة ليك</div><div class="m">'+x.fit+'</div></div></div>'+
+      '<div class="row"><div><div class="t">التخصص</div><div class="m">'+(x.tags||[]).join(' · ')+'</div></div></div>'+
+      '<a class="more" href="'+x.url+'" target="_blank" rel="noopener">افتح الفرصة على '+x.platform+' →</a></div>';
+  }).join('');
+  const count='<div class="sub2" style="margin-top:4px">'+num(L.length,0)+' من '+num(all.length,0)+' فرصة</div>';
+  return head+chips+count+(L.length?cards:'<div class="card"><div class="empty">مفيش فرصة بالفلتر ده.</div></div>');
+}
+
 // ---------- مشاكل الناس على ريديت وإزاي حلوها
 function renderProblems(){
   const P=window.__problems;
@@ -1226,6 +1259,8 @@ function route(){
       SCUR=nv; route(); return; }
     if(b.dataset.ctab){ CTAB=b.dataset.ctab; route(); return; }
     if(b.dataset.esub){ ESUB=b.dataset.esub; route(); return; }
+    if(b.dataset.fplat){ FPLAT=b.dataset.fplat; route(); return; }
+    if(b.dataset.ftag){ const fv=b.dataset.ftag; FTAG=(fv==='الكل'||FTAG===fv)?'':fv; route(); return; }
     if(b.id==='moreSubs'){ SUBSHOW=!SUBSHOW; route(); return; }
     if(b.dataset.sub){ const v=b.dataset.sub; SUB=(SUB===v)?'':v; SUBSHOW=false; route(); return; }
     const nv=b.dataset.v; SCOPE=(SCOPE===nv)?'الكل':nv; SUB=''; route();};
@@ -1384,6 +1419,7 @@ async function load(){
   try{ const rf=await fetch('flights.json?t='+Date.now(),{cache:'no-store'}); if(rf.ok) D.flights=await rf.json(); }catch(e){}
   try{ const rj=await fetch('jobs_pdf.json?t='+Date.now(),{cache:'no-store'}); if(rj.ok) D.jobs=await rj.json(); }catch(e){}
   try{ const rp2=await fetch('problems.json?t='+Date.now(),{cache:'no-store'}); if(rp2.ok) window.__problems=await rp2.json(); }catch(e){}
+  try{ const rfr=await fetch('freelance.json?t='+Date.now(),{cache:'no-store'}); if(rfr.ok) window.__free=await rfr.json(); }catch(e){}
   $('#hdate').innerHTML=hdHTML();
   $('#fdate').textContent=baghDate();
   $('#fgen').textContent=D.genAr?('آخر بناء للبيانات '+D.genAr):'';
