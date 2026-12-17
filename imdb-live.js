@@ -17,14 +17,14 @@
   function img(md,i){ for(var j=i-1;j>=Math.max(0,i-10);j--){ var m=md[j].match(/!\[[^\]]*\]\((https:\/\/m\.media-amazon\.com\/images\/M\/[^)]+)\)/); if(m) return big(m[1]); } return ''; }
 
   var SECS=[
-    {k:'picks', t:'اختيارات محسوبة لك', u:'https://www.imdb.com/chart/top/', p:'chart',
+    {k:'picks', t:'اختيارات محسوبة لك', u:'https://www.imdb.com/chart/top/', p:'chart', lim:10,
      note:'ده مش «Top picks just for you» بتاعة IMDb، لأنها شخصنة على حساب المستخدم ومفيش لها مصدر عام. دي اختيارات محسوبة: أعلى 10 تقييمًا في IMDb Top 250.'},
     {k:'top10', t:'Top 10 على IMDb الأسبوع ده', u:'https://www.imdb.com/chart/moviemeter/', p:'ranked', lim:10,
      note:'من صفحة الأكثر شعبية على IMDb (Most popular movies).'},
     {k:'fans', t:'المفضلة عند الجمهور', u:'https://www.imdb.com/chart/toptv/', p:'chart', lim:10,
      note:'أعلى 10 مسلسلات تقييمًا على IMDb (Top 250 TV) — أقرب مصدر عام لبلوك Fan favorites.'},
     {k:'stream', t:'إيه اللي بيتعرض على المنصات', u:'https://www.imdb.com/what-to-watch/', p:'links', lim:10,
-     note:'IMDb مابتديش صفحة ثابتة لقسم «Explore what’s streaming»؛ البلوك ده بيحاول يقرا صفحة what-to-watch، ولو رجعت فاضية بيقول إن المصدر غير متاح.'},
+     note:'مفيش صفحة IMDb ثابتة اسمها «Explore what’s streaming»؛ أقرب مصدر عام هو صفحة what-to-watch، وده اللي البلوك بيقراه (اختيارات IMDb نفسها مش بيانات مستخدم). لو الصفحة رجعت فاضية بيقول إن المصدر غير متاح.'},
     {k:'box', t:'إيرادات الشباك (أمريكا)', u:'https://www.imdb.com/chart/boxoffice/', p:'box', lim:10,
      note:'من صفحة Top box office (US) على IMDb: إيراد الأسبوع والإجمالي زي ما IMDb بتنشرهم.'},
     {k:'soon', t:'قريب في السينمات', u:'https://www.imdb.com/calendar/', p:'cal', lim:12,
@@ -54,12 +54,16 @@
     return out;
   }
   function pLinks(md,lim){
-    var out=[];
+    var out=[],seen={};
     for(var i=0;i<md.length;i++){
       var m=md[i].match(/\[([^\]]{2,120})\]\((https:\/\/www\.imdb\.com\/(?:title|video)\/[^)]+)\)/);
       if(!m) continue;
-      if(out.length&&out[out.length-1].u===m[2]) continue;
-      out.push({t:m[1].trim(),u:m[2],img:img(md,i)});
+      var t=m[1].trim();
+      if(/^\d+:\d+$/.test(t)) continue;
+      var key=m[2].split('?')[0];
+      if(seen[key]) continue;
+      seen[key]=1;
+      out.push({t:t,u:m[2],img:img(md,i)});
       if(lim&&out.length>=lim) break;
     }
     return out;
