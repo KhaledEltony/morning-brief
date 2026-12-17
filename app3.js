@@ -642,7 +642,8 @@ function imdbTab(){
 function renderFreelance(){
   const F=window.__free||{items:[]};
   const all=F.items||[];
-  const plats=['الكل'].concat(Array.from(new Set(all.map(function(x){return x.platform;}))));
+  const ORDER=['مستقل','Upwork'];
+  const plats=['الكل'].concat(Array.from(new Set(all.map(function(x){return x.platform;}))).sort(function(a,b){ const ia=ORDER.indexOf(a),ib=ORDER.indexOf(b); return (ia<0?9:ia)-(ib<0?9:ib); }));
   const tags=['الكل'].concat(Array.from(new Set([].concat.apply([],all.map(function(x){return x.tags||[];})))));
   let L=all.filter(function(x){ return FPLAT==='الكل'||x.platform===FPLAT; });
   if(FTAG) L=L.filter(function(x){ return (x.tags||[]).indexOf(FTAG)>-1; });
@@ -660,7 +661,7 @@ function renderFreelance(){
   const cards=L.map(function(x){
     return '<div class="card" style="margin-bottom:12px">'+
       '<div class="ch"><h2 style="font-size:15px">'+x.title+'</h2><span class="sub">'+x.platform+' · '+x.posted+'</span></div>'+
-      '<div class="m" style="margin-top:2px"><span class="srcbadge">'+x.budget+'</span>'+x.bids+(x.budget_kind?(' · '+x.budget_kind):'')+'</div>'+
+      '<div class="m" style="margin-top:2px"><span class="srcbadge">'+x.budget+'</span> '+x.bids+(x.budget_kind?(' · '+x.budget_kind):'')+'</div>'+
       '<div class="row"><div><div class="t">ليه مناسبة ليك</div><div class="m">'+x.fit+'</div></div></div>'+
       '<div class="row"><div><div class="t">التخصص</div><div class="m">'+(x.tags||[]).join(' · ')+'</div></div></div>'+
       '<a class="more" href="'+x.url+'" target="_blank" rel="noopener">افتح الفرصة على '+x.platform+' →</a></div>';
