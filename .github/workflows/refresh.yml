@@ -27,7 +27,7 @@ jobs:
         run: |
           git config user.name "portal-bot"
           git config user.email "portal-bot@users.noreply.github.com"
-          git add data.json currency-history.json
+          git add data.json currency-history.json rates.json
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "data: refresh $(date -u +%Y-%m-%dT%H:%MZ)"
           git push
