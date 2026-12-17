@@ -1,101 +1,201 @@
-/* imdb-live.js — قسم IMDb في السينما: بوستر لكل فيلم + بيانات حديثة عند كل فتح.
-   IMDb مش بيسمح بالنداء المباشر من المتصفح (مفيش CORS)، فالسحب بيمشي عبر r.jina.ai
-   (وسيط مجاني، بيرجع الصفحة كنص، ومسموح منه CORS). البوسترات صور على m.media-amazon.com
-   فبتتعرض مباشرة من غير أي وسيط.
-   الترتيب: بنرسم من آخر داتا محفوظة فورًا، وبعدين السحب بيشتغل في الخلفية ويحدّث. */
+/* imdb-live.js — قسم IMDb في السينما: بلوكات زي صفحات IMDb، والسحب وقت فتح الصفحة.
+   IMDb مش بيسمح بالنداء المباشر من المتصفح (مفيش CORS)، فالسحب عبر r.jina.ai (وسيط مجاني
+   بيرجع الصفحة كنص). الصور من m.media-amazon.com بتتعرض مباشرة.
+   مفيش أي رقم أو اسم متحسب هنا: كل بلوك بيقول مصدره ووقت السحب، ولو السحب فشل بيقول كده. */
 (function(){
   var PROXY='https://r.jina.ai/';
-  var SRC='https://www.imdb.com/chart/moviemeter/';
-  var KEY='khal-imdb-live';
+  var KEY='khal-imdb-sec';
   var MAXAGE=20*60*1000;
-  var POSTERS=null;
-  var busy=false;
-  function cache(){ try{ return JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ return null; } }
-  function save(o){ try{ localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){} }
-  function norm(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9\u0600-\u06ff ]/g,'').replace(/\s+/g,' ').trim(); }
-  function big(u){ return u? String(u).replace(/\._V1_[^\/]*\.jpg$/,'._V1_QL75_UX190_CR0,0,190,281_.jpg') : u; }
-  function parse(md){
-    var lines=String(md||'').split('\n'), out=[];
-    var re=/^#(\d+)\s+####\s+\[(.+?)\]\((https:\/\/www\.imdb\.com\/title\/(tt\d+)\/[^)]*)\)/;
-    for(var i=0;i<lines.length;i++){
-      var m=lines[i].trim().match(re); if(!m) continue;
-      var img='';
-      for(var j=i-1;j>=Math.max(0,i-8);j--){
-        var mi=lines[j].match(/!\[[^\]]*\]\((https:\/\/m\.media-amazon\.com\/images\/M\/[^)]+)\)/);
-        if(mi){ img=big(mi[1]); break; }
+  var DATA={};
+  try{ DATA=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ DATA={}; }
+  var BUSY={};
+
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(DATA)); }catch(e){} }
+  function mmdd(){ var d=new Date(),m=d.getMonth()+1,day=d.getDate(); return (m<10?'0':'')+m+'-'+(day<10?'0':'')+day; }
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function big(u){ return u?String(u).replace(/\._V1_[^\/]*\.jpg$/,'._V1_QL75_UX190_CR0,0,190,281_.jpg'):u; }
+  function img(md,i){ for(var j=i-1;j>=Math.max(0,i-10);j--){ var m=md[j].match(/!\[[^\]]*\]\((https:\/\/m\.media-amazon\.com\/images\/M\/[^)]+)\)/); if(m) return big(m[1]); } return ''; }
+
+  var SECS=[
+    {k:'picks', t:'اختيارات محسوبة لك', u:'https://www.imdb.com/chart/top/', p:'chart',
+     note:'ده مش «Top picks just for you» بتاعة IMDb، لأنها شخصنة على حساب المستخدم ومفيش لها مصدر عام. دي اختيارات محسوبة: أعلى 10 تقييمًا في IMDb Top 250.'},
+    {k:'top10', t:'Top 10 على IMDb الأسبوع ده', u:'https://www.imdb.com/chart/moviemeter/', p:'ranked', lim:10,
+     note:'من صفحة الأكثر شعبية على IMDb (Most popular movies).'},
+    {k:'fans', t:'المفضلة عند الجمهور', u:'https://www.imdb.com/chart/toptv/', p:'chart', lim:10,
+     note:'أعلى 10 مسلسلات تقييمًا على IMDb (Top 250 TV) — أقرب مصدر عام لبلوك Fan favorites.'},
+    {k:'stream', t:'إيه اللي بيتعرض على المنصات', u:'https://www.imdb.com/what-to-watch/', p:'links', lim:10,
+     note:'IMDb مابتديش صفحة ثابتة لقسم «Explore what’s streaming»؛ البلوك ده بيحاول يقرا صفحة what-to-watch، ولو رجعت فاضية بيقول إن المصدر غير متاح.'},
+    {k:'box', t:'إيرادات الشباك (أمريكا)', u:'https://www.imdb.com/chart/boxoffice/', p:'box', lim:10,
+     note:'من صفحة Top box office (US) على IMDb: إيراد الأسبوع والإجمالي زي ما IMDb بتنشرهم.'},
+    {k:'soon', t:'قريب في السينمات', u:'https://www.imdb.com/calendar/', p:'cal', lim:12,
+     note:'من تقويم إصدارات IMDb لأمريكا (أقرب 4 تواريخ).'},
+    {k:'born', t:'مواليد النهاردة', u:'https://www.imdb.com/search/name/?birth_monthday='+mmdd(), p:'born', lim:10,
+     note:'من بحث IMDb لأسماء مواليد نفس اليوم، مرتبة بالشعبية.'},
+    {k:'news', t:'أهم أخبار IMDb', u:'https://www.imdb.com/news/top/', p:'news', lim:6,
+     note:'من صفحة أخبار IMDb (Top news).'}
+  ];
+
+  // ---- parsers
+  function pChart(md,lim){
+    var out=[],L=md;
+    for(var i=0;i<L.length;i++){
+      var m=L[i].match(/^#(\d+)\s*$/); if(!m) continue;
+      var title=(L[i+1]||'').trim(); if(!title||title.length>120) continue;
+      var year='',rate='',votes='';
+      for(var k=i+2;k<Math.min(L.length,i+8);k++){
+        var ln=(L[k]||'').trim();
+        var my=ln.match(/\b((?:19|20)\d{2})\b/); if(!year&&my) year=my[1];
+        var mr=ln.match(/^(\d\.\d)$/); if(!rate&&mr) rate=mr[1];
+        var mv=ln.match(/^\(([\d.,]+[KM]?)\)$/); if(!votes&&mv) votes=mv[1];
       }
-      var year='', rating='', votes='';
-      for(var k=i;k<Math.min(lines.length,i+12);k++){
-        var ln=lines[k].trim();
-        if(!year && ln.charAt(0)==='*'){ var my=ln.match(/((?:19|20)\d{2})\s*$/); if(my) year=my[1]; }
-        if(!rating){ var mr=ln.match(/^(\d(?:\.\d)?)\(([\d.,]+[KM]?)\)/); if(mr){ rating=mr[1]; votes=mr[2]; } }
-      }
-      out.push({rank:+m[1], t:m[2].trim(), tar:m[2].trim(), r:rating||null, v:votes||null, y:year||null, u:m[3], img:img||null});
+      out.push({rank:+m[1],t:title,y:year,r:rate,v:votes,img:img(L,i)});
+      if(lim&&out.length>=lim) break;
     }
-    out.sort(function(a,b){ return a.rank-b.rank; });
     return out;
   }
-  function loadPosters(cb){
-    if(POSTERS){ cb(); return; }
-    fetch('imdb_posters.json?t='+Date.now(),{cache:'no-store'})
-      .then(function(r){ return r.ok? r.json():null; })
-      .then(function(j){ POSTERS=(j&&j.items)||{}; cb(); })
-      .catch(function(){ POSTERS={}; cb(); });
+  function pLinks(md,lim){
+    var out=[];
+    for(var i=0;i<md.length;i++){
+      var m=md[i].match(/\[([^\]]{2,120})\]\((https:\/\/www\.imdb\.com\/(?:title|video)\/[^)]+)\)/);
+      if(!m) continue;
+      if(out.length&&out[out.length-1].u===m[2]) continue;
+      out.push({t:m[1].trim(),u:m[2],img:img(md,i)});
+      if(lim&&out.length>=lim) break;
+    }
+    return out;
   }
-  function posterFor(x){
-    if(x.img) return big(x.img);
-    if(!POSTERS) return null;
-    var p=POSTERS[norm(x.tar||x.t)];
-    return p&&p.img? big(p.img) : null;
+  function pBox(md,lim){
+    var out=[];
+    for(var i=0;i<md.length;i++){
+      var m=md[i].match(/####\s*\[([^\]]+)\]\((https:\/\/www\.imdb\.com\/title\/[^)]+)\)/); if(!m) continue;
+      var wk='',tot='';
+      for(var k=i+1;k<Math.min(md.length,i+10);k++){
+        var a=md[k].match(/Weekend Gross:\s*(\$[^\s]+)/); if(a&&!wk) wk=a[1];
+        var b=md[k].match(/Total Gross:\s*(\$[^\s]+)/); if(b&&!tot) tot=b[1];
+      }
+      out.push({t:m[1].trim(),u:m[2],wk:wk,tot:tot,img:img(md,i)});
+      if(lim&&out.length>=lim) break;
+    }
+    return out;
   }
-  function liveData(){ var c=cache(); return (c&&c.items&&c.items.length)?c:null; }
-  function committed(){ try{ return (typeof sec==='function'?sec('cinema'):{})||{}; }catch(e){ return {}; } }
+  function pCal(md,lim){
+    var out=[],date='',dates=0;
+    for(var i=0;i<md.length;i++){
+      var d=md[i].match(/^####\s*([A-Z][a-z]{2} \d{1,2}, \d{4})\s*$/);
+      if(d){ if(date&&dates>=4) break; date=d[1]; dates++; continue; }
+      if(!date) continue;
+      var m=md[i].match(/\[([^\]]+)\]\((https:\/\/www\.imdb\.com\/title\/[^)]+)\)/); if(!m) continue;
+      if(out.length&&out[out.length-1].u===m[2]) continue;
+      out.push({t:m[1].trim(),u:m[2],d:date,img:img(md,i)});
+      if(lim&&out.length>=lim) break;
+    }
+    return out;
+  }
+  function pBorn(md,lim){
+    var out=[];
+    for(var i=0;i<md.length;i++){
+      var m=md[i].match(/!\[Image \d+: ([^\]]{2,60})\]\((https:\/\/m\.media-amazon\.com\/images\/M\/[^)]+)\)/);
+      if(!m) continue;
+      var u='';
+      for(var k=i+1;k<Math.min(md.length,i+4);k++){
+        var a=md[k].match(/\]\(https:\/\/www\.imdb\.com\/name\/(nm\d+)\//); if(a){ u='https://www.imdb.com/name/'+a[1]+'/'; break; }
+      }
+      if(!u) continue;
+      var nm=m[1].split(' in ')[0].replace(/\s*\(\d{4}\)\s*$/,'').trim();
+      out.push({t:nm,u:u,img:big(m[2])});
+      if(lim&&out.length>=lim) break;
+    }
+    return out;
+  }
+  function pNews(md,lim){
+    var out=[];
+    for(var i=0;i<md.length;i++){
+      var m=md[i].match(/^\[([^\]]{15,200})\]\((https?:\/\/(?!www\.imdb\.com)[^)]+)\)\s*$/);
+      if(!m) continue;
+      var d='',src='';
+      for(var k=i+1;k<Math.min(md.length,i+25);k++){
+        var a=md[k].match(/^\*\s+(\d{1,2}\/\d{1,2}\/\d{4})/); if(a&&!d) d=a[1];
+        var b=md[k].match(/^\*\s+\[([^\]]+)\]\(https?:\/\/(?!www\.imdb\.com)/); if(b&&!src) src=b[1];
+      }
+      out.push({t:m[1].trim(),u:m[2],d:d,src:src});
+      if(lim&&out.length>=lim) break;
+    }
+    return out;
+  }
+  function pRanked(md,lim){
+    var out=[],re=/^#(\d+)\s+####\s+\[([^\]]+)\]\((https:\/\/www\.imdb\.com\/title\/[^)]+)\)/;
+    for(var i=0;i<md.length;i++){
+      var m=md[i].match(re); if(!m) continue;
+      var y='',r='',v='';
+      for(var k=i;k<Math.min(md.length,i+12);k++){
+        var ln=(md[k]||'').trim();
+        if(!y){ var my=ln.match(/^\*\s*((?:19|20)\d{2})/); if(my) y=my[1]; }
+        if(!r){ var mr=ln.match(/^(\d\.\d)\s*\(([\d.,]+[KM]?)\)/); if(mr){ r=mr[1]; v=mr[2]; } }
+      }
+      out.push({rank:+m[1],t:m[2].trim(),u:m[3],y:y,r:r,v:v,img:img(md,i)});
+      if(lim&&out.length>=lim) break;
+    }
+    return out;
+  }
+  var PARSERS={chart:pChart,ranked:pRanked,links:pLinks,box:pBox,cal:pCal,born:pBorn,news:pNews};
 
+  // ---- render
+  function rowsHTML(k,items){
+    if(!items||!items.length) return '';
+    return items.map(function(x){
+      var meta=[];
+      if(x.y) meta.push('<span dir="ltr">'+esc(x.y)+'</span>');
+      if(x.r) meta.push('<span class="imr">★ '+esc(x.r)+'</span>');
+      if(x.v) meta.push('<span class="imv"><span dir="ltr">'+esc(x.v)+'</span> تقييم</span>');
+      if(x.wk) meta.push('إيراد الأسبوع <span dir="ltr">'+esc(x.wk)+'</span>');
+      if(x.tot) meta.push('الإجمالي <span dir="ltr">'+esc(x.tot)+'</span>');
+      if(x.d) meta.push(esc(x.d));
+      if(x.src) meta.push(esc(x.src));
+      return '<div class="imrow"><div class="imp">'+(x.img?'<img src="'+esc(x.img)+'" alt="" loading="lazy">':'<div class="ph">'+esc(String(x.t||'?').slice(0,1))+'</div>')+'</div>'+
+        '<div class="imb"><div class="imt">'+(x.rank?('<span dir="ltr">#'+x.rank+'</span> '):'')+esc(x.t)+'</div>'+
+        (meta.length?'<div class="imr2">'+meta.join(' · ')+'</div>':'')+
+        (x.u?'<a class="jbtn2" href="'+esc(x.u)+'" target="_blank" rel="noopener">افتح على IMDb →</a>':'')+'</div></div>';
+    }).join('');
+  }
+  function blk(s){
+    var d=DATA[s.k];
+    var body, note=s.note||'';
+    if(!d) body='<div class="empty">بنسحب من IMDb دلوقتي…</div>';
+    else if(d.fail) body='<div class="empty">المصدر غير متاح دلوقتي ('+esc(d.fail)+').</div>';
+    else if(!d.items||!d.items.length) body='<div class="empty">المصدر رجع فاضي.</div>';
+    else body=rowsHTML(s.k,d.items);
+    var stamp=d&&d.at?('آخر سحب '+hm(new Date(d.at))+' · '+age(d.at)):'لسه بيتسحب';
+    return '<details class="imblk" open><summary><span class="imbt">'+esc(s.t)+'</span><span class="imbc">'+(d&&d.items?num(d.items.length,0):'—')+'</span></summary>'+
+      '<div class="imb2">'+body+'</div><div class="note">'+note+' · '+stamp+'</div></details>';
+  }
   window.imdbTab=function(){
-    var c=liveData();
-    var M=c||committed().imdb||{};
-    var L=(M.items||[]).slice(0,10);
-    if(!L.length) return '<div class="card"><div class="empty">مفيش بيانات أفلام عالمية محفوظة.</div></div>';
-    var rows=L.map(function(x){
-      var g=(x.g||[]).join(' · '), ca=(x.c||[]).join(' · '), im=posterFor(x);
-      var r=x.r?('<span class="imr">★ '+numL(x.r,1)+'</span>'+(x.v?'<span class="imv"><span dir="ltr">'+x.v+'</span> تقييم</span>':'')):'<span class="imv">مفيش تقييم IMDb لسه</span>';
-      return '<div class="imrow"><div class="imp">'+(im?'<img src="'+im+'" alt="" loading="lazy">':'<div class="ph">'+String(x.tar||x.t).slice(0,1)+'</div>')+'</div>'+
-        '<div class="imb"><div class="imt">'+(x.tar||x.t)+(x.y?' <span class="imy"><span dir="ltr">'+x.y+'</span></span>':'')+'</div>'+
-        '<div class="imr2">'+r+'</div>'+
-        (g?'<div class="imm">'+g+'</div>':'')+
-        (ca?'<div class="imm">البطولة: '+ca+'</div>':'')+
-        (x.p?'<div class="imp2">'+x.p+'</div>':'')+
-        (x.u?'<a class="jbtn2" href="'+x.u+'" target="_blank" rel="noopener">صفحة الفيلم على IMDb →</a>':'')+'</div></div>'; }).join('');
-    var src=(M.src?srcAr(M.src)+' · ':'');
-    var upd=M.upd||M.at;
-    return '<div class="card">'+rows+'<div class="note">'+src+(upd?('آخر سحب من IMDb '+hm(new Date(upd))+' · '+age(upd)):'')+' — العناوين والتقييمات وعدد المقيّمين زي ما IMDb بتنشرهم.'+(c?' · سحب مباشر وقت فتح الصفحة':'')+'</div></div>';
+    return '<div class="note" style="margin:0 0 10px">الأقسام دي من صفحات IMDb نفسها، وكل بلوك بيقول مصدره. مفيش رقم أو اسم متحسب هنا.</div>'+
+      SECS.map(blk).join('');
   };
 
   function rerender(){
-    try{
-      if((location.hash||'#home').slice(1)==='cinema' && typeof CTAB!=='undefined' && CTAB==='imdb' && typeof route==='function'){
-        var y=window.scrollY; route(); window.scrollTo(0,y);
-      }
-    }catch(e){}
+    try{ if((location.hash||'#home').slice(1)==='cinema' && typeof CTAB!=='undefined' && CTAB==='imdb' && typeof route==='function'){ var y=window.scrollY; route(); window.scrollTo(0,y); } }catch(e){}
   }
-  function refresh(){
-    var c=cache();
-    if(c && c.at && (Date.now()-new Date(c.at).getTime())<MAXAGE) return;
-    if(busy) return;
-    busy=true;
-    var ctl=(typeof AbortController!=='undefined')?new AbortController():null;
-    var to=ctl?setTimeout(function(){ try{ ctl.abort(); }catch(e){} },30000):null;
-    fetch(PROXY+SRC,{cache:'no-store', signal: ctl?ctl.signal:undefined})
+  function fresh(k){ var d=DATA[k]; return d&&d.at&&(Date.now()-new Date(d.at).getTime())<MAXAGE; }
+  function pull(i){
+    var s=SECS[i]; if(!s||fresh(s.k)||BUSY[s.k]) return Promise.resolve();
+    BUSY[s.k]=1;
+    return fetch(PROXY+s.u,{cache:'no-store'})
       .then(function(r){ return r.ok? r.text():''; })
       .then(function(t){
-        var items=parse(t);
-        if(items.length<8) return;
-        var now=new Date().toISOString();
-        save({at:now, upd:now, src:'IMDb · الأكثر شعبيّة', items:items});
-        rerender();
+        var md=String(t||'').split('\n');
+        var items=PARSERS[s.p](md,s.lim)||[];
+        if(!items.length) throw new Error('مفيش عناصر');
+        DATA[s.k]={at:new Date().toISOString(),items:items,u:s.u};
+        save(); rerender();
       })
-      .catch(function(){})
-      .then(function(){ if(to) clearTimeout(to); busy=false; });
+      .catch(function(e){ DATA[s.k]={at:new Date().toISOString(),items:[],fail:(e&&e.message)?e.message:'فشل السحب'}; save(); rerender(); })
+      .then(function(){ BUSY[s.k]=0; });
   }
-  loadPosters(function(){ setTimeout(refresh, 1200); });
+  function all(){
+    var i=0;
+    function next(){ if(i>=SECS.length) return; pull(i++).then(function(){ setTimeout(next,800); }); }
+    next();
+  }
+  setTimeout(all,1200);
 })();
