@@ -23,6 +23,21 @@
       .then(function(j){ PMAP=(j&&j.by_id)?j:{by_id:{},by_title:{}}; cb(); })
       .catch(function(){ PMAP={by_id:{},by_title:{}}; cb(); });
   }
+  var PLOTS=null;
+  function loadPlots(cb){
+    if(PLOTS){ cb(); return; }
+    fetch('imdb_plots.json?t='+Date.now(),{cache:'no-store'})
+      .then(function(r){ return r.ok? r.json():null; })
+      .then(function(j){ PLOTS=(j&&j.by_id)?j:{by_id:{},news:{}}; cb(); })
+      .catch(function(){ PLOTS={by_id:{},news:{}}; cb(); });
+  }
+  function plotOf(x){
+    if(!PLOTS) return '';
+    var id=tid(x.u);
+    if(id && PLOTS.by_id && PLOTS.by_id[id]) return PLOTS.by_id[id];
+    if(x.u && x.u.indexOf('/title/')<0){ var k=normT(x.t); if(PLOTS.news && PLOTS.news[k]) return PLOTS.news[k]; }
+    return '';
+  }
   function tid(u){ var m=String(u||'').match(/\/title\/(tt\d+)/); return m?m[1]:''; }
   function resolve(x){
     if(x.img) return x;
@@ -179,6 +194,7 @@
       return '<div class="imrow">'+(x.img?('<div class="imp"><img src="'+esc(x.img)+'" alt="" loading="lazy" onerror="this.parentNode.style.display=\'none\'"></div>'):'')+
         '<div class="imb"><div class="imt">'+(x.rank?('<span dir="ltr">#'+x.rank+'</span> '):'')+esc(x.t)+'</div>'+
         (meta.length?'<div class="imr2">'+meta.join(' · ')+'</div>':'')+
+        (function(){ var pl=plotOf(x); if(pl) return '<div class="ims">'+esc(pl)+'</div>'; if(x.u&&x.u.indexOf('/title/')>=0) return '<div class="ims ims-no">مفيش ملخص متاح</div>'; return ''; })()+
         (x.u?'<a class="jbtn2" href="'+esc(x.u)+'" target="_blank" rel="noopener">افتح على IMDb →</a>':'')+'</div></div>';
     }).join('');
   }
@@ -252,5 +268,5 @@
     function next(){ if(i>=SECS.length) return; pull(i++).then(function(){ setTimeout(next,800); }); }
     next();
   }
-  loadMap(function(){ setTimeout(function(){ all(); setTimeout(lazyPosters,2500); },600); });
+  loadMap(function(){ loadPlots(function(){ setTimeout(function(){ all(); setTimeout(lazyPosters,2500); },600); }); });
 })();
