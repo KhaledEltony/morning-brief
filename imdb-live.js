@@ -14,6 +14,24 @@
   function mmdd(){ var d=new Date(),m=d.getMonth()+1,day=d.getDate(); return (m<10?'0':'')+m+'-'+(day<10?'0':'')+day; }
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function big(u){ return u?String(u).replace(/\._V1_[^\/]*\.jpg$/,'._V1_QL75_UX190_CR0,0,190,281_.jpg'):u; }
+  var PMAP=null;
+  function normT(s){ return String(s==null?'':s).toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g,' ').replace(/\s+/g,' ').trim(); }
+  function loadMap(cb){
+    if(PMAP){ cb(); return; }
+    fetch('imdb_posters2.json?t='+Date.now(),{cache:'no-store'})
+      .then(function(r){ return r.ok? r.json():null; })
+      .then(function(j){ PMAP=(j&&j.by_id)?j:{by_id:{},by_title:{}}; cb(); })
+      .catch(function(){ PMAP={by_id:{},by_title:{}}; cb(); });
+  }
+  function tid(u){ var m=String(u||'').match(/\/title\/(tt\d+)/); return m?m[1]:''; }
+  function resolve(x){
+    if(x.img) return x;
+    if(!PMAP) return x;
+    var id=tid(x.u), hit=id?(PMAP.by_id||{})[id]:null;
+    if(!hit){ var k=normT(x.t)+'|'+String(x.y||''); var id2=(PMAP.by_title||{})[k]; if(id2) hit=(PMAP.by_id||{})[id2]; }
+    if(hit){ x.img=hit.img; if(!x.u&&hit.id) x.u='https://www.imdb.com/title/'+hit.id+'/'; }
+    return x;
+  }
   function img(md,i){ for(var j=i-1;j>=Math.max(0,i-10);j--){ var m=md[j].match(/!\[[^\]]*\]\((https:\/\/m\.media-amazon\.com\/images\/M\/[^)]+)\)/); if(m) return big(m[1]); } return ''; }
 
   var SECS=[
@@ -147,6 +165,7 @@
   function rowsHTML(k,items){
     if(!items||!items.length) return '';
     return items.map(function(x){
+      resolve(x);
       var meta=[];
       if(x.y) meta.push('<span dir="ltr">'+esc(x.y)+'</span>');
       if(x.r) meta.push('<span class="imr">★ '+esc(x.r)+'</span>');
@@ -155,7 +174,7 @@
       if(x.tot) meta.push('الإجمالي <span dir="ltr">'+esc(x.tot)+'</span>');
       if(x.d) meta.push(esc(x.d));
       if(x.src) meta.push(esc(x.src));
-      return '<div class="imrow"><div class="imp">'+(x.img?'<img src="'+esc(x.img)+'" alt="" loading="lazy">':'<div class="ph">'+esc(String(x.t||'?').slice(0,1))+'</div>')+'</div>'+
+      return '<div class="imrow">'+(x.img?('<div class="imp"><img src="'+esc(x.img)+'" alt="" loading="lazy" onerror="this.parentNode.style.display=\'none\'"></div>'):'')+
         '<div class="imb"><div class="imt">'+(x.rank?('<span dir="ltr">#'+x.rank+'</span> '):'')+esc(x.t)+'</div>'+
         (meta.length?'<div class="imr2">'+meta.join(' · ')+'</div>':'')+
         (x.u?'<a class="jbtn2" href="'+esc(x.u)+'" target="_blank" rel="noopener">افتح على IMDb →</a>':'')+'</div></div>';
@@ -176,6 +195,36 @@
     return '<div class="note" style="margin:0 0 10px">الأقسام دي من صفحات IMDb نفسها، وكل بلوك بيقول مصدره. مفيش رقم أو اسم متحسب هنا.</div>'+
       SECS.map(blk).join('');
   };
+
+  function lazyPosters(){
+    var need=[];
+    for(var i=0;i<SECS.length;i++){
+      var d=DATA[SECS[i].k]; if(!d||!d.items) continue;
+      for(var j=0;j<d.items.length;j++){ var x=d.items[j]; if(!x.img) need.push(x); }
+    }
+    need=need.slice(0,8);
+    var n=0;
+    function step(){
+      if(n>=need.length) return;
+      var x=need[n++];
+      fetch(PROXY+'https://v2.sg.media-imdb.com/suggestion/x/'+encodeURIComponent(x.t)+'.json',{cache:'no-store'})
+        .then(function(r){ return r.text(); })
+        .then(function(txt){
+          var a=txt.indexOf('{'), b=txt.lastIndexOf('}');
+          if(a<0||b<a) return;
+          var j=null; try{ j=JSON.parse(txt.slice(a,b+1)); }catch(e){ return; }
+          var list=(j&&j.d)||[];
+          for(var k=0;k<list.length;k++){
+            var c=list[k]; if(!c||String(c.id||'').indexOf('tt')!==0) continue;
+            if(normT(c.l)!==normT(x.t)) continue;
+            var im=c.i&&c.i.imageUrl; if(!im) continue;
+            x.img=im; if(!x.u) x.u='https://www.imdb.com/title/'+c.id+'/';
+            save(); rerender(); break;
+          }
+        }).catch(function(){}).then(function(){ setTimeout(step,600); });
+    }
+    step();
+  }
 
   function rerender(){
     try{ if((location.hash||'#home').slice(1)==='cinema' && typeof CTAB!=='undefined' && CTAB==='imdb' && typeof route==='function'){ var y=window.scrollY; route(); window.scrollTo(0,y); } }catch(e){}
@@ -201,5 +250,5 @@
     function next(){ if(i>=SECS.length) return; pull(i++).then(function(){ setTimeout(next,800); }); }
     next();
   }
-  setTimeout(all,1200);
+  loadMap(function(){ setTimeout(function(){ all(); setTimeout(lazyPosters,2500); },600); });
 })();
