@@ -857,7 +857,7 @@ function renderFlights(){
   if(!f) return '<h1 class="sec">الطيران</h1><div class="card"><div class="empty">بيانات الرحلات بتتحدث مع تقرير الصباح.</div></div>';
   const days=(f.days||[]).slice();
   const rt=(f.rt||[]).map(function(x){ return {label:x.label, rows:[{al:x.al,code:x.code,typ:x.typ+' · رجوع '+x.rdep,dep:x.dep,arr:x.arr,usd:x.usd,prev:x.prev,o:x.o,d:x.d}]}; });
-  return '<h1 class="sec">الطيران</h1><div class="sub2">'+srcAr(f.src)+' · آخر تحديث '+hm(new Date(f.upd))+'</div>'+
+  return '<h1 class="sec">الطيران</h1><div class="sub2">'+srcAr(f.src)+' · آخر تحديث '+new Date(f.upd).toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long'})+' · '+age(f.upd)+' · '+hm(new Date(f.upd))+'</div>'+
    '<div class="note">'+f.note+'</div>'+
    '<div class="note">التحديث مش تلقائي: كل بحث Duffel بياخد من رصيد بحوث الحساب، فالسعر بيتجدد لما تطلب رحلة معيّنة — والطابع فوق بيقول آخر بحث فعلي، مش النهاردة.</div>'+
    '<h2 class="sec2">ذهاب فقط</h2>'+flBlock('ذهاب فقط',days)+
