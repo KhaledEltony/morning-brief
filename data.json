@@ -172,6 +172,10 @@
    {
     "t": "2026-12-18T10:59:46+03:00",
     "v": 54.16
+   },
+   {
+    "t": "2026-12-18T11:12:34+03:00",
+    "v": 54.16
    }
   ],
   "iq": [
@@ -346,6 +350,10 @@
    {
     "t": "2026-12-18T10:59:46+03:00",
     "v": 168125
+   },
+   {
+    "t": "2026-12-18T11:12:34+03:00",
+    "v": 168100
    }
   ],
   "gold": [
@@ -520,6 +528,10 @@
    {
     "t": "2026-12-18T10:59:46+03:00",
     "v": 5591
+   },
+   {
+    "t": "2026-12-18T11:12:34+03:00",
+    "v": 5595
    }
   ]
  },
@@ -589,31 +601,31 @@
    },
    {
     "d": "2026-12-18",
-    "v": 5616
+    "v": 5617
    }
   ],
   "src": "ياهو فاينانس · إغلاق يومي",
   "asof": "2026-12-18"
  },
- "gen": "2026-12-18T10:59:46+03:00",
- "genAr": "١٠:٥٩",
+ "gen": "2026-12-18T11:12:34+03:00",
+ "genAr": "١١:١٢",
  "date": "الجمعة ١٨ ديسمبر ٢٠٢٦",
  "rates": {
   "eg": 54.16,
   "egUsd": 54.16,
   "iqOfficial": 1513.89,
   "egUpd": "2026-12-18T03:02:31+03:00",
-  "gold": 5591,
-  "goldOz": 3669.76,
-  "goldUpd": "2026-12-18T10:59:47+03:00",
-  "iqUsd": 1681.25,
-  "iq": 168125,
-  "iqBuy": 168125,
-  "iqUpd": "2026-12-18T10:59:48+03:00",
+  "gold": 5595,
+  "goldOz": 3671.95,
+  "goldUpd": "2026-12-18T11:12:34+03:00",
+  "iqUsd": 1681.0,
+  "iq": 168100,
+  "iqBuy": 168100,
+  "iqUpd": "2026-12-18T11:12:36+03:00",
   "iqSrcOk": true,
   "iqSrc": "xeiqd usd page",
   "prev_eg": 54.16,
-  "prev_gold": 5607,
+  "prev_gold": 5591,
   "prev_iq": 168125,
   "cbiUsd": 1510.0,
   "cbiNote": "من موقع البنك المركزي"
@@ -626,12 +638,12 @@
    "min": 10
   },
   "cai": {
-   "t": 14,
+   "t": 15,
    "code": 2,
    "max": 20,
    "min": 9
   },
-  "upd": "2026-12-18T10:59:49+03:00",
+  "upd": "2026-12-18T11:12:37+03:00",
   "src": "open-meteo"
  },
  "sal": {
@@ -639,13 +651,23 @@
   "base": 1650,
   "amount": 2062500,
   "out": 1520,
-  "par": 1681.25
+  "par": 1681.0
  },
  "sections": {
   "news": {
-   "upd": "2026-12-18T11:00:23+03:00",
+   "upd": "2026-12-18T11:13:14+03:00",
    "src": "BBC عربي · CNN عربي · RT عربي · أخبار جوجل",
    "items": [
+    {
+     "t": "عزل نائب الرئيس الفلبيني سارة دوتيرتي ومنعها من الترشح للرئاسة",
+     "u": "https://arabic.cnn.com/world/article/2026/12/18/philippines-sara-duterte-impeached",
+     "m": "CNN عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-18T11:10:32+03:00",
+     "q": "صوّت مجلس الشيوخ الفلبيني، الخميس، لصالح عزل نائب الرئيس، سارة دوتيرتي، من منصبها، في خطوة وجهت ضربة مزدوجة لطموحاتها الرئاسية المستقبلية، وللسلالة السياسية لعائلتها التي",
+     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/x_0,y_148,w_4648,h_2614,c_crop/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/18/images/353037.jpg"
+    },
     {
      "t": "ضابط أمريكي سابق: قصف مدرسة في إيران دفعني إلى رفض المشاركة في الحرب",
      "u": "https://arabic.cnn.com/middle-east/video/2026/12/18/v207272-air-force-officer-on-missile-strike-on-iran-school",
@@ -775,16 +797,6 @@
      "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/x_124,y_1,w_1732,h_974,c_crop/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/18/images/353030.jpg"
     },
     {
-     "t": "إيران تعلق على رفض ضابط أمريكي المشاركة بالحرب وقراره",
-     "u": "https://arabic.cnn.com/middle-east/article/2026/12/18/iran-reaction-former-us-air-force-lieutenant-alejandro-muniz",
-     "m": "CNN عربي",
-     "scl": "الشرق الأوسط",
-     "sc": "me",
-     "ts": "2026-12-18T09:33:34+03:00",
-     "q": "عقّب المتحدث باسم وزارة الخارجية الإيرانية، إسماعيل بقائي، على رفض ضابط سابق في القوات الجوية الأمريكية، أليخاندرو مونيز، المشاركة في الحرب على إيران.",
-     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/x_0,y_245,w_2487,h_1399,c_crop/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/18/images/353029.jpg"
-    },
-    {
      "t": "جولدمان ساكس: تكاليف الشحن ستظل مرتفعة حتى انتهاء حرب الشرق الأوسط",
      "u": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE5sWHktNDFqN3h5YVNiUkMwbHRoTGJQcGhmN25qNFNiQmdCamV4RGEybXRDV3RCQS1qSXhmSjhlUEhzLUpZZGVB?oc=5",
      "m": "فيتو",
@@ -825,16 +837,6 @@
      "scl": "الشرق الأوسط",
      "sc": "me",
      "ts": "2026-12-18T07:52:00+03:00"
-    },
-    {
-     "t": "الاتحاد الأوروبي يغرّم تيك توك 1.9 مليار يورو بسبب ميزاته \"المسببة للإدمان\"",
-     "u": "https://www.bbc.com/arabic/articles/c6evrrppy9kdo?at_medium=RSS&at_campaign=rss",
-     "m": "BBC عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-18T05:51:56+03:00",
-     "q": "تتهم بروكسل التطبيق بتشجيع الاستخدام المفرط والإضرار بالصحة الجسدية والنفسية، خصوصاً لدى القاصرين. والشركة ترفض القرار وتعلن عزمها الطعن فيه.",
-     "img": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/6f75/live/294b4ed0-fa8d-11f1-bcc1-a7cb12f72d56.jpg"
     },
     {
      "t": "أميركا تخطط لعملية خاطفة في كوبا.. كواليس المناقشات السرية",
@@ -933,20 +935,12 @@
      "ts": "2026-12-17T13:43:00+03:00"
     },
     {
-     "t": "العراق.. انسحاب مقاتلين من كتائب حزب الله من 3 مناطق",
-     "u": "https://news.google.com/rss/articles/CBMiigNBVV95cUxPcTZMaEhZR19MWjVxdVVYY0RodWRaSS1mTG1vaWFFU1AtSkFLbjJ0NGRJbjRhMks2cmtVT19ocnZTT21FWnZYUk5BMEpxaVhiTjMzRmxFSEhIeTBFODlpZE54UHdac2NnRXpscWhHeDFhTmtkSE5mS09FWlhkOXR3VFB6ZDZ1U0MtQzR0MU1Ia3VzN3FDRm9Fc0JhZm9uRUJPeTdmTDN0X2I5M2FNU3JNUWhIRmFEel9uOTlWT1l1YnNlQ1U3a0hoMlNheXhETzZJVS10QlVxcmx0bnltQkk1SkVtczhZRXV3YzFvNVlIQjNNQzVmalMtdXdLZWpzRG84ZklBa2hDTnBwZkNkQXFoQm9hNlZrZ2N1UkxKcmdBZEN5N0xidHFxUXNEZS1ObGQ0OFQtZENGZ0FicXRIQjNCNlYwekxMUTZ5c2h4YTY1S3Y3ZnZTb19nLWV5R0FtYXVyaEl0VWtoM3JZY1NxdHY1N2JqeG8zUUhPcjRWdEdTTEJaTTh4TVJDSW1B0gGPA0FVX3lxTE1DZ1g2ZU8wNUp4Q09yaHRCRkp0VWJaX04yZFBPRVF0QVJCY196d3FvRzl0bTYzOXFsTUZaalMtMW02Z3VsT19lbzhfelJRUXBhVy1YUHNCM3lTQm1oYk12RmVmeFpwRE5xQXdCcUFQZXVETXpxNmx5TENFZWFDZFcwcEotbW8zU25FRmlzUFhMT09yck5PbXFvUGZfN3JCS3BUTVR1SzVqSVkxaXozQXZxQ3BoeGs5Z1FuREt1ZWZrU210UDVvRkxtSjlTdVdXUVZzc0RaSGE2aEZxREJtV0ZXSDVPLWxOT1BvdHlJOE9laVlDamswVkpMUUQyZmNUb05ja1RnZXMwaUdIN2M0bV9WUU9sd2tMWDZXQURHYlhTYW9xN3ZnNzdmUFEyOVZzTmdCcEJNT0tDNzNQNVFpeU54cHlBYTFXeEFMY0xwbFJIX05jVjY3U2M4TjFlazB1M0VIT0NkYS1FLUxrUmlyUW5HRlBqeEJSdzNQOEpSLXB1YndiNmFSN2xOWHlMcXZQRQ?oc=5",
-     "m": "سكاي نيوز عربية",
+     "t": "الفرقة المدرعة التاسعة.. نصف قرن في تاريخ الجيش العراقي",
+     "u": "https://news.google.com/rss/articles/CBMi2wNBVV95cUxOWk1kTDhMa19EdjJ2QU16MWplWkUwT0pEaW9LR3BoaFdGQXg0c3F4UjBhNTBTZFdtcWJGNmp4ODdDZDRoUko4ci1WZlNXWGFBYUNlaFpNZ1d0ME1mc1lpVEpWQ3MxVUpjTnY4RUw5VHFKRVlLV1lEdkR5ODVWbXRDdU5iR0E5bFEwLUhTMWYwVUdvNk5ZV2xOMU1Sb1Q4RHlvb2RldXNaSjhpTzJRbkZWc3hvSkpPa21uQktMQ0UydXFsdFRSbk8yTGZUUENXY2NKa1c5d0dCcFZOa0NJT1VaalJ6MHYzMG53RU9DNFFCWHVURUNIeDVwbUd4allUX0VjdlB1Tl9rV3phUEtwdzBRYjZnWlJSSzhHeU1TZC15YXRMb3BiYmpzTWlzYW9fcXlKbXU4VmhnRU83WE5LV1Bhc24tZEM2dFpRWjZrUGZDcnB3LVlBTk9VZjZiNTRhQ2xiY0k2WGFWbU1JUDVxTGRObzhJX0FrV3NOQWF4ZjBiQkpKT3JjRklRV0hvdVJyckRSZGl2LThpSGZlN0Q1TzJmay1kdTJCclBYT1RWb0RzcncwbVh5a1BuNmlRLWlpLTNOY2lQYzN3N0Exd01KZTFqZ3VLbHZKei1DQ2Zj0gHgA0FVX3lxTE5mN1h2ZE5wRUZ5TFUta280aXA2cnNUektiOGloOW9oTmdjalJzOG9CR2dwbFJmSFhNTWlINWZ6YnBqejl4eVlnQ2swWTdFRmNwQlpUZkdfUjhDWW05b1l3V1F3V3h0YnVHc1NHb3lJeGxZckFuckRrS2Y2VUhfWG9TdVVKSHFUTG4xRWxmaVUtNmw2UnJYWXNQdlItN2hCaTl5YVBEbjdMcW5rM3Rjb0xzRGhVR1I2U1RiQXZDZklOR0ZfYTR2UFRtWTFiczZ5WUxOenJiZGhYRzQtTE4wR25TZ1NqSW82ckhCbW03MUVYZkd0SERQT1lscnQzMDNyclAxMEQ5N3dvLU9GYmFuVTM0a3p5XzFKMmROall5VWJGT1RvT1VLVVRFSEpZdGh6MkUyMnRsaDZIRjF1WHFzODk5V3QyWUdFWkdDb0ZMWXl3bUJadzVobkJ6bmlLazY5MEJ0TTJaTmRNUENzZHpyOVZwNENQLWtqZTRtNWtfVFdHU2Myb21pcGJxUnA1Y25IWFNBdldEcC1MSEpTbldRYk1WVVV6TFNVUnEtRVpVMVhvS2J0eksxaER5RkFuRWZHQ1g1Qk5RUUZrOXY1V0JRQm9MNnl5d3ZHYURFa3dENjVWNA?oc=5",
+     "m": "العربية",
      "scl": "العراق",
      "sc": "iq",
-     "ts": "2026-12-17T11:10:48+03:00"
-    },
-    {
-     "t": "حماس: لا يمكن الحديث عن خطة السلام فيما يواجه النازحون الموت برداً",
-     "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1FRlZkNnFRaFpqU3dZX2x4amVsckstYlppNXBIQjNvaFdIOVl6Nm5MX0E1MTFHY2tkbTRTZnN4Ty1GSFRzS0VSOUZOSFItS29EandseQ?oc=5",
-     "m": "وكـالـة مـعـا الاخـبـارية",
-     "scl": "العراق",
-     "sc": "iq",
-     "ts": "2026-12-17T10:53:34+03:00"
+     "ts": "2026-12-17T11:15:00+03:00"
     },
     {
      "t": "حادث جديد في هرمز.. والجيش الإيراني يلوح بحرب تتجاوز المنطقة",
@@ -986,7 +980,7 @@
      "m": "سكاي نيوز عربية",
      "scl": "مصر",
      "sc": "eg",
-     "ts": "2026-12-17T03:49:22+03:00"
+     "ts": "2026-12-17T04:07:00+03:00"
     },
     {
      "t": "السعودية تعلن اعتراض مسيرتين استهدفتا الرياض، وتأجيل منتدى دولي للمعادن في المملكة",
@@ -1003,6 +997,14 @@
      "scl": "الشرق الأوسط",
      "sc": "me",
      "ts": "2026-12-17T00:36:48+03:00"
+    },
+    {
+     "t": "دفاتر مبللة وخيام غارقة.. الأمطار تعصف بالتعليم في غزة",
+     "u": "https://news.google.com/rss/articles/CBMitgNBVV95cUxPTmhsbkx0YUlVOEpSLUJySkJYX3h3UjBvQkVZdUx5UUpwNGYxVmRNcmFydE8ySXFZRnBHbVBiVzVHZlFYWENWZlFFX2ZFYWcxc2pDY0I0aktpM0Vfc1FUSTNRaVVfWVZiYnN5TjI1V2hITDIxZlphVVlBSmc1Rl9OaVU5NGY2eW0xWGcyck44WWthaGVxTDJCUWJONGlEb3ZUR1VlVU5WVUplemY3YW50Z05OTk5rZmJxSHBycTdNaTlkeXpJZ3FVdFlaY2pZM2JZS3VUWE5xREE0dG5vVnhydWRCNE1fMG8zb0JDcm55ZnIyeEVOdlh3b21aaDZVaFdOS25JYXVQOFpyS3ZFTzBIMld5WFl3dERPaVl6NmpiNXh4RVBOQ055ZFM3WlpoZWpWSmFKNTBXUkZOTmdiRGM2M1piT1pCTHU1VHBuSlZwS3prWlUzcHl3WkdqSUtGa0UtbGRLVmRfU1ZZVTNfOVVVeldva1htNlk4UHBDeXY3TlRBaHdnWnJCQmxYMFl0MVRuN3FPeDl5dVNGYWE3WXVNZ0FDZzhJZDBYaGh1Q3BET3lNT2w2Z1HSAbsDQVVfeXFMTlI3dXR1M3NWMWFlSEh2aVhuQjMwTzUzT3hyMXRaNDVZQ0dseGVsTzJDU0lOaW9nRW5sallUM3poOW90dkVzcC1UVGVObDk3UHlrenZZOXJkT0dxVngwTUhLTWxXeFhRNnIzWlgxd1NVWHRQbU5UMGJRYVFka09qRkRlYmd3cTFYRW1ZWFdHZUN6WGY0aFVLM0xoN2l0bzZVckw2bkFFc0FRLWZvbklFcFk0X29fWTlxN1VDNk1FZmpHY1BOLXRxTUN5OVhYNEpRRzJJVHBiRE5OV196RUU3enA1YjhwQ0g2U09qWnRKZDZabkduMmJpdW52SmY2TjB2VGUycEJGSElZb0cwTDlYYjlodDZYaEN0THV1cTg5RFJiUk1DTnBUXzRsSUxJcGNqa0V6aFZlV2FoZVBrbXNxcTFhejlEV1BjZnlua2FwMFh5MGdNVXZlZC1CbWpjb0VTVXY3S0tScHVXR0R6QnIzSG1QM19iUW1kOUJxLTNuU3lKbXQ4YUV1NGxXTVdGZEVHdHo1aUphOWtzZTg5Ykdub1RyQ0Y4R1c0S0xOLURfSlNOeGRYMkhIa2NCMXM?oc=5",
+     "m": "سكاي نيوز عربية",
+     "scl": "العراق",
+     "sc": "iq",
+     "ts": "2026-12-16T10:29:00+03:00"
     },
     {
      "t": "مسعد بولس ينشر صورة مع السيسي بعد لقاء ترامب بأمريكا ويعلق",
@@ -1027,6 +1029,14 @@
      "scl": "الشرق الأوسط",
      "sc": "me",
      "ts": "2026-12-15T00:21:04+03:00"
+    },
+    {
+     "t": "تقديم Vivo V80 FE الجديد بالفئة المتوسطة في مصر",
+     "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE14MUo5eXE4WUlNOWdPd0ZURkY3UV9jUjZjU0ptYndjeWc0MWFHZ0lzSDN5M1lNSFQwdENEQ0pnYnNsa1oydE4ybkxHdEtaVmpJT0F2a09n?oc=5",
+     "m": "موبيزل",
+     "scl": "العراق",
+     "sc": "iq",
+     "ts": "2026-12-14T12:29:01+03:00"
     }
    ]
   },
@@ -3250,7 +3260,7 @@
    }
   },
   "shop": {
-   "upd": "2026-12-18T11:00:29+03:00",
+   "upd": "2026-12-18T11:13:22+03:00",
    "src": "Miswag · أسعار المنتجات اللي بتشتريها",
    "items": [
     {
@@ -3303,7 +3313,7 @@
    "items": []
   },
   "jobs": {
-   "upd": "2026-12-18T11:01:18+03:00",
+   "upd": "2026-12-18T11:13:51+03:00",
    "src": "LinkedIn · وظايف مفتوحة دلوقتي (مصر والعراق)",
    "items": [
     {
@@ -3312,7 +3322,8 @@
      "m": "القاهرة القاهرة الجديدة مصر",
      "d": "2026-11-19",
      "u": "https://www.linkedin.com/jobs/view/4492421646/",
-     "q": "operations manager"
+     "q": "operations manager",
+     "req": "Bachelor's degree in Operations Management, Hospitality, Business Administration, or a related field • 3-5 years of leadership experience in Property Management, Hospitality Operations, or Short-Term Rental Management • Proven experience managing housekeeping, logistics, vendor relationships, and field operations teams • Strong financial "
     },
     {
      "t": "Operations Manager",
@@ -3320,7 +3331,8 @@
      "m": "القاهرة مصر",
      "d": "2026-12-08",
      "u": "https://www.linkedin.com/jobs/view/4499855624/",
-     "q": "operations manager"
+     "q": "operations manager",
+     "req": "Required * Bachelor’s degree in Business Administration, Operations Management, Logistics, or a related field. MBA is highly desirable. * Minimum of 2-4 years of experience in operations management, with at least 2 years in a leadership role. * Proven experience in e-commerce, automotive, logistics, or fintech sectors. * Proficiency in CR"
     },
     {
      "t": "Operation Manager - (Flight Reservation - BPO)",
@@ -3328,7 +3340,8 @@
      "m": "القاهرة مصر",
      "d": "2026-11-30",
      "u": "https://www.linkedin.com/jobs/view/4495967645/",
-     "q": "operations manager"
+     "q": "operations manager",
+     "req": "Bachelor's degree in Business Administration or a relevant field. • 3–5+ years of experience in Operations Management within the BPO industry. • Previous experience managing large-scale customer service operations. • Flight Reservation / Travel Account experience is highly a must. • Proven experience leading multiple teams and managing Te"
     },
     {
      "t": "Operations Manager - Artificial Lift",
@@ -3336,7 +3349,8 @@
      "m": "القاهرة القاهرة مصر",
      "d": "2026-12-08",
      "u": "https://www.linkedin.com/jobs/view/4489749489/",
-     "q": "operations manager"
+     "q": "operations manager",
+     "req": "(demand); crew utilisation, asset utilisation and inventory management to positively affect EBITDA • Ensure that the Artificial Lift Product Line maintains its strategic focus on the provision of a quality service to customers • Ensures the organisation is optimally suited to deliver the best job execution with outstanding Service Quality"
     },
     {
      "t": "Operations Manager",
@@ -3344,7 +3358,8 @@
      "m": "القاهرة القاهرة مصر",
      "d": "2026-09-17",
      "u": "https://www.linkedin.com/jobs/view/4467803528/",
-     "q": "operations manager"
+     "q": "operations manager",
+     "req": "About IntouchCX IntouchCX is a global leader in digital customer experience management, back office processing, trust &amp; safety solutions, and AI services. For over 25 years, we’ve scaled with soul, building trusted long-term partnerships and empowering our people to drive positive change. About The Job We’re searching for an Operation"
     },
     {
      "t": "FSO Operation Manager",
@@ -3379,12 +3394,12 @@
      "q": "operations manager"
     },
     {
-     "t": "Supply Chain Manager",
-     "c": "Sandoz Egypt",
-     "m": "القاهرة القاهرة مصر",
-     "d": "2026-12-16",
-     "u": "https://www.linkedin.com/jobs/view/4503241038/",
-     "q": "supply chain manager"
+     "t": "Terminal Operations Manager",
+     "c": "Gulftainer",
+     "m": "محافظة البصرة أم قصر العراق",
+     "d": "2026-11-19",
+     "u": "https://www.linkedin.com/jobs/view/4491380086/",
+     "q": "operations manager"
     }
    ]
   }
