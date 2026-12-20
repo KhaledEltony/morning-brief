@@ -276,6 +276,10 @@
    {
     "t": "2026-12-20T14:10:13+03:00",
     "v": 54.15
+   },
+   {
+    "t": "2026-12-20T14:23:40+03:00",
+    "v": 54.15
    }
   ],
   "iq": [
@@ -554,6 +558,10 @@
    {
     "t": "2026-12-20T14:10:13+03:00",
     "v": 168950
+   },
+   {
+    "t": "2026-12-20T14:23:40+03:00",
+    "v": 168700
    }
   ],
   "gold": [
@@ -832,6 +840,10 @@
    {
     "t": "2026-12-20T14:10:13+03:00",
     "v": 5572
+   },
+   {
+    "t": "2026-12-20T14:23:40+03:00",
+    "v": 5572
    }
   ]
  },
@@ -907,8 +919,8 @@
   "src": "ياهو فاينانس · إغلاق يومي",
   "asof": "2026-12-18"
  },
- "gen": "2026-12-20T14:10:13+03:00",
- "genAr": "١٤:١٠",
+ "gen": "2026-12-20T14:23:40+03:00",
+ "genAr": "١٤:٢٣",
  "date": "الأحد ٢٠ ديسمبر ٢٠٢٦",
  "rates": {
   "eg": 54.15,
@@ -917,16 +929,16 @@
   "egUpd": "2026-12-20T03:02:31+03:00",
   "gold": 5572,
   "goldOz": 3657.75,
-  "goldUpd": "2026-12-20T14:10:14+03:00",
-  "iqUsd": 1689.5,
-  "iq": 168950,
-  "iqBuy": 168950,
-  "iqUpd": "2026-12-20T14:10:15+03:00",
+  "goldUpd": "2026-12-20T14:23:40+03:00",
+  "iqUsd": 1687.0,
+  "iq": 168700,
+  "iqBuy": 168700,
+  "iqUpd": "2026-12-20T14:23:41+03:00",
   "iqSrcOk": true,
   "iqSrc": "xeiqd usd page",
   "prev_eg": 54.15,
   "prev_gold": 5572,
-  "prev_iq": 168750,
+  "prev_iq": 168950,
   "cbiUsd": 1510.0,
   "cbiNote": "من موقع البنك المركزي"
  },
@@ -943,7 +955,7 @@
    "max": 21,
    "min": 7
   },
-  "upd": "2026-12-20T14:10:17+03:00",
+  "upd": "2026-12-20T14:23:42+03:00",
   "src": "open-meteo"
  },
  "sal": {
@@ -951,13 +963,33 @@
   "base": 1650,
   "amount": 2062500,
   "out": 1520,
-  "par": 1689.5
+  "par": 1687.0
  },
  "sections": {
   "news": {
-   "upd": "2026-12-20T14:11:03+03:00",
+   "upd": "2026-12-20T14:24:13+03:00",
    "src": "BBC عربي · CNN عربي · RT عربي · أخبار جوجل",
    "items": [
+    {
+     "t": "أرسلت \"ناسا\"مركبة لتغيير مسار كويكب.. ما نتائج التجربة؟ وهل ننجح في التصدي لأجسام سماوية قد تهدد الأرض؟",
+     "u": "https://arabic.cnn.com/science-and-health/article/2026/12/20/hera-mission-dimorphos-asteroid-arrival-images",
+     "m": "CNN عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-20T14:23:19+03:00",
+     "q": "قبل أربع سنوات، نجحت مركبة \"دارت\" (DART) التابعة لوكالة \"ناسا\" الفضائية في تغيير مسار كويكب يُدعى \"ديمورفوس\" (Dimorphos)، وذلك في أول اختبار للبشرية في مجال الدفاع الكوكب",
+     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/11/29/images/351274.jpg"
+    },
+    {
+     "t": "من حظر المراهنات إلى مواجهة ترامب.. كيف يخطط الديمقراطيون لتغيير قواعد الكونغرس؟",
+     "u": "https://arabic.cnn.com/world/article/2026/12/20/democrats-plan-major-changes-congress-operates-take-power",
+     "m": "CNN عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-20T14:14:58+03:00",
+     "q": "بعد 4 سنوات من فقدان الأغلبية، يستعد الديمقراطيون في مجلس النواب الأمريكي لإعادة تشكيل آلية عمل الكونغرس، في مسعى لتحديث مؤسسة يرون أنها بحاجة إلى التغيير منذ أمد بعيد.",
+     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/20/images/353220.jpg"
+    },
     {
      "t": "منزل أمريكي يتحوّل إلى قرية ميلادية تضم 5 آلاف شجرة!",
      "u": "https://arabic.cnn.com/travel/video/2026/12/20/v207364-christmas-village-basement",
@@ -1087,16 +1119,6 @@
      "ts": "2026-12-20T12:35:17+03:00"
     },
     {
-     "t": "محمد بن زايد يهنئ آيزنكوت برئاسة وزراء إسرائيل.. ماذا بحثا؟",
-     "u": "https://arabic.cnn.com/middle-east/article/2026/12/20/mohamed-bin-zayed-congratulates-eisenkot-prime-minister-israel",
-     "m": "CNN عربي",
-     "scl": "الشرق الأوسط",
-     "sc": "me",
-     "ts": "2026-12-20T12:35:11+03:00",
-     "q": "بحث رئيس دولة الإمارات، الشيخ محمد بن زايد آل نهيان، ورئيس الوزراء الإسرائيلي، غادي آيزنكوت، \"العلاقات الثنائية بين دولة الإمارات وإسرائيل وسبل مواصلة تطويرها\".",
-     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/x_0,y_0,w_5715,h_3214,c_crop/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/20/images/353204.jpg"
-    },
-    {
      "t": "\"محامو الطوارئ\" تقول إن مسيرّة للجيش السوداني قتلت 13 شخصاً في مخيم للنازحين",
      "u": "https://www.bbc.com/arabic/articles/crpddll5147xo?at_medium=RSS&at_campaign=rss",
      "m": "BBC عربي",
@@ -1115,16 +1137,6 @@
      "ts": "2026-12-20T11:47:44+03:00"
     },
     {
-     "t": "مسؤول: تعليق حركة المرور على جسر القرم عقب هجمات ليلية.. ماذا حدث؟",
-     "u": "https://arabic.cnn.com/world/article/2026/12/20/traffic-suspended-kerch-bridge-overnight-attacks-crimea",
-     "m": "CNN عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-20T11:30:54+03:00",
-     "q": "توقفت حركة المرور على جسر القرم، الذي يربط روسيا بشبه جزيرة القرم المحتلة، في وقت مبكر من صباح الأحد، عقب هجمات شهدتها أنحاء متفرقة من شبه الجزيرة خلال الليل، ولا تزال ال",
-     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/x_0,y_0,w_2000,h_1125,c_crop/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/20/images/353198.jpg"
-    },
-    {
      "t": "بـ200 مسيرة وصاروخ.. أوكرانيا تهاجم جسر القرم مجددا",
      "u": "https://news.google.com/rss/articles/CBMilANBVV95cUxQZUZLMWRrVGN5Q29ZWEQ3WlZWSm4yZDVlUUdVLVA3d1NfazVKbFpXYU9mYi02bmVNMnRDcWFqT1F6TVpiWW94alpMVE1Ra1hVbUFsNEhLTFJTOFg4M1BOMk43dXREZ2cwbG1sQk9fN0YxTmRzV3pzaXVVaEhJXzZkemU1cDVROWJBeFF2TjRTM2U2N2ZpTWpRbFVCSjZaUElEM2w2Mm00eGdvNV81VTh2RTV5UGpGWTVOdTk3YkhpSjZWb1ctRDl2RG4yT0F1b3A3dEd2RDFUUzJZOGk4M1ZaMjBNLTYzVUZyZC1jZVlCd29fbkdYZ0VWbnhCdkJEZ2hWbHVTRk5mOFBlR2xDTS1YcjN4RS1rMVE5TmZwZ0FTSFluRjdLSl85ZENLbmUzeV8zVzFMX2dBRDljNGQtUU00Zlp4Qm1sWU4wQ0lCSUlsQllyTl8yMlQ4WVQwZjJ6UlVCRWJVNjZrc3FqMFRwWDg3THNFcjNaaEUyT3MyRVBQNTVicFRZb0RReUo0ek8zeFJLWFJyMdIBmgNBVV95cUxNMlFiNHQ4ZFIxVy1SSWQtYlFnMy11THJFOGEyTlRORzdNcmZLcWhVZTZJcThhOFFsZDkyYVZpSVh1aFFBVVR5RmEwWTNUVjhFeHlpbEdDVmNlU1VHVm1pZlJJZGJqUkdDclNmTlc1OWhFTUdHVlBXd21pWERRUFRBVDdsWWdGV1diTTFJSFpncGFHQ1JYM2gxcGZmMG5KY1VDM2ZDZV9RUi0zOEJ1NnVJV2FoLVh1VU1yUGRnSkNLRWZBdkNqTUJzbWYyQ283eUU4QTdzNUgwTEV1dE0waDR3NkxiTldDaE5DZWpnRlVlbVdkUkJ2ZTdUQlhmaVJlSUNQU056SGJnQjNNbVVzckVtbFMyM2s0YjdBbTZQNzlKZU56RWFjVU14bjNxeTJuQUZRdjNWOVQwRk1BMXVQbGswd2IwR2dGTlZ5Zl9VR3pUeHMxajk3b2xIODVzNFUwRmV6ODNuYTYxcTBLcFV0ME9ILXg0QXB1dE5kTE42MmVwTzkySXNnV2gyY09vSjdpaW1PckVTZ1VGR1VhQQ?oc=5",
      "m": "سكاي نيوز عربية",
@@ -1133,22 +1145,20 @@
      "ts": "2026-12-20T10:50:20+03:00"
     },
     {
-     "t": "بين الديمقراطية وحكم \"الرجل القوي\": إلى أين تتجه خيارات الشباب العربي؟",
-     "u": "https://www.bbc.com/arabic/articles/cmx288d7513po?at_medium=RSS&at_campaign=rss",
-     "m": "BBC عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-20T10:16:56+03:00",
-     "q": "يرصد هذا المقال مواقف الشباب في بعض الدول العربية من الديمقراطية وحكم \"الرجل القوي\"، ويسلّط الضوء على أسباب تراجع الثقة بالمؤسسات السياسية وما إذا كان ذلك يعني التخلي عن ",
-     "img": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/0ff2/live/4a7ea830-fbab-11f1-9e45-9b61e08bd868.jpg"
-    },
-    {
      "t": "التعليم: توقف امتحانات الترم الأول خلال هذه الأيام.. اعرف المواعيد والتفاصيل",
      "u": "https://news.google.com/rss/articles/CBMilwRBVV95cUxPTlljSng5TzBBRmlEVVF1ejBfd1FMZE9kS25kcFpwM1pRcTBfRzFSd3czOTZvODlGN1YxUmZmZnM4REdEa3pabUhrUkFVcFlOTDhMVm0tTWZvZ1BDOFRkSmVwVXFMN3FYOGxDOHh2UkpaMks3R3FJNVg0UnRSZlBTN0tjN2lsSElCQmNBWTBjSkw4dk1uUVNVMi05SjlzTk1YSWhRS2taR2NTM1JpM0U3UFNDVmd4MGpLQzRURDNYY2EtUUVTZ2VXTEM1UEVWODlTdVhlTFNaV0Z3ckVFUXpVUERhdDI1NG9mYjFRaXZ4WWhVTjd2U3hWbl9wUFJHcmtqVzVYSFd4UnJiM2ZPVFYyc1hQNlV4bTJsS1RCM01NdGFmSC1OUmgzWG9JNTVzTjZLa0o0elRVY25VVVNIdmJnMzJTWGp4cF84ZWIzaWI2d3pmdU1RTlVJeUF1eWFPNHlKUEpKemRnMlNhSXp6OXNVUnRocnFfaGxxdjRLRVUxYm05TG1aMmtMYkFrTXk4QmtDc3FubWg5TnE0SGRpZWtxMm1JSkRwQ2JMTDBfaUpfUElENklVTXNtcHV0TWtCWXJXdlJ6aXlzcTRYenpIQ0pOWHdXZV8wa0czMEhSTUxXV1RQeWQ1LXBKaFpkTWl1TmdBWm90bVR4WjlkMWpKTHBuMzQ1VXNvS0hmSlFEc1J2RjQ3STVMc1NJ0gGSBEFVX3lxTE9PWjYzTF9oVWJpS2pIY29LUTVUWHN0WDBjYkI5Y18xQTJmOGJFemQ1UWlxNlhUSEcwMkc5LUt4Z0JYaUdHOS1VOTVoMk5MblpZNWlfVDJrYXVHYU5iLVAxdkdTRFpxQWZJM0V5OUlRek9obWNuMjI0dS1YMUJDa1J0T2pwaGdQRTl3RExETG9TZjlGeFdvOHBkMjFDR094Q1JwYUM3c1loWElzLVNxUXpVX081QXhvWFBQQkpwQkVyMXFtTFBDTWNLM24yRnFCQi1CYkhTM0ZabGRFLXp4VzhESWJDYndkTlVxbUJLZ1NhbjFWQmZsUjFVUHk0UGRKQVl6bkRPSGVsVlVHa3R1SHlqRmd4Uy1IUXFJajI5UW1kaF82MDRIdmYtOWJ1Y0s5dUxPOXZkMVZFR0lOVDJfMG40SEdhRjdhVDNsSGFfbXhEM3NNT0JWWVFyaFA4RFFQVHExRjJvSlh4LXNza1lmb09RQ0pGUXoyYTFXYjFfVzUwanJzbTF6azBJUXA5aXl2elJaMjN3bWV6ZjBxckJoWm90ekhYNmJnTHZpQUUzblo0VTc0S1hyU3FVRDEwR2g3c1BFRktJMFdIaUZod2ktNC1rdzl0aVVBc2hSZFN4cEdaVlBQdF9ObXE2c29EajVsREE3VVRQVmNoRWx6VHVzV0pOSHZwdUpocTZ6ZHhtSHFZT1ZR?oc=5",
      "m": "اليوم السابع",
      "scl": "مصر",
      "sc": "eg",
      "ts": "2026-12-20T10:00:00+03:00"
+    },
+    {
+     "t": "نصحت بالالتزام بالحجاب فتم توقيفها.. جدل في مصر حول فيديو \"معلمة القليوبية\"",
+     "u": "https://news.google.com/rss/articles/CBMiygJBVV95cUxOemUtTWhlVDRxajhxUjhGZVl0a1hPNTB2OWpyRks0MXdmVUg4a1M3ZU1UT2ZrX1B6cFVTZTJ2Q0w4YVp3QjFkSFVRZzNxbTdEc2tHY2ZnVWFMbjdBdzNIVzZwRVgzWG9NSklDT3lVcHQwallvMFVZdzRKZUphTzlIMkN5LS0wYjAtUDNuU283cDQ1djkxSW5leHR4WlZBM2N0Yzhfc18taWZ2bTVsNG85Z3RnYmtSR1hEQ3hUUHF5U2xxdURNX21fR2tNUHRvQWNLUDlaUWxIYzVWQTdOUl91Xzk3cGYzNnlWdUhTYWxORmRNM04zY05pNWxXTE5CMktTTklXR3hIYm1IbjZpZXFtdGhhMTJKTE9LY3JwN1pHYTU1ekZrOVVES0xCdDhXa0NXcWw3ckdOUUZYc0xydEQxTERRMlFfWDVWd2c?oc=5",
+     "m": "الجزيرة نت",
+     "scl": "مصر",
+     "sc": "eg",
+     "ts": "2026-12-20T09:46:34+03:00"
     },
     {
      "t": "هل ستخسر إيرانُ العراقَ ولبنانَ؟",
@@ -1207,19 +1217,19 @@
      "ts": "2026-12-20T01:48:19+03:00"
     },
     {
-     "t": "حالة الطقس اليوم الأحد 20 ديسمبر 2026.. ارتفاع طفيف بالحرارة وشبورة وسحب",
-     "u": "https://news.google.com/rss/articles/CBMixwNBVV95cUxNTFlOZmhvdnhDTWo3MXZhMXNUUGRhaW4yUlotbFUyNDJVX3NPTFFfamp3YVFSZk9SbU5rWnZuY3Y4ekhZSXZzMWZXdTJhRVpNdUpTeVZmYWFjYjV3T0MtUzNQdno1cjRUMTlLWm9QU3B0MFowMWZPcTNjZWtkSVhNRC1NVUJPUW1Pa2pZc2pPTUZvZHYxS0RrWDBFTGdhZnYzTEswZDdrZGZwbUwzUnk0YllHZE9yaDJkSWdUYzNMMFpRUjBxS21vVjZrM3pMM1pHNnZydnFqaFJOQXUzR2VTbHMyQlNxVVE3ZDZlVVBOR05sMVF5V3dON01ubnBjQThTUjdVTVpweVhqc2FmcXVZQ01hdU5NTUZrclgxQWZ6UGEtYmlPdHRhdTkwMjh6VVVNUjVzdzFNUDBNV1pMSUY5Tlp5VldxWjhmVjhZNkNnNUtZaFlDZngtWXFKeGQ4MUgteVJteDM0Mm9udF9YTnhxQ1g5NVN0VENEM2FxelRSdnc4eGU3SjRIWUJjTVd6X2ZwTThZUWh2eElzWmQwY01waG1SaFAxMi03OXFOVGJzQWFra19Ib05NZ3BmeVBybFltUjFhUjlIQdIBwgNBVV95cUxNYm4tQUxGZTVqblhZT2YtMjdRbTlpWFRhY2gzUElleUVUUEtYN0VBRnpvX0hSMkRVNVFUR0tWQlc1akdrNTJld0RpX3d1Vkl1bWRtMmM4LXZzWWNPTVZ4Yzh0eGN6UkxtaFJpZ2dIbU9VUVU3OEJ2MUhOam90LVdZeERMaFIwX3JEcVpOZmY3VGtobjNQWG9tb1B3anRUdzl5bHcyaUxNZ20yVno0OW9kOS1mOUlESlkzVDJiUTVHWnRwc1JvS2syeHFhTkIzbURjXzFuSlBCc1RRX21nY3pSREV3Sm1IeGR0clR2dkpabUdRelVWY2pIdDJUNG5sV2ZTQWF3cTdRV01wM2hHQ1JGYzYxVWVkRUU4M2ZUSWI5d1BYdEpUN2Fpb1FMQ05xSDg5VUp1bkFaUHVMUm45S1RhTGx3d2dvMlI3eGpxWUNfeGpNVUJyalJOSVFPRVdBWjVIZWVHNTdCLVpFakJqU2pwZVFCZ0FjMVBETnd1cWdkaEI1eHZZSmx5Y2NzY0xMREM3SHU5c3JQdFFWWDNrSXNKTHM4UnVpbjJNN2pFaDRHaTFoeUdCRDMwU29Pb09VOXFWOXc?oc=5",
-     "m": "اليوم السابع",
+     "t": "الأرصاد تكشف مفاجآت في حالة الطقس: «الحرارة تصل إلى 29 درجة»",
+     "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBaSFBzZXJ1dkxnSXg5cEJaZ1FsbEtISXJfYXVEM0FSVVc1akRIdVZkNDdGazRUZDU2LWFtWEwzMTQ2WDN5U010bFVESHZqWTRscTNSeHVrMlQ1cnhqaVM0?oc=5",
+     "m": "المصري اليوم",
      "scl": "مصر",
      "sc": "eg",
-     "ts": "2026-12-20T01:00:00+03:00"
+     "ts": "2026-12-20T01:01:00+03:00"
     },
     {
      "t": "رئيس كوبا يرد على ترامب ويتوعد بـ\"جحيم على الأرض\"",
      "u": "https://news.google.com/rss/articles/CBMi4AJBVV95cUxOLUVtMGlCOFV1a3Y1VGFPb0ZNUHZfdHNvbTJuUDRjNDM5MWl0cEROZXR2eUQxNmpuc2FlcERLNmtGZ1J0b2taeHNGSmZ5SmFxSUtXWTBtM0ZaeE5WX2VidGtxMGl0VkN1TFF4VHZRVGtiaUlzcmtCaFJXZW0yTjVNLUVpUGlXbndianktWWh3ZjB5VHMtWWlBUmx3S2V5Z3p5d1Y5d0VkQjBEMUtNRVRoRmZTVWZXSVRnQVZNZ19wVGU0SzAwVXY5NEI0dC1zZFc4NE1rZm4xNVZUeUxxVndYSnY4TFRyNDROYmFncnRPNkxpNC1NbGxjbXZLR3N6a3kwX0ZnZW44MDBlU1NxVEdFcl9wLVdRb1dONElsS1ZFU0xjeDBmNi1BT0ZDX3MxQ3AtU1F6N2FLZlNOa0hrdlJaZGhmU0o3ZnotM3JzNjc2bDBnSUI0LXJnbzB2c3ozVDR60gHmAkFVX3lxTE1wZVlsdGRzYWZ5b2tDd2dPQVdvTU9KcnJfR0NOQ25LclZDT2tGTzhXaEJSa2FzNW1FYmhJbjlzdnl1WWktUEY0YmwtZkVFTjdlYkd0bjJLb1otSVBrbExnZUVBLVlaa2s5OHJNQ1FrU0xGMWp6STdMd29WY0MyVmdiTUl6OFZTVmlHTFQ4dWNpZkVyM3J2b0ZNeTRQRlBsY1RiZ2sxZGFrUzdPdmJrSUdTZlBxcW5NUkUyUmFuRlBKdENkWDlWTGsxdE1ibUc2cGJmYVJpM2puaVNHbWRpUHJxcktHT2w1d0VQRV84Z1pybVB5VkthUFZfY3QtU2pIZjJKaWJfZFlmOXBMVmRha01wTk1tTGZHVmR1LThhWlNGUUhoNnlweGw2WkJDc3JiNVVGZkpNR3FSdnQzcC0yeXhwWmV5d2lUSjQ2Wkd4TGluUDhqOU9CelpHLVB3OXowdkRSdHBVdnc?oc=5",
      "m": "سكاي نيوز عربية",
-     "scl": "مصر",
-     "sc": "eg",
+     "scl": "العراق",
+     "sc": "iq",
      "ts": "2026-12-20T00:14:13+03:00"
     },
     {
@@ -1287,14 +1297,6 @@
      "ts": "2026-12-19T12:49:00+03:00"
     },
     {
-     "t": "\"أبل\" تصنف هاتفي آيفون شهيرين ضمن الأجهزة \"القديمة\"",
-     "u": "https://news.google.com/rss/articles/CBMitwNBVV95cUxPX2hDRXlYWTBJRW84bzRwOV84TEFkb0MwQ3FYblNlS1VtdTZsZlVwS1ZNbk9FdGpndWVGQWRDV3pLQU9zR2tGX1NJeHNGelQ4MHl0Q09OVFd4d05CVUdzU2ZkZ20zc2ozYmk1VGpwLUNNSHJmWnhrQzhCMk8xajVCenFVenFHS2UwQUMwUVhLSkNVOWd6Ri14bW9CQlphWndCVmJqNVRVUlFmaVdGX2poMDFucnR4MWRKWmJHZy01dTBHbjBQdXFIWUFkdWFvcnFGeTFiU2FLU0lqY1hOUEwzdGdud0lubm90M3FXaGctQ21lQUFRSW5CRVp6UURLQ2s2bVppUjZiWDF4blFjZnE2cmVPd00yR3FualZ2WW82TDBYOEdqUW1PZ1RkOWFveFRHejdvZXlzeDgwZjdnVXFJY0lWc2xReU9Wam96ZWJkUS1zZEFJbWxGQ2pHeHRGRFlnLWc4MHVDa1paQ3MwTlk1Q09nMlhYWElCLUV0OHhvUkk5VkZoRDJyUDlNektkdDdXYjNiYzQ5M2NPbEJuZWxZOHZBRU12SDhmQ0NxdG95TUo4dW42aWVR0gG8A0FVX3lxTE1Jc09WTml1bjAwbjJlQU5KSWpxaFp5YmxMZmRyU21lUkQ2LUlGVHpfOXJXdFNMSmxuQmZNM09tRlFZZ2F3S19aQ1B5aU9kRmtHTmhoNGlWNTFWblNwa3JjSTNwSnNiTlBUQ2ViX0NyNGlsSFprOWE2dUpFOVo5LXNQZUh6ZVoxWlctc0czY1RkYUZvbGl2TU9ZdHZweU1iM1d6TDFMRmdFdDZHM1hmNVZvVGxqeHRXSkp3TFdzYml4eFZCVkltSGxvRTNEM0dQWUZKV1lQbEIzTElIZXdTMDJ4ZFhWMWlVZUlVcjR6bGF0d0dYY3NfVlAzclpsU1U3NkhMdWNlQnJmeTdFV1JsbG5aeUFlQ2VaZlgtblFxdVpnWkZabVd5Y3hLRzJodllTVjQyTWlQOVpUUE9hREhDTzdLRUZyc2MzWi03aFFYaUNjUWxHSzBHaXFHZFRSMDVCQmhNRHZpVXR4VFNWT1pVc2cwbmM5cUdFMnJlOXgwSjNsRm4yemFLZmJtSkJDbnJ6cWg0RXJKc2tPVkZfNkliMFZZM2ZHcFZOU1JKSnpJMVhrTEE0WjJoSFlwMl9GMw?oc=5",
-     "m": "العربية",
-     "scl": "العراق",
-     "sc": "iq",
-     "ts": "2026-12-19T11:43:00+03:00"
-    },
-    {
      "t": "Galaxy A17 5G.. هل هو أفضل هاتف اقتصادي من سامسونغ في 2026؟",
      "u": "https://news.google.com/rss/articles/CBMiggNBVV95cUxOSUU2N25TMHFHNWpOUjlTeDBwcG5lT2FqZTk0QWs1T2VkLWxoaUpmZFJ5VlY0UzBHbnNZX2FNR1hLdmZxUlphVWtCUy13cm5BWHUtc0FpanlLWkxzcGJTOHRZUXZYczZNZVVYbXQtOFl3M1ZxR0Z1YzAxMFFiM1Y1ZHJNak8zR1h4R2NxY1B4SGdmZGNmX09GZ3NiX1ZGQXR5VmJXZlpndUlrR0c5aWljUDQ4UEJVRUZ1OEMxVnNENW9KT2otaHJWMjBnR3I2Y3hXZF8ycWhmUmRPRld2UnJUUVNFYjZlOTN5T1I1UmcxZGktbGEtX0dTYzFNdHlMX1FtaXllYndzdTIzS2NNOVB5dXlRWW93NHl4NkNsdU1IZ2N3VV9zY3pNd3J3and5YzlwbEU3TEdiaFVCNGhISHV0QUllRlpWTEZ4c0duS2JWYlFNTFpOUk9fMHQ3bmthekVYVV9TWXUtRWVHS1kxejFpOE1yV0dKNGUwdnFEUEoyd3lHZ9IBhwNBVV95cUxPOThfbzlRd202Q0RaQ0xTdDh5eEpyVDA2eFFfOXFpaU5TWHNCdE85LUp4UFhKV1h6TmdsYjNfbzZwT09BVnJLN0IxbWFhb0ktYkR5ZzIyUWVwSmYya3ROMW5BYW9PbkVFeVBGNUJERXBPQ3dQUG1aSjR0SDg3OUN2ZG05OUljYnV0TU5LMGF0XzJLVlRxVlFacHl6MFNXelRVSEl6ejFvZ2h0d080QkZhcEJybzBOMlF3WWdtUGR2bHZYNl9IeFU2eUtIZ1dfYjMxQ3pnSmxiN09CelFHbTVILWpzLXNlbVUxMVNFOHo2TXFocWUtMWdFWC1LNDduSnh6a3drWnR2cExjU2JjcURYQnVXZ3VBWVptZzZfRGpwWlRkZ2MzWmtxOXYzVlZFeDRjdmpVWDVNY1JfR0JrWTNQSUpCV085N2kyQlpKeUNPM1VaTmtkRGZxdEVNazBqejdKbFRaRDhaTUtGWW4ybmRhNnphYk1hV2tqSzNxU3FGRE1BT3ZxOXZN?oc=5",
      "m": "العربية",
@@ -1341,6 +1343,14 @@
      "scl": "العراق",
      "sc": "iq",
      "ts": "2026-12-18T14:12:00+03:00"
+    },
+    {
+     "t": "أزمة الشرق الأوسط.. الشتاء يفتك بغزة وتصعيد في اليمن وهرمز | التلفزيون العربي",
+     "u": "https://news.google.com/rss/articles/CBMixwNBVV95cUxPT1NIWGxOVkJxMktWamhzZVRlWFNxbTY0TnNkaVU5ODlucnUzWjk0UktDSkhrT0pnMER3NzN1WTRaSGtXQVdROTlYUGNYOVpFTTZyQW5QcVpPVkExaXllTjJPeVNWSmc1cGt0azRGemVUTjk0WERwYzhOWjYtdmo4aHEyV1ZBN1F0UkZHVVVfWVFoNkxVeUd2ZFhMY0h0Q0dfUmdMN0ttcGRHMlkyZVZhcEtMbUlFM3k5VjhuRHNqQjVMNW01VE9WZDQteHBoSlFmdFI2bUMxeUF1RV91LVdlQ3NLWlVIUGhidEJ1MG1Jem9iVnZzZzFjLVY0VEhFMDNHLTQ4S3pKRV9wQkRRY3NvdTJfOWY2M0tSOUNQVzNZQ2pDb2JVRFNRWTdPZVFHXzhZU0QyT2ZWd3k2RXBYQy1iLWZnUlVTTzM5LTlSM2xjZlRwR19VZGpRNE4tM09BaWJQYm5jLUJRQmlGSWhPaUVjNHljUEVtRThLLVZWcmpmSzkwYUFiZ19YNElBMldWNGZSVTV6Z3ZEYlZ1bm5HQkFjU1Y1NE9lVWFaMXYybVFoVk5Nd0o5cWpBeXhzaWY0bFJicHVoN1hkTdIBzANBVV95cUxPTVg3b0tLdGg0N1FZTUFRVmNsLWhXOHdCSWhxVXJSR19sbWNpclJzX2ZWYXppVU9EU2J5dVE3Zm9RTVcyRXY4aXFMU3RPcmlGcDZsd09YNkFjaHk0UjBIZXpqYnZraktHOWQ0NnpMSW5tZEJIMm5DajhzQjBsTGNuMlVmYnZQN0pMb29tcFJiUEVGZDVPYnFBVWhFdHZJM1FLanBqaTJFRTBQVkx3cGdTNWh6a2tudmVDZVpibzhISHNzQXhMNG5fd1NhdnF4RUN1WkdFYVhkVk0yZVVZVXlvYVpON2tfWWtmZzJmaHBHVTFTVkxWb182dFBwbzBZdVozejdlbkNrWG1yRTgtMWR6dDhJM1BYUHB3di1JUEY4UVNjalpZZ0did1hjTk9sMjNtSG9LZlFuRFpfUHdNSUZXaEVtNGRQM3NiQUtkYlF3emtIZmw0ZmppSHBwTUJoZ2YtazJxUGp0S0JFdXhLREV4Y0VEQW9OODRFUXQxRXQwdHR6cjdEN2hwcHlMbm9yLVdRUFlPbS1tQks4UUhwTnFqdHNOcDViTm9aRGRROW0tU0ExR0RiazJmYlg4YXRfMHBmWnhMMEhnOGNtR3hs?oc=5",
+     "m": "التلفزيون العربي",
+     "scl": "الشرق الأوسط",
+     "sc": "me",
+     "ts": "2026-12-17T11:08:37+03:00"
     }
    ]
   },
@@ -3840,7 +3850,7 @@
    }
   },
   "shop": {
-   "upd": "2026-12-20T14:11:10+03:00",
+   "upd": "2026-12-20T14:24:18+03:00",
    "src": "Miswag · أسعار المنتجات اللي بتشتريها",
    "items": [
     {
@@ -3893,7 +3903,7 @@
    "items": []
   },
   "jobs": {
-   "upd": "2026-12-20T14:11:16+03:00",
+   "upd": "2026-12-20T14:24:32+03:00",
    "src": "LinkedIn · وظايف مفتوحة دلوقتي (مصر والعراق)",
    "items": [
     {
@@ -3902,8 +3912,7 @@
      "m": "القاهرة القاهرة الجديدة مصر",
      "d": "2026-11-19",
      "u": "https://www.linkedin.com/jobs/view/4492421646/",
-     "q": "operations manager",
-     "req": "Bachelor's degree in Operations Management, Hospitality, Business Administration, or a related field • 3-5 years of leadership experience in Property Management, Hospitality Operations, or Short-Term Rental Management • Proven experience managing housekeeping, logistics, vendor relationships, and field operations teams • Strong financial "
+     "q": "operations manager"
     },
     {
      "t": "Operations Manager",
@@ -3911,8 +3920,7 @@
      "m": "القاهرة مصر",
      "d": "2026-12-08",
      "u": "https://www.linkedin.com/jobs/view/4499855624/",
-     "q": "operations manager",
-     "req": "Required * Bachelor’s degree in Business Administration, Operations Management, Logistics, or a related field. MBA is highly desirable. * Minimum of 2-4 years of experience in operations management, with at least 2 years in a leadership role. * Proven experience in e-commerce, automotive, logistics, or fintech sectors. * Proficiency in CR"
+     "q": "operations manager"
     },
     {
      "t": "Operation Manager - (Flight Reservation - BPO)",
@@ -3920,8 +3928,7 @@
      "m": "القاهرة مصر",
      "d": "2026-11-30",
      "u": "https://www.linkedin.com/jobs/view/4495967645/",
-     "q": "operations manager",
-     "req": "Bachelor's degree in Business Administration or a relevant field. • 3–5+ years of experience in Operations Management within the BPO industry. • Previous experience managing large-scale customer service operations. • Flight Reservation / Travel Account experience is highly a must. • Proven experience leading multiple teams and managing Te"
+     "q": "operations manager"
     },
     {
      "t": "Operations Manager - Artificial Lift",
@@ -3929,8 +3936,7 @@
      "m": "القاهرة القاهرة مصر",
      "d": "2026-12-08",
      "u": "https://www.linkedin.com/jobs/view/4489749489/",
-     "q": "operations manager",
-     "req": "(demand); crew utilisation, asset utilisation and inventory management to positively affect EBITDA • Ensure that the Artificial Lift Product Line maintains its strategic focus on the provision of a quality service to customers • Ensures the organisation is optimally suited to deliver the best job execution with outstanding Service Quality"
+     "q": "operations manager"
     },
     {
      "t": "Operations Manager",
@@ -3978,13 +3984,13 @@
      "req": "from the donor center; ensures accurate labeling and documentation; and, authorizes final shipment. • Perform a review of the documentation of unsuitable test results and the disposition of the associated results. • Document, investigate, and perform root cause analysis for deviations and customer complaints, specifically in how they rela"
     },
     {
-     "t": "Operations Manager",
-     "c": "Sulzer",
-     "m": "محافظة البصرة العراق",
-     "d": "2026-12-17",
-     "u": "https://www.linkedin.com/jobs/view/4486982419/",
+     "t": "Center Operations Manager",
+     "c": "Grifols Egypt for Plasma Derivatives (GEPD)",
+     "m": "القاهرة القاهرة مصر",
+     "d": "2026-10-12",
+     "u": "https://www.linkedin.com/jobs/view/4477586239/",
      "q": "operations manager",
-     "req": "and local safety and quality standards. • Collaborate closely with commercial, engineering and service teams to deliver exceptional customer outcomes. • Develop, mentor and lead a high-performing team while fostering engagement and accountability. • Manage multiple workshops and service activities across the business unit. • Identify and "
+     "req": "from the donor center; ensures accurate labeling and documentation; and, authorizes final shipment. Perform a review of the documentation of unsuitable test results and the disposition of the associated results. Document, investigate, and perform root cause analysis for deviations and customer complaints, specifically, in how they relate "
     }
    ]
   }
