@@ -320,6 +320,10 @@
    {
     "t": "2026-12-21T15:14:21+03:00",
     "v": 54.09
+   },
+   {
+    "t": "2026-12-21T15:19:13+03:00",
+    "v": 54.09
    }
   ],
   "iq": [
@@ -641,6 +645,10 @@
    },
    {
     "t": "2026-12-21T15:14:21+03:00",
+    "v": 168250
+   },
+   {
+    "t": "2026-12-21T15:19:13+03:00",
     "v": 168250
    }
   ],
@@ -964,6 +972,10 @@
    {
     "t": "2026-12-21T15:14:21+03:00",
     "v": 5540
+   },
+   {
+    "t": "2026-12-21T15:19:13+03:00",
+    "v": 5541
    }
   ]
  },
@@ -999,7 +1011,7 @@
    },
    {
     "d": "2026-12-21",
-    "v": 53.87
+    "v": 53.9
    }
   ],
   "gold": [
@@ -1033,32 +1045,32 @@
    },
    {
     "d": "2026-12-21",
-    "v": 5541
+    "v": 5546
    }
   ],
   "src": "ياهو فاينانس · إغلاق يومي",
   "asof": "2026-12-21"
  },
- "gen": "2026-12-21T15:14:21+03:00",
- "genAr": "١٥:١٤",
+ "gen": "2026-12-21T15:19:13+03:00",
+ "genAr": "١٥:١٩",
  "date": "الاثنين ٢١ ديسمبر ٢٠٢٦",
  "rates": {
   "eg": 54.09,
   "egUsd": 54.09,
   "iqOfficial": 1513.3,
   "egUpd": "2026-12-21T03:02:31+03:00",
-  "gold": 5540,
-  "goldOz": 3640.67,
-  "goldUpd": "2026-12-21T15:14:21+03:00",
+  "gold": 5541,
+  "goldOz": 3641.24,
+  "goldUpd": "2026-12-21T15:19:14+03:00",
   "iqUsd": 1682.5,
   "iq": 168250,
   "iqBuy": 168250,
-  "iqUpd": "2026-12-21T15:14:22+03:00",
+  "iqUpd": "2026-12-21T15:19:15+03:00",
   "iqSrcOk": true,
   "iqSrc": "xeiqd usd page",
   "prev_eg": 54.09,
-  "prev_gold": 5547,
-  "prev_iq": 168600,
+  "prev_gold": 5540,
+  "prev_iq": 168250,
   "cbiUsd": 1510.0,
   "cbiNote": "من موقع البنك المركزي"
  },
@@ -1071,11 +1083,11 @@
   },
   "cai": {
    "t": 22,
-   "code": 1,
+   "code": 0,
    "max": 22,
    "min": 8
   },
-  "upd": "2026-12-21T15:14:24+03:00",
+  "upd": "2026-12-21T15:19:16+03:00",
   "src": "open-meteo"
  },
  "sal": {
@@ -1087,9 +1099,39 @@
  },
  "sections": {
   "news": {
-   "upd": "2026-12-21T15:14:54+03:00",
+   "upd": "2026-12-21T15:19:47+03:00",
    "src": "BBC عربي · CNN عربي · RT عربي · أخبار جوجل",
    "items": [
+    {
+     "t": "إندونيسيا: الرماد البركاني يعطل حركة الطيران في مطار تيرناتي",
+     "u": "https://rtarabic.com/world/1866019-%D8%A5%D9%86%D8%AF%D9%88%D9%86%D9%8A%D8%B3%D9%8A%D8%A7-%D8%A7%D9%84%D8%B1%D9%85%D8%A7%D8%AF-%D8%A7%D9%84%D8%A8%D8%B1%D9%83%D8%A7%D9%86%D9%8A-%D9%8A%D8%B9%D8%B7%D9%84-%D8%AD%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%B7%D9%8A%D8%B1%D8%A7%D9%86-%D9%81%D9%8A-%D9%85%D8%B7%D8%A7%D8%B1-%D8%AA%D9%8A%D8%B1%D9%86%D8%A7%D8%AA%D9%8A/",
+     "m": "RT عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-21T15:15:30+03:00",
+     "q": "ألغيت 15 رحلة على الأقل في مطار السلطان باب الله بمدينة تيرناتي الإندونيسية بسبب الرماد الناجم عن ثوران بركان جبل دوكونو، وتزايد النشاط البركاني في جبل إيبو.",
+     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b28f18b4236041a95149851.jpg"
+    },
+    {
+     "t": "دواء شائع للربو يسرق النوم من عيون الأطفال",
+     "u": "https://rtarabic.com/health/1866010-%D8%AF%D9%88%D8%A7%D8%A1-%D8%B4%D8%A7%D8%A6%D8%B9-%D9%84%D9%84%D8%B1%D8%A8%D9%88-%D9%8A%D8%B3%D8%B1%D9%82-%D8%A7%D9%84%D9%86%D9%88%D9%85-%D9%85%D9%86-%D8%B9%D9%8A%D9%88%D9%86-%D8%A7%D9%84%D8%A3%D8%B7%D9%81%D8%A7%D9%84/",
+     "m": "RT عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-21T15:15:06+03:00",
+     "q": "ربطت دراسة سويدية بين دواء \"مونتيلوكاست\" الشائع لعلاج الربو، وارتفاع خطر اضطرابات النوم لدى الأطفال في سن ما قبل المدرسة.",
+     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b28eceb4c59b742c42e19f8.jpg"
+    },
+    {
+     "t": "ناريشكين يحذر من مساع غربية لتكرار سيناريو أوكرانيا في أرمينيا",
+     "u": "https://rtarabic.com/world/1866065-%D9%86%D8%A7%D8%B1%D9%8A%D8%B4%D9%83%D9%8A%D9%86-%D9%8A%D8%AD%D8%B0%D8%B1-%D9%85%D9%86-%D9%85%D8%B3%D8%A7%D8%B9-%D8%BA%D8%B1%D8%A8%D9%8A%D8%A9-%D9%84%D8%AA%D9%83%D8%B1%D8%A7%D8%B1-%D8%B3%D9%8A%D9%86%D8%A7%D8%B1%D9%8A%D9%88-%D8%A3%D9%88%D9%83%D8%B1%D8%A7%D9%86%D9%8A%D8%A7-%D9%81%D9%8A-%D8%A3%D8%B1%D9%85%D9%8A%D9%86%D9%8A%D8%A7/",
+     "m": "RT عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-21T15:14:38+03:00",
+     "q": "حذر مدير الاستخبارات الخارجية الروسية سيرغي ناريشكين من سعي الغرب لتحويل أرمينيا إلى ساحة انقلاب جيوسياسي على غرار أوكرانيا.",
+     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b2908fd4c59b726bc608c77.jpg"
+    },
     {
      "t": "سمكة تتحدى الزمن.. اكتشاف علمي يفشي سرا مذهلا عن عمرها",
      "u": "https://rtarabic.com/technology/1866056-%D8%B3%D9%85%D9%83%D8%A9-%D8%AA%D8%AA%D8%AD%D8%AF%D9%89-%D8%A7%D9%84%D8%B2%D9%85%D9%86-%D8%A7%D9%83%D8%AA%D8%B4%D8%A7%D9%81-%D8%B9%D9%84%D9%85%D9%8A-%D9%8A%D9%83%D8%B4%D9%81-%D8%B3%D8%B1%D8%A7-%D9%85%D8%B0%D9%87%D9%84%D8%A7-%D8%B9%D9%86-%D8%B9%D9%85%D8%B1%D9%87%D8%A7/",
@@ -1119,36 +1161,6 @@
      "ts": "2026-12-21T15:09:08+03:00",
      "q": "أعلن المدير العام لتطبيق \"ماكس\" الروسي للمراسلة فاريت خوسنوياروف أن المنصة تخطط لإدخال وظائف الذكاء الاصطناعي عام 2027، لتصبح خدمة مراسلة بذكاء اصطناعي مدمج.",
      "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b28ce584c59b7155341df7c.jpg"
-    },
-    {
-     "t": "بقائي: تغير الجزّار.. لكن السكين لا تزال في مكانها!",
-     "u": "https://rtarabic.com/world/1866064-%D8%A8%D9%82%D8%A7%D8%A6%D9%8A-%D8%AA%D8%BA%D9%8A%D8%B1-%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%B1-%D9%84%D9%83%D9%86-%D8%A7%D9%84%D8%B3%D9%83%D9%8A%D9%86-%D9%84%D8%A7-%D8%AA%D8%B2%D8%A7%D9%84-%D9%81%D9%8A-%D9%85%D9%83%D8%A7%D9%86%D9%87%D8%A7/",
-     "m": "RT عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-21T15:08:27+03:00",
-     "q": "أكد المتحدث باسم وزارة الخارجية الإيرانية، إسماعيل بقائي، أن التغييرات في قيادة إسرائيل لا تعكس أي تحول جوهري، مشددا على أن \"تغيّر الجزّار، لكن السكين لا تزال في مكانها\".",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b2908ba42360454f628953c.jpg"
-    },
-    {
-     "t": "تفكك الاتحاد وتضاعف عدد السوفيت 270 مرة.. كيف حدث ذلك؟",
-     "u": "https://rtarabic.com/russia/1866081-%D9%85%D8%A7%D8%AA%D8%AA-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A9-%D9%88%D8%AA%D8%B6%D8%A7%D8%B9%D9%81-%D8%B9%D8%AF%D8%AF-%D8%A7%D9%84%D8%B3%D9%88%D9%81%D9%8A%D9%8A%D8%AA-270-%D9%85%D8%B1%D8%A9-%D9%83%D9%8A%D9%81-%D8%AD%D8%AF%D8%AB-%D8%B0%D9%84%D9%83/",
-     "m": "RT عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-21T15:06:52+03:00",
-     "q": "تفكك الاتحاد السوفيتي وبقي شعبه، فأين ذهب السوفيت بعد 35 عاما على زوال الاتحاد؟",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b2913fe42360452625012e5.jpg"
-    },
-    {
-     "t": "ألف ضربة و29 انقطاعا للكهرباء.. موسكو تطالب بتحرك دولي لحماية محطة زابوروجيه النووية",
-     "u": "https://rtarabic.com/world/1866080-%D8%A3%D9%84%D9%81-%D8%B6%D8%B1%D8%A8%D8%A9-%D9%8829-%D8%A7%D9%86%D9%82%D8%B7%D8%A7%D8%B9%D8%A7-%D9%84%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1-%D9%85%D9%88%D8%B3%D9%83%D9%88-%D8%AA%D8%B7%D8%A7%D9%84%D8%A8-%D8%A8%D8%AA%D8%AD%D8%B1%D9%83-%D8%AF%D9%88%D9%84%D9%8A-%D9%84%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%A3%D9%83%D8%A8%D8%B1-%D9%85%D8%AD%D8%B7%D8%A9-%D9%86%D9%88%D9%88%D9%8A%D8%A9-%D9%81%D9%8A-%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D8%A7/",
-     "m": "RT عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-21T14:57:50+03:00",
-     "q": "طالبت موسكو الوكالة الدولية للطاقة الذرية باتخاذ موقف أكثر فاعلية إزاء تصاعد الهجمات الأوكرانية على محطة زابوروجيه النووية، مؤكدة أن المحطة لا تزال في حالة آمنة.",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b29125a423604517d5dda29.jpg"
     },
     {
      "t": "وزير الخارجية الفرنسي يدخل غزة في أول زيارة من نوعها منذ اندلاع الحرب",
@@ -1421,20 +1433,20 @@
      "ts": "2026-12-20T17:18:37+03:00"
     },
     {
+     "t": "عشاق الفلك على موعد مع ظاهرة قمرية لم تحدث منذ يناير 2018",
+     "u": "https://news.google.com/rss/articles/CBMivANBVV95cUxOZ0h3Q1ZUajl5WnZ0NHZ3cXhvTWx6MEdkVm1rSE4yS0lLNUMwTTlFWENhcnM1UkxRcEpHNEZ2d21hVnFlcFJ0dUJoWDZUWHItdG1Pbmg1cW1CbkVvazNkYmFjUlpPbXpBREVtS1pDbEg4Rzcwb3pHd0c0REpVTkVtb21xdkl0VElDOVQ4STFYOFVDbWJzS3FUQnljX1RrVmlLbjhNUl9QNzF4TU9EUkFvYmt6T2lqcUlDWW5vZEJWX3ZjMFVLdzQ3QlVHX3I5cFEtS1ZVZ05EUTZmNjRIRFNjbVBsSy02NWtPWjdrNnZfTXlWQ05uLTVXOXVlR3FiaXdwZmxwNXVURFJkOXRpQ3BwNVpVR3VySTlIcnJ2WDhscVY3LVcyY0pScVJzNUszc1lSNVAxcEhZRUVuWW1ZZklMWmxodHpiTURNOF91dlE4RF9pVnFSQlBfa3RhUHp2VFdkQ0dlTkl1M3M2N1ZXNEozZGZNU0RGZVlwbkJrakk0Tl9GQ0VLWnhSQTlxZEZUcHozNnlzN2E1cW1kYWQ1a3NfTEtSXzl2aWlVVnJ2bXRMelVoX0RJSDF1U0ZNUmrSAcIDQVVfeXFMUExhaWZHWjlxUFQ1cVowa2hKZFRaNkxfbzNWdXJRdXR3NzlpQ3Z0cjFxaUFrMWhJNTBfQ0w1aktycUdmbW91SDJRdk9mYVZqWUItRnVyV29hZE40XzVZYURrQlY5dDJvbnM1YjZUUklyTUVydGNDZnRtbDlydXBUTWpKVmdhRjNsb3NTTVZJWWduMzFFRFpONFREVEV3X1F3dmpNaG9zM0czcWQ2Z0p3YlZfUnN2S3I5SjJJcHRtWnN2dVJRTi1uRWVMRUx2MEpyUXY1eTV4WjhQSlFpeXpJM1FxZG9Da3ZobDVkRXFOVU1OZnBNQzNnUDdxc1ZiaGlrakNnYVg2WjNfNWhTX2tCdXhwcXByQTVpUWJBVjR2NnRwcE5VbXF4UHVxY0lSZ1cycWszSVRDYy14em9ISGJEQmpGanFZTnhqYWQ3VTRyRUV3RFAwLURKMm5YbXBKV01nTVNVLWhOVEJTcGhST1Q1LWd3VHFiakRfSkhBQnJ6Y1FOaEJJQU9zWHdCXy1ERlhLcXR3ZHE0bVlYVG44RklHakFndDAzX1hkNXBkNkY0Mms4cnVkdkhTSndxS2tHeUJxNDZn?oc=5",
+     "m": "العربية",
+     "scl": "العراق",
+     "sc": "iq",
+     "ts": "2026-12-20T16:07:00+03:00"
+    },
+    {
      "t": "ممكن أتصور مع حضرتك.. طالب بجامعة المنوفية الأهلية يوقف رئيس الوزراء لالتقاط صورة",
      "u": "https://news.google.com/rss/articles/CBMi7wNBVV95cUxNTWcza0dEQXp2NHBJX3JSWEM5X1ZwZEs1VEl5QUZ1LXFBLWVOZWNna2VNX0xMeGd3a2FfdzZ6cnl5X2RhYjRGMTgtRjZUQzJHVVVkWGhwbmtEdll5eXROTXRvQkE3a1ZDR3dVcGVCY0pLQnV3aWtBdTRIc2xuVUppUFVsa050MHlnZUItWkV6VjR6dUhqLWwzcmFfYU9oaHRINTRXbWhWLWpLV2dNZUVyOWp6SkFzZ2w4RERqVG9PY2lyaDY0MElMWWxoX2NNTE5JTUFuamY4a3lWRFd0NzR4WXptbVRXbERnaUR4bllBLS1MaU9xRWN1YU9CQWNiX0xiY1ZMM0w5LVBvaFo4ZXVRWFctaUREZnZxU0VIdC1BRGhueG1YcmN4d0hHdm0xNUJSZWpZWlRsMHl3dW1aNl94Y0dOOEJLU0Zma2xsdldDSXNqVTZPZWJJdUlhY2xzVnJ1VHQtRFJOMDRob21UNEhlTE9VYW9OWlFEQUoweENwQkhaaDhneERKOC1ITTJ6RnU3N3VDd21sR3ZxSWpWX25LWVB3NmdKTEF2UnlzTkVyR1loUFlRUTNSemFyaG01TUtIX1hMUHRITFVXSVEybTZkdlpSYjRfdHpjRjN5bWx2cTJwYjhjV01Ud2xyZlA5eDjSAeoDQVVfeXFMTUVKM3F4Zk1CcmhzaGRLeHdkaTh5NTlza0pXVzhOcEVkMGRwTlJSYkV1eW5SZGR0UTRHb1FTTGhKZzhQdkJiYU54QVFuVzZIZm1lbm5KRHhOalhMcmROM1JfX0JZeTVTMEFXazdSS3QyQmtDUkRqcmVIOGNMRzZUckQxTUhDVnF5WFkwQUpfMF9nWWpzVkZxcERPUnNyVW1vbk44WEFUSzJOSnU2eVdwdVF0R2xwOVhsUm84MVVPVHVvVDgzNTZ4SjJwYmdnMUJPaW9EYVF3TzRBa0RpbUp4NmRKZjI0MEF6U1VZTEh0ZmZWSkdFNGRHSFpQRGY3VWhiNTNnZDRIbW8xcHEyaEo0eDkzWDhpT1VwS3hyVzdyMmhKanVGNUNqNnQ5dUZwSjlRTTRYSVoyc1VwU0ZiWVdDM2U2ajg0LTh0cW9FTVdmc0VveWk2SXlITC1UT3hoMFZrMDhXdm9sdVVjenQyUXNIOU5hR09xeVV1MlFneDYyWEpaTXNMdi0wYmNkNzJwRzEzY2pVTzhkb3RWWUJWRHF2VXhyYTVkcFMxd0l1eEtCaEJJNE9SZ085aEdnd2V5QVhnNE9ZTmw4SlVZNDNGVVpULTJFb3BlQ09qV3RlclhaOTducTVJaEtYN0Nudw?oc=5",
      "m": "اليوم السابع",
      "scl": "مصر",
      "sc": "eg",
      "ts": "2026-12-20T14:02:00+03:00"
-    },
-    {
-     "t": "أفضل آيفون قيمة مقابل سعر في 2026.. لماذا يتفوق iPhone 17 على الطرازات الأحدث؟",
-     "u": "https://news.google.com/rss/articles/CBMisARBVV95cUxPaUI3QTRNQXNYUnV3bTQ1TDNRZXpCaUpiVGZiMzNlUU9QWk0yTE16cFB2ZlJWazd1NHZXM1ZQRWQ1VmROOTFEUkl1V3gtSTlhRWZNemUtWUN4YThubkZWbXpXSXZkaElicF91c3ZYZnFnTjF0N1pMOXBtaXp4bHgwQThHc085QUNZU3pjTWpqVmNRcWliazVyVlFPVTczVGxFVUF0cFBvcktDWnlhcFNBSnQxRklyWGxqTV9zLVdxcUdvR1A0ZGlQakNod0pROV85dDF4SFRpcXV2bV9aS253UnZmTy1mMVNMOUh6YkxZdUhjNTFmaWVrUXVpOERNZEstNVpjdWwyTkdJZ2diWUVZRXZNOFMxM0dVZWhjRjBpNEREbmVMY0xjN0lsWjFydzFCQWh6RVlJcEl6dHNnX0tmREtIa191TTJxVUdlZE5ERDBuVHFaY0tWQmRsU3FyYkpubnF5SVFySUFQRnpjRTE5VUJwQzhLbFlXZ2pyaF9fQnhIRW5TWXI5R3pSSWdpaVNIT1MwZTBoR19NUUg2cWVhcDBLak9sZXB4bFJveEJES3MwSkhua0JqeHU5UVJscDN3VXpuRjhNRzdYWnM2Q0Z4TTJuN2hJeWxBU1Q2QmNLeFR5Y29Wc3ZxcFdCT2x2b19heDZmMnlIcTFyTmsxbWxtc2hKMHN6Vy1STTFXcWN0dlZtT3NSVzVJNFpYYnRmcUJVMGhYcU5MSk1uU2hVc3RqY9IBtgRBVV95cUxPTUIwZDdxN2VWVWlvOGFFRzVmY1FMdFBoT1poM25UeTlQcVloSldubDZXMnBzeGlQVWo3WEZ5RDNSX0g3RlRWM09DTGZQRWRFNzg4OWQ4MWJiLXM0YW1memhzeU1HNExwWnlyY1VyQ1VvWk1XNlNTTzZIMjc2TkJoX0dDRURaZXdUeW9CM2R3bk9LeTZSUVBKVVgyeDZPRVRfS1BGdVBTQy03QXRncWNPS0VhVXdULXVpWTVDdldob09wZnk1cWVFZ3NUTmU0SS1UaGw0ajJWMHBkeUtBU3dqQnVRdDhQOWNUOVlSQUtmYXNTb1RCbDYxVnV0OWtXZk1sNklqLTRlaDJOc2hMbEsyNGFnNmJvOUY1aUJjT2dZVnIwaVNQQjFwWXYzVGZCNFlTWU40dHY4dVl2a0lxLVp0VFBkMzkzMGRCRERyZGpRNlVhN0dLaU5GaGw5QW5BVEFkNFV6dnJJcGwwbFlfbWRmSE5ZcDFFTUFZWnh3TFVFZVFKMUlaQ3VHd3VwaW9TMTNjMVphd1pheXBJTkdwekNlNnh4OHFQZERtN0s1MldoM1RDWUlRUmdGemlpQmc1SjFsYlRhc0x0T2F1ZkQySnByRUl0d1ozUWFLVEtTdkdENFI5RC04Q0FUcS1tS29WaHp0UzJmRWZMZDQ2V0ZCM3VuQjZWcXJrNXp1V3ZmUng1SUY3YmZqdXhrd0paRHkxUHhGMnotMUxiSWZlOWp5TFg0WXVfNUxidw?oc=5",
-     "m": "العربية",
-     "scl": "العراق",
-     "sc": "iq",
-     "ts": "2026-12-20T12:45:00+03:00"
     },
     {
      "t": "يعجز عن أشياء كثيرة.. ما لا يستطيع الذكاء الاصطناعي تقديمه للبشر",
@@ -4015,7 +4027,7 @@
    }
   },
   "shop": {
-   "upd": "2026-12-21T15:14:59+03:00",
+   "upd": "2026-12-21T15:19:51+03:00",
    "src": "Miswag · أسعار المنتجات اللي بتشتريها",
    "items": [
     {
@@ -4068,7 +4080,7 @@
    "items": []
   },
   "jobs": {
-   "upd": "2026-12-21T15:15:00+03:00",
+   "upd": "2026-12-21T15:19:53+03:00",
    "src": "LinkedIn · وظايف مفتوحة دلوقتي (مصر والعراق)",
    "items": [
     {
@@ -4077,7 +4089,8 @@
      "m": "القاهرة القاهرة الجديدة مصر",
      "d": "2026-11-19",
      "u": "https://www.linkedin.com/jobs/view/4492421646/",
-     "q": "operations manager"
+     "q": "operations manager",
+     "req": "Bachelor's degree in Operations Management, Hospitality, Business Administration, or a related field • 3-5 years of leadership experience in Property Management, Hospitality Operations, or Short-Term Rental Management • Proven experience managing housekeeping, logistics, vendor relationships, and field operations teams • Strong financial "
     },
     {
      "t": "Operation Manager - (Flight Reservation - BPO)",
@@ -4085,7 +4098,8 @@
      "m": "القاهرة مصر",
      "d": "2026-11-30",
      "u": "https://www.linkedin.com/jobs/view/4495967645/",
-     "q": "operations manager"
+     "q": "operations manager",
+     "req": "Bachelor's degree in Business Administration or a relevant field. • 3–5+ years of experience in Operations Management within the BPO industry. • Previous experience managing large-scale customer service operations. • Flight Reservation / Travel Account experience is highly a must. • Proven experience leading multiple teams and managing Te"
     },
     {
      "t": "Operations Manager - Artificial Lift",
@@ -4093,7 +4107,8 @@
      "m": "القاهرة القاهرة مصر",
      "d": "2026-12-08",
      "u": "https://www.linkedin.com/jobs/view/4489749489/",
-     "q": "operations manager"
+     "q": "operations manager",
+     "req": "(demand); crew utilisation, asset utilisation and inventory management to positively affect EBITDA • Ensure that the Artificial Lift Product Line maintains its strategic focus on the provision of a quality service to customers • Ensures the organisation is optimally suited to deliver the best job execution with outstanding Service Quality"
     },
     {
      "t": "Operations Manager",
@@ -4101,7 +4116,8 @@
      "m": "القاهرة القاهرة مصر",
      "d": "2026-09-17",
      "u": "https://www.linkedin.com/jobs/view/4467803528/",
-     "q": "operations manager"
+     "q": "operations manager",
+     "req": "About IntouchCX IntouchCX is a global leader in digital customer experience management, back office processing, trust &amp; safety solutions, and AI services. For over 25 years, we’ve scaled with soul, building trusted long-term partnerships and empowering our people to drive positive change. About The Job We’re searching for an Operation"
     },
     {
      "t": "FSO Operation Manager",
@@ -4109,7 +4125,8 @@
      "m": "القاهرة القاهرة مصر",
      "d": "2026-12-17",
      "u": "https://www.linkedin.com/jobs/view/4502449784/",
-     "q": "operations manager"
+     "q": "operations manager",
+     "req": ". • Contribute to the unit’s strategy and drive continuous improvement. The skills you bring: • 6+ years of total professional experience, including 2+ years in a similar position. • 5+ years of technical experience in field or field operations. • Deep understanding of site installation and commissioning; hands-on experience is a plus. • "
     },
     {
      "t": "Operations Manager, Fulfilment Center Operations",
@@ -4117,7 +4134,8 @@
      "m": "القاهرة القاهرة مصر",
      "d": "2026-12-09",
      "u": "https://www.linkedin.com/jobs/view/4480979161/",
-     "q": "operations manager"
+     "q": "operations manager",
+     "req": ", and partnering with other Leaders to load balance • Manage safety, quality, productivity, and customer delivery promises • Collaborate with all support teams including Safety, Engineering, Loss Prevention, Quality Assurance, Human Resources to develop plans to meet business objectives A day in the life As an Operations Manager, you will"
     },
     {
      "t": "Operations Manager",
@@ -4125,7 +4143,8 @@
      "m": "القاهرة القاهرة مصر",
      "d": "2026-12-01",
      "u": "https://www.linkedin.com/jobs/view/4488136310/",
-     "q": "operations manager"
+     "q": "operations manager",
+     "req": "of the candidate. We do not discriminate against any employee or applicant based on their gender, age, sexual orientation, nationality, marital status, pregnancy/maternity, disability, race, religion and beliefs, or any other status protected by applicable laws wherever we operate. We are committed to building inclusive and diverse teams,"
     },
     {
      "t": "Center Operations Manager (Ain Shams)",
@@ -4133,7 +4152,8 @@
      "m": "القاهرة القاهرة مصر",
      "d": "2026-10-13",
      "u": "https://www.linkedin.com/jobs/view/4478115476/",
-     "q": "operations manager"
+     "q": "operations manager",
+     "req": "from the donor center; ensures accurate labeling and documentation; and, authorizes final shipment. • Perform a review of the documentation of unsuitable test results and the disposition of the associated results. • Document, investigate, and perform root cause analysis for deviations and customer complaints, specifically in how they rela"
     },
     {
      "t": "Mall Operation Manager",
@@ -4141,7 +4161,8 @@
      "m": "الجيزة الجيزة مصر",
      "d": "2026-08-07",
      "u": "https://www.linkedin.com/jobs/view/4450744111/",
-     "q": "operations manager"
+     "q": "operations manager",
+     "req": "KAD Commercial Property Management is seeking to hire an Operation Manager for one of the malls we manage in Cairo. Job Skills • Minimum 2 years of operation experience in a similar position, preferably in a mall or FM company • Experience in: • Facility management/ supervision of service providers, • Contract Management • Familiarity wit"
     },
     {
      "t": "Operations Manager",
