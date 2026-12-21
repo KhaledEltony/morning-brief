@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>خالد بورتال</title>
-<meta name="description" content="خالد بورتال — حاسبة الراتب، تطبيق الإضافي، أرصدة المخازن، تحليل حركة المخازن.">
+<meta name="description" content="خالد بورتال — حاسبة الراتب، تطبيق الإضافي، أرصدة المخازن، تحليل حركة المخازن، والمشاريع.">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -12,81 +12,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="البورتال">
 <meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="portal.css">
 <style>
-:root{
-  --bg:#f5f5f7; --card:#ffffff; --line:#e6e6eb; --ink:#1d1d1f; --grey:#6e6e73; --soft:#f5f5f7;
-  --blue:#0071e3; --orange:#f56300; --green:#1a9e4b; --purple:#7d5be0;
-  --tint-blue:rgba(0,113,227,.10); --tint-orange:rgba(245,99,0,.10); --tint-green:rgba(26,158,75,.10); --tint-purple:rgba(125,91,224,.10);
-  --shadow:0 1px 2px rgba(0,0,0,.05), 0 10px 30px rgba(0,0,0,.06);
-  --shadow-h:0 2px 6px rgba(0,0,0,.07), 0 18px 44px rgba(0,0,0,.10);
-  --scrim:rgba(0,0,0,.32);
-}
-html[data-theme="dark"]{
-  --bg:#000000; --card:#1c1c1e; --line:#2c2c2e; --ink:#f5f5f7; --grey:#98989d; --soft:#1c1c1e;
-  --blue:#0a84ff; --orange:#ff9f0a; --green:#30d158; --purple:#bf8bff;
-  --tint-blue:rgba(10,132,255,.16); --tint-orange:rgba(255,159,10,.16); --tint-green:rgba(48,209,88,.16); --tint-purple:rgba(191,139,255,.16);
-  --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 30px rgba(0,0,0,.45);
-  --shadow-h:0 2px 6px rgba(0,0,0,.55), 0 18px 44px rgba(0,0,0,.55);
-  --scrim:rgba(0,0,0,.6);
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0}
-body{
-  background:var(--bg);color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;
-  line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-  font-variant-numeric:tabular-nums;min-height:100dvh;
-  display:flex;flex-direction:column;
-  padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-  transition:background .25s ease,color .25s ease;
-}
-.top{
-  position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
-  gap:12px;padding:14px 20px;padding-top:max(14px,env(safe-area-inset-top));
-  background:color-mix(in srgb,var(--bg) 82%,transparent);
-  -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
-  border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);
-}
-.brand{font-size:19px;font-weight:800;letter-spacing:-.4px;margin:0}
-.tog{
-  width:38px;height:38px;flex:0 0 auto;border-radius:50%;border:1px solid var(--line);
-  background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;
-  transition:transform .15s ease,background .2s ease;
-}
-.tog:hover{transform:scale(1.05)}
-.tog:active{transform:scale(.95)}
-.tog svg{width:18px;height:18px;display:block}
-main{flex:1;display:flex;align-items:center;justify-content:center;padding:22px 16px 30px}
-.grid{width:100%;max-width:880px;display:grid;grid-template-columns:1fr;gap:14px}
-.card{
-  display:flex;flex-direction:column;justify-content:space-between;gap:16px;
-  padding:20px 20px;min-height:138px;border-radius:22px;
-  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
-  color:inherit;text-decoration:none;cursor:pointer;text-align:right;
-  font:inherit;width:100%;-webkit-appearance:none;appearance:none;
-  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
-}
-.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-h)}
-.card:active{transform:translateY(0) scale(.995)}
-.card:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 55%,transparent),var(--shadow-h)}
-.crow{display:flex;align-items:flex-start;gap:14px}
-.ic{width:54px;height:54px;flex:0 0 auto;border-radius:16px;display:grid;place-items:center}
-.ic svg{width:28px;height:28px;display:block}
-.ic.b{background:var(--tint-blue);color:var(--blue)}
-.ic.o{background:var(--tint-orange);color:var(--orange)}
-.ic.g{background:var(--tint-green);color:var(--green)}
-.ic.p{background:var(--tint-purple);color:var(--purple)}
-.tt{font-size:20px;font-weight:700;letter-spacing:-.2px;margin:0}
-.sub{font-size:13.5px;color:var(--grey);margin:4px 0 0}
-.go{display:flex;align-items:center;justify-content:space-between;color:var(--grey);font-size:12.5px;font-weight:600}
-.go .arr{font-size:22px;line-height:1;font-weight:700}
-@media(min-width:760px){
-  .grid{grid-template-columns:1fr 1fr;gap:20px}
-  main{padding:48px 24px 64px}
-  .card{min-height:176px;padding:26px 26px}
-  .tt{font-size:22px}
-}
-/* ---------- حاسبة الراتب ---------- */
+/* ---------- حاسبة الراتب (شيت داخل الصفحة) ---------- */
 .scrim{
   position:fixed;inset:0;z-index:50;background:var(--scrim);
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
@@ -131,7 +59,6 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
   .scrim{align-items:center;padding:24px}
   .sheet{border-radius:26px;border-bottom:1px solid var(--line);padding-bottom:22px}
 }
-@media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -213,6 +140,24 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
         </div>
       </div>
       <div class="go"><span>يفتح التطبيق</span><span class="arr" aria-hidden="true">‹</span></div>
+    </a>
+
+    <a class="card wide" href="projects.html">
+      <div class="crow">
+        <div class="ic t" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3.5" y="3.5" width="7" height="7" rx="2"></rect>
+            <rect x="13.5" y="3.5" width="7" height="7" rx="2"></rect>
+            <rect x="3.5" y="13.5" width="7" height="7" rx="2"></rect>
+            <path d="M14 17h6M17 14v6"></path>
+          </svg>
+        </div>
+        <div>
+          <p class="tt">المشاريع</p>
+          <p class="sub">كل اللي شغالين عليه في مكان واحد</p>
+        </div>
+      </div>
+      <div class="go"><span>افتح المشاريع</span><span class="arr" aria-hidden="true">‹</span></div>
     </a>
 
   </div>
