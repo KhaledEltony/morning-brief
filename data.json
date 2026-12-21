@@ -340,6 +340,10 @@
    {
     "t": "2026-12-21T23:59:41+03:00",
     "v": 54.09
+   },
+   {
+    "t": "2026-12-22T00:03:12+03:00",
+    "v": 54.09
    }
   ],
   "iq": [
@@ -681,6 +685,10 @@
    },
    {
     "t": "2026-12-21T23:59:41+03:00",
+    "v": 168325
+   },
+   {
+    "t": "2026-12-22T00:03:12+03:00",
     "v": 168325
    }
   ],
@@ -1024,6 +1032,10 @@
    {
     "t": "2026-12-21T23:59:41+03:00",
     "v": 5503
+   },
+   {
+    "t": "2026-12-22T00:03:12+03:00",
+    "v": 5506
    }
   ]
  },
@@ -1099,25 +1111,25 @@
   "src": "ياهو فاينانس · إغلاق يومي",
   "asof": "2026-12-21"
  },
- "gen": "2026-12-21T23:59:41+03:00",
- "genAr": "٢٣:٥٩",
- "date": "الاثنين ٢١ ديسمبر ٢٠٢٦",
+ "gen": "2026-12-22T00:03:12+03:00",
+ "genAr": "٠٠:٠٣",
+ "date": "الثلاثاء ٢٢ ديسمبر ٢٠٢٦",
  "rates": {
   "eg": 54.09,
   "egUsd": 54.09,
   "iqOfficial": 1513.3,
   "egUpd": "2026-12-21T03:02:31+03:00",
-  "gold": 5503,
-  "goldOz": 3616.53,
-  "goldUpd": "2026-12-21T23:59:42+03:00",
+  "gold": 5506,
+  "goldOz": 3618.19,
+  "goldUpd": "2026-12-22T00:03:13+03:00",
   "iqUsd": 1683.25,
   "iq": 168325,
   "iqBuy": 168325,
-  "iqUpd": "2026-12-21T23:59:43+03:00",
+  "iqUpd": "2026-12-22T00:03:14+03:00",
   "iqSrcOk": true,
   "iqSrc": "xeiqd usd page",
   "prev_eg": 54.09,
-  "prev_gold": 5499,
+  "prev_gold": 5503,
   "prev_iq": 168325,
   "cbiUsd": 1510.0,
   "cbiNote": "من موقع البنك المركزي"
@@ -1135,7 +1147,7 @@
    "max": 22,
    "min": 8
   },
-  "upd": "2026-12-21T23:59:45+03:00",
+  "upd": "2026-12-22T00:03:15+03:00",
   "src": "open-meteo"
  },
  "sal": {
@@ -1147,9 +1159,19 @@
  },
  "sections": {
   "news": {
-   "upd": "2026-12-22T00:00:13+03:00",
+   "upd": "2026-12-22T00:03:55+03:00",
    "src": "BBC عربي · CNN عربي · RT عربي · أخبار جوجل",
    "items": [
+    {
+     "t": "الكرملين: أرمينيا لم تحسم خيارها بشأن التكامل الأوروبي",
+     "u": "https://rtarabic.com/world/1866241-/",
+     "m": "RT عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-21T23:59:53+03:00",
+     "q": "قال المتحدث باسم الكرملين دميتري بيسكوف إن أوروبا تسعى إلى تعزيز توجه أرمينيا نحو التكامل الأوروبي، مشيرا إلى أن يريفان لم تحسم خيارها بعد.",
+     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b2985c64236047ff133b514.webp"
+    },
     {
      "t": "العراق.. أول تعليق لرئيس الوزراء عن \"الاعتداء على سيارة بمسيرة في ذي قار\"",
      "u": "https://arabic.cnn.com/middle-east/article/2026/12/22/iraq-prime-ministers-first-comment-on-attack-on-a-vehicle-using-a-drone",
@@ -1219,16 +1241,6 @@
      "ts": "2026-12-21T23:03:59+03:00",
      "q": "أعلنت إسرائيل يوم الاثنين بدء أعمال إقامة مجمع محاكم في منطقة عطروت شمالي القدس، لمحاكمة من تقول إنهم منفذو هجوم 7 أكتوبر 2023.",
      "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b298793423604045b542c61.webp"
-    },
-    {
-     "t": "باشينيان يصل إلى بطرسبورغ للمشاركة في قمة رابطة الدول المستقلة",
-     "u": "https://rtarabic.com/world/1866213-%D8%A8%D8%A7%D8%B4%D9%8A%D9%86%D9%8A%D8%A7%D9%86-%D9%8A%D8%B5%D9%84-%D8%A5%D9%84%D9%89-%D8%A8%D8%B7%D8%B1%D8%B3%D8%A8%D9%88%D8%B1%D8%BA-%D9%84%D9%84%D9%85%D8%B4%D8%A7%D8%B1%D9%83%D8%A9-%D9%81%D9%8A-%D9%82%D9%85%D8%A9-%D8%B1%D8%A7%D8%A8%D8%B7%D8%A9-%D8%A7%D9%84%D8%AF%D9%88%D9%84-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%82%D9%84%D8%A9/",
-     "m": "RT عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-21T22:58:34+03:00",
-     "q": "وصل رئيس الوزراء الأرمني نيكول باشينيان إلى مدينة سان بطرسبورغ الروسية للمشاركة في القمة غير الرسمية لرابطة الدول المستقلة.",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b296c174c59b744007b0c6f.jpg"
     },
     {
      "t": "إعلام عراقي: مقتل قيادي بالحشد الشعبي و3 إيرانيين جراء \"انفجار سيارة\"",
@@ -1455,14 +1467,6 @@
      "ts": "2026-12-21T11:44:20+03:00"
     },
     {
-     "t": "مباشرة من سقارة.. تغطية خاصة للإعلان عن كشف أثري ضخم.. فيديو",
-     "u": "https://news.google.com/rss/articles/CBMirwNBVV95cUxNZWNycEtxTk9nVlBCb1puUnBBUWR4NC1YRlpFbndUa0VWaG8teWxKMm5WU2h3TnlGUFpINE1zajBMak9IWmVwNFNyaEhZQWZKclRBZUdBTmlic1Y1ZjRHMWptYWtnTWFkYi10aGw3b2JSRkR3ZGp5c1l0dkRFWVE0Mm5YV3ZjckN3MXdTblFVWDRialQyQW4yNXI2aURkYUJ5ckRTODEtSXJzTzFSRXZHa2p4SUNTTWVEQW04WWpVWVZlcjgtdGFZXzNlQjR6SFZQUEJpbTBTdFhrVlVtQ01jVkl0YlQxY3puYVlVMzRPR091TlhheUltYlhsdFdoXzVYbVA3eTlLRy1hcmtpWHgzNHVXY1h3WHZ0Ykg2cVZyUDJ1S0xPQTE4RG96LUprOHNOcV9oZkxDa2llZnB1TllPOTY4b2ZaRWhHYnA5ZW51Y3ZpOGZVZG03Tjk1bnM4bHlZRjFRcmNSYTl2aG14SnBxNUFYSldHRzNMM1pWUjNCSGNGYUtCMjBEUmVENWlMQzFMVkFvbE05TExkTzR5OE9oMTI5WHJWMjlJTXF3TGRmZ9IBqgNBVV95cUxPbU84c3BVbDlORmlPUUJZOWVXOVRDY0FzeVppSVJnUjBHNFh2Q3I5anZILUFLWEJpeHdhWXpfNXh6MF9OU09IRU15UDZZc1ZnQy11Mkw3aFcwTjc5VXJ2YXUwMTg1eE0tMU5WZnZrT0tvSEl1SElVZ0lEYUtwZ1RpNWVMWnlPSjNVVUdHRnRWUzd5Uk1nckVQMFYyRkhRTmRnd1R0ZUxyeUVCeTZjajVlVC10UUlsZmlNMm9taVhjbnlFYWJDeUE1U3ctUDBSOUZuLTIyWWh6ME9DV2E2Q0ZoNHhiSnA4NElBMXpsSXNKUDhxemE5WThJMm92bkcwMmdTZHN4UFA1dTd2a0pfYkM1UGlsUkZTRTRHcENSY092MGQza1UzdENNSUpjWjRHQ0V6SWVRRDVtZHNrUGRoOTJ1MzM2RTZsblpCOEZTVTFkbWpIT0VsQ0V1Sk16TUFqX1JTZUZBQUV6R2VHeDAzeEEzalZUM05IZjhfM1RqMVJ5UU16M1Fwei1DLXhaTTYwai01Ukp5dVNOX2NrWE5xWkYtb1MwWmM0aHhleFE?oc=5",
-     "m": "اليوم السابع",
-     "scl": "مصر",
-     "sc": "eg",
-     "ts": "2026-12-21T10:48:00+03:00"
-    },
-    {
      "t": "مَن غيّر مَن في الشرق الأوسط؟",
      "u": "https://news.google.com/rss/articles/CBMihwJBVV95cUxONnZwZjFsdFcwMTMtMTE2RFotOFZ3NUR1MktLTnpydVZRRDQ0bndEUU92U2c4dUtneTRwQmROdjN5bkQ4Z3pmTWtiaTNrUGRyNnpkUzU5NXUzOGV2eVItQ0xGSWhWeE1qNXJOaG1hUkg5OW4zeFNuMmlZaHlSWEh0eVhVRWJMZVNqbkYxYmhSWXNCanJDcVdUd3kyWThBZ2lyMjcwRng0RDJEcjNZN0t2emwzeTh1c19pSnBmMlJyNkNSRGozclZWaTFIMnhwdV83bW80MWc0NzhaTmZSakg5SEFXNy1VamNhT1A4Wk1JY1N5NV8zZGRlcnpBdk1mcWpMVmFWeHcwWdIBjAJBVV95cUxNSnVQR2xOSW8zT0s5Wkg3UmtVQkdrdU5jMDBNZ19VWTdkcGROa0tMUm5HbEVqLVFZemlCWTI4bkNNN2dTSlBhdEtqRGFEWWRnSEtRVGM3QkhYS2FqTjRHcXZUVDllbWVlM1pGS3hDRVI4YXV5Z3ZsVDcxazB4QzlFWENIczhHRHRKTUlkb0g3TkZLUlh2enJJWGZEYmdLbjFYbGF4OEdWdTJFd1E1ZW1JNW9yTEJQTDJrc0RtVlVtUEs2VEZwVzV6eExuX1ZsYnJfbU5naVd4WHcxcTlkeXNUbzNqRFNaYlkyVjJDZ2lhOTNaMGx5RzZXOGJTZ2tuUnVjUTZqVEFxRVVnYjhl?oc=5",
      "m": "العربية",
@@ -1477,6 +1481,14 @@
      "scl": "العراق",
      "sc": "iq",
      "ts": "2026-12-21T10:28:53+03:00"
+    },
+    {
+     "t": "رئيس الوزراء يحضر المؤتمر العالمي بمنطقة سقارة للإعلان عن كشف أثري جديد",
+     "u": "https://news.google.com/rss/articles/CBMihwRBVV95cUxPSUpXUjVyc0FPVFNmRFBjYzNib21iSWNxNHhCdldPWFpNWEhKSlEzR0t5aE5GNHI5dUtGRWFjVWEwaUZOTFZGaHotVENDU3IyVVJxdHNmX3J6eFZtMWlHc3FIVXdCaG1QUXpwbWVsUUxyVTJ3VDYzNDFOOUxGX2pHa3hQZEltXzNfb3dETW5IRjJIUmJPbWx6SERrZm9lU2wtTjVRcVRVTE5jU3h1UVFBUkFlcEdTaG5oZ19jY0ZYR0tNeUtaUFdUcS1HQVUzUHBiNS1OMlhzRF9IQnZBTHVWTmJVRG1PN2JhUzdtQ051QmM0ZDIxc1hGS1hERmEwLUtQa1IwUnZRUkNtcnhEOWN2OE5FUC02QW1PY0VYRE83NU53OEhaQ0ZxZ0ZYdlJ3RTVqNGgzS2x3ektmbGtNaEFNbGlOdXhEYkFmQVJiZFU0NG1NRm45RHBucDBVb2RBRXFya1NydHBtMy1qRmlVSGpwZUluYzNQSWtPYmkzYWhVemhjcm5FQ3J1cVZVcm96NUQ5aktuaEpENGVvYWNZckx1Qmsyc1JWRmppUlR4T0dzbXgzQmFPQU9QcjlxZHFXMk1wMDNmenVEa2hacHlOLXRzVkROdld2cVI3T3pnSDBST1YyRGR6UGp0UV80Smg5ZktDQ3lSdi1uQ0h2d2FoZlhoSzNTT05NNGPSAYIEQVVfeXFMTk5ITjVENU9HbWJOYjdSYUg2Y2ZLRVkzdjg5SnY5Q1RzaEtwZHNCRlMyRHBMZHVBOUxydFFwb0Zhc3d4WVhrdlhJLUtYakRnMEI0NjlEbXVyQ3NzUW5ZblZYUDd4MmdlZkNrVUNBajM3d1VtNHlxUG5hYkZ3M0pPTmNxUmV4QnZ1VnlnZ0VQZGFyeUNEUFEtUkZyZm1hbDJnTzhYVjBHSXFBVVdIUm1XSkhXOF9HQlR3ZHQzYkNqa0RhaTJFT2RONF9TOHZFb2FzR1hodFlWcl9aNWJJeU9sd2lFZTIxWWtPcFVsZXJ4MXlBMG9TNzBrTmo4YzhJbTBFN3dsa2FDNGRTTXp2NFhKRUl3SkNMUUhpb3MwYWtOZmdORHVIQml1QVdlVVFrTnQ1VUJkdDFLbFRPYUVBMVBvRUZ0REsyU3dPUDViWWJiV3Rzc1ZaMlV2NWEtS3FxRjJfbjdXZGtDS3V6NE9ZOGs0S05KalZNUU5yVnBieUtFN2xpTmE3dVU3Ql9PRktnYXZhZkZnWWxqX29XUl9qMmd5OEQxMUJIVmxUOXh4WWdlLVZPNGNzbjcxbHZuejBFWldLYnNNVXJDdDlsTFZ1VHRyQ2xOYlBHb0t1OTJiOFI1V3ZlNVd2b29PSTYxSXk3LVJKY3pVOWJfZ1BYM2NoVWo0OG1Ddw?oc=5",
+     "m": "اليوم السابع",
+     "scl": "مصر",
+     "sc": "eg",
+     "ts": "2026-12-21T10:24:00+03:00"
     },
     {
      "t": "مروة الدسوقي.. كيف قفزت صفحة \"معلمة القليوبية\" إلى المليون بين التوقيف والإفراج؟",
@@ -4117,7 +4129,7 @@
    }
   },
   "shop": {
-   "upd": "2026-12-22T00:00:19+03:00",
+   "upd": "2026-12-22T00:04:02+03:00",
    "src": "Miswag · أسعار المنتجات اللي بتشتريها",
    "items": [
     {
@@ -4170,7 +4182,7 @@
    "items": []
   },
   "jobs": {
-   "upd": "2026-12-22T00:00:21+03:00",
+   "upd": "2026-12-22T00:04:08+03:00",
    "src": "LinkedIn · وظايف مفتوحة دلوقتي (مصر والعراق)",
    "items": [
     {
@@ -4197,7 +4209,8 @@
      "m": "القاهرة القاهرة مصر",
      "d": "2026-12-08",
      "u": "https://www.linkedin.com/jobs/view/4489749489/",
-     "q": "operations manager"
+     "q": "operations manager",
+     "req": "(demand); crew utilisation, asset utilisation and inventory management to positively affect EBITDA • Ensure that the Artificial Lift Product Line maintains its strategic focus on the provision of a quality service to customers • Ensures the organisation is optimally suited to deliver the best job execution with outstanding Service Quality"
     },
     {
      "t": "Operations Manager",
@@ -4214,7 +4227,8 @@
      "m": "القاهرة القاهرة مصر",
      "d": "2026-12-17",
      "u": "https://www.linkedin.com/jobs/view/4502449784/",
-     "q": "operations manager"
+     "q": "operations manager",
+     "req": ". • Contribute to the unit’s strategy and drive continuous improvement. The skills you bring: • 6+ years of total professional experience, including 2+ years in a similar position. • 5+ years of technical experience in field or field operations. • Deep understanding of site installation and commissioning; hands-on experience is a plus. • "
     },
     {
      "t": "Operations Manager, Fulfilment Center Operations",
