@@ -32,6 +32,7 @@ main{align-items:flex-start;padding-top:26px}
 .ptop{display:flex;align-items:center;gap:13px}
 .ptop .ic{width:46px;height:46px;border-radius:14px}
 .ptop .ic svg{width:24px;height:24px}
+.ptop .ic.n{background:color-mix(in srgb,var(--grey) 13%,transparent);color:var(--grey)}
 .pname{flex:1;min-width:0}
 .pname .tt{font-size:18px}
 .pdesc{font-size:13.5px;color:var(--grey);margin:0;line-height:1.65}
@@ -86,6 +87,7 @@ main{align-items:flex-start;padding-top:26px}
     grid: '<rect x="3.5" y="3.5" width="7" height="7" rx="2"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="2"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="2"></rect><path d="M14 17h6M17 14v6"></path>'
   };
   var TINT = ['b','o','g','p','t'];
+  var TINTS = {b:1,o:1,g:1,p:1,t:1,n:1};
   var LABEL = {live:'شغال', building:'تحت الإنشاء', paused:'متوقف'};
   var RANK = {live:0, building:1, paused:2};
 
@@ -121,7 +123,7 @@ main{align-items:flex-start;padding-top:26px}
   function card(p, i){
     var st = (p.status === 'live' || p.status === 'building' || p.status === 'paused') ? p.status : 'paused';
     var ic = ICONS[p.icon] || ICONS.grid;
-    var tint = TINT[i % TINT.length];
+    var tint = TINTS[p.tint] ? p.tint : TINT[i % TINT.length];
     return '<a class="pcard" href="' + esc(p.url) + '">' +
       '<div class="ptop">' +
         '<span class="ic ' + tint + '" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ic + '</svg></span>' +

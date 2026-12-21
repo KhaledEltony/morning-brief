@@ -14,6 +14,29 @@
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="portal.css">
 <style>
+/* ---------- التاريخ والوقت (فوق الصفحة) ---------- */
+.page{width:100%;max-width:880px}
+.hero{width:100%;margin:0 auto 24px;text-align:center}
+.hero .clocks{display:flex;align-items:flex-end;justify-content:center;gap:22px;flex-wrap:wrap}
+.clock{display:flex;flex-direction:column;align-items:center;gap:1px}
+.clock .t{font-size:58px;font-weight:800;letter-spacing:-2px;line-height:1.02;font-variant-numeric:tabular-nums}
+.clock .t .ap{font-size:19px;font-weight:700;color:var(--grey);margin-inline-start:6px;letter-spacing:0}
+.clock .lbl{font-size:12px;color:var(--grey);font-weight:600}
+.clock.sec .t{font-size:32px;letter-spacing:-1px;color:var(--grey);font-weight:700}
+.clock.sec .t .ap{font-size:14px}
+.hero .dates{margin-top:14px;display:flex;flex-direction:column;gap:3px}
+.hero .d1{font-size:18px;font-weight:700;letter-spacing:-.2px}
+.hero .d2{font-size:14.5px;color:var(--grey);font-weight:600}
+@media(max-width:520px){
+  .hero{margin-bottom:18px}
+  .hero .clocks{gap:14px}
+  .clock .t{font-size:46px;letter-spacing:-1.4px}
+  .clock .t .ap{font-size:16px}
+  .clock.sec .t{font-size:24px}
+  .hero .d1{font-size:16px}
+  .hero .d2{font-size:13px}
+}
+
 /* ---------- حاسبة الراتب (شيت داخل الصفحة) ---------- */
 .scrim{
   position:fixed;inset:0;z-index:50;background:var(--scrim);
@@ -73,7 +96,26 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
 </header>
 
 <main>
-  <div class="grid">
+  <div class="page">
+
+    <section class="hero" aria-label="التاريخ والوقت">
+      <div class="clocks">
+        <div class="clock main">
+          <span class="t"><span id="clkB">--:--</span><span class="ap" id="apB"></span></span>
+          <span class="lbl">بغداد</span>
+        </div>
+        <div class="clock sec">
+          <span class="t"><span id="clkC">--:--</span><span class="ap" id="apC"></span></span>
+          <span class="lbl">القاهرة</span>
+        </div>
+      </div>
+      <div class="dates">
+        <span class="d1" id="dGreg">—</span>
+        <span class="d2" id="dHijri">—</span>
+      </div>
+    </section>
+
+    <div class="grid">
 
     <button class="card" id="openSalary" type="button" aria-haspopup="dialog">
       <div class="crow">
@@ -160,6 +202,7 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
       <div class="go"><span>افتح المشاريع</span><span class="arr" aria-hidden="true">‹</span></div>
     </a>
 
+    </div>
   </div>
 </main>
 
@@ -190,6 +233,35 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
   var rate = FALLBACK_EG, rateLive = false, rateUpd = "";
   var nf2 = new Intl.NumberFormat('en-US', {maximumFractionDigits: 2});
   var nf0 = new Intl.NumberFormat('en-US', {maximumFractionDigits: 0});
+
+  /* ---------- التاريخ والوقت ---------- */
+  var elB = document.getElementById('clkB'), elApB = document.getElementById('apB'),
+      elC = document.getElementById('clkC'), elApC = document.getElementById('apC'),
+      elGreg = document.getElementById('dGreg'), elHij = document.getElementById('dHijri');
+  var fmtMin = new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Baghdad', minute:'2-digit'});
+  var fmtMinC = new Intl.DateTimeFormat('en-GB', {timeZone:'Africa/Cairo', minute:'2-digit'});
+  var fmtHourB = new Intl.DateTimeFormat('ar-EG-u-nu-latn', {timeZone:'Asia/Baghdad', hour:'numeric', hour12:true});
+  var fmtHourC = new Intl.DateTimeFormat('ar-EG-u-nu-latn', {timeZone:'Africa/Cairo', hour:'numeric', hour12:true});
+  var fmtGreg = new Intl.DateTimeFormat('ar-EG-u-nu-latn', {timeZone:'Asia/Baghdad', weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  var fmtHij;
+  try{ fmtHij = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', {timeZone:'Asia/Baghdad', day:'numeric', month:'long', year:'numeric'}); }catch(e){ fmtHij = null; }
+  function pick(fmt, now, type){
+    var p = fmt.formatToParts(now);
+    for(var i=0;i<p.length;i++){ if(p[i].type === type) return p[i].value; }
+    return '';
+  }
+  function tick(){
+    var now = new Date();
+    elB.textContent = pick(fmtHourB, now, 'hour') + ':' + pick(fmtMin, now, 'minute');
+    elApB.textContent = pick(fmtHourB, now, 'dayPeriod');
+    elC.textContent = pick(fmtHourC, now, 'hour') + ':' + pick(fmtMinC, now, 'minute');
+    elApC.textContent = pick(fmtHourC, now, 'dayPeriod');
+    elGreg.textContent = fmtGreg.format(now);
+    elHij.textContent = fmtHij ? (fmtHij.format(now) + ' هـ') : '';
+  }
+  tick();
+  setInterval(tick, 15000);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) tick(); });
 
   /* ---------- الوضع الفاتح/الداكن ---------- */
   var root = document.documentElement, tBtn = document.getElementById('themeBtn'), tIcon = document.getElementById('themeIcon');
