@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المشاريع · خالد بورتال</title>
+<meta name="description" content="مشاريع خالد: كل تطبيق وحالته في مكان واحد.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="البورتال">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="portal.css">
+<style>
+main{align-items:flex-start;padding-top:26px}
+.pwrap{width:100%;max-width:880px;margin:0 auto}
+.phead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 2px 18px}
+.phead h1{font-size:26px;font-weight:800;letter-spacing:-.6px;margin:0}
+.pcount{font-size:12.5px;color:var(--grey);font-weight:600}
+.pgrid{display:grid;grid-template-columns:1fr;gap:14px}
+.pcard{
+  display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:22px;
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+  text-decoration:none;color:inherit;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.pcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-h)}
+.pcard:active{transform:translateY(0) scale(.995)}
+.pcard:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 55%,transparent),var(--shadow-h)}
+.ptop{display:flex;align-items:center;gap:13px}
+.ptop .ic{width:46px;height:46px;border-radius:14px}
+.ptop .ic svg{width:24px;height:24px}
+.pname{flex:1;min-width:0}
+.pname .tt{font-size:18px}
+.pdesc{font-size:13.5px;color:var(--grey);margin:0;line-height:1.65}
+.pcard .go{margin-top:-2px}
+.empty{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 20px;text-align:center;color:var(--grey);font-size:13.5px}
+.retry{margin-top:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-size:13px;font-weight:700;padding:9px 16px;border-radius:99px;cursor:pointer}
+@media(min-width:760px){
+  main{padding-top:44px}
+  .pgrid{grid-template-columns:1fr 1fr;gap:18px}
+  .phead h1{font-size:30px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html" aria-label="رجوع إلى البورتال">
+    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:scaleX(-1)">
+      <path d="M15 5l-7 7 7 7"></path>
+    </svg>
+    المشاريع
+  </a>
+  <button class="tog" id="themeBtn" type="button" aria-label="تبديل الوضع الفاتح والداكن">
+    <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+    </svg>
+  </button>
+</header>
+
+<main>
+  <div class="pwrap">
+    <div class="phead">
+      <h1>المشاريع</h1>
+      <span class="pcount" id="pcount"></span>
+    </div>
+    <div class="pgrid" id="pgrid">
+      <div class="empty">جاري التحميل…</div>
+    </div>
+  </div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var ICONS = {
+    clock: '<circle cx="12" cy="12.5" r="8.5"></circle><path d="M12 7.5v5l3 2"></path><path d="M9 2.5h6"></path>',
+    box: '<path d="M3.5 8.2 12 4l8.5 4.2v7.6L12 20l-8.5-4.2z"></path><path d="M3.5 8.2 12 12.4l8.5-4.2M12 12.4V20"></path>',
+    chart: '<path d="M4 20h16"></path><path d="M6.5 20v-6M11.5 20V8M16.5 20v-9"></path><path d="M4 6.5 9 4l4.5 2.5L20 3"></path>',
+    sign: '<path d="M4 8h16v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"></path><path d="M8 8V6a4 4 0 0 1 8 0v2"></path><path d="M8 13h8"></path>',
+    orders: '<rect x="5" y="4" width="14" height="17" rx="3"></rect><path d="M9 4V3h6v1"></path><path d="M9 10h6M9 14h6M9 18h3"></path>',
+    cart: '<circle cx="9.5" cy="19" r="1.6"></circle><circle cx="17" cy="19" r="1.6"></circle><path d="M3 4h2l2.5 10h10L20 7H6"></path>',
+    grid: '<rect x="3.5" y="3.5" width="7" height="7" rx="2"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="2"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="2"></rect><path d="M14 17h6M17 14v6"></path>'
+  };
+  var TINT = ['b','o','g','p','t'];
+  var LABEL = {live:'شغال', building:'تحت الإنشاء', paused:'متوقف'};
+  var RANK = {live:0, building:1, paused:2};
+
+  /* ---------- الوضع الفاتح/الداكن ---------- */
+  var root = document.documentElement, tBtn = document.getElementById('themeBtn'), tIcon = document.getElementById('themeIcon');
+  var SUN = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>';
+  var MOON = '<path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a7 7 0 0 0 10.8 10.8z"></path>';
+  function applyTheme(t){
+    root.setAttribute('data-theme', t);
+    tIcon.innerHTML = (t === 'dark') ? MOON : SUN;
+    var m = document.querySelector('meta[name=theme-color]:not([media])');
+    if(!m){ m = document.createElement('meta'); m.name='theme-color'; document.head.appendChild(m); }
+    m.setAttribute('content', t === 'dark' ? '#000000' : '#f5f5f7');
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('kp-theme'); } catch(e){}
+  var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(saved || (sysDark ? 'dark' : 'light'));
+  tBtn.addEventListener('click', function(){
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem('kp-theme', next); } catch(e){}
+  });
+
+  /* ---------- قائمة المشاريع ---------- */
+  var grid = document.getElementById('pgrid'), count = document.getElementById('pcount');
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function card(p, i){
+    var st = (p.status === 'live' || p.status === 'building' || p.status === 'paused') ? p.status : 'paused';
+    var ic = ICONS[p.icon] || ICONS.grid;
+    var tint = TINT[i % TINT.length];
+    return '<a class="pcard" href="' + esc(p.url) + '">' +
+      '<div class="ptop">' +
+        '<span class="ic ' + tint + '" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ic + '</svg></span>' +
+        '<div class="pname"><p class="tt">' + esc(p.name) + '</p></div>' +
+        '<span class="pill ' + st + '">' + LABEL[st] + '</span>' +
+      '</div>' +
+      '<p class="pdesc">' + esc(p.desc) + '</p>' +
+      '<div class="go"><span>افتح المشروع</span><span class="arr" aria-hidden="true">‹</span></div>' +
+    '</a>';
+  }
+  function render(list){
+    list = list.slice().sort(function(a,b){
+      return (RANK[a.status] == null ? 9 : RANK[a.status]) - (RANK[b.status] == null ? 9 : RANK[b.status]);
+    });
+    grid.innerHTML = list.map(card).join('');
+    var c = {live:0, building:0, paused:0};
+    list.forEach(function(p){ if(c[p.status] != null) c[p.status]++; });
+    var parts = [list.length + ' مشاريع'];
+    if(c.live) parts.push(c.live + ' شغالة');
+    if(c.building) parts.push(c.building + ' تحت الإنشاء');
+    if(c.paused) parts.push(c.paused + ' متوقف');
+    count.textContent = parts.join(' · ');
+  }
+  function fail(){
+    grid.innerHTML = '<div class="empty">مش قادر أحمّل قائمة المشاريع دلوقتي.' +
+      '<div><button class="retry" type="button" id="retryBtn">جرّب تاني</button></div></div>';
+    var b = document.getElementById('retryBtn');
+    if(b) b.addEventListener('click', load);
+  }
+  function load(){
+    fetch('projects.json?t=' + Date.now(), {cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); })
+      .then(function(list){ if(!Array.isArray(list)) throw new Error('bad'); render(list); })
+      .catch(fail);
+  }
+  load();
+})();
+</script>
+</body>
+</html>
