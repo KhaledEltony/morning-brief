@@ -139,6 +139,7 @@ html[data-theme="dark"] .rate{background:#2c2c2e;border-color:#3a3a3c}
 .rate span{font-size:11.5px;color:var(--grey);font-weight:600;white-space:nowrap}
 .rate input{width:78px;border:0;border-bottom:1px dashed color-mix(in srgb,var(--grey) 45%,transparent);background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:800;text-align:end;outline:none;font-variant-numeric:tabular-nums;padding:1px 0}
 .rate input:focus{border-bottom-color:var(--blue)}
+.rate-reset{margin-top:8px;border:0;background:transparent;color:var(--blue);font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;padding:2px 0;text-decoration:underline}
 .iw{display:flex;align-items:center;gap:10px;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
 html[data-theme="dark"] .iw{background:#2c2c2e;border-color:#3a3a3c}
 .iw span{color:var(--grey);font-weight:700;font-size:16px}
@@ -326,6 +327,7 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
       <div class="rate"><span>سعر الشركة</span><input id="perIn" type="text" inputmode="decimal" autocomplete="off" aria-label="سعر الشركة بالدينار"></div>
       <div class="rate"><span>سعر الدولار في مصر</span><input id="rateIn" type="text" inputmode="decimal" autocomplete="off" aria-label="سعر الدولار بالجنيه المصري"></div>
     </div>
+    <button class="rate-reset" id="rateReset" type="button" hidden>استخدم سعر اليوم بدل اليدوي</button>
     <div class="fml" id="fml"></div>
     <div class="src" id="src">جاري تحميل سعر اليوم…</div>
   </div>
@@ -418,6 +420,7 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
       src = document.getElementById('src'),
       segEl = document.getElementById('curSeg'),
       goRates = document.getElementById('goRates'),
+      rateReset = document.getElementById('rateReset'),
       opener = null;
 
   var CURS = {
@@ -425,7 +428,7 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
     IQD: {lbl:'الراتب بالدينار العراقي', sym:'د.ع', ph:'2,062,500', unit:'دينار', row:'بالدينار'},
     EGP: {lbl:'الراتب بالجنيه المصري', sym:'ج.م', ph:'67,413', unit:'جنيه', row:'بالجنيه المصري'}
   };
-  var cur = 'USD', manualRate = false;
+  var cur = 'USD', manualRate = false, liveRate = FALLBACK_EG;
 
   function parseNum(v){
     var s = String(v || '').replace(/[\u0660-\u0669]/g, function(d){ return String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d)); });
@@ -478,9 +481,12 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
       fml.innerHTML = '<span dir="ltr">' + nf0.format(Math.round(amt)) + ' ÷ ' + nf2.format(rate) + ' = ' + nf2.format(usd) + '</span> دولار<br>' +
         '<span dir="ltr">' + nf2.format(usd) + ' × ' + nf0.format(PER) + ' = ' + nf0.format(Math.round(vals.IQD)) + '</span> دينار';
     }
-    src.textContent = (rateLive
-      ? 'سعر الدولار في مصر: ' + nf2.format(rate) + ' جنيه' + (rateUpd ? ' · آخر تحديث ' + fmtDate(rateUpd) : '')
-      : 'سعر محفوظ من آخر تحديث: ' + nf2.format(rate) + ' جنيه') + (manualRate ? ' · معدّل يدوي' : '');
+    src.textContent = manualRate
+      ? 'سعر الدولار في مصر (معدّل يدوي): ' + nf2.format(rate) + ' جنيه'
+      : (rateLive
+        ? 'سعر الدولار في مصر: ' + nf2.format(rate) + ' جنيه' + (rateUpd ? ' · آخر تحديث ' + fmtDate(rateUpd) : '')
+        : 'سعر محفوظ من آخر تحديث: ' + nf2.format(rate) + ' جنيه');
+    if(rateReset) rateReset.hidden = !manualRate;
     if(goRates) goRates.textContent = 'سعر الشركة ' + nf0.format(PER) + ' · سعر مصر ' + nf2.format(rate);
   }
   function setCur(code){
@@ -543,6 +549,12 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
   });
   rateIn.addEventListener('blur', function(){ rateIn.value = nf2.format(rate); calc(); });
 
+  rateReset.addEventListener('click', function(){
+    manualRate = false;
+    rate = liveRate || FALLBACK_EG;
+    try { localStorage.removeItem('kp-egp-manual'); } catch(e){}
+    calc();
+  });
   try {
     var sp = parseFloat(localStorage.getItem('kp-per'));
     if(sp > 0) PER = sp;
@@ -561,7 +573,8 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
     .then(function(r){ return r.ok ? r.json() : null; })
     .then(function(j){
       if(j && j.eg && !manualRate){
-        rate = parseFloat(j.eg) || FALLBACK_EG;
+        liveRate = parseFloat(j.eg) || FALLBACK_EG;
+        if(!manualRate) rate = liveRate;
         rateUpd = j.egUpd || '';
         rateLive = true;
       }
