@@ -96,7 +96,7 @@ html[data-theme="dark"] .rem-b{background:#2c2c2e}
   .shell{padding-left:272px}
   .side{
     position:fixed;top:0;left:0;bottom:0;width:272px;z-index:30;
-    overflow-y:auto;padding:20px 18px;
+    overflow-y:auto;padding:86px 18px 22px;
     border-radius:0;box-shadow:none;border-inline-end:0;
     border-inline-start:1px solid var(--line);
   }
@@ -536,7 +536,7 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
     }
     if(alerts.length){
       html += '<div class="sec">تنبيهات</div>';
-      alerts.forEach(function(a){ html += row(a, sideItems.length, false); sideItems.push(a); });
+      alerts.forEach(function(a){ html += row(a, sideItems.length, true); sideItems.push(a); });
     }
     if(!html){ html = '<div class="side-empty">مفيش حاجة مفتوحة.</div>'; }
     sideBody.innerHTML = html;
