@@ -372,6 +372,10 @@
    {
     "t": "2026-12-22T08:44:12+03:00",
     "v": 53.93
+   },
+   {
+    "t": "2026-12-22T08:47:12+03:00",
+    "v": 53.93
    }
   ],
   "iq": [
@@ -745,6 +749,10 @@
    },
    {
     "t": "2026-12-22T08:44:12+03:00",
+    "v": 168325
+   },
+   {
+    "t": "2026-12-22T08:47:12+03:00",
     "v": 168325
    }
   ],
@@ -1120,6 +1128,10 @@
    {
     "t": "2026-12-22T08:44:12+03:00",
     "v": 5462
+   },
+   {
+    "t": "2026-12-22T08:47:12+03:00",
+    "v": 5471
    }
   ]
  },
@@ -1195,25 +1207,25 @@
   "src": "ياهو فاينانس · إغلاق يومي",
   "asof": "2026-12-22"
  },
- "gen": "2026-12-22T08:44:12+03:00",
- "genAr": "٠٨:٤٤",
+ "gen": "2026-12-22T08:47:12+03:00",
+ "genAr": "٠٨:٤٧",
  "date": "الثلاثاء ٢٢ ديسمبر ٢٠٢٦",
  "rates": {
   "eg": 53.93,
   "egUsd": 53.93,
   "iqOfficial": 1513.25,
   "egUpd": "2026-12-22T03:02:31+03:00",
-  "gold": 5462,
-  "goldOz": 3600.45,
-  "goldUpd": "2026-12-22T08:44:13+03:00",
+  "gold": 5471,
+  "goldOz": 3606.05,
+  "goldUpd": "2026-12-22T08:47:13+03:00",
   "iqUsd": 1683.25,
   "iq": 168325,
   "iqBuy": 168325,
-  "iqUpd": "2026-12-22T08:44:14+03:00",
+  "iqUpd": "2026-12-22T08:47:14+03:00",
   "iqSrcOk": true,
   "iqSrc": "xeiqd usd page",
   "prev_eg": 53.93,
-  "prev_gold": 5461,
+  "prev_gold": 5462,
   "prev_iq": 168325,
   "cbiUsd": 1510.0,
   "cbiNote": "من موقع البنك المركزي"
@@ -1231,7 +1243,7 @@
    "max": 24,
    "min": 8
   },
-  "upd": "2026-12-22T08:44:16+03:00",
+  "upd": "2026-12-22T08:47:15+03:00",
   "src": "open-meteo"
  },
  "sal": {
@@ -1243,7 +1255,7 @@
  },
  "sections": {
   "news": {
-   "upd": "2026-12-22T08:45:00+03:00",
+   "upd": "2026-12-22T08:47:52+03:00",
    "src": "BBC عربي · CNN عربي · RT عربي · أخبار جوجل",
    "items": [
     {
@@ -1525,14 +1537,6 @@
      "ts": "2026-12-21T18:28:00+03:00"
     },
     {
-     "t": "12 مقاتلة إف-16 أمريكية تتجه نحو الشرق الأوسط برفقة 4 طائرات تزود بالوقود",
-     "u": "https://news.google.com/rss/articles/CBMi3gJBVV95cUxOWjJ1Uk15NWRob3lmSERXdXJrdXFlRmNheHNRd2pOU1gtMXpwRUw4NXJGY2pycnJod1hCMl9BRFpLT0QxQTRUZ1N6ZjJzVzBZOWVNNTV2YkFxOFlqdTJwbzYtZmoxQVRPSkw1d2hVYUR6cWV3dmNTVUQ5LUFUSWlNb3NjeU5xemJmTk1NUUNIN1NueFN3YURGWGpmZWtrTThPTzQ5VXRlLWYtVGlUN2IzcHBUUnV6ZnFreWhJOXhHdENhOVl3UFBKcHI0YjZINF9VejJrN2xRSUZ0czgwdDZsYkxhYXUwWWJjVDcwZ1BiVGl2eTBLVnMzb1BMT2llQ0VaT1hrNEpQUExxOURlRFA3NDVORjRpaVZRTkFDMW5IY3JSWHZYWTlwNkNfOXZLaEx4amphal9KZ19fdlhnQ0x1WGlHdWZRTGJUOGV3SjdJeC1abzNUTXI4aW1nV1hBZw?oc=5",
-     "m": "موقع الدفاع العربي",
-     "scl": "الشرق الأوسط",
-     "sc": "me",
-     "ts": "2026-12-21T18:05:54+03:00"
-    },
-    {
      "t": "شيري تستعد لإطلاق TIGGO V في أسواق الشرق الأوسط.. سيارة متعددة الاستخدامات مصممة لتلبية احتياجات العائلات الكبيرة",
      "u": "https://news.google.com/rss/articles/CBMi3AZBVV95cUxNdVBGUnFoakZjZnlrLUR1dDBaNl9nYzBiN1k4alhQYWFVeWFPbllHX1hSdVRoREZIWElYQThTWFVOcXExS0JNMVNhSnNRZFZRZU1ncXVXT0Zsc0ZQZVBLUlIzQ3ctNV9oeG9YTGNGU2ZHTVBka0xtbmp0OHRlWWY1em9WVWxxSDJvTnRGb0xYOFNPVVJkSjI0NnNQWU1zOXhPbHU0QUl3TDRtNkczVUpRQTFEbzdfU25VTjdmWnE2Vm8wNnFFc25WcGZYSnpmVG43SlZTYlp1SWxiM0poYU9jbjExNGVDbV9xWU9EanFvemdaSHdzME5faDczaEVPRlZFcTBDei1BOEROV3NqZll4WEtPa2lGYWhBenNqNXNiUVlLaWNxVjV2a3lsdGRHdzZ5cDFuSTR5bjBjT3Fta3NuZlhFOUtDYVVsZlBRNlZjT3BHRTJUR2pFTHFyMDdZVFVGX1F4d3FmOFhtVk5EUVJNSG1FMUFQaEtXV3F1cFdka1Z5UVN3YXl0SmJZWkRDLWlvaG1tQlBRVVA5cENPTHlabFVJcEZmTDhfaUZwMjZnT0VsYXdFRHpPZ0ZDWXJPSExEbThMRkQxeXdwR0lFblJxTHVoMFdPM3lnQklVenkxWjVQYmd6bFdEaHV3QmhibjRLbjFVNTNIQ1padW5rWmIxdnlMMGJXZ1FkckQ2ZVZGT2daeWJCZmVMQ2w0dl9WWFZ0VUl6Tm8xWi1sNnUwMUJiSWk0LUh2YmVRanZJbllvbGY4YmpRa0pHTnhKb1dRSjVndzlXSWk4blNHNnY4Rm9IRDh2TmZWelZHdUFubU9ZVnRORzlNUjlnNEItZ2NiVG9iUjNZYnVsZzVtc0o1MTNjOWRSSUZETnFlV0swMm1uNzk3UWExemFjZXJBNHVWcGhuNWdrVWpWN29mSVdjOGN4TXNsWEZ0cVlpbzVFRWE0TGIzUm5pMlliYnRRcjFqZk5DSFNTTTFwRW1uM0EtOUFxNTROLUtFNTU5LUZDU0NRb1EyRjFJT0ZJWlM5OFlIalUtQjVfSG9iNlIycFhWYkNKYXBBTktFemM3WVl6RVpNUUN5aTJETmtiR0JORkQ2NTQ5MFBfa2VoWmlRZHc4UUpPTVFxODhweVc5RXlQVNIB4gZBVV95cUxQbmRKZDhybWpxdmh3amZUY3JrOGRVTmstTXRTdFM4NDBfYi00UFczSzdOMmo5Nk8yM0FoNTRRVl94bm1DdTR0NDB4bVAyTmFJOE9FVUhnNzlFdnVhcUdhbnp2RFV5SGJQMmM4bk5YaFFpcUtmeXowa1k4emotWExFWFlJdTdtdXlnTDh2bXFkMG11ZW9EQlZOMjRSZlF3UTJPNUNnS1VnQlZyZTY3SjdUS0xHUXRFMk01Mk8xeVUtV0dDZHZ1ZFNyRUtEVE9fS3N6bXFfVU4wcVFKcWJGLURYVDUwelBjbk96Wmszell4X056REhQLWxjaEItMmktSHJWWjV6QWo1MGtWTG5xSVF1LVZSREtOVkZiNllxeEF6bkNJcnpUc3dpQkZJcWJfbzRGMEMtaVlpcjlfSENacDZ3c2lYcnc4Tzh2STZWOVdBRG9Fd2lDNFBIUV92YUdHNUdDSVRvVEtLVktOTERiVWRjbmJPdTJ3QzI0d1RmY0h5T0QtVVR1ZXRqWW9LOFltUUx1a3ZMeTRjbWZzc29XQTFWcGZnY2tDbVpzQnladmhzczMtVHBpbF92c2FnOEFkQnZKWGxKYkY1M0dnTFVzWXJmRjEzU1B4c3A5Q3BXM28yaGJ2RWFwbGgtWXhWbGZsbzBIUEZlR25kSFFIX3lpSndCbWEzQmhscVBITlVpLW9OUjdoaTNKdVRTUkZMNUdHWUNTbVJ3eTBaMWV3UG5VUmpQeWphR2w0eUUzMHVMOS1hTFgtMjNSdmZtQ1ZLa20wNWg0c3lGWlBiQ01XcDFFeU1KU3RzejdwbXpXdTVjZmdKYm44NDJENzQwbmpXSHZZLWg2MS1wZGpib0NFQWdYdzctM0l6SEpkWUtYYkhmTGFvWGM5b1JyYmNzVVhTM2FxWDFkMDNWaFlLc3Z0YVIzSE1iUGtmWVdCRzRqS0JNYU5FYzlaZVNVMDE4VEZVQUFKdVlTX282azJ5akRTN3hHQk1uNXVSNlpRci03QktYQWFjSWhGcldVVGZVcVRUczUxSVRhSkN6UUxkU1VPdTRTaHh0S1M5YndhS0NLMU41b3NpMGdQN2ozenc0bGNZVXpSTm5NZHE4WmxGZWRTWlVYTzZ1d3RuZVlxdm5xLW9POFVHMk16dw?oc=5",
      "m": "Masrawy",
@@ -1555,6 +1559,14 @@
      "scl": "العراق",
      "sc": "iq",
      "ts": "2026-12-21T15:25:00+03:00"
+    },
+    {
+     "t": "الرئيس السيسي يؤكد لآيزنكوت ضرورة العمل على تحقيق السلام في الشرق الأوسط",
+     "u": "https://news.google.com/rss/articles/CBMi0wJBVV95cUxPZG9kTnllRVlrdWQtRGFCQnNYZGRQakhzd0YtN2FpeVhtTEU5SUtSekRSdkdCZldvOGY4cVh0RUZNeURsM2pZeTF0U1g0Um1DbTUzazk2Yzkxd3dBVWVqR2xBRVo3cjB6RzNhakNHdGlOYlY1X29Jd1hyN1FVcjYzTC1NTXBaQmpaQlZTUVRFWDlhaHQwYjVBUVhWN21GQTlSVmViRnZ2c1RfcFJleUxIeHNfM0hjMHFGQ1JIQ0ZXMTV2eDFMNGF1Q2FxWVUzZ3hmTmhXY21GSHFvbmlQTVdLRW9nX09Ja2tkUDJBRC1WazRvMGVBTW5tbS0tNXI5YlNQcHUyS3BsMG15SkVvUTk2aE4za0lRVTlZaVhCSEpxVlQ3Vl9FXzRfbk1odjBZcFgtc2trdWFTakx2UUtiRVl0WThiZ0E3bEdKaWllYU9NRnRwQXM?oc=5",
+     "m": "جريدة حابي",
+     "scl": "الشرق الأوسط",
+     "sc": "me",
+     "ts": "2026-12-21T13:54:24+03:00"
     },
     {
      "t": "مصر: السيسي يتلقى اتصالًا من رئيس وزراء إسرائيل.. وهذا ما ناقشاه",
@@ -4313,7 +4325,7 @@
    }
   },
   "shop": {
-   "upd": "2026-12-22T08:45:07+03:00",
+   "upd": "2026-12-22T08:47:59+03:00",
    "src": "Miswag · أسعار المنتجات اللي بتشتريها",
    "items": [
     {
@@ -4366,7 +4378,7 @@
    "items": []
   },
   "jobs": {
-   "upd": "2026-12-22T08:45:13+03:00",
+   "upd": "2026-12-22T08:48:25+03:00",
    "src": "LinkedIn · وظايف مفتوحة دلوقتي (مصر والعراق)",
    "items": [
     {
@@ -4429,7 +4441,8 @@
      "m": "القاهرة القاهرة مصر",
      "d": "2026-12-01",
      "u": "https://www.linkedin.com/jobs/view/4488136310/",
-     "q": "operations manager"
+     "q": "operations manager",
+     "req": "of the candidate. We do not discriminate against any employee or applicant based on their gender, age, sexual orientation, nationality, marital status, pregnancy/maternity, disability, race, religion and beliefs, or any other status protected by applicable laws wherever we operate. We are committed to building inclusive and diverse teams,"
     },
     {
      "t": "Center Operations Manager (Ain Shams)",
@@ -4437,15 +4450,17 @@
      "m": "القاهرة القاهرة مصر",
      "d": "2026-10-13",
      "u": "https://www.linkedin.com/jobs/view/4478115476/",
-     "q": "operations manager"
+     "q": "operations manager",
+     "req": "from the donor center; ensures accurate labeling and documentation; and, authorizes final shipment. • Perform a review of the documentation of unsuitable test results and the disposition of the associated results. • Document, investigate, and perform root cause analysis for deviations and customer complaints, specifically in how they rela"
     },
     {
-     "t": "Mall Operation Manager",
-     "c": "KAD Commercial Property Management",
-     "m": "الجيزة الجيزة مصر",
-     "d": "2026-08-07",
-     "u": "https://www.linkedin.com/jobs/view/4450744111/",
-     "q": "operations manager"
+     "t": "Center Operations Manager",
+     "c": "Grifols Egypt for Plasma Derivatives (GEPD)",
+     "m": "القاهرة القاهرة مصر",
+     "d": "2026-10-12",
+     "u": "https://www.linkedin.com/jobs/view/4477586239/",
+     "q": "operations manager",
+     "req": "from the donor center; ensures accurate labeling and documentation; and, authorizes final shipment. Perform a review of the documentation of unsuitable test results and the disposition of the associated results. Document, investigate, and perform root cause analysis for deviations and customer complaints, specifically, in how they relate "
     },
     {
      "t": "Operations Manager",
@@ -4453,7 +4468,8 @@
      "m": "محافظة البصرة العراق",
      "d": "2026-12-17",
      "u": "https://www.linkedin.com/jobs/view/4486982419/",
-     "q": "operations manager"
+     "q": "operations manager",
+     "req": "and local safety and quality standards. • Collaborate closely with commercial, engineering and service teams to deliver exceptional customer outcomes. • Develop, mentor and lead a high-performing team while fostering engagement and accountability. • Manage multiple workshops and service activities across the business unit. • Identify and "
     }
    ]
   }
