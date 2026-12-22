@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحليل حركة المخازن — داشبورد إدارية</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#F2F3F5;color:#1E2530;font-family:Arial,"Segoe UI",Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:24px 22px 48px}
+  .n{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums}
+  .mono{font-variant-numeric:tabular-nums;color:#5A6573;font-size:12.5px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+  .btn{background:#2F3A4A;color:#fff;border:none;border-radius:10px;padding:9px 16px;font-size:13px;
+       font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+  .btn:hover{background:#1E2530}
+  .btn.ghost{background:#fff;color:#3B4654;border:1px solid #DDE3EA}
+  .head{background:#fff;border-radius:16px;padding:22px 26px;display:flex;justify-content:space-between;
+        align-items:flex-start;gap:20px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+  .head h1{margin:0 0 6px;font-size:22px;letter-spacing:-.2px}
+  .head .sub{color:#6B7684;font-size:12.5px;line-height:1.9}
+  .chip{background:#EEF2F7;color:#33415C;border-radius:999px;padding:7px 14px;font-size:13px;white-space:nowrap}
+  .status{background:#fff;border-radius:12px;padding:11px 16px;margin-top:12px;font-size:12px;display:flex;
+          align-items:center;gap:9px;box-shadow:0 1px 2px rgba(16,24,40,.05);line-height:1.6}
+  .status .dot{width:8px;height:8px;border-radius:50%;flex:none}
+  .status.ok{color:#3B6B5F;border-right:3px solid #3E8E7E} .status.ok .dot{background:#3E8E7E}
+  .status.err{color:#8E3B31;background:#FDF1EF;border-right:3px solid #C0574B} .status.err .dot{background:#C0574B}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
+  .card{background:#fff;border-radius:14px;padding:18px 18px 16px;box-shadow:0 1px 2px rgba(16,24,40,.05);
+        border-top:3px solid #DDE3EA;min-width:0}
+  .kpi.blue{border-top-color:#3F6FA8} .kpi.teal{border-top-color:#3E8E7E} .kpi.indigo{border-top-color:#5B6BA8}
+  .kpi.slate{border-top-color:#7D8B9B} .kpi.amber{border-top-color:#E9B44C} .kpi.red{border-top-color:#C0574B}
+  .kpi.violet{border-top-color:#7A6BA8}
+  .kpi-label{font-size:12px;color:#6B7684;margin-bottom:10px;line-height:1.5}
+  .kpi-value{font-size:23px;font-weight:700;letter-spacing:-.4px}
+  .kpi-sub{font-size:11px;color:#8A94A2;margin-top:8px;line-height:1.7}
+  .up{color:#3E8E7E} .down{color:#C0574B}
+  .acts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+  .act{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(16,24,40,.05);
+       border-right:3px solid #3F6FA8;font-size:12px;color:#3B4654;line-height:1.7;min-width:0}
+  .act b{display:block;font-size:11px;color:#8A94A2;font-weight:400;margin-bottom:5px}
+  .sec{background:#fff;border-radius:16px;padding:22px 24px;margin-top:16px;box-shadow:0 1px 2px rgba(16,24,40,.05);min-width:0}
+  .sec h2{margin:0;font-size:15px;font-weight:700}
+  .sec .hint{color:#7A8593;font-size:12px;margin-top:5px;line-height:1.8}
+  .sechead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:16px}
+  svg{width:100%;height:auto;display:block}
+  .ax{font-size:10px;fill:#96A0AD;text-anchor:middle;font-family:Arial}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{text-align:right;font-weight:400;color:#8A94A2;font-size:11px;padding:0 8px 8px;border-bottom:1px solid #ECEFF3;line-height:1.5}
+  td{padding:8px;border-bottom:1px solid #F3F5F7;vertical-align:middle}
+  tr:last-child td{border-bottom:none}
+  .num{text-align:left;font-variant-numeric:tabular-nums;font-weight:600}
+  .ctr{text-align:center}
+  .name{color:#2A3340;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pill{border-radius:999px;padding:2px 9px;font-size:11px;display:inline-block}
+  .p-hi{background:#FBEAE8;color:#A84236} .p-md{background:#FDF3DF;color:#8A6417} .p-lo{background:#EEF1F4;color:#65707D}
+  .seg{height:14px;display:inline-block}
+  .stack{display:flex;border-radius:8px;overflow:hidden;margin:6px 0 12px}
+  .lg{font-size:11.5px;color:#5A6573;margin-left:16px;display:inline-block}
+  .lg i{width:9px;height:9px;border-radius:2px;display:inline-block;margin-left:5px}
+  .catrow{display:flex;align-items:center;gap:12px;margin-bottom:9px;font-size:12.5px}
+  .catname{width:230px;color:#39424F;flex:none}
+  .catbar{flex:1;background:#F1F3F6;height:9px;border-radius:5px;overflow:hidden}
+  .catbar i{display:block;height:100%;background:#3F6FA8;border-radius:5px}
+  .catnum{width:52px;text-align:left;font-variant-numeric:tabular-nums;color:#5A6573}
+  .note{font-size:11.5px;color:#8A94A2;line-height:1.85;margin-top:14px;border-top:1px dashed #E6EAEF;padding-top:12px}
+  .flag{background:#FDF3DF;border-right:3px solid #E9B44C;padding:10px 12px;border-radius:8px;font-size:12.5px;
+        color:#6B5A2E;line-height:1.8;margin-top:12px}
+  .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .printfoot{display:none}
+  @media(max-width:900px){
+    .grid{grid-template-columns:repeat(2,1fr);gap:10px} .twocol{grid-template-columns:1fr}
+    .acts{grid-template-columns:1fr;gap:10px}
+    .wrap{padding:14px 12px 32px} .head{flex-direction:column;gap:12px;padding:18px 16px}
+    .head h1{font-size:19px} .kpi-value{font-size:20px} .kpi-sub{font-size:10.5px}
+    .sechead{flex-direction:column;align-items:flex-start;gap:8px} .chip{font-size:11.5px;padding:5px 11px}
+    .catname{width:auto;flex:1} .name{max-width:none;white-space:normal}
+    .sec{padding:16px 14px} table{font-size:11.5px} td,th{padding:6px 5px}
+  }
+  @media(max-width:560px){ .grid{grid-template-columns:1fr} .hide-sm{display:none} .kpi-value{font-size:22px} }
+
+  @media print{
+    @page{ size:A4; margin:10mm 9mm 15mm 9mm; }
+    html,body{background:#fff}
+    .wrap{max-width:none;padding:0 0 10mm}
+    .noprint{display:none !important}
+    *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .head,.card,.sec,.status{box-shadow:none;border:1px solid #E4E8ED}
+    .card{border-top-width:3px}
+    .grid,.head,.status{ break-inside:avoid; page-break-inside:avoid; }
+    .blk, .acts{ break-inside:avoid; page-break-inside:avoid; }
+    .sechead, table, svg, .twocol>div, .stack, .catrow, .flag, .note{ break-inside:avoid; page-break-inside:avoid; }
+    .sec{ break-inside:auto; page-break-inside:auto; }
+    h2{ break-after:avoid; page-break-after:avoid; }
+    .sec{ margin-top:10px; }
+    .printfoot{display:flex; position:fixed; bottom:0; right:0; left:0;
+      justify-content:space-between; font-size:9px; color:#6B7684;
+      border-top:1px solid #E6EAEF; padding:4px 0 0; background:#fff}
+    .pagebreak{ break-before:page; page-break-before:always; }
+  }
+</style></head>
+<body><div class="wrap">
+  <div class="topbar noprint">
+    <div>
+      <button class="btn" onclick="exportPDF()">⬇ تصدير PDF</button>
+      <button class="btn ghost" onclick="location.reload()">تحديث</button>
+    </div>
+    <div class="mono" id="srcnote"></div>
+  </div>
+  <div id="app"></div>
+  <div class="printfoot">
+    <span>تحليل حركة المخازن — SAP Business One</span>
+    <span>الفترة: <span id="pfPeriod"></span> · صُدّر في: <span id="pfTime"></span></span>
+  </div>
+</div>
+<script>
+const SNAP = {"settings": {"from": "2026-12-01", "to": "2026-12-22", "updated": "22-12-2026 14:58", "rows": 142139, "state": "ok", "msg": ""}, "meta": {"rows": 142139, "items": 554, "customers": 76, "dateMin": "2025-01-01", "dateMax": "2026-12-22", "warehouses": ["RM1 Raw Material Bakery", "PRD1 Production Bakery", "FG1 Finished Goods Bakery", "FG2 Finished Goods Pasta", "PRD2 Production Pasta", "RM2 Raw Material Pasta", "RMRT Croissant", "PRD3 Production inside Main Warehouses"]}, "summary": [["Delivery — قيمة", 5913272840.0, "-13.87%"], ["Delivery — عدد", 302, "-14.20%"], ["الكمية المشحونة", 1532700.0, "-7.89%"], ["مبيعات العبور", 5540374580.0, "-6.49%"], ["البيع المباشر", 372898260.0, "-60.38%"], ["حصة العبور %", 93.69, "86.29%"], ["PRD1 — نسبة التغليف %", 34.42, "37.25%"], ["PRD2 — نسبة التغليف %", 29.54, "24.1%"], ["سطور الحركة", 4923, "-19.26%"], ["مبيعات العبور — حسابات", 31, ""], ["البيع المباشر — حسابات", 9, ""], ["زمن البقاء — الوسيط", 28.8, ""], ["نسبة الخروج في أقل من 24 ساعة %", 35.2, ""], ["نسبة البقاء أكثر من 7 أيام %", 20.0, ""], ["زمن البقاء — أقل من 24 ساعة", 608, ""], ["زمن البقاء — 1 إلى 3 أيام", 461, ""], ["زمن البقاء — 3 إلى 7 أيام", 315, ""], ["زمن البقاء — أكثر من 7 أيام", 345, ""]], "prod": [["2025-01", "", "", 379358072.38, 1185456962.28, 32.0, "", "", 25172369.62, -0.0, NaN], ["2025-02", "", "", 376659121.53, 1177302016.36, 31.99, "", "", 111513339.94, 474703890.53, 23.49], ["2025-03", "", "", 440736966.7, 1260241561.34, 34.97, "", "", 106435583.54, 453711194.82, 23.46], ["2025-04", "", "", 589748246.21, 2011340174.81, 29.32, "", "", 115660207.65, 574435363.19, 20.13], ["2025-05", "", "", 767280284.67, 2415540617.58, 31.76, "", "", 58499794.11, 351141337.31, 16.66], ["2025-06", "", "", 983140154.44, 2509823204.19, 39.17, "", "", 86064463.9, 511155053.65, 16.84], ["2025-07", "", "", 1338256261.37, 3664227870.4, 36.52, "", "", 141834541.43, 756316123.96, 18.75], ["2025-08", "", "", 1176126894.66, 3067175125.08, 38.35, "", "", 140502757.12, 764935049.0, 18.37], ["2025-09", "", "", 1329254525.75, 3911990894.09, 33.98, "", "", 57841690.7, 230788120.47, 25.06], ["2025-10", "", "", 1294027454.38, 3557653458.15, 36.37, "", "", 136064467.03, 572568670.42, 23.76], ["2025-11", "", "", 1208568191.41, 3248441763.28, 37.2, "", "", 51034075.34, 433133467.87, 11.78], ["2025-12", "", "", 747716529.06, 2223489336.21, 33.63, "", "", 33846861.12, 178331527.85, 18.98], ["2026-01", "", "", 936191719.69, 2527343219.04, 37.04, "", "", 137514332.79, 577709363.95, 23.8], ["2026-02", "", "", 731047687.68, 2253428740.82, 32.44, "", "", 251551872.82, 1199010322.19, 20.98], ["2026-03", "", "", 770871743.7, 2476807755.3, 31.12, "", "", 395923940.61, 1887435572.04, 20.98], ["2026-04", "", "", 1037876452.5, 11044821095.93, 9.4, "", "", 551275677.98, 2715342417.18, 20.3], ["2026-05", "", "", 1147686511.32, 4894330392.41, 23.45, "", "", 402320137.31, 2043309493.61, 19.69], ["2026-06", "", "", 1481366730.9, 3995861301.8, 37.07, "", "", 314421011.54, 1277255422.97, 24.62], ["2026-07", "", "", 1549166857.64, 4322040897.31, 35.84, "", "", 107210413.01, 638472481.11, 16.79], ["2026-08", "", "", 1534604426.85, 4151930199.44, 36.96, "", "", 345775270.8, 1245428781.43, 27.76], ["2026-09", "", "", 982927567.92, 2639033768.57, 37.25, "", "", 186453800.7, 855910158.23, 21.78], ["2026-10", "", "", 1051668872.39, 3008143154.71, 34.96, "", "", 512183901.08, 1979027161.86, 25.88], ["2026-11", "", "", 1070685197.45, 2998751905.34, 35.7, "", "", 353917833.85, 1578626105.58, 22.42], ["2026-12", "", "", 662428562.6, 1924413223.63, 34.42, "", "", 207820920.9, 703567837.42, 29.54]], "channels": [["2025-01", 466932000.0, 0.0, 100.0, 97.0], ["2025-02", 0.0, 0.0, "", 106.0], ["2025-03", 0.0, 0.0, "", 91.0], ["2025-04", 0.0, 0.0, "", 157.0], ["2025-05", 0.0, 0.0, "", 198.0], ["2025-06", 0.0, 0.0, "", 246.0], ["2025-07", 0.0, 0.0, "", 269.0], ["2025-08", 1672621356.0, 0.0, 100.0, 276.0], ["2025-09", 6380103291.2, 20500.0, 100.0, 299.0], ["2025-10", 6034739891.2, 58226688.0, 99.04, 274.0], ["2025-11", 5115132823.2, 59408640.0, 98.85, 234.0], ["2025-12", 4432293361.6, 144072582.0, 96.85, 233.0], ["2026-01", 4957980379.2, 590878405.6, 89.35, 294.0], ["2026-02", 5689917394.0, 22170750.0, 99.61, 344.0], ["2026-03", 5005784912.8, 1406228104.0, 78.07, 363.0], ["2026-04", 7199987947.6, 1662397800.0, 81.24, 485.0], ["2026-05", 6919648780.0, 1501012750.0, 82.17, 433.0], ["2026-06", 7797641900.0, 1164026500.0, 87.01, 431.0], ["2026-07", 5698073990.0, 49850300.0, 99.13, 284.0], ["2026-08", 8549370190.0, 113284280.0, 98.69, 429.0], ["2026-09", 8918262353.0, 379465750.0, 95.92, 465.0], ["2026-10", 10237905286.0, 466317500.0, 95.64, 529.0], ["2026-11", 8746303650.0, 1126352100.0, 88.59, 511.0], ["2026-12", 5540374580.0, 372898260.0, 93.69, 302.0]], "topcust": [["مبيعات العبور", "مركز الدورة", 1657617330.0], ["مبيعات العبور", "مركز الحلة", 510051324.0], ["مبيعات العبور", "مركز الجبيلة", 372410492.0], ["مبيعات العبور", "مركز النجف", 354331284.0], ["مبيعات العبور", "مركز الناصرية", 347017804.0], ["البيع المباشر", "Abdul Rahman Muhammad Najm (Abu Jannah)", 93558400.0], ["البيع المباشر", "Mohammed Khaled Al-Helou (Khayrat Nineveh)", 54264000.0], ["البيع المباشر", "Faiz Abbas Obaid", 53088000.0], ["البيع المباشر", "Al Batreeq Food Products Co. - Fad Shi Brand", 47308800.0], ["البيع المباشر", "Qirat Al-Mas General Trading Company - Retail Sales", 39893060.0]], "alerts": [["FG30011", "كرواسون فراولة ميدي 20*4 قطعة شرنك", "Finished Goods", "FG1", "Finished Goods Bakery", 0.0, "2026-12-22", 16, 0, "عالي"], ["FG30010", "كرواسون فانيلا  ميدي 20*4 قطعة شرنك", "Finished Goods", "FG1", "Finished Goods Bakery", 0.0, "2026-12-22", 11, 0, "عالي"], ["PKG2063", "Display Box biscuit Reio x24", "Packaging Materials", "RM1", "Raw Material Bakery", 0.0, "2026-12-21", 8, 0, "عالي"], ["FG30008", "كرواسون شوكلاتة ميدي 4*20 قطعة شرنك", "Finished Goods", "RMRT", "Croissant", 0.0, "2026-12-22", 3, 0, "عالي"], ["ING0180", "Noodles flour private label", "Raw materials", "RM2", "Raw Material Pasta", 0.0, "2026-12-21", 26, 1, "عالي"], ["FG60018", "معكرونة شعرية  250 غرام * 20", "Finished Goods", "FG2", "Finished Goods Pasta", 0.0, "2026-12-20", 4, 1, "عالي"], ["PKG1023", "Master Box Chocolate bar Smiley 45 Gm", "Packaging Materials", "RM1", "Raw Material Bakery", 0.0, "2026-12-17", 5, 4, "عالي"], ["PKG1024", "Master Box Banana bar Smiley 45 Gm", "Packaging Materials", "RM1", "Raw Material Bakery", 0.0, "2026-12-16", 7, 5, "عالي"], ["PKG4014", "Chocolate Daily Cake OPP", "Packaging Materials", "RM1", "Raw Material Bakery", 0.0, "2026-12-16", 8, 6, "عالي"], ["PKG4018", "Orange Daily Cake Display Box 24 PCS", "Packaging Materials", "RM1", "Raw Material Bakery", 0.0, "2026-12-15", 5, 6, "عالي"], ["FG20026", "بسكويت (بسكوتي) محشو بكريمة الشوكولاته عدد 6 في القطعة 24*6", "Finished Goods", "FG1", "Finished Goods Bakery", 0.0, "2026-12-15", 2, 6, "عالي"], ["PKG3001", "Roll cellophane Croissant Strawberry", "Packaging Materials", "RMRT", "Croissant", 0.0, "2026-12-14", 24, 7, "عالي"], ["FG60014", "معكرونة شعرية  100 غرام * 30", "Finished Goods", "FG2", "Finished Goods Pasta", 0.0, "2026-12-15", 6, 7, "عالي"], ["PKG6030", "Carton Hot chili noodles flavor 40 Pcs", "Packaging Materials", "RM2", "Raw Material Pasta", 0.0, "2026-12-15", 1, 7, "عالي"]], "staff": [["Ahmed Hussein", 3217, 1333, 1884, 0, 17, "11:00", 65.3], ["Khaled Eltony", 1263, 396, 664, 203, 21, "8:00", 25.7], ["Yaseen Rabeea", 266, 0, 228, 38, 19, "8:00", 5.4], ["Ali tolbeh", 148, 0, 148, 0, 21, "7:00", 3.0], ["Ahmad Mikawi", 25, 0, 25, 0, 11, "7:00", 0.5], ["Mohammad Abdallah", 2, 0, 2, 0, 1, "13:00", 0.0], ["Youssef Gamel", 2, 0, 2, 0, 2, "7:00", 0.0]], "hours": [["7:00", 234], ["8:00", 715], ["9:00", 711], ["10:00", 817], ["11:00", 732], ["12:00", 338], ["13:00", 427], ["14:00", 681], ["15:00", 187], ["16:00", 72], ["19:00", 9]], "remarks": [["تحويل مخزني (طلب تحويل)", 2698, 54.8], ["سكيب بلاستك (كراتين الشحن)", 1142, 23.2], ["منطقة/عميل (نص عربي)", 587, 11.92], ["بدون ملاحظات", 255, 5.18], ["شراء (طلب/أمر شراء)", 241, 4.9]], "toppkg": [["PKG3004", "Display Box midi Croissant Chocolate", 330669442.94], ["PKG3003", "Roll cellophane Croissant Chocolate", 164141040.86], ["PKG6001", "Noodles Roll Cellophane Vegetable Flavor 70GR", 68166957.57], ["PKG1009", "Mamoul Al Tamr round can", 67003979.84], ["PKG2063", "Display Box biscuit Reio x24", 65397288.23]], "prodcur": {"PRD1": {"pkg_in": 872760113.5699999, "pkg_return": 210331550.97, "pkg_net": 662428562.5999999, "raw_in": 1331717033.01, "fg_out": 1924413223.6299999, "ratio": 34.42}, "PRD2": {"pkg_in": 212680093.04000005, "pkg_return": 4859172.140000001, "pkg_net": 207820920.90000004, "raw_in": 468577126.74, "fg_out": 703567837.4200001, "ratio": 29.54}}, "prodprev": {"PRD1": {"pkg_in": 936063585.3299999, "pkg_return": 134309919.54999998, "pkg_net": 801753665.78, "raw_in": 1439466895.07, "fg_out": 2152595721.7400002, "ratio": 37.25}, "PRD2": {"pkg_in": 337678406.67999995, "pkg_return": 70841329.36, "pkg_net": 266837077.31999993, "raw_in": 871489377.87, "fg_out": 1107272032.13, "ratio": 24.1}}, "priorities": {"منخفض": 214, "عالي": 126, "متوسط": 70}, "alertsByWh": {"FG1": 33, "FG2": 26, "RM1": 185, "RM2": 38, "RMRT": 128}, "alertTotal": 410, "dwell": {"n": 1729, "median": 28.8, "under24": 35.2, "over7d": 20.0}};
+const CONFIG = {
+  sheetId: '',                     // ← يُملأ بعد إنشاء شيت «حركة المخازن»
+  tabs: { settings:'الإعدادات', summary:'الملخص', prod:'الإنتاج', channels:'قنوات البيع',
+          topcust:'أعلى العملاء', toppkg:'أعلى أصناف التغليف', alerts:'تنبيهات المخزون',
+          staff:'الموظفين', hours:'الساعات', remarks:'الملاحظات' }
+};
+const AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+/* ---------- أدوات ---------- */
+const num = v => { if (v === null || v === undefined || v === '') return 0;
+  const n = Number(String(v).replace(/,/g,'').replace(/[^\d.\-]/g,''));
+  return isNaN(n) ? 0 : n; };
+const N = s => '<span class="n">' + s + '</span>';
+const int = v => N(num(v).toLocaleString('en-US'));
+function money(v){ const x = Math.abs(num(v));
+  if (x >= 1e9) return N((num(v)/1e9).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' مليار');
+  if (x >= 1e6) return N((num(v)/1e6).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1}) + ' مليون');
+  return N(num(v).toLocaleString('en-US',{maximumFractionDigits:0})); }
+function pct(x){ return N(num(x).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}) + '%'); }
+function delta(v){ if (!v) return ''; const s = String(v);
+  const cls = s.trim().startsWith('-') ? 'down' : 'up';
+  return '<span class="' + cls + '">' + N(s) + '</span>'; }
+function periodLabel(s){
+  const a = new Date(String(s.from) + 'T00:00:00'), b = new Date(String(s.to) + 'T00:00:00');
+  const sameMonth = a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear();
+  return sameMonth ? (a.getDate() + ' – ' + b.getDate() + ' ' + AR_MONTHS[b.getMonth()] + ' ' + b.getFullYear())
+                   : (a.getDate() + ' ' + AR_MONTHS[a.getMonth()] + ' – ' + b.getDate() + ' ' + AR_MONTHS[b.getMonth()] + ' ' + b.getFullYear()); }
+
+/* ---------- قراءة الشيت ---------- */
+function parseCSV(text){
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i+1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+    else if (c !== '\r') cell += c;
+  }
+  if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+  return rows.filter(r => r.length && r.join('') !== '');
+}
+async function tab(name){
+  const url = 'https://docs.google.com/spreadsheets/d/' + CONFIG.sheetId +
+              '/gviz/tq?tqx=out:csv&sheet=' + encodeURIComponent(name);
+  const r = await fetch(url, {cache:'no-store'});
+  if (!r.ok) throw new Error('تعذر قراءة تاب: ' + name);
+  return parseCSV(await r.text());
+}
+async function loadLive(){
+  const [st, su, pr, chn, tc, tp, al, sf, hr, rm] = await Promise.all([
+    tab(CONFIG.tabs.settings), tab(CONFIG.tabs.summary), tab(CONFIG.tabs.prod),
+    tab(CONFIG.tabs.channels), tab(CONFIG.tabs.topcust), tab(CONFIG.tabs.toppkg),
+    tab(CONFIG.tabs.alerts), tab(CONFIG.tabs.staff), tab(CONFIG.tabs.hours), tab(CONFIG.tabs.remarks)]);
+  const g = (rows, i, j) => (rows[i] && rows[i][j] !== undefined) ? rows[i][j] : '';
+  const d = JSON.parse(JSON.stringify(SNAP));
+  d.settings = { from: g(st,1,1), to: g(st,2,1), updated: String(g(st,4,1)), rows: num(g(st,5,1)),
+                 state: String(g(st,6,1) || 'ok'), msg: String(g(st,7,1) || '') };
+  d.summary = su.slice(1).map(r => [r[0], r[1], r[2]]);
+  d.prod = pr.slice(1).map(r => r.slice(0,11));
+  d.channels = chn.slice(1).map(r => r.slice(0,5));
+  d.topcust = tc.slice(1).map(r => [r[0], r[1], r[2]]);
+  d.toppkg = tp.slice(1).map(r => [r[0], r[1], r[2]]);
+  d.alerts = al.slice(1).map(r => r.slice(0,10));
+  d.staff = sf.slice(1).map(r => r.slice(0,8));
+  d.hours = hr.slice(1).map(r => [r[0], r[1]]);
+  d.remarks = rm.slice(1).map(r => [r[0], r[1], r[2]]);
+  d.live = true;
+  return d;
+}
+
+/* ---------- بيانات مشتقة ---------- */
+function derive(d){
+  const S = {}; (d.summary||[]).forEach(r => S[String(r[0]).trim()] = { v: r[1], c: r[2] });
+  const get = (k, f) => (S[k] ? S[k][f] : '');
+  const last = (d.prod||[]).filter(r => r && r[0]).slice(-1)[0] || [];
+  const prevRow = (d.prod||[]).filter(r => r && r[0] && String(r[0]).indexOf('2026-11') === 0)[0] || [];
+  const alerts = d.alerts || [];
+  const alertTotal = num(d.alertTotal || 0) || alerts.length;
+  const prio = { 'عالي':0, 'متوسط':0, 'منخفض':0 };
+  if (d.priorities) { Object.keys(prio).forEach(k => prio[k] = num(d.priorities[k])); }
+  else alerts.forEach(a => { const p = String(a[9]); if (prio[p] !== undefined) prio[p]++; });
+  const byWh = {}; alerts.forEach(a => { byWh[a[3]] = (byWh[a[3]]||0)+1; });
+  const dwell = { n: num(get('زمن البقاء — أقل من 24 ساعة','v')) + num(get('زمن البقاء — 1 إلى 3 أيام','v')) +
+                     num(get('زمن البقاء — 3 إلى 7 أيام','v')) + num(get('زمن البقاء — أكثر من 7 أيام','v')),
+                  median: num(get('زمن البقاء — الوسيط','v')),
+                  under24: num(get('نسبة الخروج في أقل من 24 ساعة %','v')),
+                  over7d: num(get('نسبة البقاء أكثر من 7 أيام %','v')) };
+  const prodCur = { PRD1: { net: num(last[3]), fg: num(last[4]), ratio: num(last[5]) },
+                    PRD2: { net: num(last[8]), fg: num(last[9]), ratio: num(last[10]) } };
+  const prodPrev = { PRD1: { ratio: num(prevRow[5]) }, PRD2: { ratio: num(prevRow[10]) } };
+  return { S, get, alerts, alertTotal, prio, byWh, dwell, prodCur, prodPrev, last, prevRow };
+}
+
+/* ---------- رسوم ---------- */
+function ratioChart(rows){
+  const data = rows.filter(r => r && String(r[0]).indexOf('2026') === 0);
+  if (!data.length) return '';
+  const W=980,H=240,PAD=44, n=data.length, step=(W-PAD*2)/n;
+  const vals = data.flatMap(r => [num(r[5]), num(r[10])]).filter(v => v > 0);
+  const ymax = Math.max.apply(null, vals.concat([10])) * 1.15;
+  let gl='';
+  for (let g=0; g<=Math.floor(ymax); g+=10){
+    const y=H-40-(g/ymax)*(H-90);
+    gl += '<line x1="'+PAD+'" y1="'+y.toFixed(1)+'" x2="'+(W-PAD)+'" y2="'+y.toFixed(1)+'" stroke="#F1F3F6"/>' +
+          '<text x="'+(PAD-8)+'" y="'+(y+3).toFixed(1)+'" class="ax" style="text-anchor:end">'+g+'%</text>';
+  }
+  let xl='';
+  data.forEach((r,i)=>{ if(i%2===0) xl += '<text x="'+(PAD+i*step+step/2).toFixed(1)+'" y="'+(H-18)+'" class="ax">'+String(r[0]).slice(5,7)+'</text>'; });
+  const line = (idx,color) => {
+    let pts=[], dots='';
+    data.forEach((r,i)=>{ const v=num(r[idx]); if(!v) return;
+      const x=PAD+i*step+step/2, y=H-40-(v/ymax)*(H-90);
+      pts.push(x.toFixed(1)+','+y.toFixed(1));
+      dots += '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="2.8" fill="'+color+'"/>'; });
+    return {poly: '<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+color+'" stroke-width="2"/>', dots: dots};
+  };
+  const a=line(5,'#C08A2E'), b=line(10,'#3F6FA8');
+  return '<svg viewBox="0 0 '+W+' '+H+'">'+gl+xl+a.poly+a.dots+b.poly+b.dots+'</svg>' +
+    '<div><span class="lg"><i style="background:#C08A2E"></i>PRD1 Production Bakery</span>' +
+    '<span class="lg"><i style="background:#3F6FA8"></i>PRD2 Production Pasta</span></div>';
+}
+function channelChart(rows){
+  const data = rows.filter(r => r && String(r[0]).indexOf('2026') === 0);
+  if (!data.length) return '';
+  const W=980,PAD=44,n=data.length,step=(W-PAD*2)/n;
+  const max = Math.max.apply(null, data.map(r => num(r[1])+num(r[2]))) || 1;
+  let bars='';
+  data.forEach((r,i)=>{
+    const ob=num(r[1]), di=num(r[2]);
+    const hb=(ob/max)*140, hd=(di/max)*140, x=PAD+i*step+step*0.18;
+    bars += '<rect x="'+x.toFixed(1)+'" y="'+(150-hb).toFixed(1)+'" width="'+(step*0.64).toFixed(1)+'" height="'+hb.toFixed(1)+'" fill="#3E8E7E" rx="2"/>';
+    if (hd>0) bars += '<rect x="'+x.toFixed(1)+'" y="'+(150-hb-hd).toFixed(1)+'" width="'+(step*0.64).toFixed(1)+'" height="'+hd.toFixed(1)+'" fill="#C08A2E" rx="2"/>';
+    bars += '<text x="'+(x+step*0.32).toFixed(1)+'" y="168" class="ax">'+String(r[0]).slice(5,7)+'</text>';
+  });
+  return '<svg viewBox="0 0 '+W+' 180">'+bars+'<line x1="'+PAD+'" y1="150" x2="'+(W-PAD)+'" y2="150" stroke="#E6EAEF"/></svg>' +
+    '<div><span class="lg"><i style="background:#3E8E7E"></i>مبيعات العبور</span>' +
+    '<span class="lg"><i style="background:#C08A2E"></i>البيع المباشر</span>' +
+    '<span class="lg" style="color:#96A0AD">شهر 12 لحد 22 ديسمبر</span></div>';
+}
+function hourChart(rows){
+  if (!rows.length) return {svg:'', peak:''};
+  const W=980,PAD=44,n=rows.length,step=(W-PAD*2)/n;
+  const max = Math.max.apply(null, rows.map(r => num(r[1]))) || 1;
+  const peakIdx = rows.reduce((m,r,i)=> num(r[1])>num(rows[m][1])?i:m, 0);
+  let bars='';
+  rows.forEach((r,i)=>{
+    const h=(num(r[1])/max)*120, x=PAD+i*step;
+    bars += '<rect x="'+(x+step*0.2).toFixed(1)+'" y="'+(150-h).toFixed(1)+'" width="'+(step*0.6).toFixed(1)+
+            '" height="'+h.toFixed(1)+'" rx="3" fill="'+(i===peakIdx?'#2F3A4A':'#9FB3C8')+'"/>';
+    bars += '<text x="'+(x+step/2).toFixed(1)+'" y="168" class="ax">'+String(r[0]).replace(':00','')+'</text>';
+  });
+  return {svg:'<svg viewBox="0 0 '+W+' 180">'+bars+'<line x1="'+PAD+'" y1="150" x2="'+(W-PAD)+'" y2="150" stroke="#E6EAEF"/></svg>',
+          peak: String(rows[peakIdx][0])};
+}
+
+/* ---------- الرسم ---------- */
+function render(d){
+  const D = derive(d), S = D.S, get = D.get;
+  const novRatio = k => num(String(get(k,'c')||'').replace('%',''));
+  const period = periodLabel(d.settings);
+  const ch = d.channels || [];
+  const obV = num(get('مبيعات العبور','v')), diV = num(get('البيع المباشر','v'));
+  const tot = obV + diV || 1;
+
+  const cards = [
+    ['blue','قيمة الشحنات (Delivery)', money(get('Delivery — قيمة','v')),
+      int(get('Delivery — عدد','v')) + ' شحنة · مقابل نوفمبر ' + delta(get('Delivery — قيمة','c'))],
+    ['teal','مبيعات العبور', money(obV), int(get('مبيعات العبور — حسابات','v')) + ' حساب · ' +
+      pct(obV/tot*100) + ' من القيمة · مقابل نوفمبر ' + delta(get('مبيعات العبور','c'))],
+    ['indigo','البيع المباشر', money(diV), int(get('البيع المباشر — حسابات','v')) + ' حساب · ' +
+      pct(diV/tot*100) + ' من القيمة · مقابل نوفمبر ' + delta(get('البيع المباشر','c'))],
+    ['slate','الكمية المشحونة', int(get('الكمية المشحونة','v')),
+      'وحدة بيع · مقابل نوفمبر ' + delta(get('الكمية المشحونة','c'))],
+    ['amber','نسبة التغليف — Production Bakery', pct(D.prodCur.PRD1.ratio),
+      'صافي التغليف ÷ Finished Goods Stock Out · نوفمبر ' + pct(novRatio('PRD1 — نسبة التغليف %'))],
+    ['amber','نسبة التغليف — Production Pasta', pct(D.prodCur.PRD2.ratio),
+      'صافي التغليف ÷ Finished Goods Stock Out · نوفمبر ' + pct(novRatio('PRD2 — نسبة التغليف %'))],
+    ['red','أصناف رصيدها صفر', N(String(D.alertTotal)),
+      int(D.prio['عالي']) + ' عالي · ' + int(D.prio['متوسط']) + ' متوسط · مخازن التخزين بس'],
+    ['violet','زمن البقاء قبل الشحن', N(D.dwell.median.toLocaleString('en-US') + ' ساعة'),
+      'الوسيط · ' + pct(D.dwell.over7d) + ' يقعد أكثر من 7 أيام']
+  ];
+  const cardsHtml = cards.map(c => '<div class="card kpi '+c[0]+'"><div class="kpi-label">'+c[1]+
+    '</div><div class="kpi-value">'+c[2]+'</div><div class="kpi-sub">'+c[3]+'</div></div>').join('');
+
+  const statusHtml = (d.settings.state === 'ok')
+    ? '<div class="status ok"><span class="dot"></span>الشيت محدّث — آخر تحديث '+N(String(d.settings.updated))+
+      ' · '+int(d.settings.rows)+' سطر · الحساب جوه الشيت، والصفحة بتقرا الملخص وقت الفتح</div>'
+    : '<div class="status err"><span class="dot"></span>التحديث متوقف: '+String(d.settings.msg||'خطأ غير معروف')+
+      '. الأرقام المعروضة من آخر تحديث ناجح ('+N(String(d.settings.updated))+') — صلّح التصدير والزق تاني</div>';
+
+  const last = D.last, prevRow = D.prevRow;
+  const prodRows = [
+    ['PRD1','Production Bakery', D.prodCur.PRD1, novRatio('PRD1 — نسبة التغليف %')],
+    ['PRD2','Production Pasta', D.prodCur.PRD2, novRatio('PRD2 — نسبة التغليف %')]
+  ].map(r => '<tr><td class="name">'+N(r[0])+' — '+r[1]+'</td>'+
+      '<td class="num">'+money(r[2].net)+'</td><td class="num">'+money(r[2].fg)+'</td>'+
+      '<td class="num">'+pct(r[2].ratio)+'</td><td class="num">'+pct(r[3])+'</td></tr>').join('');
+
+  const pkgRows = (d.toppkg||[]).map(p => '<tr><td class="mono">'+p[0]+'</td><td class="name">'+p[1]+
+      '</td><td class="num">'+money(p[2])+'</td></tr>').join('');
+
+  const alertsTop = D.alerts.slice(0,14).map(a => {
+    const cls = a[9]==='عالي'?'p-hi':(a[9]==='متوسط'?'p-md':'p-lo');
+    return '<tr><td class="mono hide-sm">'+a[0]+'</td><td class="name">'+a[1]+'</td>'+
+      '<td class="ctr">'+N(a[3])+'</td><td class="num">'+N(num(a[5]).toLocaleString('en-US'))+'</td>'+
+      '<td class="ctr hide-sm">'+N(a[6])+'</td><td class="num">'+N(String(a[7]))+'</td>'+
+      '<td class="ctr"><span class="pill '+cls+'">'+a[9]+'</span></td></tr>';
+  }).join('');
+
+  const staffRows = (d.staff||[]).filter(u => num(u[1]) >= 3).map(u =>
+    '<tr><td class="name">'+u[0]+'</td><td class="num">'+int(u[1])+'</td>'+
+    '<td class="num hide-sm">'+int(u[2])+'</td><td class="num hide-sm">'+int(u[3])+'</td>'+
+    '<td class="num hide-sm">'+int(u[4])+'</td><td class="ctr">'+N(String(u[6]))+'</td>'+
+    '<td class="num">'+pct(u[7])+'</td></tr>').join('');
+
+  const hc = hourChart(d.hours||[]);
+
+  const db = [num(get('زمن البقاء — أقل من 24 ساعة','v')), num(get('زمن البقاء — 1 إلى 3 أيام','v')),
+              num(get('زمن البقاء — 3 إلى 7 أيام','v')), num(get('زمن البقاء — أكثر من 7 أيام','v'))];
+  const dlabels = ['أقل من 24 ساعة','1–3 أيام','3–7 أيام','أكثر من 7 أيام'];
+  const dcolors = ['#3E8E7E','#7FA8C9','#E9B44C','#C0574B'];
+  const dtotal = db.reduce((a,b)=>a+b,0) || 1;
+  const seg = db.map((v,i)=>'<div class="seg" style="width:'+(v/dtotal*100).toFixed(2)+'%;background:'+dcolors[i]+'"></div>').join('');
+  const dlegend = db.map((v,i)=>'<span class="lg"><i style="background:'+dcolors[i]+'"></i>'+dlabels[i]+' — '+N(v.toLocaleString('en-US'))+'</span>').join('');
+
+  const cmax = Math.max.apply(null, (d.remarks||[]).map(r=>num(r[1])).concat([1]));
+  const catRows = (d.remarks||[]).map(c => '<div class="catrow"><span class="catname">'+c[0]+
+    '</span><span class="catbar"><i style="width:'+(num(c[1])/cmax*100).toFixed(1)+'%"></i></span>'+
+    '<span class="catnum">'+N(num(c[1]).toLocaleString('en-US'))+'</span></div>').join('');
+
+  const topOb = (d.topcust||[]).filter(r=>r[0]==='مبيعات العبور').map(c=>
+    '<tr><td class="name">'+c[1]+'</td><td class="num">'+money(c[2])+'</td></tr>').join('');
+  const topDi = (d.topcust||[]).filter(r=>r[0]==='البيع المباشر').map(c=>
+    '<tr><td class="name">'+c[1]+'</td><td class="num">'+money(c[2])+'</td></tr>').join('');
+
+  const whLine = (d.meta && d.meta.warehouses ? d.meta.warehouses : []).join(' · ');
+
+  document.getElementById('app').innerHTML = `
+  <div class="head">
+    <div>
+      <h1>تحليل حركة المخازن</h1>
+      <div class="sub">داشبورد إدارية من حركة SAP Business One — 8 مخازن: ${whLine}<br>
+      ${int(d.settings.rows)} سطر حركة · ${int((d.meta||{}).items)} صنف · ${int((d.meta||{}).customers)} عميل ·
+      من ${N((d.meta||{}).dateMin||'')} إلى ${N((d.meta||{}).dateMax||'')}</div>
+    </div>
+    <div class="chip">الفترة: <b>${period}</b></div>
+  </div>
+  ${statusHtml}
+
+  <div class="grid">${cardsHtml}</div>
+
+  <div class="acts">
+    <div class="act"><b>قرار 1</b>راجع أمر صرف التغليف في الأيام اللي النسبة فيها فوق الطبيعي — الرقم فيها أكبر من الإنتاج المسجل.</div>
+    <div class="act" style="border-right-color:#C0574B"><b>قرار 2</b>أصناف الأولوية «عالي» محتاجة قرار شراء أو إغلاق — إما تتورّد أو تتوقف.</div>
+    <div class="act" style="border-right-color:#5B6BA8"><b>قرار 3</b>الجزء اللي بيقعد أكثر من أسبوع في المخزن بيستهلك مساحة — يستحق مراجعة سياسة الشحن.</div>
+  </div>
+
+  <div class="sec"><div class="blk">
+    <div class="sechead">
+      <div><h2>الإنتاج — التغليف مقابل المنتج النهائي</h2>
+        <div class="hint">صافي التغليف = Packaging Materials Stock In إلى مخزن الإنتاج ناقص المرتجع. المنتج النهائي = Finished Goods Stock Out من نفس المخزن. الاتنين بقيمة Item_Line_Total. القياس لكل مستند مش ممكن: مفيش Transfer Request No. مشترك بين أمر صرف التغليف ومستند إنتاج المنتج النهائي.</div></div>
+      <div class="chip">أدق قياس متاح: لكل مخزن إنتاج</div>
+    </div>
+    <div class="tscroll"><table><thead><tr><th>مخزن الإنتاج</th><th class="num">صافي التغليف</th>
+      <th class="num">FG Out</th><th class="num">النسبة</th><th class="num">نوفمبر</th></tr></thead>
+      <tbody>${prodRows}</tbody></table></div>
+    <div style="margin-top:18px"><div class="hint" style="margin-bottom:6px">النسبة شهريًا في 2026</div>
+      ${ratioChart(d.prod||[])}</div>
+  </div><div class="blk twocol" style="margin-top:16px">
+      <div><div class="hint" style="margin-bottom:8px">أعلى أصناف التغليف بالتكلفة</div>
+        <table><thead><tr><th>الصنف</th><th>الاسم</th><th class="num">القيمة</th></tr></thead><tbody>${pkgRows}</tbody></table></div>
+      <div><div class="hint" style="margin-bottom:8px">قراءة سريعة</div>
+        <div class="note" style="border:none;padding:0;margin:0">التغليف والإنتاج الاتنين بيتكلفوا بأساس SAP، فالنسبة مقارنة بتكلفة الإنتاج مش بسعر البيع. أعلى خمسة أصناف تغليف لو اتحسن استخدامها بيتأثر الرقم كله.</div></div>
+  </div></div>
+
+  <div class="sec"><div class="blk">
+    <div class="sechead">
+      <div><h2>قنوات البيع</h2>
+        <div class="hint">مبيعات العبور = حسابات Customers (مراكز العبور). البيع المباشر = Direct sales + الحسابات C0025 · C0001 · C0044 · C00289 · C0026.</div></div>
+      <div class="chip">شهريًا في 2026</div>
+    </div>
+    ${channelChart(ch)}
+  </div><div class="blk twocol" style="margin-top:16px">
+      <div><div class="hint" style="margin-bottom:8px">أعلى حسابات مبيعات العبور</div>
+        <table><thead><tr><th>الحساب</th><th class="num">القيمة</th></tr></thead><tbody>${topOb}</tbody></table></div>
+      <div><div class="hint" style="margin-bottom:8px">أعلى حسابات البيع المباشر</div>
+        <table><thead><tr><th>الحساب</th><th class="num">القيمة</th></tr></thead><tbody>${topDi}</tbody></table></div>
+  </div></div>
+
+  <div class="sec pagebreak"><div class="blk">
+    <div class="sechead">
+      <div><h2>تنبيهات المخزون — أصناف رصيدها صفر</h2>
+        <div class="hint">آخر Running_Balance لكل صنف ومخزن، لمخازن التخزين (RM1, RM2, RMRT, FG1, FG2). مخازن الإنتاج PRD مستثناة لأن الرصيد فيها صفر بطبيعته.</div></div>
+      <div class="chip">${int(D.prio['عالي'])} عالي · ${int(D.prio['متوسط'])} متوسط · ${int(D.prio['منخفض'])} منخفض</div>
+    </div>
+    <div class="tscroll"><table><thead><tr><th class="hide-sm">الكود</th><th>الصنف</th><th class="ctr">المخزن</th>
+      <th class="num">الرصيد</th><th class="ctr hide-sm">آخر حركة</th><th class="num">مرات النفاد</th>
+      <th class="ctr">الأولوية</th></tr></thead><tbody>${alertsTop}</tbody></table></div>
+    <div class="note">إجمالي الحالات ${int(D.alertTotal)} على مخازن التخزين. مفيش أي رصيد سالب في الملف.</div>
+  </div></div>
+
+  <div class="sec"><div class="blk">
+    <div class="sechead">
+      <div><h2>إنتاجية الفريق وساعات الذروة</h2>
+        <div class="hint">عدّاد الحركات لكل User_Name وساعة الذروة له. الرسم: توزيع سطور الحركة على ساعات Posting.</div></div>
+      <div class="chip">الذروة: <b>${N(hc.peak)}</b></div>
+    </div>
+    ${hc.svg}
+    <div class="tscroll"><table style="margin-top:14px"><thead><tr><th>User_Name</th><th class="num">إجمالي الحركات</th>
+      <th class="num hide-sm">Delivery</th><th class="num hide-sm">Inventory Transfer</th><th class="num hide-sm">Goods Receipt PO</th>
+      <th class="ctr">ساعة الذروة</th><th class="num">الحصة</th></tr></thead><tbody>${staffRows}</tbody></table></div>
+  </div></div>
+
+  <div class="sec"><div class="blk">
+    <div class="sechead">
+      <div><h2>زمن البقاء قبل الشحن</h2>
+        <div class="hint">من آخر Stock In لنفس الصنف والمخزن لحد سطر الـDelivery — مقاس على ${int(D.dwell.n)} سطر شحن.</div></div>
+      <div class="chip">الوسيط: <b>${N(D.dwell.median.toLocaleString('en-US') + ' ساعة')}</b></div>
+    </div>
+    <div class="stack">${seg}</div><div>${dlegend}</div>
+    <div class="note">${pct(D.dwell.under24)} من سطور الشحن بتخرج في أقل من يوم، و${pct(D.dwell.over7d)} بتعدي أسبوع داخل المخزن.</div>
+  </div></div>
+
+  <div class="sec"><div class="blk">
+    <div class="sechead">
+      <div><h2>تصنيف Remarks</h2><div class="hint">تصنيف آلي بالكلمات المفتاحية لملاحظات الحركة في الفترة.</div></div>
+      <div class="chip">${int((d.remarks||[]).reduce((a,c)=>a+num(c[1]),0))} سطر</div>
+    </div>
+    ${catRows}
+  </div></div>
+
+  <div class="note" style="text-align:center;border:none;margin-top:18px">
+    المصدر: تصدير Query Preview من SAP B1 · الفترة ${period}<br>
+    قيم مبيعات 2025 ناقصة في الملف (فبراير–يوليو Item_Line_Total = صفر)، فالمقارنة السنوية على الكميات مش القيمة.
+  </div>`;
+
+  document.getElementById('srcnote').textContent = d.live ? 'المصدر: شيت «حركة المخازن»' : 'نسخة مدمجة — لم يتم ربط الشيت بعد';
+  document.getElementById('pfPeriod').textContent = period;
+}
+
+/* ---------- تصدير PDF ---------- */
+function exportPDF(){
+  stampFooter();
+  document.title = 'تحليل حركة المخازن — ' + document.getElementById('pfPeriod').textContent;
+  setTimeout(() => window.print(), 60);
+}
+
+/* ---------- الإقلاع ---------- */
+function stampFooter(){
+  const now = new Date(), p = n => (n<10?'0':'')+n;
+  document.getElementById('pfTime').textContent =
+    p(now.getDate()) + '-' + p(now.getMonth()+1) + '-' + now.getFullYear() + ' ' +
+    p(now.getHours()) + ':' + p(now.getMinutes());
+}
+(async function(){
+  let data = SNAP;
+  if (CONFIG.sheetId) {
+    try { data = await loadLive(); }
+    catch (e) { data = JSON.parse(JSON.stringify(SNAP));
+      data.settings = Object.assign({}, data.settings, {state:'err', msg:'تعذر قراءة شيت «حركة المخازن»' }); }
+  }
+  render(data);
+  stampFooter();
+})();
+</script></body></html>
