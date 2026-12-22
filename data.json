@@ -368,6 +368,10 @@
    {
     "t": "2026-12-22T08:40:35+03:00",
     "v": 53.93
+   },
+   {
+    "t": "2026-12-22T08:44:12+03:00",
+    "v": 53.93
    }
   ],
   "iq": [
@@ -737,6 +741,10 @@
    },
    {
     "t": "2026-12-22T08:40:35+03:00",
+    "v": 168325
+   },
+   {
+    "t": "2026-12-22T08:44:12+03:00",
     "v": 168325
    }
   ],
@@ -1108,6 +1116,10 @@
    {
     "t": "2026-12-22T08:40:35+03:00",
     "v": 5461
+   },
+   {
+    "t": "2026-12-22T08:44:12+03:00",
+    "v": 5462
    }
   ]
  },
@@ -1177,31 +1189,31 @@
    },
    {
     "d": "2026-12-22",
-    "v": 5489
+    "v": 5484
    }
   ],
   "src": "ياهو فاينانس · إغلاق يومي",
   "asof": "2026-12-22"
  },
- "gen": "2026-12-22T08:40:35+03:00",
- "genAr": "٠٨:٤٠",
+ "gen": "2026-12-22T08:44:12+03:00",
+ "genAr": "٠٨:٤٤",
  "date": "الثلاثاء ٢٢ ديسمبر ٢٠٢٦",
  "rates": {
   "eg": 53.93,
   "egUsd": 53.93,
   "iqOfficial": 1513.25,
   "egUpd": "2026-12-22T03:02:31+03:00",
-  "gold": 5461,
-  "goldOz": 3599.45,
-  "goldUpd": "2026-12-22T08:40:36+03:00",
+  "gold": 5462,
+  "goldOz": 3600.45,
+  "goldUpd": "2026-12-22T08:44:13+03:00",
   "iqUsd": 1683.25,
   "iq": 168325,
   "iqBuy": 168325,
-  "iqUpd": "2026-12-22T08:40:37+03:00",
+  "iqUpd": "2026-12-22T08:44:14+03:00",
   "iqSrcOk": true,
   "iqSrc": "xeiqd usd page",
   "prev_eg": 53.93,
-  "prev_gold": 5462,
+  "prev_gold": 5461,
   "prev_iq": 168325,
   "cbiUsd": 1510.0,
   "cbiNote": "من موقع البنك المركزي"
@@ -1219,7 +1231,7 @@
    "max": 24,
    "min": 8
   },
-  "upd": "2026-12-22T08:40:38+03:00",
+  "upd": "2026-12-22T08:44:16+03:00",
   "src": "open-meteo"
  },
  "sal": {
@@ -1231,9 +1243,29 @@
  },
  "sections": {
   "news": {
-   "upd": "2026-12-22T08:41:08+03:00",
+   "upd": "2026-12-22T08:45:00+03:00",
    "src": "BBC عربي · CNN عربي · RT عربي · أخبار جوجل",
    "items": [
+    {
+     "t": "متحف بوشكين يستكشف حضور الطعام وتقاليده في تاريخ الفن",
+     "u": "https://rtarabic.com/culture/1866317-%D9%85%D8%AA%D8%AD%D9%81-%D8%A8%D9%88%D8%B4%D9%83%D9%8A%D9%86-%D9%8A%D8%B3%D8%AA%D9%83%D8%B4%D9%81-%D8%AD%D8%B6%D9%88%D8%B1-%D8%A7%D9%84%D8%B7%D8%B9%D8%A7%D9%85-%D9%88%D8%AA%D9%82%D8%A7%D9%84%D9%8A%D8%AF%D9%87-%D9%81%D9%8A-%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE-%D8%A7%D9%84%D9%81%D9%86/",
+     "m": "RT عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-22T08:41:48+03:00",
+     "q": "افتتح متحف بوشكين في موسكو معرضا لتقاليد الطعام وتجلياتها في الرسم والفنون التصويرية والفنون الزخرفية والتطبيقية، من أواخر القرن الـ15 حتى الثلث الأول من القرن الـ20.",
+     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b2a065d42360405c82bfd19.jpg"
+    },
+    {
+     "t": "محكمة تايلاندية تصدر حكماً بالإعدام على قاتلي الشقيقين الروسيين نازيموف",
+     "u": "https://rtarabic.com/world/1866328-%D9%85%D8%AD%D9%83%D9%85%D8%A9-%D8%AA%D8%A7%D9%8A%D9%84%D8%A7%D9%86%D8%AF%D9%8A%D8%A9-%D8%AA%D8%B5%D8%AF%D8%B1-%D8%AD%D9%83%D9%85%D8%A7-%D8%A8%D8%A7%D9%84%D8%A5%D8%B9%D8%AF%D8%A7%D9%85-%D8%B9%D9%84%D9%89-%D9%82%D8%A7%D8%AA%D9%84%D9%8A-%D8%A7%D9%84%D8%B4%D9%82%D9%8A%D9%82%D9%8A%D9%86-%D8%A7%D9%84%D8%B1%D9%88%D8%B3%D9%8A%D9%8A%D9%86-%D9%86%D8%A7%D8%B2%D9%8A%D9%85%D9%88%D9%81/",
+     "m": "RT عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-22T08:34:15+03:00",
+     "q": "أصدرت محكمة الجنايات في مدينة باتايا التايلاندية حكماً بالإعدام على مواطنين تايلانديين اثنين في قضية مقتل الشقيقين الروسيين الشابين ديانا ورومان نازيموف في يوليو الماضي.",
+     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b2a0d4e42360441af6c6e3b.webp"
+    },
     {
      "t": "روسيا وشركاؤها في رابطة الدول المستقلة.. ماذا تبقى للدولار من تجارة المليارات؟",
      "u": "https://rtarabic.com/russia/1866321-%D8%B1%D9%88%D8%B3%D9%8A%D8%A7-%D9%88%D8%B4%D8%B1%D9%83%D8%A7%D8%A4%D9%87%D8%A7-%D9%81%D9%8A-%D8%B1%D8%A7%D8%A8%D8%B7%D8%A9-%D8%A7%D9%84%D8%AF%D9%88%D9%84-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%82%D9%84%D8%A9-%D9%85%D8%A7%D8%B0%D8%A7-%D8%AA%D8%A8%D9%82%D9%89-%D9%84%D9%84%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D9%85%D9%86-%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA/",
@@ -1255,6 +1287,16 @@
      "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b2a09ff42360443330f5d92.png"
     },
     {
+     "t": "نتنياهو وجّه بالاستعداد لضربة محتملة ضد إيران قبل أداء الحكومة الجديدة اليمين",
+     "u": "https://rtarabic.com/world/1866324-%D9%86%D8%AA%D9%86%D9%8A%D8%A7%D9%87%D9%88-%D9%88%D8%AC%D9%87-%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B9%D8%AF%D8%A7%D8%AF-%D9%84%D8%B6%D8%B1%D8%A8%D8%A9-%D9%85%D8%AD%D8%AA%D9%85%D9%84%D8%A9-%D8%B6%D8%AF-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D9%82%D8%A8%D9%84-%D8%A3%D8%AF%D8%A7%D8%A1-%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D8%A7%D9%84%D9%8A%D9%85%D9%8A%D9%86/",
+     "m": "RT عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-22T08:23:16+03:00",
+     "q": "وجه رئيس الوزراء الإسرائيلي السابق بنيامين نتنياهو قبل يوم من أداء الحكومة الجديدة اليمين بالاستعداد لتنفيذ ضربة ضد إيران منفردة أو بالاشتراك مع واشنطن.",
+     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b2a0a3842360407c56daad2.jpg"
+    },
+    {
      "t": "بعد سجنه 15 عاما.. دبلوماسي أمريكي مخضرم يتنازل عن جنسيته في أطول قضية خيانة دبلوماسية",
      "u": "https://rtarabic.com/world/1866316-%D8%A8%D8%B9%D8%AF-%D8%B3%D8%AC%D9%86%D9%87-15-%D8%B9%D8%A7%D9%85%D8%A7-%D8%AF%D8%A8%D9%84%D9%88%D9%85%D8%A7%D8%B3%D9%8A-%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A-%D9%85%D8%AE%D8%B6%D8%B1%D9%85-%D9%8A%D8%AA%D9%86%D8%A7%D8%B2%D9%84-%D8%B9%D9%86-%D8%AC%D9%86%D8%B3%D9%8A%D8%AA%D9%87-%D9%81%D9%8A-%D8%A3%D8%B7%D9%88%D9%84-%D9%82%D8%B6%D9%8A%D8%A9-%D8%AE%D9%8A%D8%A7%D9%86%D8%A9-%D8%AF%D8%A8%D9%84%D9%88%D9%85%D8%A7%D8%B3%D9%8A%D8%A9/",
      "m": "RT عربي",
@@ -1265,26 +1307,6 @@
      "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b2a03784c59b713fc62023e.png"
     },
     {
-     "t": "الداخلية المصرية تنفي منع تنظيم جنازة شعبية للفنان محمد منير",
-     "u": "https://rtarabic.com/culture/1866320-%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%AA%D9%86%D9%81%D9%8A-%D9%85%D9%86%D8%B9-%D8%AA%D9%86%D8%B8%D9%8A%D9%85-%D8%AC%D9%86%D8%A7%D8%B2%D8%A9-%D8%B4%D8%B9%D8%A8%D9%8A%D8%A9-%D9%84%D9%84%D9%81%D9%86%D8%A7%D9%86-%D9%85%D8%AD%D9%85%D8%AF-%D9%85%D9%86%D9%8A%D8%B1/",
-     "m": "RT عربي",
-     "scl": "مصر",
-     "sc": "eg",
-     "ts": "2026-12-22T08:13:45+03:00",
-     "q": "نفت وزارة الداخلية المصرية، اليوم الثلاثاء، صحة الأنباء المتداولة بشأن منع تنظيم جنازة شعبية للفنان الراحل محمد منير، الذي وافته المنية عن عمر ناهز 72 عاما.",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b2a06124236043d614760a8.jpg"
-    },
-    {
-     "t": "وفاة أكبر معمر في تركيا عن 137 عاما تاركا 28 ابنا وأكثر من 250 حفيدا",
-     "u": "https://rtarabic.com/society/1866318-%D9%88%D9%81%D8%A7%D8%A9-%D8%A3%D9%83%D8%A8%D8%B1-%D9%85%D8%B9%D9%85%D8%B1-%D9%81%D9%8A-%D8%AA%D8%B1%D9%83%D9%8A%D8%A7-%D8%B9%D9%86-137-%D8%B9%D8%A7%D9%85%D8%A7-%D8%AA%D8%A7%D8%B1%D9%83%D8%A7-28-%D8%A7%D8%A8%D9%86%D8%A7-%D9%88%D8%A3%D9%83%D8%AB%D8%B1-%D9%85%D9%86-250-%D8%AD%D9%81%D9%8A%D8%AF%D8%A7/",
-     "m": "RT عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-22T08:09:05+03:00",
-     "q": "رحل \"معمر تركيا\" محمد رشيد آك، الذي اشتهر في تركيا برواياته عن طول عمره ومعاصرته للزعيم أتاتورك، تاركا 28 ابنا وأكثر من 250 حفيدا.",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b2a046342360405c82bfd10.webp"
-    },
-    {
      "t": "أمريكا تعلن عن صفقة بيع أسلحة محتملة مع السعودية.. وتكشف قيمتها ونوع المعدات",
      "u": "https://arabic.cnn.com/middle-east/article/2026/12/22/us-announces-possible-arm-sale-saudi-arabia",
      "m": "CNN عربي",
@@ -1293,16 +1315,6 @@
      "ts": "2026-12-22T08:07:32+03:00",
      "q": "أعلن مكتب الشؤون السياسية والعسكرية في وزارة الخارجية الأمريكية عن موافقة واشنطن على صفقة بيع أسلحة محتملة للمملكة العربية السعودية تشمل نظام إنذار من الصواريخ الباليستية",
      "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/22/images/353353.jpg"
-    },
-    {
-     "t": "خلافات إسبانية مغربية حول ملف القاصرين غير المصحوبين",
-     "u": "https://rtarabic.com/middle_east/1866301-%D8%AE%D9%84%D8%A7%D9%81%D8%A7%D8%AA-%D8%A5%D8%B3%D8%A8%D8%A7%D9%86%D9%8A%D8%A9-%D9%85%D8%BA%D8%B1%D8%A8%D9%8A%D8%A9-%D8%AD%D9%88%D9%84-%D9%85%D9%84%D9%81-%D8%A7%D9%84%D9%82%D8%A7%D8%B5%D8%B1%D9%8A%D9%86-%D8%BA%D9%8A%D8%B1-%D8%A7%D9%84%D9%85%D8%B5%D8%AD%D9%88%D8%A8%D9%8A%D9%86/",
-     "m": "RT عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-22T08:01:48+03:00",
-     "q": "كشفت الحكومة الإسبانية أن نحو 4 آلاف قاصر غير مصحوبين بذويهم لا يزالون في سبتة وسط خلافات حول توزيعهم على الأقاليم الإسبانية، بعد العبور الجماعي الذي شهدته المدينة في يول",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b29fca04c59b71a0e69559e.jpg"
     },
     {
      "t": "\"عدوان صارخ\".. البرادعي يشن انتقادًا لاذعًا على سياسات أمريكا في إيران وفنزويلا وكوبا",
@@ -1392,8 +1404,8 @@
      "t": "الجيش الكويتي يعلن التصدي لهجمات صاروخية ومسيرات معادية",
      "u": "https://news.google.com/rss/articles/CBMi6ANBVV95cUxNRjhRbnVYYzBZWjJEMmlFYTBIQWFmcWhReU8xdDdteDdWZjhsRDRjU2dIWHkxSzB6em9TQ3NSTzI2cXVveUs3TDA4bGFicEh2TFNONmpqRmY1MHFnV0dGTWwwejZjbzlmdTZRQTBTS1lSSHNLWnl6dVZPN0xac1RUSGlKSkR6WFF6NzFSa1VEeGZ4bHdOeWcwb0JibE5fcS0wMy1xVWZHR09NSnBxb3BBekNIZWJDV2UxNy0yUlNvNnhGeDgyYnlWLTQyazJ1dW1NSEgwNTJlN0J2TVM3bmhWTTRkdkw5ekttX2IzczVZQ3ZZMVdnOGk2MzV6T2h6QmI2eXlqNTlabnA4dlJSd3hZTGJOYU1MQnJkbWhKS1psVVVnZWkxOUVQaEFpYjZHOGhOazhyVDJqSmY0dEV4bDBuZkpnNFdVeGFNVDNPN3hQYlNqMjJabFczdHhKWkdxSUFLYjh4dFNlREdDckhhZl84NFo5b3FYeDRPVy01ZWJJRkVydVJfNGJGLUdVWjlOQVNIalVOMU5UQUllNjlOdzN6cUt6SmktMG96THRScFZZbGRuUnNwVUwzbFFqQ3U4ekxUc3dCbEZDY3Q4ckxjaHJZaHNRRVczMEZiVWhTYVozMTRyeHVBY3BmWNIB7gNBVV95cUxNZTY1c3E3Y3lRRjBUZFcxaFhjSmo5eE1oRXlJaTZGZ25HSDNTYnd2VlZVNVN1MWhGQXAyRlRhOXhTeVk2OTRzdUNzOGp2ODFaQk8wVE9nMjlES1RReXJwbU8zMTdaUmJ2UVBuOGFSVWViWlBRaS1WU3pnNEFTbzNBQ0daWjJKN3lmYjVJRHZwWWo5bm43VGRVV0R6bGQxUjVfcVYwSGdiSmNPRHFjTmk1N3Q5b2loSkU0bXdqREdZRFdrcjBIT2Uyb2ZKLUhvSWVtQi1WWW9EenloRHZoLVFRRUNTMHU2S1Y4eUJZc1JJekpQdVZBdm5EaVJDWkFrdzdnbGlSejNvYW5KaDlvZDF6M2tNMXJUX191R3pjYUotbmZnNFMzTzJOSHdBVWNtbXZyNHpsNzdmaG9vU2hGU1BvQzJDYUpsWFZWT1E4cFNBTDY2SF9FeWFqdnZxSGZHaHBCRldTRkhuY0UxTHZmTWV4d3Zha0RrWGdEVjlUcWtOdWNaZ0IwNmxZTzcyX1hZOHZNZG40OHRlcHMwSndYUVNwQzJhaTF2aFhtNGZNSHZEMEhvNV84OHN2SmlyZTZMbzZXNW1GY0FRMzZHWlhGRXdsWU5oRk8xX3ppT2N2b1YxWnZ4QnYtdkVPOTJpeUtEUQ?oc=5",
      "m": "سكاي نيوز عربية",
-     "scl": "العراق",
-     "sc": "iq",
+     "scl": "عالمي",
+     "sc": "wd",
      "ts": "2026-12-22T01:31:12+03:00"
     },
     {
@@ -1481,16 +1493,6 @@
      "ts": "2026-12-21T21:29:00+03:00"
     },
     {
-     "t": "هل ما تعانيه نزلة برد أم إنفلونزا أم كوفيد؟ إليك نصائح للتمييز بينها",
-     "u": "https://www.bbc.com/arabic/articles/crpddlpy4l3do?at_medium=RSS&at_campaign=rss",
-     "m": "BBC عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-21T21:08:08+03:00",
-     "q": "لا تزال الإصابة بكوفيد ممكنة. وتشمل أعراضه الشائعة ارتفاع درجة الحرارة والسعال، إلى جانب الشعور بالإرهاق الشديد. ومن العلامات المميزة التي قد تشير تحديداً إلى الإصابة بكو",
-     "img": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/6788/live/bbde7620-fd47-11f1-846a-eb263a05727a.jpg"
-    },
-    {
      "t": "الذهب إلى 3,100 دولار؟ سيناريو الهبوط الكبير يثير الجدل.. هل انتهى عصر المكاسب",
      "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFAxMTlObmg1SDU3d1RucEhxaEpzSm4wYm5JWWhEckdpYzZjQmZ5bHB6NHBsR1IybTJSS0RmQU9Nc2k4b3RtRk9oNFMxZzZqdWU5Yk1mVFZGMHNPaXpkb0kxSA?oc=5",
      "m": "Investing.com",
@@ -1523,14 +1525,12 @@
      "ts": "2026-12-21T18:28:00+03:00"
     },
     {
-     "t": "صدام حفتر: من هو القائد الذي يُروَّج له باعتباره الزعيم القادم لليبيا؟",
-     "u": "https://www.bbc.com/arabic/articles/c6vggd72lq40o?at_medium=RSS&at_campaign=rss",
-     "m": "BBC عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-21T18:06:29+03:00",
-     "q": "لم يأت قرار تعيين صدام حفتر قائداً عاماً لقوات شرق ليبيا مفاجئاً، فقد برز اسم القائد الجديد على مدى السنوات الماضية - سواء في أروقة الدبلوماسية أو بين صفوف القوات المسلحة",
-     "img": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/74a2/live/5090ba40-fd4c-11f1-846a-eb263a05727a.png"
+     "t": "12 مقاتلة إف-16 أمريكية تتجه نحو الشرق الأوسط برفقة 4 طائرات تزود بالوقود",
+     "u": "https://news.google.com/rss/articles/CBMi3gJBVV95cUxOWjJ1Uk15NWRob3lmSERXdXJrdXFlRmNheHNRd2pOU1gtMXpwRUw4NXJGY2pycnJod1hCMl9BRFpLT0QxQTRUZ1N6ZjJzVzBZOWVNNTV2YkFxOFlqdTJwbzYtZmoxQVRPSkw1d2hVYUR6cWV3dmNTVUQ5LUFUSWlNb3NjeU5xemJmTk1NUUNIN1NueFN3YURGWGpmZWtrTThPTzQ5VXRlLWYtVGlUN2IzcHBUUnV6ZnFreWhJOXhHdENhOVl3UFBKcHI0YjZINF9VejJrN2xRSUZ0czgwdDZsYkxhYXUwWWJjVDcwZ1BiVGl2eTBLVnMzb1BMT2llQ0VaT1hrNEpQUExxOURlRFA3NDVORjRpaVZRTkFDMW5IY3JSWHZYWTlwNkNfOXZLaEx4amphal9KZ19fdlhnQ0x1WGlHdWZRTGJUOGV3SjdJeC1abzNUTXI4aW1nV1hBZw?oc=5",
+     "m": "موقع الدفاع العربي",
+     "scl": "الشرق الأوسط",
+     "sc": "me",
+     "ts": "2026-12-21T18:05:54+03:00"
     },
     {
      "t": "شيري تستعد لإطلاق TIGGO V في أسواق الشرق الأوسط.. سيارة متعددة الاستخدامات مصممة لتلبية احتياجات العائلات الكبيرة",
@@ -1555,14 +1555,6 @@
      "scl": "العراق",
      "sc": "iq",
      "ts": "2026-12-21T15:25:00+03:00"
-    },
-    {
-     "t": "الرئيس السيسي يؤكد لآيزنكوت ضرورة العمل على تحقيق السلام في الشرق الأوسط",
-     "u": "https://news.google.com/rss/articles/CBMi0wJBVV95cUxPZG9kTnllRVlrdWQtRGFCQnNYZGRQakhzd0YtN2FpeVhtTEU5SUtSekRSdkdCZldvOGY4cVh0RUZNeURsM2pZeTF0U1g0Um1DbTUzazk2Yzkxd3dBVWVqR2xBRVo3cjB6RzNhakNHdGlOYlY1X29Jd1hyN1FVcjYzTC1NTXBaQmpaQlZTUVRFWDlhaHQwYjVBUVhWN21GQTlSVmViRnZ2c1RfcFJleUxIeHNfM0hjMHFGQ1JIQ0ZXMTV2eDFMNGF1Q2FxWVUzZ3hmTmhXY21GSHFvbmlQTVdLRW9nX09Ja2tkUDJBRC1WazRvMGVBTW5tbS0tNXI5YlNQcHUyS3BsMG15SkVvUTk2aE4za0lRVTlZaVhCSEpxVlQ3Vl9FXzRfbk1odjBZcFgtc2trdWFTakx2UUtiRVl0WThiZ0E3bEdKaWllYU9NRnRwQXM?oc=5",
-     "m": "جريدة حابي",
-     "scl": "الشرق الأوسط",
-     "sc": "me",
-     "ts": "2026-12-21T13:54:24+03:00"
     },
     {
      "t": "مصر: السيسي يتلقى اتصالًا من رئيس وزراء إسرائيل.. وهذا ما ناقشاه",
@@ -1613,12 +1605,28 @@
      "ts": "2026-12-21T09:57:03+03:00"
     },
     {
+     "t": "ملادينوف: غزة يجب أن تكون منزوعة السلاح بالكامل",
+     "u": "https://news.google.com/rss/articles/CBMijwNBVV95cUxNVjRRTnhxR2poU2xobzZCTmlDMlNEWVk5NnA1VFk4NEtmYmhBSmNQWVBoV19rYU9ybm4wTXhRQlFoQzVuUXRRQU0yODA3bHI3aGE3NFZ2UmlSbXJXenhNTkE0YVJFb2F2QXFsc2Z3dW1vMXNhNU1icU5SUjBxSWM2OFdKQ1JDMDBGbWM4LUpSNG9XaXZmY3EzWmo2S2NXMW0zV3doSDBKSXB0alpLbmFuNTFPRkowdTE1NW1JQUYtNWh0UU5FT3BsM2p4YXB3VldOdUZRSEl4eTRvNmJCcldmaVBfZmp3dTJDeFNQRFJpMzMxRzJ5MkJ5b3d1b0FjUU9PeGRpLXNOSFpQdVg5NzVfeTZiT3dmQTE2WW42cWxJdHQtQTJaSjF0MzlpY2EyUEJvUHN6OGFxSjh0NWNWdVNxc2tISGZvQkhiMkV2NXFZZTB3UVN0QWJuMkh2STNEQmtvODliSEY1NUg5ckhGTEhEMjVFcFNHdGdjZmZxdDZxQXoxVzkyUGFrSWVOYkhXWkHSAZQDQVVfeXFMT0ZvX0dzRHdISnB2V1N0Z01LOF9CZ0RvVHZwV2RETVozZHFULWpsYjRWQ19sMGp4a0ZmMGFMRklPWnowcUFTSExQcUlQeUZ1NVplRm55NVBVSHVDQURiVGlpUndtMkk0WGxwcDVqMHhhRGhOc2otcGRqcXM1LUtyYU41RWFORWhjTms1MGFKWWJsRGNfNTBySFNuRUloMkU3WjBRbmhsOGhmeTEwQ0lTMHVvQUJZMnY5bUpYUmJya1ZmSFVyYUpJNFN6YkFFVHBQY19uOGZnLVZoRm1OWTBubnZGQy1HWHV3VzJRMDJHa3ByQnQzTEJUUVVBUUdNREcxdGlvc1NfX0s5OTJkeGVEakVoLW5sYW1qbW9NZ1pTNngwb2h2OE45N1lVdC0tckFEZkRxbjlLVUkyelN6WW4xakltdnFkS2w1c2h4dllqM0F5eUwyVm1WWjVJNnJTbnBLM253T0l2RzdPQVo3dVQ3VGZJY3ZJeTJ1ZUd0bWpQaTRndFpVZjR6Z1VkRl94MkdRcURSVjc?oc=5",
+     "m": "سكاي نيوز عربية",
+     "scl": "العراق",
+     "sc": "iq",
+     "ts": "2026-12-21T03:56:53+03:00"
+    },
+    {
      "t": "التحالف يتوعد بـ\"الرد الحازم\" عقب استهداف محطة غاز في جدة",
      "u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1zRktBaEY2Uy1wdVl3Vk9rLWhZaTNXTE9YaE0zQ0FmUDhVNC02OFdwb1ozdGs1aWdZdU1UcDhSdkZERkFtX3BldkdnZG11Z2pRZnI5bnByTC1lSHlJT0HSAWNBVV95cUxPZ1Z2b2R3UWNoNWtreEdkMDZaZGdrcVY4NzNaLUphaWczZ1NwaExoN2hHRDRrSnJrWXlYakZxcUx2MENnLWNfdEVnYXRYN2M4NDNXQkFPem9yRndRQnVYNUtURXc?oc=5",
      "m": "BBC",
      "scl": "العراق",
      "sc": "iq",
      "ts": "2026-12-20T22:05:25+03:00"
+    },
+    {
+     "t": "فخامة الرئيس السيسى: لا يمكن لأحد أن يكون فوق القانون",
+     "u": "https://news.google.com/rss/articles/CBMivwNBVV95cUxQcS05U0haeDl6ZzZFOU5FWS1iV0F5TzF2OWJJZjFpY2FDbUpWZXd5cjNlaHhtblU3eDZtaE4yZlZ5TmJLOVBIaUVXNUcyUy11NnVZNjJqQjBYMVByZzVuLUFoeEljT29HNkZpNVhpdUhpWjBQTjlVQXpQOUN4RjNZZmdfMVpkcDFlZmlhelNKeGkwSEt1dl9RQ0F3WEpXbjg1WlBOZGFsS1l2SnlSZzNaY0RpQXJHRjdCUkMyR29PQ01IaVhscl9ISGJoNHFiUk11bEFOZ1JvOW1vYnFiYkZ4TFh3TlZYR0EyT2gwd3N2ZDBxdUg5c1FUSEtnN0xhREIzbUVwRzRPRGxNQkY4ejBUYlctVVc0TFE1c1c4YVRPRlI5OTRvYW8xTTA3V1ZQODl4N0h0LTE5YXc3QXlhS0VKeUhRWGNTZzhURjNtNWtJOVEtUWpuY1lFTi04dXBqVWlCSG56MFFFbUMxQm9ySHZvS3huTnFPU1AtYUNIbXVrVFg4S1h3UlhOanE1bFlwbUxQSkZFZ2hKd29reDVTQUVYV1hhdzF1MVBvb2NTa2ZmOHA4cS1SYTBOY3JJSmllNWPSAboDQVVfeXFMT0QydjhtWVVneWpuVGxpUGtOQ2NUOEdVaGM2YjJjbVk1YTZtdVkxWWNkQUtabjZnbU8zTVlDT3R4czN5QXdXZ0ltMGM3MzdWWkZOUVdPeFZKTHZiZ29RbGZjNkxIRGFpbFNOOTg1ZWN1cnhybnZCVXMtcGotbkVwMjZ3Uk1hcDI4Z3h2VGdONU53T1hDYW1PVkl6X2FmUTR2SVNxM3NpSE1VUTluWm1HQmlNaDNwSFZCV2gtZE1QWjFjdFFOSTJCZExYeUs0dFVtSXREQ0NjMkhMeWhuY0xxOEZ1Y2NQTC1lVWdVUmpmQ09YaXdLcFBOdE8xV0wxeExfN3ZxV2dPOGx2cWt0d1RJTjVYdFJ3U2NndC1KNHBoWUJKQ2JQelBpcEgxS240aW9uSmhGdEQ4TlJZb09ic0xmNmRWRU1pX09pNnkzNlJhZlJnVzZ5WnFRTl9tbnJzYzdBX2NqY2RDeldFU2JtZGFqYTRKZUFlaFA2OS1hOUxzSkhGR3F2QUU4Y2xtblA5cFZXT2xGUjFGdDlOOVpwMHI4RFg2WkJkNG1kcEVGS290UlZhQXc3dlpFdEJuQQ?oc=5",
+     "m": "اليوم السابع",
+     "scl": "مصر",
+     "sc": "eg",
+     "ts": "2026-12-20T21:07:00+03:00"
     }
    ]
   },
@@ -4305,7 +4313,7 @@
    }
   },
   "shop": {
-   "upd": "2026-12-22T08:41:14+03:00",
+   "upd": "2026-12-22T08:45:07+03:00",
    "src": "Miswag · أسعار المنتجات اللي بتشتريها",
    "items": [
     {
@@ -4358,7 +4366,7 @@
    "items": []
   },
   "jobs": {
-   "upd": "2026-12-22T08:41:39+03:00",
+   "upd": "2026-12-22T08:45:13+03:00",
    "src": "LinkedIn · وظايف مفتوحة دلوقتي (مصر والعراق)",
    "items": [
     {
@@ -4421,8 +4429,7 @@
      "m": "القاهرة القاهرة مصر",
      "d": "2026-12-01",
      "u": "https://www.linkedin.com/jobs/view/4488136310/",
-     "q": "operations manager",
-     "req": "of the candidate. We do not discriminate against any employee or applicant based on their gender, age, sexual orientation, nationality, marital status, pregnancy/maternity, disability, race, religion and beliefs, or any other status protected by applicable laws wherever we operate. We are committed to building inclusive and diverse teams,"
+     "q": "operations manager"
     },
     {
      "t": "Center Operations Manager (Ain Shams)",
@@ -4430,17 +4437,15 @@
      "m": "القاهرة القاهرة مصر",
      "d": "2026-10-13",
      "u": "https://www.linkedin.com/jobs/view/4478115476/",
-     "q": "operations manager",
-     "req": "from the donor center; ensures accurate labeling and documentation; and, authorizes final shipment. • Perform a review of the documentation of unsuitable test results and the disposition of the associated results. • Document, investigate, and perform root cause analysis for deviations and customer complaints, specifically in how they rela"
+     "q": "operations manager"
     },
     {
-     "t": "Center Operations Manager",
-     "c": "Grifols Egypt for Plasma Derivatives (GEPD)",
-     "m": "القاهرة القاهرة مصر",
-     "d": "2026-10-12",
-     "u": "https://www.linkedin.com/jobs/view/4477586239/",
-     "q": "operations manager",
-     "req": "from the donor center; ensures accurate labeling and documentation; and, authorizes final shipment. Perform a review of the documentation of unsuitable test results and the disposition of the associated results. Document, investigate, and perform root cause analysis for deviations and customer complaints, specifically, in how they relate "
+     "t": "Mall Operation Manager",
+     "c": "KAD Commercial Property Management",
+     "m": "الجيزة الجيزة مصر",
+     "d": "2026-08-07",
+     "u": "https://www.linkedin.com/jobs/view/4450744111/",
+     "q": "operations manager"
     },
     {
      "t": "Operations Manager",
@@ -4448,8 +4453,7 @@
      "m": "محافظة البصرة العراق",
      "d": "2026-12-17",
      "u": "https://www.linkedin.com/jobs/view/4486982419/",
-     "q": "operations manager",
-     "req": "and local safety and quality standards. • Collaborate closely with commercial, engineering and service teams to deliver exceptional customer outcomes. • Develop, mentor and lead a high-performing team while fostering engagement and accountability. • Manage multiple workshops and service activities across the business unit. • Identify and "
+     "q": "operations manager"
     }
    ]
   }
