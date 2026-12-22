@@ -41,7 +41,9 @@ html[data-theme="dark"] .stgrid>div{background:#242426}
   border-radius:12px;padding:12px 14px;font-family:inherit;font-size:15px}
 .tkadd button{width:46px;border-radius:12px;border:1px solid var(--blue);background:var(--blue);color:#fff;font-size:22px;cursor:pointer}
 .tkgrid{display:grid;grid-template-columns:1fr;gap:10px}
-@media(min-width:620px){.tkgrid{grid-template-columns:1fr 1fr}}
+.tkcard .tkrow{flex-wrap:wrap;gap:6px;align-items:center}
+.tkcard .tkdue{max-width:150px}
+.tkcard .tkcolors{display:inline-flex;gap:4px}
 
 .logbody{font-size:12px;line-height:1.7;white-space:pre-wrap;word-break:break-word;color:var(--grey);margin:0;font-family:ui-monospace,Menlo,Consolas,monospace}
 .foot{font-size:12px;color:var(--grey);text-align:center;line-height:1.7;padding:6px 10px 0}
