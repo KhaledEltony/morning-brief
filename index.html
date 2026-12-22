@@ -102,7 +102,6 @@ html[data-theme="dark"] .rem-b{background:#2c2c2e}
 
 /* الديسكتوب: عمود ثابت بعرض صغير ملاصق للشمال */
 @media(min-width:900px){
-  .shell{padding-left:272px}
   .side{
     position:fixed;top:0;left:0;bottom:0;width:272px;z-index:30;
     overflow-y:auto;padding:86px 18px 22px;
@@ -172,6 +171,30 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
   .sheet{border-radius:26px;border-bottom:1px solid var(--line);padding-bottom:22px}
 }
 </style>
+<style>
+#syncBtn{position:relative}
+#syncBtn.spin svg{animation:sspin .9s linear infinite}
+@keyframes sspin{to{transform:rotate(360deg)}}
+.sdot{position:absolute;top:3px;left:3px;width:8px;height:8px;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 1px transparent;transition:background .2s ease}
+.sdot.ok{background:var(--green)}
+.sdot.pend{background:var(--orange)}
+.sdot.err{background:#d1443b}
+.smsg{position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);background:rgba(28,28,30,.94);color:#fff;font-size:12.5px;font-weight:700;padding:10px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:90}
+.smsg.on{opacity:1;transform:translate(-50%,0)}
+.done{width:100%;max-width:880px;margin:14px auto 0}
+.done h2{font-size:11.5px;font-weight:800;color:var(--grey);margin:0 6px 7px;letter-spacing:0}
+.donebox{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.donerow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 15px;border-top:1px solid var(--line)}
+.donerow:first-child{border-top:0}
+.donerow .dn{font-size:13px;font-weight:700;color:var(--ink);opacity:.85;display:flex;align-items:center;gap:8px;min-width:0}
+.donerow .dn svg{width:14px;height:14px;flex:0 0 auto;stroke:var(--green);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.donerow .dd{font-size:11px;color:var(--grey);font-weight:600;white-space:nowrap}
+.syncnote{width:100%;max-width:880px;margin:14px auto 0;padding:10px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--grey);cursor:pointer;display:flex;align-items:center;gap:8px;justify-content:center;text-align:center}
+.syncnote[hidden]{display:none}
+.syncnote:hover{color:var(--ink)}
+.syncnote .ndot{width:7px;height:7px;border-radius:50%;background:var(--orange);flex:0 0 auto}
+.syncnote[data-kind="err"] .ndot{background:#d1443b}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -179,10 +202,11 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
 <header class="top">
   <h1 class="brand">خالد بورتال</h1>
   <div class="tools">
-    <button class="tog only-m" id="sideBtn" type="button" aria-label="المتابعة" aria-expanded="false" aria-controls="side">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M4 7h16M4 12h16M4 17h10"></path>
+    <button class="tog" id="syncBtn" type="button" aria-label="مزامنة جوجل" title="مزامنة جوجل">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M17.6 18.4H7.3a4.3 4.3 0 0 1-.8-8.5 5.7 5.7 0 0 1 10.9-1.2 3.9 3.9 0 0 1 .2 9.7z"></path>
       </svg>
+      <span class="sdot" id="syncDot" aria-hidden="true"></span>
     </button>
     <button class="tog" id="themeBtn" type="button" aria-label="تبديل الوضع الفاتح والداكن">
       <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -282,46 +306,35 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
         <div class="go"><span>يفتح التطبيق</span><span class="arr" aria-hidden="true">‹</span></div>
       </a>
 
-      <a class="card wide" href="projects.html">
+      <a class="card wide" href="alerts.html">
         <div class="crow">
           <div class="ic t" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3.5" y="3.5" width="7" height="7" rx="2"></rect>
-              <rect x="13.5" y="3.5" width="7" height="7" rx="2"></rect>
-              <rect x="3.5" y="13.5" width="7" height="7" rx="2"></rect>
-              <path d="M14 17h6M17 14v6"></path>
+              <path d="M12 3.2a6.3 6.3 0 0 0-6.3 6.3v4.1L4 17.2h16l-1.7-3.6V9.5A6.3 6.3 0 0 0 12 3.2z"></path>
+              <path d="M9.6 20a2.6 2.6 0 0 0 4.8 0"></path>
             </svg>
           </div>
           <div>
-            <p class="tt">المشاريع</p>
-            <p class="sub">كل اللي شغالين عليه في مكان واحد</p>
+            <p class="tt">التنبيهات</p>
+            <p class="sub">المتابعة والمشاريع اللي شغالين عليها</p>
           </div>
         </div>
-        <div class="go"><span>افتح المشاريع</span><span class="arr" aria-hidden="true">‹</span></div>
+        <div class="go"><span>افتح التنبيهات</span><span class="arr" aria-hidden="true">‹</span></div>
       </a>
 
     </div>
+
+    <p class="syncnote" id="syncNote" hidden role="button" tabindex="0"></p>
+
+    <section class="done" id="doneWrap" hidden aria-label="مشاريع خلصت">
+      <h2>مشاريع خلصت</h2>
+      <div class="donebox" id="doneList"></div>
+    </section>
   </div>
 </main>
 
-<aside class="side" id="side" aria-label="المتابعة">
-  <div class="side-head">
-    <h2>متابعة <span id="remCount"></span></h2>
-    <div class="side-hb">
-      <button class="side-r" id="sideRefresh" type="button" aria-label="تحديث القائمة" title="تحديث">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"></path><path d="M20.6 4.6v5.2h-5.2"></path></svg>
-      </button>
-      <button class="side-x" id="sideClose" type="button" aria-label="إغلاق">✕</button>
-    </div>
-  </div>
-  <p class="side-state" id="sideState" hidden></p>
-  <div id="sideBody"><div class="side-empty">جاري التحميل…</div></div>
-  <p class="side-note">دوس على أي سطر ينسخلك رسالة جاهزة، الصقها في الشات.</p>
-</aside>
 
 </div>
-
-<div class="scrim2" id="sideScrim"></div>
 
 <div class="scrim" id="scrim" aria-hidden="true">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="stitle" id="sheet">
@@ -348,6 +361,8 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
   </div>
 </div>
 
+<script src="keys-map.js?v=2"></script>
+<script>window.KMAP && KMAP.init();</script>
 <script>
 (function(){
   "use strict";
@@ -407,21 +422,6 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
     try { localStorage.setItem('kp-theme', next); } catch(e){}
   });
 
-  /* ---------- درج المتابعة على الموبايل ---------- */
-  var side = document.getElementById('side'), sideBtn = document.getElementById('sideBtn'),
-      sideClose = document.getElementById('sideClose'), sideScrim = document.getElementById('sideScrim');
-  function openSide(){
-    side.classList.add('open'); sideScrim.classList.add('on');
-    sideBtn.setAttribute('aria-expanded','true');
-  }
-  function closeSide(){
-    side.classList.remove('open'); sideScrim.classList.remove('on');
-    sideBtn.setAttribute('aria-expanded','false');
-  }
-  sideBtn.addEventListener('click', openSide);
-  sideClose.addEventListener('click', closeSide);
-  sideScrim.addEventListener('click', closeSide);
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeSide(); });
 
   /* ---------- حاسبة الراتب ---------- */
   var scrim = document.getElementById('scrim'),
@@ -597,119 +597,40 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
     })
     .catch(function(){ calc(); });
 
-  /* ---------- المتابعة: مشاريع شغالين عليها + تنبيهات ---------- */
-  var sideBody = document.getElementById('sideBody'), remCount = document.getElementById('remCount');
-  var COPY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"></rect><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6.5A2.5 2.5 0 0 0 4 5.5v6A2.5 2.5 0 0 0 6.5 14"></path></svg>';
-  var OK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"></path></svg>';
-  var toastEl = null, toastT = 0, sideItems = [];
-  function toast(msg){
-    if(!toastEl){ toastEl = document.createElement('div'); toastEl.className = 'toast'; document.body.appendChild(toastEl); }
-    toastEl.textContent = msg;
-    toastEl.classList.add('on');
-    clearTimeout(toastT);
-    toastT = setTimeout(function(){ toastEl.classList.remove('on'); }, 2100);
-  }
-  function copyText(txt){
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      return navigator.clipboard.writeText(txt);
-    }
-    return new Promise(function(res, rej){
-      try{
-        var ta = document.createElement('textarea');
-        ta.value = txt; ta.setAttribute('readonly','');
-        ta.style.position = 'fixed'; ta.style.opacity = '0';
-        document.body.appendChild(ta); ta.select();
-        var ok = document.execCommand('copy');
-        document.body.removeChild(ta);
-        ok ? res() : rej();
-      }catch(e){ rej(e); }
-    });
-  }
+
+  /* ---------- مشاريع خلصت (تحت الكروت، هادية) ---------- */
+  var DONE_ST = {done:1, completed:1, finished:1, closed:1};
   function esc(s){
     return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
       return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
     });
   }
-  function row(it, i, withNote){
-    return '<div class="rem" role="button" tabindex="0" data-i="' + i + '">' +
-      '<span class="rem-tx">' +
-        '<span class="rem-t">' + esc(it.name) + '</span>' +
-        (withNote && it.note ? '<span class="rem-n">' + esc(it.note) + '</span>' : '') +
-      '</span>' +
-      '<span class="rem-b" aria-hidden="true">' + COPY_ICON + '</span>' +
-    '</div>';
+  var MON = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  function fmtDone(v){
+    if(!v) return '';
+    var s = String(v).trim();
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
+    if(m) return String(+m[3]) + ' ' + MON[(+m[2]) - 1] + ' ' + m[1];
+    return s;
   }
-  function fire(el){
-    var i = +el.getAttribute('data-i');
-    var it = sideItems[i];
-    if(!it) return;
-    copyText(it.chat || it.name).then(function(){
-      var b = el.querySelector('.rem-b');
-      if(b){ b.innerHTML = OK_ICON; b.classList.add('ok'); }
-      toast('اتنسخ — افتح الشات والصقه');
-      setTimeout(function(){ if(b){ b.innerHTML = COPY_ICON; b.classList.remove('ok'); } }, 1700);
-    }).catch(function(){ toast('مش قادر أنسخ — جرّب تاني'); });
+  function renderDone(list){
+    var wrap = document.getElementById('doneWrap'), box = document.getElementById('doneList');
+    if(!wrap || !box) return;
+    var done = (list || []).filter(function(p){ return p && DONE_ST[p.status]; });
+    if(!done.length){ wrap.hidden = true; box.innerHTML = ''; return; }
+    var TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"></path></svg>';
+    box.innerHTML = done.map(function(p){
+      var d = fmtDone(p.done || p.doneAt || p.completed || p.finished || p.updated || '');
+      return '<div class="donerow"><span class="dn">' + TICK + '<span>' + esc(p.name) + '</span></span>' +
+        (d ? '<span class="dd">' + esc(d) + '</span>' : '') + '</div>';
+    }).join('');
+    wrap.hidden = false;
   }
-  function renderSide(data){
-    var projects = (data && data.projects) || [], alerts = (data && data.alerts) || [];
-    sideItems = [];
-    var html = '';
-    if(projects.length){
-      html += '<div class="sec">مشاريع شغالين عليها</div>';
-      projects.forEach(function(p){ html += row(p, sideItems.length, true); sideItems.push(p); });
-    }
-    if(alerts.length){
-      html += '<div class="sec">تنبيهات</div>';
-      alerts.forEach(function(a){ html += row(a, sideItems.length, true); sideItems.push(a); });
-    }
-    if(!html){ html = '<div class="side-empty">مفيش حاجة مفتوحة.</div>'; }
-    sideBody.innerHTML = html;
-    remCount.textContent = sideItems.length || '';
-    Array.prototype.forEach.call(sideBody.querySelectorAll('.rem'), function(el){
-      el.addEventListener('click', function(){ fire(el); });
-      el.addEventListener('keydown', function(e){
-        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); fire(el); }
-      });
-    });
-  }
-  var sideRefresh = document.getElementById('sideRefresh'),
-      sideState = document.getElementById('sideState'),
-      sideBusy = false;
-  function sideSay(txt, bad){
-    if(!sideState) return;
-    sideState.hidden = !txt;
-    sideState.textContent = txt || '';
-    sideState.classList.toggle('bad', !!bad);
-  }
-  function loadSide(manual){
-    if(sideBusy) return;
-    sideBusy = true;
-    var keepTop = side ? side.scrollTop : 0;
-    if(sideRefresh) sideRefresh.classList.add('spin');
-    if(manual) sideSay('بيتحدّث…', false);
-    fetch('sidebar.json?t=' + Date.now(), {cache:'no-store'})
-      .then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); })
-      .then(function(d){
-        renderSide(d);
-        if(side) side.scrollTop = keepTop;
-        sideSay('');
-      })
-      .catch(function(){
-        if(manual){
-          sideSay('مش قادر أحدّث — دوس تاني', true);
-        } else {
-          sideBody.innerHTML = '<div class="side-err">مش قادر أحمّل القائمة.<div><button type="button" id="sideRetry">جرّب تاني</button></div></div>';
-          var b = document.getElementById('sideRetry');
-          if(b) b.addEventListener('click', function(){ loadSide(true); });
-        }
-      })
-      .then(function(){
-        sideBusy = false;
-        if(sideRefresh) sideRefresh.classList.remove('spin');
-      });
-  }
-  if(sideRefresh) sideRefresh.addEventListener('click', function(){ loadSide(true); });
-  loadSide(false);
+  fetch('projects.json?t=' + Date.now(), {cache:'no-store'})
+    .then(function(r){ return r.ok ? r.json() : []; })
+    .then(function(list){ renderDone(list); })
+    .catch(function(){});
+
 
   /* ---------- تنظيف نسخة البورتال القديمة من الكاش ---------- */
   if('serviceWorker' in navigator){
@@ -720,6 +641,96 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
   if(window.caches && caches.keys){
     caches.keys().then(function(ks){ ks.forEach(function(k){ caches.delete(k); }); }).catch(function(){});
   }
+})();
+</script>
+
+<script src="config.js?v=2"></script>
+<script src="sync.js?v=2"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+/* واجهة المزامنة: زرار صغير في الهيدر — مربوط بنفس محرك sync.js بتاع /sync-test/. */
+(function () {
+  "use strict";
+  var btn = document.getElementById('syncBtn'), dot = document.getElementById('syncDot'), noteEl = document.getElementById('syncNote');
+  if (!btn || !window.SYNC) { if (btn) btn.style.display = 'none'; return; }
+  var busy = false, msgEl = null, msgT = 0;
+
+  /* إيه اللي المزامنة محتاجاه منه دلوقتي — ولا حاجة لو كل تمام */
+  function needState(st) {
+    st = st || {};
+    if (st.busy) return null;
+    if (st.err) return { kind: 'err', text: 'آخر مزامنة فشلت — دوس هنا تجرب تاني' };
+    if (!st.token && st.linked) return { kind: 'auth', text: 'صلاحية جوجل خلصت — دوس هنا تجدد الربط' };
+    if (!st.token && !st.linked) return { kind: 'connect', text: 'المزامنة محتاجة تربط جوجل مرة واحدة — دوس هنا' };
+    return null;
+  }
+
+  function msg(txt) {
+    if (!msgEl) { msgEl = document.createElement('div'); msgEl.className = 'smsg'; document.body.appendChild(msgEl); }
+    msgEl.textContent = txt;
+    msgEl.classList.add('on');
+    clearTimeout(msgT);
+    msgT = setTimeout(function () { msgEl.classList.remove('on'); }, 2400);
+  }
+  function paint(st) {
+    st = st || {};
+    var need = needState(st);
+    dot.className = 'sdot' + (need ? (need.kind === 'err' ? ' err' : ' pend') : '');
+    btn.classList.toggle('spin', !!busy);
+    btn.title = need ? need.text : 'المزامنة شغالة تمام';
+    btn.setAttribute('aria-label', btn.title);
+    if (noteEl) {
+      if (need) {
+        noteEl.hidden = false;
+        noteEl.setAttribute('data-kind', need.kind);
+        noteEl.innerHTML = '<span class="ndot"></span><span>' + need.text + '</span>';
+      } else {
+        noteEl.hidden = true;
+        noteEl.removeAttribute('data-kind');
+        noteEl.textContent = '';
+      }
+    }
+  }
+  function after() {
+    var changed = window.KMAP ? KMAP.reconcile() : [];
+    if (changed && changed.length) { location.reload(); return; }
+    msg('الإعدادات متزامنة');
+  }
+  function whenGis(fn) {
+    if (window.google && google.accounts && google.accounts.oauth2) { fn(); return; }
+    var n = 0, t = setInterval(function () {
+      if (window.google && google.accounts && google.accounts.oauth2) { clearInterval(t); fn(); }
+      else if (++n > 24) { clearInterval(t); busy = false; paint(SYNC.status()); msg('مش قادر أوصل لجوجل — جرّب تاني'); }
+    }, 250);
+  }
+  function start(interactive) {
+    if (busy) return;
+    busy = true; paint(SYNC.status());
+    whenGis(function () {
+      var st = SYNC.status();
+      var p = (interactive && !st.token) ? SYNC.connect() : SYNC.syncNow({});
+      p.then(function (r) {
+        busy = false; paint(SYNC.status());
+        if (r && r.skipped) { msg('اربط جوجل الأول'); return; }
+        after();
+      }).catch(function (e) {
+        busy = false; paint(SYNC.status());
+        var m = (e && e.message) || 'خطأ';
+        if (m === 'auth-cancelled') msg('الربط اتلغى');
+        else if (m === 'gis-missing') msg('جوجل لسه بيتحمّل — جرّب تاني');
+        else msg('المزامنة ما تمّتش: ' + m);
+      });
+    });
+  }
+  btn.addEventListener('click', function () { start(true); });
+  if (noteEl) {
+    noteEl.addEventListener('click', function () { start(true); });
+    noteEl.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(true); }
+    });
+  }
+  SYNC.init(paint);
+  if (SYNC.status().token) { start(false); }
 })();
 </script>
 </body>
