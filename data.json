@@ -396,6 +396,10 @@
    {
     "t": "2026-12-22T13:16:53+03:00",
     "v": 53.93
+   },
+   {
+    "t": "2026-12-22T13:23:37+03:00",
+    "v": 53.93
    }
   ],
   "iq": [
@@ -794,6 +798,10 @@
    {
     "t": "2026-12-22T13:16:53+03:00",
     "v": 168400
+   },
+   {
+    "t": "2026-12-22T13:23:37+03:00",
+    "v": 168500
    }
   ],
   "gold": [
@@ -1192,6 +1200,10 @@
    {
     "t": "2026-12-22T13:16:53+03:00",
     "v": 5441
+   },
+   {
+    "t": "2026-12-22T13:23:37+03:00",
+    "v": 5437
    }
   ]
  },
@@ -1227,7 +1239,7 @@
    },
    {
     "d": "2026-12-22",
-    "v": 53.76
+    "v": 53.7
    }
   ],
   "gold": [
@@ -1261,31 +1273,31 @@
    },
    {
     "d": "2026-12-22",
-    "v": 5451
+    "v": 5442
    }
   ],
   "src": "ياهو فاينانس · إغلاق يومي",
   "asof": "2026-12-22"
  },
- "gen": "2026-12-22T13:16:53+03:00",
- "genAr": "١٣:١٦",
+ "gen": "2026-12-22T13:23:37+03:00",
+ "genAr": "١٣:٢٣",
  "date": "الثلاثاء ٢٢ ديسمبر ٢٠٢٦",
  "rates": {
   "eg": 53.93,
   "egUsd": 53.93,
   "iqOfficial": 1513.25,
   "egUpd": "2026-12-22T03:02:31+03:00",
-  "gold": 5441,
-  "goldOz": 3586.53,
-  "goldUpd": "2026-12-22T13:16:54+03:00",
-  "iqUsd": 1684.0,
-  "iq": 168400,
-  "iqBuy": 168400,
-  "iqUpd": "2026-12-22T13:16:55+03:00",
+  "gold": 5437,
+  "goldOz": 3583.36,
+  "goldUpd": "2026-12-22T13:23:37+03:00",
+  "iqUsd": 1685.0,
+  "iq": 168500,
+  "iqBuy": 168500,
+  "iqUpd": "2026-12-22T13:23:39+03:00",
   "iqSrcOk": true,
   "iqSrc": "xeiqd usd page",
   "prev_eg": 53.93,
-  "prev_gold": 5440,
+  "prev_gold": 5441,
   "prev_iq": 168400,
   "cbiUsd": 1510.0,
   "cbiNote": "من موقع البنك المركزي"
@@ -1303,7 +1315,7 @@
    "max": 24,
    "min": 8
   },
-  "upd": "2026-12-22T13:16:56+03:00",
+  "upd": "2026-12-22T13:23:40+03:00",
   "src": "open-meteo"
  },
  "sal": {
@@ -1311,13 +1323,33 @@
   "base": 1650,
   "amount": 2062500,
   "out": 1520,
-  "par": 1684.0
+  "par": 1685.0
  },
  "sections": {
   "news": {
-   "upd": "2026-12-22T13:17:32+03:00",
+   "upd": "2026-12-22T13:24:10+03:00",
    "src": "BBC عربي · CNN عربي · RT عربي · أخبار جوجل",
    "items": [
+    {
+     "t": "لماذا لا يستسلم الروس للكآبة؟.. خبيرة تكشف عن \"التضامن التكيفي\"",
+     "u": "https://rtarabic.com/society/1866407-%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D8%B3%D8%AA%D8%B7%D9%84%D8%A7%D8%B9-%D8%A7%D9%84%D8%B1%D8%A3%D9%8A-%D8%A7%D9%84%D8%B9%D8%A7%D9%85-%D8%A7%D9%84%D8%B1%D9%88%D8%B3-%D8%A7%D9%84%D9%85%D8%A8%D8%AA%D9%87%D8%AC%D9%88%D9%86-%D8%A7%D9%84%D9%82%D9%84%D9%82%D9%88%D9%86/",
+     "m": "RT عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-22T13:21:55+03:00",
+     "q": "مع اقتراب نهاية عام 2026، كشف استطلاع للرأي في روسيا عن تفوق مشاعر البهجة على القلق، فيما قدمت خبيرة تفسيرا لطريقة تعامل الروس مع الصعوبات والضغوط النفسية.",
+     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b2a43264c59b714934815ef.jpg"
+    },
+    {
+     "t": "\"سبيس إكس\" تطلق \"ستارشيب\" لتحقيق \"الحلم الأكبر\" في عالم الصواريخ",
+     "u": "https://arabic.cnn.com/science-and-health/article/2026/12/22/spacex-starship-flight-16-double-catch-attempt",
+     "m": "CNN عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-22T13:17:39+03:00",
+     "q": "أطلقت شركة \"سبيس إكس\" الإثنين الرحلة الـ16 لصاروخ \"ستارشيب\"، الذي يُعد أقوى صاروخ تم بناؤه على الإطلاق، في مهمة تهدف إلى تحقيق أول استعادة كاملة لمركبة إطلاق مدارية في ال",
+     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/22/images/353357.jpg"
+    },
     {
      "t": "طهران تتهم واشنطن بشنّ هجوم استهدف إيرانيين في العراق وتصفه بـ\"الإرهابي\"",
      "u": "https://www.bbc.com/arabic/articles/c9x2205x6v8zo?at_medium=RSS&at_campaign=rss",
@@ -1347,6 +1379,16 @@
      "ts": "2026-12-22T13:10:41+03:00",
      "q": "أعلن نادي سانتوس عبر حساباته في منصات التواصل الاجتماعي، ليلة الثلاثاء، تجديد عقد لاعبه نيمار دا سيلفا حتى عام 2027.",
      "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/22/images/353387.jpg"
+    },
+    {
+     "t": "تراجع في ثروات أغنى 3 عائلات عربية في 2026 (رسم بياني)",
+     "u": "https://rtarabic.com/business/1866435-%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D9%81%D9%8A-%D8%AB%D8%B1%D9%88%D8%A7%D8%AA-%D8%A3%D8%BA%D9%86%D9%89-%D8%A7%D9%84%D8%B9%D8%A7%D8%A6%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D8%AE%D9%84%D8%A7%D9%84-2026/",
+     "m": "RT عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-22T13:10:40+03:00",
+     "q": "شهد عام 2026 تراجعا طفيفا في ثروات أغنى عائلات عربية، وفقا لقائمة أغنى العائلات في العالم، إذ انخفضت ثروة كل من عائلات آل نهيان وآل سعود وآل ثاني مقارنة بالعام الماضي.",
+     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b2a4d25423604402e1dd783.jpg"
     },
     {
      "t": "على جدار الفصل في بيت لحم.. فنانة أمريكية ترسم مريم تحمل الطفل يسوع بالكوفية الفلسطينية",
@@ -1399,26 +1441,6 @@
      "img": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/674c/live/d62f1df0-fdeb-11f1-aeca-836e7cd560a6.jpg"
     },
     {
-     "t": "سوريا عضو جديد في البنك الأوروبي لإعادة الإعمار والتنمية",
-     "u": "https://rtarabic.com/business/1866423-%D8%B3%D9%88%D8%B1%D9%8A%D8%A7-%D8%B9%D8%B6%D9%88-%D8%AC%D8%AF%D9%8A%D8%AF-%D9%81%D9%8A-%D8%A7%D9%84%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D9%8A-%D9%84%D8%A5%D8%B9%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%A5%D8%B9%D9%85%D8%A7%D8%B1-%D9%88%D8%A7%D9%84%D8%AA%D9%86%D9%85%D9%8A%D8%A9/",
-     "m": "RT عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-22T12:44:08+03:00",
-     "q": "رحب وزير المالية السوري يسر برنية بقرار مجلس محافظي البنك الأوروبي لإعادة الإعمار والتنمية الموافقة على طلب انضمام سوريا إلى عضوية البنك.",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b2a46f54c59b71aed5f1ee5.jpg"
-    },
-    {
-     "t": "صقلية تقدم منحة شهرية بـ500 يورو للشباب مقابل البقاء في الجزيرة",
-     "u": "https://rtarabic.com/funny/1866428-%D8%B5%D9%82%D9%84%D9%8A%D8%A9-%D9%85%D9%86%D8%AD%D8%A9-%D8%B4%D9%87%D8%B1%D9%8A%D8%A9-%D8%A8%D9%80500-%D9%8A%D9%88%D8%B1%D9%88-%D9%84%D9%84%D8%B4%D8%A8%D8%A7%D8%A8-%D8%A7%D9%84%D8%A8%D9%82%D8%A7%D8%A1-%D8%A7%D9%84%D8%AC%D8%B2%D9%8A%D8%B1%D8%A9/",
-     "m": "RT عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-22T12:42:31+03:00",
-     "q": "أقرت صقلية منحة تصل إلى 500 يورو شهريا للشباب الذين يختارون البقاء في الجزيرة، في محاولة للحد من الهجرة بعد مغادرة عشرات آلاف الشباب في السنوات الأخيرة للعمل أو الدراسة خ",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b2a49644236043bff68db3c.jpg"
-    },
-    {
      "t": "\"ابن النيل والنوبة\".. عمرو موسى ينعى محمد منير بكلمات مؤثرة",
      "u": "https://arabic.cnn.com/entertainment/article/2026/12/22/amre-mousa-mourns-mohammed-mounir-emotional-words",
      "m": "CNN عربي",
@@ -1455,16 +1477,6 @@
      "ts": "2026-12-22T12:23:52+03:00",
      "q": "بعد 17 عامًا في قطاع الطاقة، اختار الفنان السعودي علي الحمّود، المعروف باسم \"ألِف\"، التفرغ للفن، ليحوّل الحروف العربية إلى منحوتات معاصرة من الحجر والخشب.",
      "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/11/26/images/351018.jpg"
-    },
-    {
-     "t": "بين الرياض وجدة.. تكريم وحفلات لا تُنسى لمحمد منير في السعودية",
-     "u": "https://arabic.cnn.com/entertainment/article/2026/12/22/unforgettable-tributes-and-concerts-for-mohamed-mounir-in-saudi-arabia",
-     "m": "CNN عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-22T11:56:30+03:00",
-     "q": "خلال السنوات الأخيرة من مسيرة الراحل محمد منير، والتي امتدت قرابة الخمسة عقود، أحيا الفنان المصري أولى حفلاته في جدة، أواخر فبراير/شباط 2020، وبعد ثلاث سنوات تقريبًا، حضر",
-     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/22/images/353374.jpg"
     },
     {
      "t": "إيران تشهد ثالث إغلاق وطني في شهر واحد",
@@ -4385,7 +4397,7 @@
    }
   },
   "shop": {
-   "upd": "2026-12-22T13:17:41+03:00",
+   "upd": "2026-12-22T13:24:16+03:00",
    "src": "Miswag · أسعار المنتجات اللي بتشتريها",
    "items": [
     {
@@ -4438,93 +4450,98 @@
    "items": []
   },
   "jobs": {
-   "upd": "2026-12-22T13:17:42+03:00",
+   "upd": "2026-12-22T13:24:46+03:00",
    "src": "LinkedIn · وظايف مفتوحة دلوقتي (مصر والعراق)",
    "items": [
     {
      "t": "Operations Manager",
-     "c": "The HR Game",
-     "m": "القاهرة القاهرة الجديدة مصر",
-     "d": "2026-11-19",
-     "u": "https://www.linkedin.com/jobs/view/4492421646/",
-     "q": "operations manager",
-     "req": "Bachelor's degree in Operations Management, Hospitality, Business Administration, or a related field • 3-5 years of leadership experience in Property Management, Hospitality Operations, or Short-Term Rental Management • Proven experience managing housekeeping, logistics, vendor relationships, and field operations teams • Strong financial "
-    },
-    {
-     "t": "Operation Manager - (Flight Reservation - BPO)",
-     "c": "VXI Global Solutions",
-     "m": "القاهرة مصر",
-     "d": "2026-11-30",
-     "u": "https://www.linkedin.com/jobs/view/4495967645/",
-     "q": "operations manager",
-     "req": "Bachelor's degree in Business Administration or a relevant field. • 3–5+ years of experience in Operations Management within the BPO industry. • Previous experience managing large-scale customer service operations. • Flight Reservation / Travel Account experience is highly a must. • Proven experience leading multiple teams and managing Te"
-    },
-    {
-     "t": "Operations Manager - Artificial Lift",
-     "c": "Weatherford",
-     "m": "القاهرة القاهرة مصر",
-     "d": "2026-12-08",
-     "u": "https://www.linkedin.com/jobs/view/4489749489/",
-     "q": "operations manager",
-     "req": "(demand); crew utilisation, asset utilisation and inventory management to positively affect EBITDA • Ensure that the Artificial Lift Product Line maintains its strategic focus on the provision of a quality service to customers • Ensures the organisation is optimally suited to deliver the best job execution with outstanding Service Quality"
-    },
-    {
-     "t": "Operations Manager",
-     "c": "IntouchCX",
-     "m": "القاهرة القاهرة مصر",
-     "d": "2026-09-17",
-     "u": "https://www.linkedin.com/jobs/view/4467803528/",
-     "q": "operations manager",
-     "req": "About IntouchCX IntouchCX is a global leader in digital customer experience management, back office processing, trust &amp; safety solutions, and AI services. For over 25 years, we’ve scaled with soul, building trusted long-term partnerships and empowering our people to drive positive change. About The Job We’re searching for an Operation"
-    },
-    {
-     "t": "FSO Operation Manager",
-     "c": "Ericsson",
-     "m": "القاهرة القاهرة مصر",
+     "c": "Sulzer",
+     "m": "محافظة البصرة العراق",
      "d": "2026-12-17",
-     "u": "https://www.linkedin.com/jobs/view/4502449784/",
+     "u": "https://www.linkedin.com/jobs/view/4486982419/",
      "q": "operations manager",
-     "req": ". • Contribute to the unit’s strategy and drive continuous improvement. The skills you bring: • 6+ years of total professional experience, including 2+ years in a similar position. • 5+ years of technical experience in field or field operations. • Deep understanding of site installation and commissioning; hands-on experience is a plus. • "
+     "req": "and local safety and quality standards. • Collaborate closely with commercial, engineering and service teams to deliver exceptional customer outcomes. • Develop, mentor and lead a high-performing team while fostering engagement and accountability. • Manage multiple workshops and service activities across the business unit. • Identify and "
     },
     {
-     "t": "Operations Manager, Fulfilment Center Operations",
-     "c": "Amazon",
-     "m": "القاهرة القاهرة مصر",
-     "d": "2026-12-09",
-     "u": "https://www.linkedin.com/jobs/view/4480979161/",
-     "q": "operations manager"
+     "t": "Production Manager",
+     "c": "Elite Talent",
+     "m": "محافظة بغداد بغداد العراق",
+     "d": "2026-10-17",
+     "u": "https://www.linkedin.com/jobs/view/4480834931/",
+     "q": "operations manager",
+     "req": "Coordinate with the Quality Control (QC) team to maintain consistent product quality throughout the production process • Ensure compliance with established procedures for water treatment, disinfection, bottling, packaging, and product handling • Monitor production records and quality indicators to identify deviations and implement correct"
     },
     {
-     "t": "Operations Manager",
-     "c": "DiDi",
-     "m": "القاهرة القاهرة مصر",
+     "t": "Branch Manager",
+     "c": "Elite Talent",
+     "m": "محافظة أربيل أربيل العراق",
+     "d": "2026-08-16",
+     "u": "https://www.linkedin.com/jobs/view/4455184540/",
+     "q": "operations manager",
+     "req": "Qualifications • Proven experience in Operations Management at a managerial level • Strong background in Warehouse and Inventory Management • Demonstrated Leadership and People Management skills • Solid expertise in Financial Management and Budget Control • Hands-on managerial experience with direct responsibility for teams and business p"
+    },
+    {
+     "t": "Wells Operation Manager",
+     "c": "Halliburton",
+     "m": "العراق",
+     "d": "2026-09-16",
+     "u": "https://www.linkedin.com/jobs/view/4466857666/",
+     "q": "operations manager",
+     "req": "Requires an undergraduate degree in STEM, preferably in Petroleum or Mechanical Engineering, and 12+ years experience as a Well Engineer with knowledge of drilling, completions, intervention operations and techniques. Demonstrated experience in leading or supervising an engineering team. Must have a Well Control certificate. Preferred Exp"
+    },
+    {
+     "t": "Warehouses Manager Branches",
+     "c": "Transmed",
+     "m": "محافظة بغداد العراق",
      "d": "2026-12-01",
-     "u": "https://www.linkedin.com/jobs/view/4488136310/",
-     "q": "operations manager"
+     "u": "https://www.linkedin.com/jobs/view/4494814788/",
+     "q": "operations manager",
+     "req": ". Expenses • Establishes &amp; controls a set of KPI’s including trailer hiring, daily labors, picking productivity, Warehouse, delivery routes and fleet utilization in order to manage warehousing costs. • Recommends plans/ projects in order to optimize storage and delivery cost. Role Requirements: Academic Education &amp; Professional Ce"
     },
     {
-     "t": "Center Operations Manager (Ain Shams)",
-     "c": "Grifols Egypt for Plasma Derivatives (GEPD)",
-     "m": "القاهرة القاهرة مصر",
-     "d": "2026-10-13",
-     "u": "https://www.linkedin.com/jobs/view/4478115476/",
-     "q": "operations manager"
+     "t": "Branch Manager in Baaquba",
+     "c": "مصرف بغداد Bank Of Baghdad",
+     "m": "محافظة ديالى بعقوبة العراق",
+     "d": "2026-12-17",
+     "u": "https://www.linkedin.com/jobs/view/4503453630/",
+     "q": "operations manager",
+     "req": ". This role requires strong banking knowledge, leadership capabilities, business development skills, and the ability to manage operational risks, improve branch performance, and ensure high standards of customer service. Key Responsibilities • Manage and supervise daily branch operations in accordance with the Bank’s policies and procedur"
     },
     {
-     "t": "Mall Operation Manager",
-     "c": "KAD Commercial Property Management",
-     "m": "الجيزة الجيزة مصر",
-     "d": "2026-08-07",
-     "u": "https://www.linkedin.com/jobs/view/4450744111/",
-     "q": "operations manager"
+     "t": "Branch Manager -Karbala Branch- Iraq",
+     "c": "Bank al Etihad - Iraq",
+     "m": "محافظة كربلاء كربلاء العراق",
+     "d": "2026-11-11",
+     "u": "https://www.linkedin.com/jobs/view/4489947772/",
+     "q": "operations manager",
+     "req": "Develop and implement strategies to achieve the branch's financial and operational targets • Enhance customer satisfaction by maintaining high service standards • Monitor branch performance indicators and prepare periodic performance reports • Manage staff schedules, training, and performance evaluations • Ensure accuracy in cash manageme"
     },
     {
-     "t": "Center Operations Manager",
-     "c": "Grifols Egypt for Plasma Derivatives (GEPD)",
-     "m": "القاهرة القاهرة مصر",
-     "d": "2026-10-12",
-     "u": "https://www.linkedin.com/jobs/view/4477586239/",
-     "q": "operations manager"
+     "t": "Branch Manager - Jamila Branch - Iraq",
+     "c": "Bank al Etihad - Iraq",
+     "m": "محافظة بغداد بغداد العراق",
+     "d": "2026-11-25",
+     "u": "https://www.linkedin.com/jobs/view/4494641502/",
+     "q": "operations manager",
+     "req": "Develop and implement strategies to achieve the branch's financial and operational targets • Enhance customer satisfaction by maintaining high service standards • Monitor branch performance indicators and prepare periodic performance reports • Manage staff schedules, training, and performance evaluations • Ensure accuracy in cash manageme"
+    },
+    {
+     "t": "Drilling Manager",
+     "c": "Anton Drilling Group",
+     "m": "محافظة البصرة العراق",
+     "d": "2026-12-18",
+     "u": "https://www.linkedin.com/jobs/view/4502519042/",
+     "q": "operations manager",
+     "req": "1.Responsible for overall drilling operations management, including drilling, completion, workover, and testing operations. Oversee operational planning, technical implementation, well control, safety, quality, and coordination with clients and service providers. 2.Minimum 10 years of drilling engineering experience, including at least 5 "
+    },
+    {
+     "t": "Service Manager",
+     "c": "Sardar Group",
+     "m": "محافظة بغداد بغداد العراق",
+     "d": "2026-12-15",
+     "u": "https://www.linkedin.com/jobs/view/4502633184/",
+     "q": "operations manager",
+     "req": ". • Maintain a safe and clean working environment for all workshop staff and customers. Job Requirements: • Bachelor’s Degree in Mechanical Engineering/ Auto Engineering or a related major. • Minimum 7 years of experience of related field. • Minimum 2 years of experience in a managerial position. • Effective Communication skills • English"
     }
    ]
   }
