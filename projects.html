@@ -45,6 +45,13 @@ main{align-items:flex-start;padding-top:26px}
   .phead h1{font-size:30px}
 }
 </style>
+<style id="portalHomeBtn">
+.topctl{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.phb{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;height:38px;padding:0 13px;border-radius:19px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;font-size:13px;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.phb svg{width:17px;height:17px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.phb:active{opacity:.65}
+
+</style>
 </head>
 <body>
 <header class="top">
@@ -54,12 +61,13 @@ main{align-items:flex-start;padding-top:26px}
     </svg>
     المشاريع
   </a>
-  <button class="tog" id="themeBtn" type="button" aria-label="تبديل الوضع الفاتح والداكن">
+  <div class="topctl"><button class="tog" id="themeBtn" type="button" aria-label="تبديل الوضع الفاتح والداكن">
     <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <circle cx="12" cy="12" r="4"></circle>
       <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
     </svg>
   </button>
+    <a class="phb" href="https://khaledeltony.github.io/morning-brief/" title="الصفحة الرئيسية" aria-label="الصفحة الرئيسية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"></path></svg><span>الرئيسية</span></a></div>
 </header>
 
 <main>
