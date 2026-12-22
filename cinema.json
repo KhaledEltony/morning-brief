@@ -1,5 +1,5 @@
 {
- "upd": "2026-12-22T08:23:48+03:00",
+ "upd": "2026-12-22T11:09:01+03:00",
  "src": "elcinema · السينمات ومواعيد العرض في العراق ومصر",
  "items": [
   {
@@ -13,19 +13,9 @@
    "img": "https://media0110.elcinema.com/uploads/_315x420_335b56b222af8505c2af29584c9794d099af73ae868d2fda1e37a14387f93f78.jpg"
   },
   {
-   "t": "The Hunger Games: Sunrise on the Reaping",
-   "u": "https://elcinema.com/en/work/2095116/",
-   "img": "https://media0110.elcinema.com/uploads/_315x420_a4c693a0a968c378a3a0bcafec28b847d9d95031378dded71391acf503af3efd.jpg"
-  },
-  {
    "t": "Focker In-Law",
    "u": "https://elcinema.com/en/work/2097394/",
    "img": "https://media0110.elcinema.com/uploads/_315x420_c00cfba519505cd5d313f725608072ce02c357aab5d0d720f91ecedc7a85dbfa.jpg"
-  },
-  {
-   "t": "Hadoota",
-   "u": "https://elcinema.com/en/work/2100998/",
-   "img": "https://media0110.elcinema.com/uploads/_315x420_596701d14c53a993b3ad19eb5314a0dda6731e4a586a36f279ba4638b89a5095.jpg"
   },
   {
    "t": "Lela Bazit Khalis",
@@ -33,9 +23,14 @@
    "img": "https://media0110.elcinema.com/uploads/_315x420_96933f6883f235c3bafd444b42123319e9e2fb3b4efdd783bc0cfd9f366c9d72.jpg"
   },
   {
-   "t": "The Cat in the Hat",
-   "u": "https://elcinema.com/en/work/2095318/",
-   "img": "https://media0110.elcinema.com/uploads/_315x420_d97980457cc225355373602a2dc24093878799b87bfee2acb83135a583f1e3c2.jpg"
+   "t": "Hadoota",
+   "u": "https://elcinema.com/en/work/2100998/",
+   "img": "https://media0110.elcinema.com/uploads/_315x420_596701d14c53a993b3ad19eb5314a0dda6731e4a586a36f279ba4638b89a5095.jpg"
+  },
+  {
+   "t": "The Hunger Games: Sunrise on the Reaping",
+   "u": "https://elcinema.com/en/work/2095116/",
+   "img": "https://media0110.elcinema.com/uploads/_315x420_a4c693a0a968c378a3a0bcafec28b847d9d95031378dded71391acf503af3efd.jpg"
   },
   {
    "t": "Clayface",
@@ -53,14 +48,19 @@
    "img": "https://media0110.elcinema.com/uploads/_315x420_57acc8985d757fa495dd5a19a638022f4db3df940abad4565343bed221deca02.jpg"
   },
   {
-   "t": "Grin",
-   "u": "https://elcinema.com/en/work/2103599/",
-   "img": "https://media0110.elcinema.com/uploads/_315x420_07aa010b24c28b3bc8264e2c1ea9012c4fee417eac5eb7fa89a072356cbc8b65.jpg"
+   "t": "Paper Tiger",
+   "u": "https://elcinema.com/en/work/2096575/",
+   "img": "https://media0110.elcinema.com/uploads/_315x420_806cf32cda4ee9e9a988debd706e79d227f7157761763866c497fbe5011bf72f.jpg"
   },
   {
    "t": "Al Baraneya",
    "u": "https://elcinema.com/en/work/2102893/",
    "img": "https://media0110.elcinema.com/uploads/_315x420_faca38a16240db528080ae7feb205a1254a297ba74849fc4915689076274e5e2.jpg"
+  },
+  {
+   "t": "You Can See Everything",
+   "u": "https://elcinema.com/en/work/2101718/",
+   "img": "https://media0110.elcinema.com/uploads/_315x420_f4a8610f212ebb3a8d6c5119178682afbad55632b69a3614d6aa58be13b082bf.jpg"
   }
  ],
  "cinemas": {
@@ -301,17 +301,6 @@
     "u": "https://elcinema.com/en/theater/3101419/",
     "films": [
      {
-      "t": "A Mouse Hunt for Christmas",
-      "b": null,
-      "u": "https://elcinema.com/en/work/2102003/",
-      "times": [
-       "11:30 am",
-       "06:00 pm"
-      ],
-      "p": "10000",
-      "cur": "IQD"
-     },
-     {
       "t": "Avengers: Doomsday",
       "b": null,
       "u": "https://elcinema.com/en/work/2097036/",
@@ -323,7 +312,18 @@
        "07:45 pm",
        "09:45 pm",
        "10:30 pm",
-       "11:30 am"
+       "11:15 am"
+      ],
+      "p": "10000",
+      "cur": "IQD"
+     },
+     {
+      "t": "A Mouse Hunt for Christmas",
+      "b": null,
+      "u": "https://elcinema.com/en/work/2102003/",
+      "times": [
+       "11:30 am",
+       "06:00 pm"
       ],
       "p": "10000",
       "cur": "IQD"
@@ -615,14 +615,14 @@
       "b": null,
       "u": "https://elcinema.com/en/work/2097036/",
       "times": [
-       "09:30 am",
-       "10:00 am",
-       "11:00 am",
        "12:00 pm",
-       "12:45 pm",
        "01:00 pm",
        "03:00 pm",
-       "04:00 pm"
+       "04:00 pm",
+       "06:00 pm",
+       "07:00 pm",
+       "09:00 pm",
+       "10:00 pm"
       ],
       "p": "10000",
       "cur": "IQD"
@@ -632,9 +632,22 @@
       "b": null,
       "u": "https://elcinema.com/en/work/2102003/",
       "times": [
-       "12:00 pm",
+       "11:30 am",
        "01:15 pm",
        "03:00 pm"
+      ],
+      "p": "10000",
+      "cur": "IQD"
+     },
+     {
+      "t": "Dune: Part Three",
+      "b": null,
+      "u": "https://elcinema.com/en/work/2096404/",
+      "times": [
+       "12:45 pm",
+       "03:45 pm",
+       "06:45 pm",
+       "09:45 pm"
       ],
       "p": "10000",
       "cur": "IQD"
@@ -648,19 +661,6 @@
        "03:00 pm",
        "05:15 pm",
        "07:30 pm",
-       "09:45 pm"
-      ],
-      "p": "10000",
-      "cur": "IQD"
-     },
-     {
-      "t": "Dune: Part Three",
-      "b": null,
-      "u": "https://elcinema.com/en/work/2096404/",
-      "times": [
-       "12:45 pm",
-       "03:45 pm",
-       "06:45 pm",
        "09:45 pm"
       ],
       "p": "10000",
@@ -2604,7 +2604,7 @@
   }
  },
  "imdb": {
-  "upd": "2026-12-22T08:24:09+03:00",
+  "upd": "2026-12-22T11:09:14+03:00",
   "src": "IMDb · الأكثر شعبية",
   "items": [
    {
