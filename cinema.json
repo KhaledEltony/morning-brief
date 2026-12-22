@@ -1,5 +1,5 @@
 {
- "upd": "2026-12-21T23:23:59+03:00",
+ "upd": "2026-12-22T08:23:48+03:00",
  "src": "elcinema · السينمات ومواعيد العرض في العراق ومصر",
  "items": [
   {
@@ -13,11 +13,6 @@
    "img": "https://media0110.elcinema.com/uploads/_315x420_335b56b222af8505c2af29584c9794d099af73ae868d2fda1e37a14387f93f78.jpg"
   },
   {
-   "t": "Hadoota",
-   "u": "https://elcinema.com/en/work/2100998/",
-   "img": "https://media0110.elcinema.com/uploads/_315x420_596701d14c53a993b3ad19eb5314a0dda6731e4a586a36f279ba4638b89a5095.jpg"
-  },
-  {
    "t": "The Hunger Games: Sunrise on the Reaping",
    "u": "https://elcinema.com/en/work/2095116/",
    "img": "https://media0110.elcinema.com/uploads/_315x420_a4c693a0a968c378a3a0bcafec28b847d9d95031378dded71391acf503af3efd.jpg"
@@ -28,9 +23,19 @@
    "img": "https://media0110.elcinema.com/uploads/_315x420_c00cfba519505cd5d313f725608072ce02c357aab5d0d720f91ecedc7a85dbfa.jpg"
   },
   {
+   "t": "Hadoota",
+   "u": "https://elcinema.com/en/work/2100998/",
+   "img": "https://media0110.elcinema.com/uploads/_315x420_596701d14c53a993b3ad19eb5314a0dda6731e4a586a36f279ba4638b89a5095.jpg"
+  },
+  {
    "t": "Lela Bazit Khalis",
    "u": "https://elcinema.com/en/work/2100835/",
    "img": "https://media0110.elcinema.com/uploads/_315x420_96933f6883f235c3bafd444b42123319e9e2fb3b4efdd783bc0cfd9f366c9d72.jpg"
+  },
+  {
+   "t": "The Cat in the Hat",
+   "u": "https://elcinema.com/en/work/2095318/",
+   "img": "https://media0110.elcinema.com/uploads/_315x420_d97980457cc225355373602a2dc24093878799b87bfee2acb83135a583f1e3c2.jpg"
   },
   {
    "t": "Clayface",
@@ -48,19 +53,14 @@
    "img": "https://media0110.elcinema.com/uploads/_315x420_57acc8985d757fa495dd5a19a638022f4db3df940abad4565343bed221deca02.jpg"
   },
   {
-   "t": "Wala Kan Ala El-Bal",
-   "u": "https://elcinema.com/en/work/2099773/",
-   "img": "https://media0110.elcinema.com/uploads/_315x420_c2259345b6e390e156fad302be44c8ed805265cd00474c3d17f0fbb603652c6c.jpg"
+   "t": "Grin",
+   "u": "https://elcinema.com/en/work/2103599/",
+   "img": "https://media0110.elcinema.com/uploads/_315x420_07aa010b24c28b3bc8264e2c1ea9012c4fee417eac5eb7fa89a072356cbc8b65.jpg"
   },
   {
-   "t": "You Can See Everything",
-   "u": "https://elcinema.com/en/work/2101718/",
-   "img": "https://media0110.elcinema.com/uploads/_315x420_f4a8610f212ebb3a8d6c5119178682afbad55632b69a3614d6aa58be13b082bf.jpg"
-  },
-  {
-   "t": "Paper Tiger",
-   "u": "https://elcinema.com/en/work/2096575/",
-   "img": "https://media0110.elcinema.com/uploads/_315x420_806cf32cda4ee9e9a988debd706e79d227f7157761763866c497fbe5011bf72f.jpg"
+   "t": "Al Baraneya",
+   "u": "https://elcinema.com/en/work/2102893/",
+   "img": "https://media0110.elcinema.com/uploads/_315x420_faca38a16240db528080ae7feb205a1254a297ba74849fc4915689076274e5e2.jpg"
   }
  ],
  "cinemas": {
@@ -70,26 +70,6 @@
     "city": "Erbil",
     "u": "https://elcinema.com/en/theater/3101329/",
     "films": [
-     {
-      "t": "Hexed",
-      "b": null,
-      "u": "https://elcinema.com/en/work/2099110/",
-      "times": [
-       "02:00 pm"
-      ],
-      "p": "7000",
-      "cur": "IQD"
-     },
-     {
-      "t": "The Cat in the Hat",
-      "b": null,
-      "u": "https://elcinema.com/en/work/2095318/",
-      "times": [
-       "02:00 pm"
-      ],
-      "p": "7000",
-      "cur": "IQD"
-     },
      {
       "t": "Avengers: Doomsday",
       "b": null,
@@ -102,7 +82,17 @@
        "08:00 pm",
        "09:00 pm"
       ],
-      "p": "7000",
+      "p": "14000",
+      "cur": "IQD"
+     },
+     {
+      "t": "Hexed",
+      "b": null,
+      "u": "https://elcinema.com/en/work/2099110/",
+      "times": [
+       "02:00 pm"
+      ],
+      "p": "14000",
       "cur": "IQD"
      },
      {
@@ -114,7 +104,17 @@
        "05:15 pm",
        "09:15 pm"
       ],
-      "p": "7000",
+      "p": "14000",
+      "cur": "IQD"
+     },
+     {
+      "t": "The Cat in the Hat",
+      "b": null,
+      "u": "https://elcinema.com/en/work/2095318/",
+      "times": [
+       "02:00 pm"
+      ],
+      "p": "14000",
       "cur": "IQD"
      },
      {
@@ -127,20 +127,18 @@
        "07:15 pm",
        "10:00 pm"
       ],
-      "p": "7000",
+      "p": "14000",
       "cur": "IQD"
      },
      {
-      "t": "A Mouse Hunt for Christmas",
+      "t": "Ebenezer",
       "b": null,
-      "u": "https://elcinema.com/en/work/2102003/",
+      "u": "https://elcinema.com/en/work/2099108/",
       "times": [
        "02:15 pm",
-       "04:15 pm",
-       "06:30 pm",
-       "08:30 pm"
+       "07:15 pm"
       ],
-      "p": "7000",
+      "p": "14000",
       "cur": "IQD"
      }
     ]
@@ -150,6 +148,29 @@
     "city": "",
     "u": "https://elcinema.com/en/theater/3101471/",
     "films": [
+     {
+      "t": "Bury the Devil",
+      "b": null,
+      "u": "https://elcinema.com/en/work/2101205/",
+      "times": [
+       "10:00 am",
+       "02:45 pm",
+       "07:30 pm"
+      ],
+      "p": "10000",
+      "cur": "IQD"
+     },
+     {
+      "t": "Scorpion",
+      "b": null,
+      "u": "https://elcinema.com/en/work/2103227/",
+      "times": [
+       "10:00 am",
+       "03:45 pm"
+      ],
+      "p": "10000",
+      "cur": "IQD"
+     },
      {
       "t": "Dune: Part Three",
       "b": null,
@@ -168,12 +189,14 @@
       "cur": "IQD"
      },
      {
-      "t": "Scorpion",
+      "t": "Hadoota",
       "b": null,
-      "u": "https://elcinema.com/en/work/2103227/",
+      "u": "https://elcinema.com/en/work/2100998/",
       "times": [
        "10:00 am",
-       "03:45 pm"
+       "03:00 pm",
+       "08:15 pm",
+       "10:30 pm"
       ],
       "p": "10000",
       "cur": "IQD"
@@ -190,31 +213,6 @@
        "05:20 pm",
        "06:45 pm",
        "09:40 pm"
-      ],
-      "p": "10000",
-      "cur": "IQD"
-     },
-     {
-      "t": "Hadoota",
-      "b": null,
-      "u": "https://elcinema.com/en/work/2100998/",
-      "times": [
-       "10:00 am",
-       "03:00 pm",
-       "08:15 pm",
-       "10:30 pm"
-      ],
-      "p": "10000",
-      "cur": "IQD"
-     },
-     {
-      "t": "Bury the Devil",
-      "b": null,
-      "u": "https://elcinema.com/en/work/2101205/",
-      "times": [
-       "10:00 am",
-       "02:45 pm",
-       "07:30 pm"
       ],
       "p": "10000",
       "cur": "IQD"
@@ -243,14 +241,14 @@
       "b": null,
       "u": "https://elcinema.com/en/work/2097036/",
       "times": [
-       "10:30 am",
-       "11:00 am",
-       "11:30 am",
-       "01:00 pm",
-       "01:45 pm",
-       "03:30 pm",
-       "04:15 pm",
-       "06:00 pm"
+       "11:15 am",
+       "12:15 pm",
+       "02:00 pm",
+       "03:00 pm",
+       "05:45 pm",
+       "07:15 pm",
+       "08:30 pm",
+       "09:30 pm"
       ],
       "p": "10000",
       "cur": "IQD"
@@ -261,12 +259,10 @@
       "u": "https://elcinema.com/en/work/2100998/",
       "times": [
        "11:30 am",
-       "02:15 pm",
-       "04:15 pm",
-       "06:45 pm",
-       "08:45 pm",
-       "11:00 pm",
-       "09:00 pm"
+       "01:30 pm",
+       "05:00 pm",
+       "08:00 pm",
+       "10:00 pm"
       ],
       "p": "10000",
       "cur": "IQD"
@@ -276,8 +272,23 @@
       "b": null,
       "u": "https://elcinema.com/en/work/2096404/",
       "times": [
-       "01:30 pm",
-       "04:00 pm"
+       "11:45 am",
+       "02:30 pm",
+       "04:45 pm",
+       "05:15 pm",
+       "07:00 pm",
+       "10:00 pm",
+       "07:45 pm"
+      ],
+      "p": "10000",
+      "cur": "IQD"
+     },
+     {
+      "t": "A Mouse Hunt for Christmas",
+      "b": null,
+      "u": "https://elcinema.com/en/work/2102003/",
+      "times": [
+       "03:30 pm"
       ],
       "p": "10000",
       "cur": "IQD"
@@ -290,45 +301,29 @@
     "u": "https://elcinema.com/en/theater/3101419/",
     "films": [
      {
-      "t": "Avengers: Doomsday",
-      "b": null,
-      "u": "https://elcinema.com/en/work/2097036/",
-      "times": [
-       "11:30 am",
-       "12:15 pm",
-       "02:15 pm",
-       "05:00 pm",
-       "05:15 pm",
-       "07:45 pm",
-       "08:00 pm",
-       "10:30 pm"
-      ],
-      "p": "10000",
-      "cur": "IQD"
-     },
-     {
-      "t": "Hadoota",
-      "b": null,
-      "u": "https://elcinema.com/en/work/2100998/",
-      "times": [
-       "10:30 am",
-       "12:45 pm",
-       "03:00 pm",
-       "05:15 pm",
-       "07:30 pm",
-       "09:45 pm",
-       "11:00 am",
-       "01:15 pm"
-      ],
-      "p": "10000",
-      "cur": "IQD"
-     },
-     {
       "t": "A Mouse Hunt for Christmas",
       "b": null,
       "u": "https://elcinema.com/en/work/2102003/",
       "times": [
-       "10:45 am"
+       "11:30 am",
+       "06:00 pm"
+      ],
+      "p": "10000",
+      "cur": "IQD"
+     },
+     {
+      "t": "Avengers: Doomsday",
+      "b": null,
+      "u": "https://elcinema.com/en/work/2097036/",
+      "times": [
+       "12:15 pm",
+       "01:00 pm",
+       "03:30 pm",
+       "06:30 pm",
+       "07:45 pm",
+       "09:45 pm",
+       "10:30 pm",
+       "11:30 am"
       ],
       "p": "10000",
       "cur": "IQD"
@@ -348,11 +343,36 @@
       "cur": "IQD"
      },
      {
+      "t": "Hadoota",
+      "b": null,
+      "u": "https://elcinema.com/en/work/2100998/",
+      "times": [
+       "02:00 pm",
+       "04:30 pm",
+       "07:00 pm",
+       "09:30 pm",
+       "11:45 am",
+       "05:00 pm"
+      ],
+      "p": "10000",
+      "cur": "IQD"
+     },
+     {
+      "t": "Jumbo",
+      "b": null,
+      "u": "https://elcinema.com/en/work/2096705/",
+      "times": [
+       "12:00 pm"
+      ],
+      "p": "10000",
+      "cur": "IQD"
+     },
+     {
       "t": "Train to Busan",
       "b": null,
       "u": "https://elcinema.com/en/work/2044050/",
       "times": [
-       "03:00 pm"
+       "03:45 pm"
       ],
       "p": "10000",
       "cur": "IQD"
@@ -510,12 +530,15 @@
     "u": "https://elcinema.com/en/theater/3101604/",
     "films": [
      {
-      "t": "Hadoota",
+      "t": "Dune: Part Three",
       "b": null,
-      "u": "https://elcinema.com/en/work/2100998/",
+      "u": "https://elcinema.com/en/work/2096404/",
       "times": [
-       "11:30 am",
-       "10:00 pm"
+       "06:30 pm",
+       "09:15 pm",
+       "11:45 am",
+       "05:45 pm",
+       "03:00 pm"
       ],
       "p": "10000",
       "cur": "IQD"
@@ -538,14 +561,46 @@
       "cur": "IQD"
      },
      {
-      "t": "Dune: Part Three",
+      "t": "Train to Busan",
       "b": null,
-      "u": "https://elcinema.com/en/work/2096404/",
+      "u": "https://elcinema.com/en/work/2044050/",
       "times": [
-       "11:45 am",
-       "05:45 pm"
+       "12:00 pm"
       ],
-      "p": "20000",
+      "p": "10000",
+      "cur": "IQD"
+     },
+     {
+      "t": "Hadoota",
+      "b": null,
+      "u": "https://elcinema.com/en/work/2100998/",
+      "times": [
+       "12:15 pm",
+       "02:15 pm",
+       "04:30 pm",
+       "10:00 pm"
+      ],
+      "p": "10000",
+      "cur": "IQD"
+     },
+     {
+      "t": "Detective Conan: Fallen Angel of the Highway",
+      "b": null,
+      "u": "https://elcinema.com/en/work/2101061/",
+      "times": [
+       "02:30 pm"
+      ],
+      "p": "10000",
+      "cur": "IQD"
+     },
+     {
+      "t": "A Mouse Hunt for Christmas",
+      "b": null,
+      "u": "https://elcinema.com/en/work/2102003/",
+      "times": [
+       "04:45 pm"
+      ],
+      "p": "10000",
       "cur": "IQD"
      }
     ]
@@ -560,14 +615,14 @@
       "b": null,
       "u": "https://elcinema.com/en/work/2097036/",
       "times": [
+       "09:30 am",
        "10:00 am",
        "11:00 am",
        "12:00 pm",
        "12:45 pm",
-       "01:45 pm",
-       "02:45 pm",
-       "03:30 pm",
-       "04:30 pm"
+       "01:00 pm",
+       "03:00 pm",
+       "04:00 pm"
       ],
       "p": "10000",
       "cur": "IQD"
@@ -577,8 +632,9 @@
       "b": null,
       "u": "https://elcinema.com/en/work/2102003/",
       "times": [
-       "11:15 am",
-       "01:00 pm"
+       "12:00 pm",
+       "01:15 pm",
+       "03:00 pm"
       ],
       "p": "10000",
       "cur": "IQD"
@@ -588,10 +644,23 @@
       "b": null,
       "u": "https://elcinema.com/en/work/2100998/",
       "times": [
-       "12:30 pm",
-       "02:45 pm",
+       "12:45 pm",
+       "03:00 pm",
        "05:15 pm",
        "07:30 pm",
+       "09:45 pm"
+      ],
+      "p": "10000",
+      "cur": "IQD"
+     },
+     {
+      "t": "Dune: Part Three",
+      "b": null,
+      "u": "https://elcinema.com/en/work/2096404/",
+      "times": [
+       "12:45 pm",
+       "03:45 pm",
+       "06:45 pm",
        "09:45 pm"
       ],
       "p": "10000",
@@ -602,7 +671,7 @@
       "b": null,
       "u": "https://elcinema.com/en/work/2044050/",
       "times": [
-       "02:45 pm"
+       "04:45 pm"
       ],
       "p": "10000",
       "cur": "IQD"
@@ -612,18 +681,8 @@
       "b": null,
       "u": "https://elcinema.com/en/work/2097637/",
       "times": [
-       "05:00 pm"
-      ],
-      "p": "10000",
-      "cur": "IQD"
-     },
-     {
-      "t": "Dune: Part Three",
-      "b": null,
-      "u": "https://elcinema.com/en/work/2096404/",
-      "times": [
-       "07:15 pm",
-       "10:00 pm"
+       "07:00 pm",
+       "09:15 pm"
       ],
       "p": "10000",
       "cur": "IQD"
@@ -647,7 +706,7 @@
        "06:30 pm",
        "09:45 pm"
       ],
-      "p": "75",
+      "p": "150",
       "cur": "EGP"
      }
     ]
@@ -911,7 +970,7 @@
        "11:00 am",
        "06:00 pm"
       ],
-      "p": "75",
+      "p": "150",
       "cur": "EGP"
      },
      {
@@ -922,7 +981,7 @@
        "02:15 pm",
        "09:00 pm"
       ],
-      "p": "100",
+      "p": "200",
       "cur": "EGP"
      }
     ]
@@ -937,16 +996,16 @@
       "b": null,
       "u": "https://elcinema.com/en/work/2097036/",
       "times": [
-       "10:30 am",
        "10:45 am",
        "11:00 am",
        "11:15 am",
        "02:00 pm",
        "02:15 pm",
        "02:30 pm",
-       "02:45 pm"
+       "02:45 pm",
+       "05:15 pm"
       ],
-      "p": "50",
+      "p": "100",
       "cur": "EGP"
      },
      {
@@ -958,7 +1017,7 @@
        "02:00 pm",
        "05:15 pm"
       ],
-      "p": "50",
+      "p": "100",
       "cur": "EGP"
      },
      {
@@ -972,7 +1031,7 @@
        "06:45 pm",
        "09:30 pm"
       ],
-      "p": "50",
+      "p": "100",
       "cur": "EGP"
      },
      {
@@ -986,33 +1045,37 @@
        "06:45 pm",
        "09:30 pm"
       ],
-      "p": "50",
+      "p": "100",
       "cur": "EGP"
      },
      {
-      "t": "Dune: Part Three",
+      "t": "Lela Bazit Khalis",
       "b": null,
-      "u": "https://elcinema.com/en/work/2096404/",
-      "times": [
-       "11:00 am",
-       "02:15 pm",
-       "05:30 pm",
-       "08:45 pm"
-      ],
-      "p": "50",
-      "cur": "EGP"
-     },
-     {
-      "t": "Hexed",
-      "b": null,
-      "u": "https://elcinema.com/en/work/2099110/",
+      "u": "https://elcinema.com/en/work/2100835/",
       "times": [
        "11:00 am",
        "01:30 pm",
-       "03:45 pm",
-       "06:00 pm"
+       "04:00 pm",
+       "06:45 pm",
+       "09:30 pm"
       ],
-      "p": "50",
+      "p": "100",
+      "cur": "EGP"
+     },
+     {
+      "t": "Hadoota",
+      "b": null,
+      "u": "https://elcinema.com/en/work/2100998/",
+      "times": [
+       "11:00 am",
+       "01:45 pm",
+       "04:30 pm",
+       "07:15 pm",
+       "08:30 pm",
+       "10:00 pm",
+       "11:00 pm"
+      ],
+      "p": "100",
       "cur": "EGP"
      }
     ]
@@ -1023,12 +1086,12 @@
     "u": "https://elcinema.com/en/theater/3101183/",
     "films": [
      {
-      "t": "You Can See Everything",
+      "t": "Avengers: Doomsday",
       "b": null,
-      "u": "https://elcinema.com/en/work/2101718/",
+      "u": "https://elcinema.com/en/work/2097036/",
       "times": [
        "03:30 pm",
-       "06:30 pm"
+       "09:30 pm"
       ],
       "p": "150",
       "cur": "EGP"
@@ -1045,12 +1108,21 @@
       "cur": "EGP"
      },
      {
-      "t": "Avengers: Doomsday",
+      "t": "Paper Tiger",
       "b": null,
-      "u": "https://elcinema.com/en/work/2097036/",
+      "u": "https://elcinema.com/en/work/2096575/",
       "times": [
-       "07:00 pm",
-       "09:45 pm"
+       "07:00 pm"
+      ],
+      "p": "150",
+      "cur": "EGP"
+     },
+     {
+      "t": "SWAN LAKE OPERA",
+      "b": null,
+      "u": "https://elcinema.com/en/work/2103303/",
+      "times": [
+       "07:00 pm"
       ],
       "p": "150",
       "cur": "EGP"
@@ -1062,14 +1134,34 @@
  "tabs": {
   "series": [
    {
-    "t": "Animal Farm",
-    "u": "https://elcinema.com/en/work/2095747/",
-    "img": "https://media0110.elcinema.com/uploads/_315x420_1c6001f0de2298c60a09f64662d6d210065c84b2b1e287b586359c75c41b7aac.jpg"
+    "t": "Fayez El Toush 1",
+    "u": "https://elcinema.com/en/work/1538165/",
+    "img": "https://media0110.elcinema.com/uploads/_315x420_d76630b338b76499e96f9bc39998be9e9877100d403cc502ffe22f9617628c3f.jpg"
    },
    {
-    "t": "Deep in Love",
-    "u": "https://elcinema.com/en/work/2096892/",
-    "img": "https://media0110.elcinema.com/uploads/_315x420_342d481865bdd99ae13d388e0d7e6a46ec2ed04451e9201761b4921d1cc283df.jpg"
+    "t": "Interstellar",
+    "u": "https://elcinema.com/en/work/2020979/",
+    "img": "https://media0110.elcinema.com/uploads/_315x420_66495f0eb7b631a0ae0e6f3d4c993971ef9a7025adda730b7e4c6e6f3f6e59a7.jpg"
+   },
+   {
+    "t": "The Gunslingers",
+    "u": "https://elcinema.com/en/work/2090953/",
+    "img": "https://media0110.elcinema.com/uploads/_315x420_8033837891450ed2a3a0c5ed92fae8ecd39c85aee0667c4d28c66fb2d75ed17d.jpg"
+   },
+   {
+    "t": "Stuart Little",
+    "u": "https://elcinema.com/en/work/2008896/",
+    "img": "https://media0110.elcinema.com/uploads/_315x420_af49f6affafa2f1bc80201802bb3700d5e116fc38d3b9b9e6e90fafebb0666d5.jpg"
+   },
+   {
+    "t": "Gawlit Al Kamera",
+    "u": "https://elcinema.com/en/work/2033708/",
+    "img": "https://media0110.elcinema.com/uploads/_315x420_502ebdcfe1010fbd6660457f8218ce59689b59f14ae7329ede96ce5f46e6e3a4.jpg"
+   },
+   {
+    "t": "Chicago Fire S14",
+    "u": "https://elcinema.com/en/work/2098192/",
+    "img": "https://media0110.elcinema.com/uploads/_315x420_49e5ea1f4ae83d92f00244165129ef339097ea88a31653e322e288bb5141861b.jpg"
    },
    {
     "t": "Parineetii",
@@ -1077,49 +1169,29 @@
     "img": "https://media0110.elcinema.com/uploads/_315x420_4b9430b3c17d68e17300ca3e514668bf86a5ed0d49486491b719528f12e06905.jpg"
    },
    {
-    "t": "Rooster",
-    "u": "https://elcinema.com/en/work/2098700/",
-    "img": "https://media0110.elcinema.com/uploads/_315x420_f4d3a0d1e1c34b972945c96481828bf83f12e206b0a9f4f3b885723de7caf257.jpg"
+    "t": "N'eama El Avoccato",
+    "u": "https://elcinema.com/en/work/2082495/",
+    "img": "https://media0110.elcinema.com/uploads/_315x420_a02ae8b19c1732df7daf4645852c0e2e4878693e7d440958287ffd907f0c1558.jpg"
    },
    {
-    "t": "Bye Bye Tiberias",
-    "u": "https://elcinema.com/en/work/2083511/",
-    "img": "https://media0110.elcinema.com/uploads/_315x420_a9c15ec629440fc93262d4b8e3df809609abe6b6c071101d3aac5c8dce45ef6f.jpg"
+    "t": "My Siblings S4",
+    "u": "https://elcinema.com/en/work/2084013/",
+    "img": "https://media0110.elcinema.com/uploads/_315x420_52e19c88a5ed2760a693e6015075601dc5688b3f7ca199715769fb29219f1d7e.jpg"
    },
    {
-    "t": "Aelet Zizi",
-    "u": "https://elcinema.com/en/work/1000284/",
-    "img": "https://media0110.elcinema.com/uploads/_315x420_83ac0981adfb6145cf72c758a4aaa1d44682fe607c9651ada9b4549477c5e400.jpg"
+    "t": "Somebody Somewhere S2",
+    "u": "https://elcinema.com/en/work/2078183/",
+    "img": "https://media0110.elcinema.com/uploads/_315x420_acabdcc2007c92bd5ed3730c21dc56ea800d9b7df1f7b4edc727c81044d31ada.jpg"
    },
    {
-    "t": "The Grudge 3",
-    "u": "https://elcinema.com/en/work/2004908/",
-    "img": "https://media0110.elcinema.com/uploads/_315x420_24cc36ef6da722fd809d3ed341051a7d7a11ea01573f68e3b69200c0abe969d5.jpg"
+    "t": "The Big Bang Theory S3",
+    "u": "https://elcinema.com/en/work/2009153/",
+    "img": "https://media0110.elcinema.com/uploads/_315x420_47832b1d3bc1493adee8aaa41d6689da18bca716dec9440d81008aeed4c1fa23.jpg"
    },
    {
-    "t": "Mish Mohem Al Esm",
-    "u": "https://elcinema.com/en/work/2087137/",
-    "img": "https://media0110.elcinema.com/uploads/_315x420_57f8ac73fc38495a31215b900fd1af23ea7d92bdb70deedb00a2416583c82731.jpg"
-   },
-   {
-    "t": "Aşk Laftan Anlamaz",
-    "u": "https://elcinema.com/en/work/2051110/",
-    "img": "https://media0110.elcinema.com/uploads/_315x420_c01d94768bb8bc7e9c943f79144c417fee0df05885e37a88b17aefcbb654b1c9.jpg"
-   },
-   {
-    "t": "Welad El Shams",
-    "u": "https://elcinema.com/en/work/2091797/",
-    "img": "https://media0110.elcinema.com/uploads/_315x420_81e616b996a020fc0a682274443da77705bcbe526f5803bc774e9be920086a72.jpg"
-   },
-   {
-    "t": "Chai Khana",
-    "u": "https://elcinema.com/en/work/2097542/",
-    "img": "https://media0110.elcinema.com/uploads/_315x420_926ff513791e96b9f06a09d7d9e778a1a117beedea6efb94f62acbeb9a73428e.jpg"
-   },
-   {
-    "t": "Cranberry Sorbet",
-    "u": "https://elcinema.com/en/work/2083228/",
-    "img": "https://media0110.elcinema.com/uploads/_315x420_f74f4c1d4d092ab6fb4474d30af45fabb53612cce3e17b700ab84e080d18db75.jpg"
+    "t": "Jawabak Thahab",
+    "u": "https://elcinema.com/en/work/2087150/",
+    "img": "https://media0110.elcinema.com/uploads/_315x420_7bbf716cc34d941d8911c389ac665afb251ff448c5cd2dc367eb0b390467c484.jpg"
    }
   ],
   "now": [
@@ -1132,6 +1204,11 @@
     "t": "Avengers: Doomsday",
     "u": "https://elcinema.com/en/work/2097036/",
     "img": "https://media0110.elcinema.com/uploads/_315x420_335b56b222af8505c2af29584c9794d099af73ae868d2fda1e37a14387f93f78.jpg"
+   },
+   {
+    "t": "SWAN LAKE OPERA",
+    "u": "https://elcinema.com/en/work/2103303/",
+    "img": "https://media0110.elcinema.com/uploads/_315x420_df8bb0723c07696f63a9504c149642b02c9b5a15d689729a9d7f7738968d1207.jpg"
    },
    {
     "t": "Grin",
@@ -1159,9 +1236,9 @@
     "img": "https://media0110.elcinema.com/uploads/_315x420_9f288bc6e4200501a2a0eedbc2b1196371446fbb46a866ccf1a91451562d23ab.jpg"
    },
    {
-    "t": "You Can See Everything",
-    "u": "https://elcinema.com/en/work/2101718/",
-    "img": "https://media0110.elcinema.com/uploads/_315x420_f4a8610f212ebb3a8d6c5119178682afbad55632b69a3614d6aa58be13b082bf.jpg"
+    "t": "Paper Tiger",
+    "u": "https://elcinema.com/en/work/2096575/",
+    "img": "https://media0110.elcinema.com/uploads/_315x420_806cf32cda4ee9e9a988debd706e79d227f7157761763866c497fbe5011bf72f.jpg"
    },
    {
     "t": "Focker In-Law",
@@ -1177,11 +1254,6 @@
     "t": "I Play Rocky",
     "u": "https://elcinema.com/en/work/2099109/",
     "img": "https://media0110.elcinema.com/uploads/_315x420_c9ce6d9b39821278ea944d97bed94516db4891bc26b095002fd247cbe8d5a80b.jpg"
-   },
-   {
-    "t": "The Hunger Games: Sunrise on the Reaping",
-    "u": "https://elcinema.com/en/work/2095116/",
-    "img": "https://media0110.elcinema.com/uploads/_315x420_a4c693a0a968c378a3a0bcafec28b847d9d95031378dded71391acf503af3efd.jpg"
    }
   ],
   "soon": [
@@ -2499,31 +2571,61 @@
   },
   "https://elcinema.com/en/work/2097542/": {
    "title_ar": "شاي خانة"
+  },
+  "https://elcinema.com/en/work/2103303/": {
+   "title_ar": "أوبرا بحيرة البجع"
+  },
+  "https://elcinema.com/en/work/1538165/": {
+   "title_ar": "فايز التوش ج1"
+  },
+  "https://elcinema.com/en/work/2090953/": {
+   "title_ar": "حاملو الأسلحة"
+  },
+  "https://elcinema.com/en/work/2008896/": {
+   "title_ar": "ستيوارت ليتل"
+  },
+  "https://elcinema.com/en/work/2033708/": {
+   "title_ar": "جولة الكاميرا"
+  },
+  "https://elcinema.com/en/work/2098192/": {
+   "title_ar": "مطافئ شيكاغو 14"
+  },
+  "https://elcinema.com/en/work/2082495/": {
+   "title_ar": "نعمة الأفوكاتو"
+  },
+  "https://elcinema.com/en/work/2084013/": {
+   "title_ar": "إخوتي ج4"
+  },
+  "https://elcinema.com/en/work/2078183/": {
+   "title_ar": "شخص ما بمكان ما ج2"
+  },
+  "https://elcinema.com/en/work/2087150/": {
+   "title_ar": "جوابك ذهب"
   }
  },
  "imdb": {
-  "upd": "2026-12-21T23:24:17+03:00",
+  "upd": "2026-12-22T08:24:09+03:00",
   "src": "IMDb · الأكثر شعبية",
   "items": [
    {
     "t": "Avengers: Doomsday",
     "tar": "Avengers: Doomsday",
     "r": "6.8",
-    "v": "182K",
+    "v": "187K",
     "y": "2026"
    },
    {
     "t": "Dune: Part Three",
     "tar": "Dune: Part Three",
     "r": "7.8",
-    "v": "72K",
+    "v": "75K",
     "y": "2026"
    },
    {
     "t": "Ray Gunn",
     "tar": "Ray Gunn",
     "r": "7.5",
-    "v": "12K",
+    "v": "13K",
     "y": "2026"
    },
    {
@@ -2537,21 +2639,21 @@
     "t": "Proxies",
     "tar": "Proxies",
     "r": "7.5",
-    "v": "18K",
+    "v": "19K",
     "y": "2026"
    },
    {
     "t": "Avengers: Secret Wars",
     "tar": "Avengers: Secret Wars",
     "r": "8.4",
-    "v": "827K",
+    "v": "828K",
     "y": "2024"
    },
    {
     "t": "Dune: Part Two",
     "tar": "Dune: Part Two",
     "r": "8.4",
-    "v": "827K",
+    "v": "828K",
     "y": "2024"
    },
    {
@@ -2565,7 +2667,7 @@
     "t": "You Can See Everything",
     "tar": "You Can See Everything",
     "r": "8.6",
-    "v": "98K",
+    "v": "99K",
     "y": "2026"
    },
    {
