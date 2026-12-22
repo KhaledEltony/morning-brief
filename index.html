@@ -210,17 +210,27 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
 .syncnote[data-kind="err"] .ndot{background:#d1443b}
 </style>
 <style>
-/* الموبايل: التنبيهات بلوك ظاهر فوق الكروت، مش درج */
+/* الموبايل: التنبيهات لوحة تطلع من تحت بأيقونة جرس في الهيدر */
+#alertBtn{position:relative}
+.abadge{
+  position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;padding:0 4px;
+  border-radius:99px;background:#d1443b;color:#fff;font-size:10px;font-weight:800;
+  display:grid;place-items:center;line-height:1;box-shadow:0 0 0 2px var(--card);
+}
+.abadge[hidden]{display:none}
 @media(max-width:899px){
   main{align-items:flex-start;justify-content:flex-start}
   .side{
-    position:static;transform:none;left:auto;top:auto;bottom:auto;
-    width:auto;max-width:none;height:auto;z-index:auto;
-    margin:0 0 18px;padding:14px 14px 10px;border:1px solid var(--line);border-radius:20px;
-    box-shadow:var(--shadow);overflow:visible;background:var(--card);
+    position:fixed;left:0;right:0;bottom:0;top:auto;
+    width:auto;max-width:none;height:auto;max-height:82vh;overflow-y:auto;
+    margin:0;padding:14px 14px calc(18px + env(safe-area-inset-bottom));
+    border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;
+    background:var(--card);box-shadow:0 -14px 44px rgba(0,0,0,.3);z-index:75;
+    transform:translateY(106%);
+    transition:transform .28s cubic-bezier(.32,.72,0,1);
   }
-  .side.open{transform:none}
-  .side-x{display:none}
+  .side.open{transform:translateY(0)}
+  .side-x{display:grid}
 }
 </style>
 </head>
@@ -230,6 +240,13 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
 <header class="top">
   <h1 class="brand">خالد بورتال</h1>
   <div class="tools">
+    <button class="tog only-m" id="alertBtn" type="button" aria-label="التنبيهات" aria-expanded="false" aria-controls="side">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3.2a6.3 6.3 0 0 0-6.3 6.3v4.1L4 17.2h16l-1.7-3.6V9.5A6.3 6.3 0 0 0 12 3.2z"></path>
+        <path d="M9.6 20a2.6 2.6 0 0 0 4.8 0"></path>
+      </svg>
+      <span class="abadge" id="alertBadge" hidden>0</span>
+    </button>
     <button class="tog" id="syncBtn" type="button" aria-label="مزامنة جوجل" title="مزامنة جوجل">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M17.6 18.4H7.3a4.3 4.3 0 0 1-.8-8.5 5.7 5.7 0 0 1 10.9-1.2 3.9 3.9 0 0 1 .2 9.7z"></path>
@@ -272,6 +289,7 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
           <button class="side-r" id="sideRefresh" type="button" aria-label="تحديث" title="تحديث">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"></path><path d="M20.6 4.6v5.2h-5.2"></path></svg>
           </button>
+          <button class="side-x" id="sideClose" type="button" aria-label="إغلاق التنبيهات">✕</button>
         </div>
       </div>
       <p class="side-state" id="sideState" hidden></p>
@@ -361,6 +379,8 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
 
 
 </div>
+
+<div class="scrim2" id="sideScrim" aria-hidden="true"></div>
 
 <div class="scrim" id="scrim" aria-hidden="true">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="stitle" id="sheet">
@@ -924,7 +944,13 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
 
     body.innerHTML = html;
     wire();
-    if (countEl) countEl.textContent = (follow.length + open.length) || '—';
+    var total = follow.length + open.length;
+    if (countEl) countEl.textContent = total || '—';
+    var badge = document.getElementById('alertBadge');
+    if (badge) {
+      if (total) { badge.textContent = total; badge.hidden = false; }
+      else { badge.hidden = true; }
+    }
     var c = document.getElementById('sideConnect');
     if (c) c.addEventListener('click', function () { connect(); });
   }
@@ -962,6 +988,22 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
   }
   if (refreshBtn) refreshBtn.addEventListener('click', function () { load(true); });
   load(false);
+
+  /* فتح وقفل اللوحة على الموبايل */
+  var bell = document.getElementById('alertBtn'), scrim = document.getElementById('sideScrim'),
+      closeBtn = document.getElementById('sideClose');
+  function setOpen(on) {
+    document.getElementById('side').classList.toggle('open', on);
+    if (scrim) scrim.classList.toggle('on', on);
+    if (bell) bell.setAttribute('aria-expanded', on ? 'true' : 'false');
+  }
+  if (bell) bell.addEventListener('click', function () {
+    setOpen(!document.getElementById('side').classList.contains('open'));
+  });
+  if (scrim) scrim.addEventListener('click', function () { setOpen(false); });
+  if (closeBtn) closeBtn.addEventListener('click', function () { setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+
 })();
 </script>
 </body>
