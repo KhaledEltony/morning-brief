@@ -37,6 +37,49 @@
   .hero .d2{font-size:14.5px}
 }
 
+/* ---------- قائمة التنبيهات (sidebar) ---------- */
+.layout{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+.side{
+  background:var(--card);border:1px solid var(--line);border-radius:22px;
+  padding:16px 14px;box-shadow:var(--shadow);
+}
+.side h2{font-size:13.5px;font-weight:800;margin:2px 4px 8px;letter-spacing:-.2px;display:flex;align-items:center;gap:6px}
+.side h2 span{font-size:11.5px;font-weight:700;color:var(--grey);background:var(--soft);border-radius:99px;padding:1px 8px}
+html[data-theme="dark"] .side h2 span{background:#2c2c2e}
+.sec{font-size:11px;font-weight:800;color:var(--grey);margin:14px 4px 2px}
+.sec:first-child{margin-top:2px}
+.rem{display:flex;align-items:center;gap:8px;padding:9px 4px;border-top:1px solid var(--line);cursor:pointer;border-radius:10px}
+.rem:hover{background:color-mix(in srgb,var(--grey) 8%,transparent)}
+.rem-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.rem-n{font-size:10.8px;color:var(--grey);font-weight:600;line-height:1.5}
+.rem:first-child{border-top:0}
+.rem-t{font-size:12.5px;font-weight:700;line-height:1.45}
+.rem-b{
+  width:30px;height:30px;flex:0 0 auto;border-radius:9px;border:1px solid var(--line);
+  background:var(--soft);color:var(--grey);display:grid;place-items:center;cursor:pointer;
+  transition:color .15s ease,border-color .15s ease,transform .12s ease;
+}
+html[data-theme="dark"] .rem-b{background:#2c2c2e}
+.rem-b:hover{color:var(--blue);border-color:var(--blue)}
+.rem-b:active{transform:scale(.94)}
+.rem-b svg{width:15px;height:15px;display:block}
+.rem-b.ok{color:var(--green);border-color:var(--green)}
+.side-empty,.side-err{font-size:12px;color:var(--grey);padding:10px 4px}
+.side-err button{margin-top:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-size:12px;font-weight:700;padding:7px 12px;border-radius:99px;cursor:pointer}
+.side-note{font-size:10.5px;color:var(--grey);margin:10px 4px 0;line-height:1.6}
+.toast{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+  background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:700;
+  padding:10px 16px;border-radius:99px;box-shadow:0 8px 30px rgba(0,0,0,.25);
+  opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:60;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(min-width:900px){
+  .page{max-width:1060px}
+  .layout{grid-template-columns:1fr 264px;gap:22px}
+  .side{position:sticky;top:78px}
+}
+
 /* ---------- حاسبة الراتب (شيت داخل الصفحة) ---------- */
 .scrim{
   position:fixed;inset:0;z-index:50;background:var(--scrim);
@@ -115,6 +158,7 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
       </div>
     </section>
 
+    <div class="layout">
     <div class="grid">
 
     <button class="card" id="openSalary" type="button" aria-haspopup="dialog">
@@ -201,6 +245,14 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
       </div>
       <div class="go"><span>افتح المشاريع</span><span class="arr" aria-hidden="true">‹</span></div>
     </a>
+
+    </div>
+
+    <aside class="side" aria-label="المتابعة">
+      <h2>متابعة <span id="remCount"></span></h2>
+      <div id="sideBody"><div class="side-empty">جاري التحميل…</div></div>
+      <p class="side-note">دوس على أي سطر ينسخلك رسالة جاهزة، الصقها في الشات.</p>
+    </aside>
 
     </div>
   </div>
@@ -366,6 +418,93 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
       calc();
     })
     .catch(function(){ calc(); });
+
+  /* ---------- المتابعة: مشاريع شغالين عليها + تنبيهات ---------- */
+  var sideBody = document.getElementById('sideBody'), remCount = document.getElementById('remCount');
+  var COPY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"></rect><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6.5A2.5 2.5 0 0 0 4 5.5v6A2.5 2.5 0 0 0 6.5 14"></path></svg>';
+  var OK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"></path></svg>';
+  var toastEl = null, toastT = 0, sideItems = [];
+  function toast(msg){
+    if(!toastEl){ toastEl = document.createElement('div'); toastEl.className = 'toast'; document.body.appendChild(toastEl); }
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ toastEl.classList.remove('on'); }, 2100);
+  }
+  function copyText(txt){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(txt);
+    }
+    return new Promise(function(res, rej){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = txt; ta.setAttribute('readonly','');
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        ok ? res() : rej();
+      }catch(e){ rej(e); }
+    });
+  }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function row(it, i, withNote){
+    return '<div class="rem" role="button" tabindex="0" data-i="' + i + '">' +
+      '<span class="rem-tx">' +
+        '<span class="rem-t">' + esc(it.name) + '</span>' +
+        (withNote && it.note ? '<span class="rem-n">' + esc(it.note) + '</span>' : '') +
+      '</span>' +
+      '<span class="rem-b" aria-hidden="true">' + COPY_ICON + '</span>' +
+    '</div>';
+  }
+  function fire(el){
+    var i = +el.getAttribute('data-i');
+    var it = sideItems[i];
+    if(!it) return;
+    copyText(it.chat || it.name).then(function(){
+      var b = el.querySelector('.rem-b');
+      if(b){ b.innerHTML = OK_ICON; b.classList.add('ok'); }
+      toast('اتنسخ — افتح الشات والصقه');
+      setTimeout(function(){ if(b){ b.innerHTML = COPY_ICON; b.classList.remove('ok'); } }, 1700);
+    }).catch(function(){ toast('مش قادر أنسخ — جرّب تاني'); });
+  }
+  function renderSide(data){
+    var projects = (data && data.projects) || [], alerts = (data && data.alerts) || [];
+    sideItems = [];
+    var html = '';
+    if(projects.length){
+      html += '<div class="sec">مشاريع شغالين عليها</div>';
+      projects.forEach(function(p){ html += row(p, sideItems.length, true); sideItems.push(p); });
+    }
+    if(alerts.length){
+      html += '<div class="sec">تنبيهات</div>';
+      alerts.forEach(function(a){ html += row(a, sideItems.length, false); sideItems.push(a); });
+    }
+    if(!html){ html = '<div class="side-empty">مفيش حاجة مفتوحة.</div>'; }
+    sideBody.innerHTML = html;
+    remCount.textContent = sideItems.length || '';
+    Array.prototype.forEach.call(sideBody.querySelectorAll('.rem'), function(el){
+      el.addEventListener('click', function(){ fire(el); });
+      el.addEventListener('keydown', function(e){
+        if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); fire(el); }
+      });
+    });
+  }
+  function loadSide(){
+    fetch('sidebar.json?t=' + Date.now(), {cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); })
+      .then(function(d){ renderSide(d); })
+      .catch(function(){
+        sideBody.innerHTML = '<div class="side-err">مش قادر أحمّل القائمة.<div><button type="button" id="sideRetry">جرّب تاني</button></div></div>';
+        var b = document.getElementById('sideRetry');
+        if(b) b.addEventListener('click', loadSide);
+      });
+  }
+  loadSide();
 
   /* ---------- تنظيف نسخة البورتال القديمة من الكاش ---------- */
   if('serviceWorker' in navigator){
