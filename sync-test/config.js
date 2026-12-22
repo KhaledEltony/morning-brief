@@ -1,0 +1,8 @@
+/* config.js — إعدادات المزامنة.
+   CLIENT_ID: بيتحط هنا بعد ما المشروع يتعمل في جوجل كلود (Personal mode).
+   مثال: '1234567890-abc123.apps.googleusercontent.com'
+   ملاحظة: Client ID مش سر — عادي يبقى في الصفحة. الـClient secret مش مستخدم خالص. */
+window.SYNC_CFG = {
+  CLIENT_ID: '',
+  SHEET_TITLE: 'Khaled Portal sync'
+};

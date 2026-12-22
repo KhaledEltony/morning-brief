@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="googlebot" content="noindex">
+<title>اختبار المزامنة — خالد بورتال</title>
+<link rel="stylesheet" href="../portal.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="../" title="رجوع للبورتال" aria-label="رجوع">→</a>
+  <div class="brand">اختبار المزامنة</div>
+  <button class="tog" id="themeBtn" type="button" title="الوضع الليلي" aria-label="الوضع الليلي">◐</button>
+</header>
+
+<main id="view">
+
+  <div class="card" id="stCard">
+    <div class="sthead"><span class="stdot" id="stDot"></span><b id="stTitle">مش مربوط</b></div>
+    <div class="sub2" id="stSub">المهام على الجهاز ده بس لحد ما تربط جوجل.</div>
+    <div class="stgrid">
+      <div><span>آخر مزامنة</span><b id="stLast">—</b></div>
+      <div><span>في الانتظار</span><b id="stPend">0</b></div>
+      <div><span>الشيت</span><b id="stSheet">—</b></div>
+    </div>
+    <div class="stbtns">
+      <button class="btn primary" id="btnConnect" type="button">ربط جوجل</button>
+      <button class="btn" id="btnSync" type="button">زامن دلوقتي</button>
+      <button class="btn" id="btnLog" type="button">آخر العمليات</button>
+    </div>
+    <div class="stmsg" id="stMsg"></div>
+  </div>
+
+  <div class="card" id="cfgCard">
+    <div class="sthead"><b>الإعدادات</b></div>
+    <div class="sub2">نفس المفتاح اللي البورتال بيستخدمه. غيّره هنا وشوفه على الجهاز التاني.</div>
+    <div class="setrow">
+      <span>الوضع</span>
+      <button class="btn small" id="btnTheme" type="button">فاتح / غامق</button>
+      <b id="themeVal">فاتح</b>
+    </div>
+    <div class="setrow">
+      <span>ترتيب الكروت</span>
+      <b id="homeVal" class="muted">—</b>
+    </div>
+  </div>
+
+  <div class="tk">
+    <h1 class="sec">المهام</h1>
+    <div class="tkcount" id="tkCount"></div>
+    <div class="tkadd">
+      <input id="tkNew" placeholder="اكتب مهمة واضغط Enter" autocomplete="off">
+      <button id="tkAdd" type="button" aria-label="إضافة مهمة">+</button>
+    </div>
+    <div class="tkgrid" id="tkGrid"></div>
+  </div>
+
+  <div class="card" id="logCard" style="display:none">
+    <div class="sthead"><b>آخر العمليات</b></div>
+    <pre id="logBody" class="logbody">—</pre>
+  </div>
+
+  <div class="foot">
+    صفحة تجربة على مسار منفصل. البورتال الحي زي ما هو، وأي تغيير هنا مش بيوصل له غير بعد موافقتك.
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script src="sync.js"></script>
+<script src="test.js"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+</body>
+</html>

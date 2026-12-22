@@ -1,0 +1,47 @@
+/* style.css — صفحة اختبار المزامنة. الأساس والألوان من portal.css */
+main{max-width:720px;width:100%;margin:0 auto;padding:16px 16px 40px;display:flex;flex-direction:column;gap:14px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px}
+.sthead{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800;letter-spacing:-.3px;margin-bottom:6px}
+.std{width:10px}
+.stdot{width:10px;height:10px;border-radius:50%;background:var(--grey);flex:0 0 auto;display:inline-block}
+.stdot.on{background:var(--green);box-shadow:0 0 0 4px var(--tint-green)}
+.stdot.wait{background:var(--orange);box-shadow:0 0 0 4px var(--tint-orange)}
+.stdot.err{background:#e0245e;box-shadow:0 0 0 4px rgba(224,36,94,.14)}
+.sub2{font-size:13px;color:var(--grey);line-height:1.6;margin:2px 0 12px}
+
+.stgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stgrid>div{background:var(--soft);border-radius:12px;padding:9px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.stgrid span{font-size:11px;color:var(--grey)}
+.stgrid b{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-theme="dark"] .stgrid>div{background:#242426}
+
+.stbtns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  font-family:inherit;font-size:14px;font-weight:700;padding:9px 14px;border-radius:999px;cursor:pointer;
+  transition:transform .12s ease,background .2s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.small{padding:6px 11px;font-size:13px}
+.btn[disabled]{opacity:.45;cursor:default;transform:none}
+.stmsg{font-size:13px;color:var(--grey);margin-top:10px;line-height:1.6}
+.stmsg.bad{color:#e0245e}
+
+.setrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.setrow:first-of-type{border-top:0}
+.setrow>span{color:var(--grey);min-width:90px}
+.muted{color:var(--grey);font-weight:600;font-size:13px}
+
+.tk{display:flex;flex-direction:column;gap:10px}
+.tkcount{font-size:14px;color:var(--grey)}
+.tkcount b{color:var(--ink);font-size:18px;margin-inline-end:6px}
+.tkadd{display:flex;gap:8px}
+.tkadd input{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:12px;padding:12px 14px;font-family:inherit;font-size:15px}
+.tkadd button{width:46px;border-radius:12px;border:1px solid var(--blue);background:var(--blue);color:#fff;font-size:22px;cursor:pointer}
+.tkgrid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:620px){.tkgrid{grid-template-columns:1fr 1fr}}
+
+.logbody{font-size:12px;line-height:1.7;white-space:pre-wrap;word-break:break-word;color:var(--grey);margin:0;font-family:ui-monospace,Menlo,Consolas,monospace}
+.foot{font-size:12px;color:var(--grey);text-align:center;line-height:1.7;padding:6px 10px 0}
