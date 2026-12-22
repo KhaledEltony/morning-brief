@@ -46,7 +46,7 @@ window.SHEET = (function () {
       pending = p;
       setTimeout(function () {
         if (pending === p) { pending = null; p.reject(new Error('timeout')); }
-      }, 8000);
+      }, silent ? 4000 : 8000);
       try { client.requestAccessToken(silent ? { prompt: 'none' } : { prompt: '' }); }
       catch (e) { if (pending === p) pending = null; reject(e); }
     });
@@ -80,7 +80,12 @@ window.SHEET = (function () {
 
   async function read(range, opts) {
     var tok = token();
-    if (!tok) tok = await auth(!(opts && opts.interactive));
+    if (!tok) {
+      /* لو عمره ما اتربط على الجهاز ده: نروح للزرار على طول بدل ما نستنى جوجل */
+      var old = jget(K_TOK);
+      if (!old && !(opts && opts.interactive)) throw new Error('auth-cancelled');
+      tok = await auth(!(opts && opts.interactive));
+    }
     var id = await sheetId(tok);
     var j = await api(API + '/' + id + '/values/' + encodeURIComponent(range), tok);
     return (j && j.values) || [];
