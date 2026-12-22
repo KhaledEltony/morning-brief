@@ -128,6 +128,17 @@ html[data-theme="dark"] .rem-b{background:#2c2c2e}
 .x{width:32px;height:32px;border-radius:50%;border:0;background:var(--soft);color:var(--grey);font-size:15px;cursor:pointer;display:grid;place-items:center}
 html[data-theme="dark"] .x{background:#2c2c2e}
 .lbl{display:block;font-size:12.5px;font-weight:600;color:var(--grey);margin-bottom:7px}
+.seg{display:flex;gap:4px;background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:4px;margin:0 0 14px}
+html[data-theme="dark"] .seg{background:#2c2c2e;border-color:#3a3a3c}
+.seg-b{flex:1;border:0;background:transparent;color:var(--grey);font:inherit;font-size:13px;font-weight:700;padding:8px 4px;border-radius:99px;cursor:pointer;transition:background .16s ease,color .16s ease}
+.seg-b.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+html[data-theme="dark"] .seg-b.on{background:#48484a;color:#fff}
+.rates{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.rate{flex:1 1 150px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+html[data-theme="dark"] .rate{background:#2c2c2e;border-color:#3a3a3c}
+.rate span{font-size:11.5px;color:var(--grey);font-weight:600;white-space:nowrap}
+.rate input{width:78px;border:0;border-bottom:1px dashed color-mix(in srgb,var(--grey) 45%,transparent);background:transparent;color:var(--ink);font:inherit;font-size:13px;font-weight:800;text-align:end;outline:none;font-variant-numeric:tabular-nums;padding:1px 0}
+.rate input:focus{border-bottom-color:var(--blue)}
 .iw{display:flex;align-items:center;gap:10px;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
 html[data-theme="dark"] .iw{background:#2c2c2e;border-color:#3a3a3c}
 .iw span{color:var(--grey);font-weight:700;font-size:16px}
@@ -205,10 +216,10 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
           </div>
           <div>
             <p class="tt">حاسبة الراتب</p>
-            <p class="sub">الراتب بالدولار → دينار ومصري</p>
+            <p class="sub">بالدولار أو الدينار أو الجنيه المصري</p>
           </div>
         </div>
-        <div class="go"><span>سعر الشركة 1,650 · سعر مصر اليوم</span><span class="arr" aria-hidden="true">‹</span></div>
+        <div class="go"><span id="goRates">سعر الشركة 1,650 · سعر مصر اليوم</span><span class="arr" aria-hidden="true">‹</span></div>
       </button>
 
       <a class="card" href="https://khaledeltony.github.io/overtime-lookup/">
@@ -303,12 +314,17 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
       <h2 id="stitle">حاسبة الراتب</h2>
       <button class="x" id="closeBtn" type="button" aria-label="إغلاق">✕</button>
     </div>
-    <label class="lbl" for="usd">الراتب بالدولار</label>
-    <div class="iw"><span aria-hidden="true">$</span><input id="usd" type="text" inputmode="decimal" autocomplete="off" placeholder="1,250" aria-label="الراتب بالدولار"></div>
-    <div class="rows">
-      <div class="r"><span class="k">بالدينار · سعر الشركة 1,650</span><span class="v" id="outIqd">—</span></div>
-      <div class="r"><span class="k">بالجنيه المصري · سعر اليوم</span><span class="v" id="outEgp">—</span></div>
-      <div class="r"><span class="k">سعر الدولار المستخدم في مصر</span><span class="v" id="outRate">—</span></div>
+    <div class="seg" id="curSeg" role="group" aria-label="العملة اللي بتكتب بيها">
+      <button class="seg-b on" type="button" data-cur="USD" aria-pressed="true">دولار</button>
+      <button class="seg-b" type="button" data-cur="IQD" aria-pressed="false">دينار</button>
+      <button class="seg-b" type="button" data-cur="EGP" aria-pressed="false">جنيه</button>
+    </div>
+    <label class="lbl" for="amt" id="amtLbl">الراتب بالدولار</label>
+    <div class="iw"><span id="amtSym" aria-hidden="true">$</span><input id="amt" type="text" inputmode="decimal" autocomplete="off" placeholder="1,250" aria-label="الراتب بالدولار"></div>
+    <div class="rows" id="rows"></div>
+    <div class="rates">
+      <div class="rate"><span>سعر الشركة</span><input id="perIn" type="text" inputmode="decimal" autocomplete="off" aria-label="سعر الشركة بالدينار"></div>
+      <div class="rate"><span>سعر الدولار في مصر</span><input id="rateIn" type="text" inputmode="decimal" autocomplete="off" aria-label="سعر الدولار بالجنيه المصري"></div>
     </div>
     <div class="fml" id="fml"></div>
     <div class="src" id="src">جاري تحميل سعر اليوم…</div>
@@ -392,13 +408,24 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
 
   /* ---------- حاسبة الراتب ---------- */
   var scrim = document.getElementById('scrim'),
-      inp = document.getElementById('usd'),
-      outIqd = document.getElementById('outIqd'),
-      outEgp = document.getElementById('outEgp'),
-      outRate = document.getElementById('outRate'),
+      amtInp = document.getElementById('amt'),
+      amtLbl = document.getElementById('amtLbl'),
+      amtSym = document.getElementById('amtSym'),
+      rowsEl = document.getElementById('rows'),
+      perIn = document.getElementById('perIn'),
+      rateIn = document.getElementById('rateIn'),
       fml = document.getElementById('fml'),
       src = document.getElementById('src'),
+      segEl = document.getElementById('curSeg'),
+      goRates = document.getElementById('goRates'),
       opener = null;
+
+  var CURS = {
+    USD: {lbl:'الراتب بالدولار', sym:'$', ph:'1,250', unit:'دولار', row:'بالدولار'},
+    IQD: {lbl:'الراتب بالدينار العراقي', sym:'د.ع', ph:'2,062,500', unit:'دينار', row:'بالدينار'},
+    EGP: {lbl:'الراتب بالجنيه المصري', sym:'ج.م', ph:'67,413', unit:'جنيه', row:'بالجنيه المصري'}
+  };
+  var cur = 'USD', manualRate = false;
 
   function parseNum(v){
     var s = String(v || '').replace(/[\u0660-\u0669]/g, function(d){ return String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d)); });
@@ -415,26 +442,72 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
       return f.format(d);
     }catch(e){ return ''; }
   }
+  function fmtAmt(code, v){
+    return code === 'USD' ? nf2.format(v) : nf0.format(Math.round(v));
+  }
+  function usdOf(v){
+    if(cur === 'USD') return v;
+    if(cur === 'IQD') return PER ? v / PER : 0;
+    return rate ? v / rate : 0;
+  }
   function calc(){
-    var usd = parseNum(inp.value);
-    var iqd = usd * PER, egp = usd * rate;
-    outIqd.innerHTML = usd ? nf0.format(Math.round(iqd)) + '<small>دينار</small>' : '—';
-    outEgp.innerHTML = usd ? nf0.format(Math.round(egp)) + '<small>جنيه</small>' : '—';
-    outRate.innerHTML = nf2.format(rate) + '<small>جنيه</small>';
-    fml.innerHTML = usd
-      ? '<span dir="ltr">' + nf2.format(usd) + ' × 1,650 = ' + nf0.format(Math.round(iqd)) + '</span> دينار<br>' +
-        '<span dir="ltr">' + nf2.format(usd) + ' × ' + nf2.format(rate) + ' = ' + nf0.format(Math.round(egp)) + '</span> جنيه'
-      : 'اكتب الراتب بالدولار والنتيجة تظهر على طول';
-    src.textContent = rateLive
+    var amt = parseNum(amtInp.value);
+    var usd = amt ? usdOf(amt) : 0;
+    var vals = {USD: usd, IQD: usd * PER, EGP: usd * rate};
+    var html = '';
+    ['USD','IQD','EGP'].forEach(function(c){
+      if(c === cur) return;
+      var k = CURS[c].row;
+      if(c === 'IQD') k += ' · سعر الشركة ' + nf0.format(PER);
+      if(c === 'EGP') k += ' · سعر اليوم ' + nf2.format(rate);
+      html += '<div class="r"><span class="k">' + k + '</span><span class="v">' +
+              (amt ? fmtAmt(c, vals[c]) + '<small>' + CURS[c].unit + '</small>' : '—') + '</span></div>';
+    });
+    rowsEl.innerHTML = html;
+    if(document.activeElement !== rateIn) rateIn.value = nf2.format(rate);
+    if(document.activeElement !== perIn) perIn.value = nf0.format(PER);
+    if(!amt){
+      fml.innerHTML = 'اكتب المبلغ والنتيجة تظهر على طول';
+    } else if(cur === 'USD'){
+      fml.innerHTML = '<span dir="ltr">' + nf2.format(usd) + ' × ' + nf0.format(PER) + ' = ' + nf0.format(Math.round(vals.IQD)) + '</span> دينار<br>' +
+        '<span dir="ltr">' + nf2.format(usd) + ' × ' + nf2.format(rate) + ' = ' + nf0.format(Math.round(vals.EGP)) + '</span> جنيه';
+    } else if(cur === 'IQD'){
+      fml.innerHTML = '<span dir="ltr">' + nf0.format(Math.round(amt)) + ' ÷ ' + nf0.format(PER) + ' = ' + nf2.format(usd) + '</span> دولار<br>' +
+        '<span dir="ltr">' + nf2.format(usd) + ' × ' + nf2.format(rate) + ' = ' + nf0.format(Math.round(vals.EGP)) + '</span> جنيه';
+    } else {
+      fml.innerHTML = '<span dir="ltr">' + nf0.format(Math.round(amt)) + ' ÷ ' + nf2.format(rate) + ' = ' + nf2.format(usd) + '</span> دولار<br>' +
+        '<span dir="ltr">' + nf2.format(usd) + ' × ' + nf0.format(PER) + ' = ' + nf0.format(Math.round(vals.IQD)) + '</span> دينار';
+    }
+    src.textContent = (rateLive
       ? 'سعر الدولار في مصر: ' + nf2.format(rate) + ' جنيه' + (rateUpd ? ' · آخر تحديث ' + fmtDate(rateUpd) : '')
-      : 'سعر محفوظ من آخر تحديث: ' + nf2.format(rate) + ' جنيه';
+      : 'سعر محفوظ من آخر تحديث: ' + nf2.format(rate) + ' جنيه') + (manualRate ? ' · معدّل يدوي' : '');
+    if(goRates) goRates.textContent = 'سعر الشركة ' + nf0.format(PER) + ' · سعر مصر ' + nf2.format(rate);
+  }
+  function setCur(code){
+    cur = CURS[code] ? code : 'USD';
+    Array.prototype.forEach.call(segEl.querySelectorAll('.seg-b'), function(b){
+      var on = b.getAttribute('data-cur') === cur;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    amtLbl.textContent = CURS[cur].lbl;
+    amtSym.textContent = CURS[cur].sym;
+    amtInp.placeholder = CURS[cur].ph;
+    amtInp.setAttribute('aria-label', CURS[cur].lbl);
+    try {
+      var v = localStorage.getItem('kp-salary-' + cur);
+      if(v === null && cur === 'USD') v = localStorage.getItem('kp-salary-usd');
+      amtInp.value = v || '';
+      localStorage.setItem('kp-salary-cur', cur);
+    } catch(e){ amtInp.value = ''; }
+    calc();
   }
   function openSheet(){
     opener = document.activeElement;
     scrim.classList.add('on');
     scrim.setAttribute('aria-hidden','false');
     document.body.style.overflow = 'hidden';
-    setTimeout(function(){ inp.focus(); inp.select(); }, 220);
+    setTimeout(function(){ amtInp.focus(); amtInp.select(); }, 220);
     calc();
   }
   function closeSheet(){
@@ -449,22 +522,45 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape' && scrim.classList.contains('on')) closeSheet();
   });
-  inp.addEventListener('input', function(){
-    calc();
-    try { localStorage.setItem('kp-salary-usd', inp.value); } catch(e){}
+  segEl.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.seg-b') : null;
+    if(b) setCur(b.getAttribute('data-cur'));
   });
-  try {
-    var last = localStorage.getItem('kp-salary-usd');
-    if(last) inp.value = last;
-  } catch(e){}
+  amtInp.addEventListener('input', function(){
+    calc();
+    try { localStorage.setItem('kp-salary-' + cur, amtInp.value); } catch(e){}
+  });
+  perIn.addEventListener('input', function(){
+    var v = parseNum(perIn.value);
+    if(v > 0){ PER = v; try { localStorage.setItem('kp-per', String(v)); } catch(e){} }
+    calc();
+  });
+  perIn.addEventListener('blur', function(){ perIn.value = nf0.format(PER); calc(); });
+  rateIn.addEventListener('input', function(){
+    var v = parseNum(rateIn.value);
+    if(v > 0){ rate = v; manualRate = true; try { localStorage.setItem('kp-egp-manual', String(v)); } catch(e){} }
+    calc();
+  });
+  rateIn.addEventListener('blur', function(){ rateIn.value = nf2.format(rate); calc(); });
 
-  calc();
+  try {
+    var sp = parseFloat(localStorage.getItem('kp-per'));
+    if(sp > 0) PER = sp;
+    var sm = parseFloat(localStorage.getItem('kp-egp-manual'));
+    if(sm > 0){ rate = sm; manualRate = true; }
+    var sc = localStorage.getItem('kp-salary-cur');
+    if(sc && CURS[sc]) cur = sc;
+  } catch(e){}
+  perIn.value = nf0.format(PER);
+  rateIn.value = nf2.format(rate);
+  setCur(cur);
+
 
   /* سعر الدولار المصري من rates.json (يتحدّث تلقائيًا) */
   fetch('rates.json?t=' + Date.now(), {cache:'no-store'})
     .then(function(r){ return r.ok ? r.json() : null; })
     .then(function(j){
-      if(j && j.eg){
+      if(j && j.eg && !manualRate){
         rate = parseFloat(j.eg) || FALLBACK_EG;
         rateUpd = j.egUpd || '';
         rateLive = true;
