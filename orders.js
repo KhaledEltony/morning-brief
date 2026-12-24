@@ -56,7 +56,9 @@
   function inject() {
     var g = grid();
     if (!g) return;
-    g.insertBefore(build(), g.firstChild);
+    var anchor = g.querySelector('.shipcard');
+    if (anchor && anchor.parentNode === g) anchor.insertAdjacentElement('afterend', build());
+    else g.insertBefore(build(), g.firstChild);
   }
 
   function boot() {
