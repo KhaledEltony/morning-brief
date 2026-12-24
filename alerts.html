@@ -39,6 +39,7 @@ main{align-items:flex-start;padding-top:26px}
 .rtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .rt{font-size:15px;font-weight:800;letter-spacing:-.2px}
 .rn{font-size:12.5px;color:var(--grey);font-weight:600;line-height:1.6}
+.rw{font-size:12.5px;font-weight:700;line-height:1.6;color:var(--ink);margin-top:4px}
 .rb{width:34px;height:34px;flex:0 0 auto;border-radius:11px;border:1px solid var(--line);background:var(--soft);color:var(--grey);display:grid;place-items:center}
 .rb svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .rb.ok{color:var(--green);border-color:color-mix(in srgb,var(--green) 40%,transparent);background:color-mix(in srgb,var(--green) 12%,transparent)}
@@ -160,7 +161,7 @@ main{align-items:flex-start;padding-top:26px}
     return '';
   }
   var ORDER = {live:0, building:1, paused:2};
-  var HIDDEN = {done:1, completed:1, cancelled:1, canceled:1, archived:1, finished:1};
+  var HIDDEN = {done:1, completed:1, cancelled:1, canceled:1, archived:1, finished:1, closed:1, paused:1, stopped:1, onhold:1, 'on-hold':1};
   var followEl = document.getElementById('followList'), projEl = document.getElementById('projList'),
       remEl = document.getElementById('remList'), remHint = document.getElementById('remHint'),
       countEl = document.getElementById('aCount'), stateEl = document.getElementById('aState'),
@@ -203,9 +204,10 @@ main{align-items:flex-start;padding-top:26px}
     var badge = '';
     if(withBadge && it.status && STATUS[it.status]) badge = '<span class="badge ' + it.status + '">' + STATUS[it.status] + '</span>';
     else if(it.prio && PRIO[it.prio]) badge = '<span class="badge prio-' + it.prio + '">' + PRIO[it.prio] + '</span>';
+    var w = it.wait ? '<span class="rw">' + esc(it.wait) + '</span>' : '';
     return '<div class="row" role="button" tabindex="0" data-i="' + i + '">' +
       '<span class="rtx">' +
-        '<span class="pr1"><span class="rt">' + esc(it.name) + '</span>' + badge + '</span>' +
+        '<span class="pr1"><span class="rt">' + esc(it.name) + '</span>' + badge + '</span>' + w +
         (it.note ? '<span class="rn">' + esc(it.note) + '</span>' : '') +
       '</span>' +
       '<span class="rb" aria-hidden="true">' + COPY + '</span>' +
@@ -236,12 +238,14 @@ main{align-items:flex-start;padding-top:26px}
     var byName = {};
     (projs || []).forEach(function(p){ byName[p.name] = p; });
 
-    var follow = track.concat(alerts);
+    var follow = track.concat(alerts).filter(function(x){ return x && x.name && !HIDDEN[String(x.status || '').toLowerCase()]; });
+    var inFollow = {};
+    follow.forEach(function(x){ inFollow[x.name] = 1; });
     followEl.innerHTML = follow.length
       ? follow.map(function(a){ return row(a, false); }).join('')
       : '<div class="aempty">مفيش متابعة مفتوحة.</div>';
 
-    var open = (projs || []).filter(function(p){ return p && !HIDDEN[p.status]; })
+    var open = (projs || []).filter(function(p){ return p && p.name && !HIDDEN[String(p.status || '').toLowerCase()] && !inFollow[p.name]; })
       .sort(function(a, b){
         var x = ORDER[a.status] == null ? 9 : ORDER[a.status];
         var y = ORDER[b.status] == null ? 9 : ORDER[b.status];
@@ -251,7 +255,7 @@ main{align-items:flex-start;padding-top:26px}
       ? open.map(function(p){
           var meta = byName[p.name] || {};
           var note = (meta.note && meta.note.length) ? meta.note : (p.desc || '');
-          return row({name:p.name, note:note, chat:(meta.chat || ('عايز نكمل في ' + p.name + ' — إيه الخطوة الجاية؟')), status:p.status}, true);
+          return row({name:p.name, note:note, wait:(p.wait || ''), chat:(meta.chat || ('عايز نكمل في ' + p.name + ' — إيه الخطوة الجاية؟')), status:p.status}, true);
         }).join('')
       : '<div class="aempty">مفيش مشاريع مفتوحة.</div>';
 
