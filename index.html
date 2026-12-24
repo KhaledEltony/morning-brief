@@ -74,6 +74,15 @@ html[data-theme="dark"] .rem-b{background:#2c2c2e}
 .rem:hover .rem-b{color:var(--blue);border-color:var(--blue)}
 .rem-b svg{width:15px;height:15px;display:block}
 .rem-b.ok{color:var(--green);border-color:var(--green)}
+.rem{align-items:flex-start}
+.rem-w{font-size:11.2px;font-weight:700;line-height:1.55;color:var(--ink);margin-top:3px}
+.rem-n{display:none}
+.rem.open{background:color-mix(in srgb,var(--grey) 7%,transparent)}
+.rem.open .rem-n{display:block;margin-top:5px;padding-top:5px;border-top:1px dashed color-mix(in srgb,var(--line) 85%,transparent)}
+.rem-chev{width:13px;height:13px;flex:0 0 auto;color:var(--grey);margin-top:5px;transition:transform .18s ease}
+.rem.open .rem-chev{transform:rotate(180deg)}
+.rem-b{display:none}
+.rem.open .rem-b{display:grid}
 .side-empty,.side-err{font-size:12px;color:var(--grey);padding:10px 4px}
 .side-err button{margin-top:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-size:12px;font-weight:700;padding:7px 12px;border-radius:99px;cursor:pointer}
 .side-note{font-size:10.5px;color:var(--grey);margin:12px 2px 0;line-height:1.6}
@@ -791,7 +800,7 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
 
   var STATUS = { live: 'شغال', building: 'تحت الإنشاء', paused: 'متوقف' };
   var ORDER = { live: 0, building: 1, paused: 2 };
-  var HIDDEN = { done: 1, completed: 1, cancelled: 1, canceled: 1, finished: 1, archived: 1, closed: 1 };
+  var HIDDEN = { done: 1, completed: 1, cancelled: 1, canceled: 1, finished: 1, archived: 1, closed: 1, paused: 1, stopped: 1, onhold: 1, 'on-hold': 1 };
   var PRIO = { high: 'عالي', mid: 'متوسط', low: 'منخفض' };
   var PO = { high: 0, mid: 1, low: 2 };
   var COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"></rect><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6.5A2.5 2.5 0 0 0 4 5.5v6A2.5 2.5 0 0 0 6.5 14"></path></svg>';
@@ -830,33 +839,56 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
       } catch (e) { rej(e); }
     });
   }
+  var CHEV = '<svg class="rem-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>';
+  function keyOf(it) { return String(it.key || it.name || ''); }
+  function openSet() {
+    try { return JSON.parse(localStorage.getItem('sideOpen') || '[]') || []; } catch (e) { return []; }
+  }
+  function openSave(arr) {
+    try { localStorage.setItem('sideOpen', JSON.stringify(arr)); } catch (e) {}
+  }
   function row(it, withBadge) {
     var i = items.length; items.push(it);
     var b = '';
     if (withBadge && it.status && STATUS[it.status]) b = '<span class="badge ' + it.status + '">' + STATUS[it.status] + '</span>';
     else if (it.prio && PRIO[it.prio]) b = '<span class="badge prio-' + it.prio + '">' + PRIO[it.prio] + '</span>';
-    return '<div class="rem" role="button" tabindex="0" data-i="' + i + '">' +
+    var w = it.wait ? '<span class="rem-w">' + esc(it.wait) + '</span>' : '';
+    return '<div class="rem" role="button" tabindex="0" aria-expanded="false" data-i="' + i + '">' +
       '<span class="rem-tx">' +
-        '<span class="rem-h"><span class="rem-t">' + esc(it.name) + '</span>' + b + '</span>' +
+        '<span class="rem-h"><span class="rem-t">' + esc(it.name) + '</span>' + b + '</span>' + w +
         (it.note ? '<span class="rem-n">' + esc(it.note) + '</span>' : '') +
       '</span>' +
-      '<span class="rem-b" aria-hidden="true">' + COPY + '</span></div>';
+      '<span class="rem-b" role="button" tabindex="-1" aria-label="انسخ رسالة الشات">' + COPY + '</span>' +
+      CHEV + '</div>';
   }
   function wire() {
+    var opened = openSet();
     Array.prototype.forEach.call(body.querySelectorAll('.rem'), function (n) {
-      function fire() {
-        var it = items[+n.getAttribute('data-i')];
-        if (!it) return;
-        copyText(it.chat || it.name).then(function () {
-          var b = n.querySelector('.rem-b');
-          if (b) { b.innerHTML = OK; b.classList.add('ok'); }
-          toast('اتنسخ — افتح الشات والصقه');
-          setTimeout(function () { if (b) { b.innerHTML = COPY; b.classList.remove('ok'); } }, 1500);
-        }).catch(function () { toast('مش قادر أنسخ'); });
+      var it = items[+n.getAttribute('data-i')] || {};
+      var k = keyOf(it);
+      function setOpen(on) {
+        n.classList.toggle('open', on);
+        n.setAttribute('aria-expanded', on ? 'true' : 'false');
+        var arr = openSet().filter(function (x) { return x !== k; });
+        if (on) arr.push(k);
+        openSave(arr);
       }
-      n.addEventListener('click', fire);
+      if (opened.indexOf(k) >= 0) setOpen(true);
+      n.addEventListener('click', function (e) {
+        if (e.target && e.target.closest && e.target.closest('.rem-b')) return;
+        setOpen(!n.classList.contains('open'));
+      });
       n.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fire(); }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(!n.classList.contains('open')); }
+      });
+      var b = n.querySelector('.rem-b');
+      if (b) b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        copyText(it.chat || it.name || '').then(function () {
+          b.innerHTML = OK; b.classList.add('ok');
+          toast('اتنسخ — افتح الشات والصقه');
+          setTimeout(function () { b.innerHTML = COPY; b.classList.remove('ok'); }, 1500);
+        }).catch(function () { toast('مش قادر أنسخ'); });
       });
     });
   }
@@ -915,8 +947,11 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
 
   function render(side, projs, rem) {
     items = [];
-    var follow = [].concat((side && side.projects) || [], (side && side.alerts) || []);
-    var open = (projs || []).filter(function (p) { return p && !HIDDEN[p.status]; })
+    var follow = [].concat((side && side.projects) || [], (side && side.alerts) || [])
+      .filter(function (x) { return x && x.name && !HIDDEN[String(x.status || '').toLowerCase()]; });
+    var inFollow = {};
+    follow.forEach(function (x) { inFollow[x.name] = 1; });
+    var open = (projs || []).filter(function (p) { return p && p.name && !HIDDEN[String(p.status || '').toLowerCase()] && !inFollow[p.name]; })
       .sort(function (a, b) {
         var x = ORDER[a.status] == null ? 9 : ORDER[a.status];
         var y = ORDER[b.status] == null ? 9 : ORDER[b.status];
@@ -934,13 +969,13 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
       ? follow.map(function (a) { return row(a, false); }).join('')
       : '<div class="side-empty">مفيش متابعة مفتوحة.</div>');
 
-    html += '<p class="sec">مشاريع شغالة</p>' + (open.length
-      ? open.map(function (p) {
-          var meta = byName[p.name] || {};
-          var note = (meta.note && meta.note.length) ? meta.note : (p.desc || '');
-          return row({ name: p.name, note: note, chat: (meta.chat || ('عايز نكمل في ' + p.name + ' — إيه الخطوة الجاية؟')), status: p.status }, true);
-        }).join('')
-      : '<div class="side-empty">مفيش مشاريع مفتوحة.</div>');
+    if (open.length) {
+      html += '<p class="sec">مشاريع شغالة</p>' + open.map(function (p) {
+        var meta = byName[p.name] || {};
+        var note = (meta.note && meta.note.length) ? meta.note : (p.desc || '');
+        return row({ name: p.name, note: note, wait: p.wait || '', chat: (meta.chat || ('عايز نكمل في ' + p.name + ' — إيه الخطوة الجاية؟')), status: p.status }, true);
+      }).join('');
+    }
 
     body.innerHTML = html;
     wire();
