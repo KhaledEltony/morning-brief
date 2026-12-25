@@ -104,7 +104,7 @@
     <div>
       <button class="btn" onclick="exportPDF()">⬇ تصدير PDF</button>
       <button class="btn ghost" onclick="location.reload()">تحديث</button>
-      <button class="btn ghost" onclick="showSQL()">SQL جاهز لـ SAP</button>
+      <button class="btn ghost" type="button" data-sapsql>SQL جاهز لـ SAP</button>
     </div>
     <div id="upwrap" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
       <label class="btn" id="uplabel" style="cursor:pointer">⬆ رفع ملف حركة المخازن
@@ -119,19 +119,6 @@
   
     <a class="kback" href="https://khaledeltony.github.io/morning-brief/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>خالد بورتال</span></a>
   </div>
-  <div id="sqlmodal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:99;padding:24px">
-  <div style="background:#fff;border-radius:14px;max-width:920px;margin:0 auto;padding:18px 20px;max-height:88vh;display:flex;flex-direction:column;gap:10px">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <b style="font-size:15px">استعلام SAP HANA — 28 عمودًا بنفس الأسماء</b>
-      <div style="display:flex;gap:8px">
-        <button class="btn" onclick="copySQL(this)">نسخ</button>
-        <button class="btn ghost" onclick="document.getElementById('sqlmodal').style.display='none'">إغلاق</button>
-      </div>
-    </div>
-    <div style="font-size:12px;color:#6B7684">شغّله في SAP Business One ← أدوات ← استعلامات (Query Generator): الصق النص، تحت الاستعلام سمّي Parameter 1 = «من تاريخ» و Parameter 2 = «إلى تاريخ» والنوع Date، Execute، ثم صدّر النتيجة Excel وارفعها هنا.</div>
-    <pre id="sqltext" dir="ltr" style="flex:1;overflow:auto;background:#F7F9FB;border:1px solid #E6EAEF;border-radius:10px;padding:12px;font-size:11.5px;line-height:1.5;text-align:left"></pre>
-  </div>
-</div>
   <div id="app"></div>
   <div class="printfoot">
     <span>تحليل حركة المخازن — SAP Business One</span>
@@ -855,8 +842,7 @@ function stampFooter(){
     p(now.getHours()) + ':' + p(now.getMinutes());
 }
 const SAP_SQL = "/* =========================================================================\n   حركة المخازن — SAP Business One\n   الاستعلام بيطلب الفترة وقت التشغيل: [%0] = من تاريخ · [%1] = إلى تاريخ\n   في Query Generator: بعد اللصق، تحت الاستعلام فيه Parameter 1 و Parameter 2\n   → سمّيهم «من تاريخ» و«إلى تاريخ» وخلي النوع Date، وبعدين Execute.\n   يُنتج 28 عمودًا بنفس أسماء تصدير Query Preview — جاهز للرفع على اللوحة.\n   ========================================================================= */\nSELECT\n    TO_CHAR(M.DocDate,'YYYY-MM-DD')                                AS \"Posting_Date\",\n    CASE COALESCE(D.DocStatus, P.DocStatus, W.DocStatus)\n         WHEN 'C' THEN 'Closed' WHEN 'O' THEN 'Open' ELSE '' END   AS \"Document_Status\",\n    ''                                                             AS \"Transfer Request No.\",\n    M.BASE_REF                                                     AS \"Base_Document_Number\",\n    CASE WHEN M.TransType = 20 THEN TO_NVARCHAR(P.NumAtCard) ELSE '' END\n                                                                   AS \"PO_Number\",\n    CASE M.TransType\n         WHEN 15 THEN 'Delivery'\n         WHEN 67 THEN 'Inventory Transfer'\n         WHEN 20 THEN 'Goods Receipt PO'\n         WHEN 59 THEN 'Goods Receipt'\n         WHEN 60 THEN 'Goods Issue'\n         WHEN 13 THEN 'A/R Invoice'\n         WHEN 14 THEN 'A/R Credit Memo'\n         WHEN 16 THEN 'Return'\n         WHEN 18 THEN 'A/P Invoice'\n         WHEN 19 THEN 'A/P Credit Memo'\n         WHEN 21 THEN 'Goods Return'\n         WHEN 10000071 THEN 'Inventory Posting'\n         ELSE 'Other' END                                          AS \"Transaction_Type_Name\",\n    M.CardCode                                                     AS \"Vendor_Code\",\n    COALESCE(NULLIF(M.CardName,''), C.CardName, '')                AS \"Vendor_Name\",\n    COALESCE(G.GroupName, '')                                      AS \"Vendor_Group_Name\",\n    CASE C.CardType WHEN 'C' THEN 'Customer' WHEN 'S' THEN 'Supplier' ELSE '' END\n                                                                   AS \"BP_Type\",\n    M.ItemCode                                                     AS \"Item_Code\",\n    COALESCE(NULLIF(I.ItemName,''), M.Dscription, '')              AS \"Item_Name\",\n    COALESCE(TB.ItmsGrpNam, '')                                    AS \"Item_Group_Name\",\n    COALESCE(I.InvntryUom, '')                                     AS \"Unit_Of_Measure\",\n    M.Warehouse                                                    AS \"Warehouse_Code\",\n    COALESCE(WS.WhsName, '')                                       AS \"Warehouse_Name\",\n    M.InQty                                                        AS \"In_Quantity\",\n    M.OutQty                                                       AS \"Out_Quantity\",\n    (M.InQty - M.OutQty)                                           AS \"Net_Quantity\",\n    M.Price                                                        AS \"Unit_Price_In_Doc\",\n    CASE WHEN M.TransType IN (13,14,15,16) THEN ABS(M.TransValue)\n         ELSE M.TransValue END                                     AS \"Item_Line_Total\",\n    COALESCE(D.DocTotal, P.DocTotal, 0)                            AS \"Document_Total_Value_DoNotSum\",\n    COALESCE(U.U_NAME, '')                                         AS \"User_Name\",\n    TO_CHAR(M.CreateDate,'HH24:MI')                                AS \"Transaction_Time\",\n    COALESCE(M.Comments, '')                                       AS \"Remarks\",\n    M.TransValue                                                   AS \"Movement_Value_OINM\",\n    SUM(M.InQty - M.OutQty) OVER (PARTITION BY M.ItemCode, M.Warehouse\n                                  ORDER BY M.TransNum)             AS \"Running_Balance\",\n    CASE WHEN M.InQty <> 0 AND M.OutQty = 0 THEN 'Stock In'\n         WHEN M.OutQty <> 0 AND M.InQty = 0 THEN 'Stock Out'\n         WHEN M.InQty <> 0 AND M.OutQty <> 0 THEN 'Stock In'\n         ELSE '' END                                               AS \"Movement_Type\"\nFROM OINM M\nLEFT JOIN OITM I  ON I.ItemCode   = M.ItemCode\nLEFT JOIN OITB TB ON TB.ItmsGrpCod = I.ItmsGrpCod\nLEFT JOIN OWHS WS ON WS.WhsCode   = M.Warehouse\nLEFT JOIN OCRD C  ON C.CardCode   = M.CardCode\nLEFT JOIN OCRG G  ON G.GroupCode  = C.GroupCode\nLEFT JOIN OUSR U  ON U.USERID     = M.UserSign\nLEFT JOIN ODLN D  ON M.TransType = 15 AND D.DocEntry = M.CreatedBy\nLEFT JOIN OPDN P  ON M.TransType = 20 AND P.DocEntry = M.CreatedBy\nLEFT JOIN OWTR W  ON M.TransType = 67 AND W.DocEntry = M.CreatedBy\nWHERE M.DocDate >= [%0]      /* ← من تاريخ (يسأله وقت التشغيل) */\n  AND M.DocDate <= [%1]      /* ← إلى تاريخ (شامل اليوم المختار) */\n  AND (M.InQty <> 0 OR M.OutQty <> 0)   /* يستبعد التقييم وتكاليف الشحن الأرضي */\nORDER BY M.DocDate, M.TransNum;\n";
-function showSQL(){ document.getElementById('sqltext').textContent = SAP_SQL; document.getElementById('sqlmodal').style.display='block'; }
-function copySQL(b){ navigator.clipboard.writeText(SAP_SQL).then(function(){ b.textContent='تم النسخ'; setTimeout(function(){b.textContent='نسخ';},1500); }); }
+
 function setBar(p){
   document.getElementById('upbar').style.display = p===null?'none':'block';
   document.getElementById('upfill').style.width = (p===null?0:p)+'%';
@@ -910,4 +896,5 @@ function loadFile(file){
   render(SNAP); stampFooter();
   document.getElementById('upstat').textContent='نسخة مدمجة معروضة — ارفع ملف SAP لعرض بياناتك الحالية';
 })();
-</script></body></html>
+</script><script src="https://khaledeltony.github.io/morning-brief/sap-sql.js?v=1" data-ref="STOCK-2" defer></script>
+</body></html>
