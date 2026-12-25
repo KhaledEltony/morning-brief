@@ -80,6 +80,8 @@ pre.tall{max-height:420px;overflow:auto}
 .vbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;font:inherit;font-size:11.5px;font-weight:800;padding:3px 8px;cursor:pointer}
 .vbtn.del{color:var(--red)}
 .vbtn[disabled]{opacity:.45;cursor:default}
+.mark{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;font:inherit;font-size:11.5px;font-weight:800;padding:3px 9px;cursor:pointer;white-space:nowrap}
+.mark.on{color:var(--green);border-color:rgba(26,127,55,.45);background:rgba(26,127,55,.08)}
 .empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--grey);font-weight:700;font-size:13.5px}
 .foot{text-align:center;font-size:11.5px;color:var(--grey);font-weight:700;padding:0 16px 32px}
 .toast{position:fixed;left:0;right:0;bottom:22px;display:flex;justify-content:center;pointer-events:none;z-index:50}
@@ -138,6 +140,11 @@ var KEY="sap-lib-view-v1";
 var DATA={codes:[],updated:""};
 var state={q:"",type:"All",open:null};
 var view={hidden:{},cur:{}};
+var TKEY="sap-lib-tested-v1";
+var tested={};
+try{tested=JSON.parse(localStorage.getItem(TKEY))||{};}catch(e){}
+function saveTested(){try{localStorage.setItem(TKEY,JSON.stringify(tested));}catch(e){}}
+function todayISO(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);}
 try{view=JSON.parse(localStorage.getItem(KEY))||view;}catch(e){}
 if(!view.hidden)view.hidden={}; if(!view.cur)view.cur={};
 
@@ -203,7 +210,9 @@ function types(){
 function card(c){
   var v=current(c);
   if(!v)return "";
-  var st=ST[v.status]||ST.untested;
+  var td=tested[v.id];
+  var st=ST[td?"working":v.status]||ST.untested;
+  var shownDate=td||v.date;
   var open=state.open===c.id;
   var h='<article class="card'+(open?" open":"")+'" data-id="'+esc(c.id)+'">';
   h+='<div class="cardhead" data-toggle="'+esc(c.id)+'" role="button" tabindex="0" aria-expanded="'+(open?"true":"false")+'">';
@@ -211,9 +220,10 @@ function card(c){
   h+='<div class="cnames"><h2 class="cname">'+esc(c.name)+'</h2>';
   h+='<div class="cmeta"><span class="chip">'+esc(c.type)+'</span>';
   h+='<span class="pill '+st.c+'">'+st.t+'</span>';
-  h+='<span class="dt">'+esc(fmt(v.date))+'</span>';
+  h+='<span class="dt">'+esc(fmt(shownDate))+'</span>';
   h+='<span class="dt">&middot; '+esc(v.label)+'</span></div></div>';
   h+='<button class="cp" data-copy-ref="'+esc(c.ref||"")+'">Copy ref</button>';
+  h+='<button class="mark'+(td?" on":"")+'" data-mark="'+esc(c.id)+'|'+esc(v.id)+'">'+(td?"Tested \u2713":"Mark as tested")+'</button>';
   h+='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
   h+='</div>';
   h+='<div class="cbody">';
@@ -246,11 +256,13 @@ function card(c){
   var vs=alive(c);
   h+='<div class="vwrap"><p class="vcap">Versions ('+vs.length+')</p>';
   vs.forEach(function(x){
-    var cur=x.id===v.id, s=ST[x.status]||ST.untested;
+    var xt=tested[x.id];
+    var cur=x.id===v.id, s=ST[xt?"working":x.status]||ST.untested;
     h+='<div class="vrow'+(cur?" cur":"")+'"><span class="vname">'+esc(c.ref||"")+' '+esc(x.label)+'</span>';
     h+='<span class="pill '+s.c+'">'+s.t+'</span>';
-    h+='<span class="vdate">'+esc(fmt(x.date))+'</span>';
+    h+='<span class="vdate">'+esc(fmt(xt||x.date))+'</span>';
     h+='<div class="vact">';
+    h+='<button class="mark'+(xt?" on":"")+'" data-mark="'+esc(c.id)+'|'+esc(x.id)+'">'+(xt?"Tested \u2713":"Mark as tested")+'</button>';
     if(!cur)h+='<button class="vbtn" data-show="'+esc(c.id)+'|'+esc(x.id)+'">Show</button>';
     h+='<button class="vbtn del" data-del="'+esc(c.id)+'|'+esc(x.id)+'"'+(vs.length<2?" disabled":"")+'>Delete</button>';
     h+='</div></div>';
@@ -288,6 +300,22 @@ function wire(box){
     };
     b.addEventListener("click",go);
     b.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go(e);}});
+  });
+  box.querySelectorAll("[data-mark]").forEach(function(b){
+    b.addEventListener("click",function(e){
+      e.stopPropagation();
+      var p=b.getAttribute("data-mark").split("|");
+      var c=DATA.codes.filter(function(x){return x.id===p[0];})[0];
+      var v=(c.versions||[]).filter(function(x){return x.id===p[1];})[0];
+      if(!c||!v)return;
+      if(tested[v.id]){
+        delete tested[v.id];saveTested();render();toast("Back to Not tested");
+      }else{
+        tested[v.id]=todayISO();saveTested();render();
+        var line=(c.ref||"")+" | "+v.label+" | Working | "+fmt(todayISO());
+        copyText(line,"Status line copied");
+      }
+    });
   });
   box.querySelectorAll("[data-copy-ref]").forEach(function(b){
     b.addEventListener("click",function(e){
