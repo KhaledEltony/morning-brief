@@ -11,20 +11,25 @@
     '#kportal-home:active{transform:scale(.97)}' +
     '#kportal-home svg{width:15px;height:15px;flex:none}' +
     '@media print{#kportal-home{display:none!important}}';
+  function isArabic() {
+    var l = (document.documentElement.getAttribute('lang') || '').toLowerCase();
+    return l.indexOf('ar') === 0;
+  }
   function mount() {
     if (document.getElementById('kportal-home')) return;
     var st = document.createElement('style');
     st.textContent = CSS;
     document.head.appendChild(st);
+    var ar = isArabic();
     var a = document.createElement('a');
     a.id = 'kportal-home';
     a.href = 'https://khaledeltony.github.io/morning-brief/';
-    a.title = 'خالد بورتال';
-    a.setAttribute('aria-label', 'الرجوع إلى خالد بورتال');
+    a.title = ar ? 'خالد بورتال' : 'Khaled Portal';
+    a.setAttribute('aria-label', ar ? 'الرجوع إلى خالد بورتال' : 'Back to Khaled Portal');
     a.innerHTML =
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-      '<path d="M4 11.5 12 5l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/></svg>' +
-      '<span>خالد بورتال</span>';
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M19 12H5M11 18l-6-6 6-6"/></svg>' +
+      '<span>' + (ar ? 'خالد بورتال' : 'Khaled Portal') + '</span>';
     document.body.appendChild(a);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
