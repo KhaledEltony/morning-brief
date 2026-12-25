@@ -17,6 +17,8 @@
   --red:#FF3B30;
   --amber:#FF9500;
   --shadow:0 1px 3px rgba(0,0,0,.08);
+  /* max height of a code block before it scrolls (change this one value to resize all) */
+  --code-max-h:240px;
 }
 [data-theme="dark"]{--blue:#0A84FF;--amber:#FF9500}
 *{box-sizing:border-box}
@@ -85,9 +87,11 @@ h1{font-size:17px;margin:0;font-weight:800;letter-spacing:-.2px}
 .sech .spacer{flex:1}
 .cp{border:1px solid var(--line);background:var(--card);color:var(--blue);border-radius:9px;font:inherit;font-size:11.5px;font-weight:800;padding:3px 8px;display:inline-flex;align-items:center;gap:4px;cursor:pointer}
 .cp svg{width:12px;height:12px}
+.cp.del{color:var(--red);border-color:color-mix(in srgb,var(--red) 40%,transparent)}
+.cp.del[disabled]{opacity:.45;cursor:default}
 .cp.copied{color:var(--green);border-color:color-mix(in srgb,var(--green) 45%,transparent);background:color-mix(in srgb,var(--green) 10%,transparent)}
 .cpbig.copied{background:var(--green);box-shadow:0 6px 18px color-mix(in srgb,var(--green) 35%,transparent)}
-.sec pre.scrolly{overflow-y:auto;overflow-x:hidden}
+.sec pre{max-height:var(--code-max-h);overflow-y:auto;overflow-x:hidden}
 pre{margin:0;padding:10px;overflow-x:hidden;direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.6;color:var(--ink);white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
 pre.tall{max-height:420px;overflow-y:auto;overflow-x:hidden}
 .vwrap{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
@@ -118,6 +122,8 @@ pre.tall{max-height:420px;overflow-y:auto;overflow-x:hidden}
   h1{font-size:16px}
   .hdrow{padding:10px 12px;gap:8px}
   .search{order:3;width:100%;min-width:0}
+  .cardhead{flex-wrap:wrap;row-gap:8px}
+  .cnames{flex:1 1 100%}
   pre{font-size:11.5px}
 }
 </style>
@@ -315,6 +321,7 @@ function card(c){
   h+='<span class="dt">&middot; '+esc(v.label)+'</span></div></div>';
   h+='<button class="cp" data-copy-ref="'+esc(c.ref||"")+'">Copy ref</button>';
   h+='<button class="mark'+(td?" on":"")+'" data-mark="'+esc(c.id)+'|'+esc(v.id)+'">'+(td?"Tested \u2713":"Mark as tested")+'</button>';
+  h+='<button class="cp del" data-del="'+esc(c.id)+'|'+esc(v.id)+'"'+(alive(c).length<2?" disabled":"")+'>Delete</button>';
   h+='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
   h+='</div>';
   h+='<div class="cbody">';
@@ -355,7 +362,6 @@ function card(c){
     h+='<div class="vact">';
     h+='<button class="mark'+(xt?" on":"")+'" data-mark="'+esc(c.id)+'|'+esc(x.id)+'">'+(xt?"Tested \u2713":"Mark as tested")+'</button>';
     if(!cur)h+='<button class="vbtn" data-show="'+esc(c.id)+'|'+esc(x.id)+'">Show</button>';
-    h+='<button class="vbtn del" data-del="'+esc(c.id)+'|'+esc(x.id)+'"'+(vs.length<2?" disabled":"")+'>Delete</button>';
     h+='</div></div>';
   });
   h+='</div>';
@@ -377,7 +383,6 @@ function render(){
   if(!list.length){box.innerHTML='<div class="empty">No codes match your search.</div>';return;}
   box.innerHTML=list.map(card).join("");
   wire(box);
-  balanceHeights(box);
   var sub=document.getElementById("subline");
   if(sub)sub.textContent="Copy any code in one tap"+(DATA.updated?" \u00b7 updated "+fmt(DATA.updated):"");
 }
@@ -462,7 +467,8 @@ function wire(box){
     });
   });
   box.querySelectorAll("[data-del]").forEach(function(b){
-    b.addEventListener("click",function(){
+    b.addEventListener("click",function(e){
+      e.stopPropagation();
       var p=b.getAttribute("data-del").split("|");
       var c=DATA.codes.filter(function(x){return x.id===p[0];})[0];
       var v=(c.versions||[]).filter(function(x){return x.id===p[1];})[0];
@@ -475,24 +481,6 @@ function wire(box){
   });
 }
 
-function balanceHeights(box){
-  box.querySelectorAll(".card.open").forEach(function(card){
-    var pres=[].slice.call(card.querySelectorAll(".sec pre"));
-    if(pres.length<2) return;
-    var max=0;
-    pres.forEach(function(p){ p.style.height="auto"; p.style.maxHeight="none"; if(p.scrollHeight>max) max=p.scrollHeight; });
-    var h=Math.max(120, Math.min(360, max));
-    pres.forEach(function(p){
-      p.classList.add("scrolly");
-      p.style.height=h+"px";
-      p.style.maxHeight="none";
-    });
-  });
-}
-window.addEventListener("resize",function(){
-  var box=document.getElementById("cards");
-  if(box) balanceHeights(box);
-});
 
 var qi=document.getElementById("q");
 qi.addEventListener("input",function(){state.q=qi.value;render();});
