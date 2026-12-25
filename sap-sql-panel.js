@@ -61,15 +61,22 @@
   }
 
   function copy(text, btn) {
+    var finished = false;
     var done = function () {
+      if (finished) return; finished = true;
       btn.classList.add("ok");
       btn.textContent = "تم النسخ ✓";
       clearTimeout(btn.__t);
       btn.__t = setTimeout(function () { btn.classList.remove("ok"); btn.textContent = "نسخ"; }, FEEDBACK_MS);
     };
+    var viaFallback = function () { if (finished) return; fb(text, done); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, function () { fb(text, done); });
-    } else fb(text, done);
+      try {
+        var p = navigator.clipboard.writeText(text);
+        if (p && p.then) p.then(done, viaFallback);
+        setTimeout(viaFallback, 1200);
+      } catch (e) { viaFallback(); }
+    } else viaFallback();
   }
   function fb(text, done) {
     var ta = document.createElement("textarea");
