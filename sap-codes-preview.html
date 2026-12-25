@@ -158,6 +158,19 @@ var TKEY="sap-lib-tested-v1";
 var tested={};
 try{tested=JSON.parse(localStorage.getItem(TKEY))||{};}catch(e){}
 function saveTested(){try{localStorage.setItem(TKEY,JSON.stringify(tested));}catch(e){}}
+/* بصمة محتوى النسخة: أي تغيير في الكود بيغيّر البصمة، والحالة المحلية القديمة بتبقى لاغية */
+function vhash(v){
+  var src = v.file ? ("file:"+v.file) : ORDER.map(function(k){return v.sections[k]||"";}).join("\u0001");
+  var h = 5381;
+  for (var i=0;i<src.length;i++){ h = ((h*33) ^ src.charCodeAt(i)) >>> 0; }
+  return h.toString(36)+"."+src.length.toString(36);
+}
+/* بترجّع تاريخ الاختبار بس لو البصمة لسه مطابقة؛ غير كده النسخة "مش متجربة" */
+function testedDate(v){
+  var t = tested[v.id];
+  if (!t || typeof t !== "object") return null;
+  return (t.h === vhash(v)) ? t.d : null;
+}
 function todayISO(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);}
 try{view=JSON.parse(localStorage.getItem(KEY))||view;}catch(e){}
 if(!view.hidden)view.hidden={}; if(!view.cur)view.cur={};
@@ -233,7 +246,7 @@ function types(){
 function card(c){
   var v=current(c);
   if(!v)return "";
-  var td=tested[v.id];
+  var td=testedDate(v);
   var st=ST[td?"working":v.status]||ST.untested;
   var shownDate=td||v.date;
   var open=state.open===c.id;
@@ -279,7 +292,7 @@ function card(c){
   var vs=alive(c);
   h+='<div class="vwrap"><p class="vcap">Versions ('+vs.length+')</p>';
   vs.forEach(function(x){
-    var xt=tested[x.id];
+    var xt=testedDate(x);
     var cur=x.id===v.id, s=ST[xt?"working":x.status]||ST.untested;
     h+='<div class="vrow'+(cur?" cur":"")+'"><span class="vname">'+esc(c.ref||"")+' '+esc(x.label)+'</span>';
     h+='<span class="pill '+s.c+'">'+s.t+'</span>';
@@ -332,10 +345,10 @@ function wire(box){
       var c=DATA.codes.filter(function(x){return x.id===p[0];})[0];
       var v=(c.versions||[]).filter(function(x){return x.id===p[1];})[0];
       if(!c||!v)return;
-      if(tested[v.id]){
+      if(testedDate(v)){
         delete tested[v.id];saveTested();render();toast("Back to Not tested");
       }else{
-        tested[v.id]=todayISO();saveTested();render();
+        tested[v.id]={d:todayISO(),h:vhash(v)};saveTested();render();
         var line=(c.ref||"")+" | "+v.label+" | Working | "+fmt(todayISO());
         copyText(line,"Status line copied");
       }
