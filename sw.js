@@ -1,7 +1,7 @@
 /* sw.js — Service Worker للبورتال.
    القاعدة: الشبكة الأول دايمًا (network-first) لكل حاجة من نفس الموقع، والكاش بديل وقت انقطاع النت بس.
    السبب: عشان الصفحة والـJSON ما يقدموش أبدًا. رقم النسخة بيتغير مع كل نشر، والنسخ القديمة بتتمسح. */
-const VERSION = 'portal-2026-12-23-1';
+const VERSION = 'portal-2026-12-25-1';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './otlog.js', './chart.min.js', './fxchart.js', './currency-history.json', './fresh.js', './orders.js'];
 
 self.addEventListener('install', function (e) {
