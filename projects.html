@@ -51,6 +51,10 @@ main{align-items:flex-start;padding-top:26px}
 .phb svg{width:17px;height:17px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .phb:active{opacity:.65}
 
+#refreshBtn.spin svg{animation:kpspin .8s linear infinite}
+@keyframes kpspin{to{transform:rotate(360deg)}}
+.upd{font-size:11px;font-weight:700;color:var(--grey);white-space:nowrap;margin-inline-end:4px}
+@media(max-width:420px){.upd{display:none}}
 </style>
 </head>
 <body>
@@ -61,6 +65,13 @@ main{align-items:flex-start;padding-top:26px}
     </svg>
     المشاريع
   </a>
+<span class="upd" id="updAt" aria-live="polite"></span>
+  <button class="tog" id="refreshBtn" type="button" aria-label="تحديث كل البيانات" title="تحديث كل البيانات">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M20 11a8 8 0 1 0-2.3 5.7"></path>
+      <path d="M20 4v7h-7"></path>
+    </svg>
+  </button>
   <div class="topctl"><button class="tog" id="themeBtn" type="button" aria-label="تبديل الوضع الفاتح والداكن">
     <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <circle cx="12" cy="12" r="4"></circle>
@@ -168,6 +179,25 @@ main{align-items:flex-start;padding-top:26px}
       .catch(fail);
   }
   load();
+})();
+</script>
+<script>
+(function () {
+  var b = document.getElementById('refreshBtn'), lab = document.getElementById('updAt');
+  function stamp() {
+    if (!lab) return;
+    var d = new Date(), h = d.getHours(), m = d.getMinutes();
+    var ap = h < 12 ? 'ص' : 'م', h12 = h % 12; if (h12 === 0) h12 = 12;
+    lab.textContent = 'آخر تحديث ' + h12 + ':' + (m < 10 ? '0' + m : m) + ' ' + ap;
+  }
+  stamp();
+  if (!b) return;
+  b.addEventListener('click', function () {
+    if (b.classList.contains('spin')) return;
+    b.classList.add('spin');
+    b.setAttribute('aria-busy', 'true');
+    location.replace(location.pathname + '?r=' + Date.now() + location.hash);
+  });
 })();
 </script>
 </body>
