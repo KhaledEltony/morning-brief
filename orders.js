@@ -11,11 +11,9 @@
     var s = document.createElement('style');
     s.id = 'ordcss';
     s.textContent = [
-      '.ordcard{grid-column:1 / -1}',
       '.ordcard .ic{background:linear-gradient(160deg,#0a84ff,#0057d9);color:#fff}',
       'html[data-theme="dark"] .ordcard .ic{background:linear-gradient(160deg,#0a84ff,#3f9bff);color:#fff}',
-      '.ordcard .go .arr{color:var(--blue)}',
-      '@media(min-width:760px){.ordcard{min-height:150px}}'
+      '.ordcard .go .arr{color:var(--blue)}'
     ].join('');
     document.head.appendChild(s);
   }
