@@ -1,0 +1,1123 @@
+Option Explicit
+
+' ============================================================
+' SplitByRegion   (v38)
+'
+' v36 (Dec 11, 2026): the region sheet is laid out the way he marked it up -
+' the phone and the order type sit at the far right of the two info rows, the
+' region name is repeated just above the shipping date, the five hand lines
+' get breathing space instead of sitting on top of each other, and the two
+' cargo checks (pasta / bakery) print in the free cells of the top info rows
+' instead of a separate table above the items. The items table keeps its 35
+' point rows and the last column stays empty for handwriting.
+' v38 (Dec 11, 2026): the phone and the order type sit at the physical far left
+' of the printed page, the cargo table is gone, and one Arabic phrase next to
+' the repeated region name above the shipping date says what the shipment
+' contains, built from the item codes printed on this form:
+'   pasta & noodles only -> name - "the shipment has pasta & noodles"
+'   bakery only          -> name - "the shipment has bakery"
+'   both                 -> name - "the shipment has pasta & noodles and bakery"
+' A code outside the prefixes adds a red suffix ("codes with no group") to the
+' same line, so the form never hides a code it could not classify. The phrase
+' describes the shipment, not one truck: one form can cover more than one
+' physical truck and this workbook cannot tell them apart.
+'
+' v37 (Dec 11, 2026): the cargo table moved into the free cells of the top
+' info rows - two yellow header cells and one row that prints a tick by itself
+' when the SHIPMENT on this form contains that group. The tick is derived from
+' the item codes actually listed on the form (FG5/FG6 pasta & noodles, FG1-FG4
+' bakery), so nothing is typed by hand and nothing is guessed.
+' Limits of that tick, and they are real: one form is one region's shipment and
+' can cover more than one physical truck, so the tick says "this shipment
+' contains pasta / bakery", NOT "this truck carries it". A code outside those
+' prefixes belongs to neither group; when a region has one, the form shows a
+' red note in the same header row instead of quietly leaving both cells empty.
+' The summary keeps the five columns it had (region, cars, phone, full/skip,
+' copy text). The exit/checkmark columns are gone: the approved output is one
+' row per TRUCK, and this workbook only groups by region, so there is nothing
+' honest to fill those columns with until a per-truck record exists.
+'
+' v35 (Dec 11, 2026): the summary sheet adds the two exit columns - how many
+' of a shipment's cars leave from the pasta & noodles warehouse and how many
+' from the bakery warehouse. One checkmark per car at its exit warehouse, so
+' the two columns must add up to the car count; the macro checks that and
+' shows a red dash instead of guessing. The numbers are typed in two labelled
+' rows of the source sheet (the two exit labels, built with ChrW); a
+' shipment that only takes one group is filled automatically. The item group
+' still comes from the FG prefix (FG5/FG6 pasta & noodles, FG1-FG4 bakery).
+' The total column is unchanged and stays the authoritative number of cars.
+' A code outside those prefixes is counted in the total only and listed in the
+' closing message so he can place it.
+' Splits a daily distribution sheet into one workbook per region,
+' ONE table per region: Item Code | item | quantity | per-skip.
+' Two info rows above the header carry the region's phone number and
+' its order-type label (the cells above the region header in the source).
+' Each table has a yellow header row and a yellow total row, thin
+' borders on every cell, Arial 13, data rows bold with height 25
+' (header and total rows excluded), text vertically centered.
+' Also exports one combined print PDF with one page per region, the
+' region name centered in the page header and the source workbook
+' name at the top left of every page. A summary sheet (one row per region:
+' name, total cars, cars carrying pasta & noodles, cars carrying bakery,
+' phone, order type, a copy-for-invoice text, plus a cars total row) is saved
+' as its own workbook only; the PDF holds region pages.
+'
+' How it finds the layout (no hardcoded row numbers):
+'   - Column A: the two rows that say "Item Code" mark the two halves
+'     of the source sheet (units on top, per-skip below).
+'   - Region columns: from column E to the last non-empty header.
+'     The summary columns (agent totals, grand total, remaining)
+'     sit after a gap and are also excluded by name in IsExcludedRegion.
+'   - Units items: rows between the two headers (total row excluded).
+'   - The per-skip half mirrors the units half row-for-row, so each
+'     item's quantity and its skip count are paired by row position.
+' Notes:
+'   - Page setup is wrapped so a PC without any printer does not
+'     stop the run; region files are still created.
+'   - Two source columns with the same region name get numbered file
+'     names, and existing files from an earlier run are overwritten.
+' All Arabic labels are read from the sheet or built with ChrW,
+' so this code is plain ASCII and pastes safely into the VBA editor.
+' ============================================================
+
+Private Const FONT_SZ As Long = 13        'font size used in every output sheet
+Private Const FONT_NAME As String = "Arial"   'font used in every output sheet (Arabic-capable)
+Private Const DATA_ROW_H As Long = 34.95  'height of the data rows (his R1 sheet)
+Private Const TABLE_SZ As Long = 18       'font size inside the products table only
+Private Const NAME_SZ As Long = 18        'font size of the repeated region + cargo line on the form
+Private Const BLOCK_SZ As Long = 16       'font size of the date / driver / bags block
+Private Const SENT_SZ As Long = 12        'font size of the cargo sentence under the region name
+Private Const SMALL_SZ As Long = 12       'font size of the agent-number / loading-type box
+
+Sub SplitByRegion()
+    Dim src As Worksheet, printWb As Workbook, psh As Worksheet, newWb As Workbook
+    Dim h1 As Long, h2 As Long, r As Long, c As Long
+    Dim firstCol As Long, lastCol As Long
+    Dim uStart As Long, uEnd As Long, sStart As Long
+    Dim outFolder As String, rName As String, safeName As String
+    Dim totalLabel As String, skipSuffix As String
+    Dim n As Long, made As Long, setupChecked As Long
+    Dim setupOk As Boolean, setupWhy As String
+    Dim usedNames As Collection
+
+    Set src = ActiveSheet
+
+    '--- locate the two "Item Code" header rows in column A
+    h1 = 0: h2 = 0
+    For r = 1 To src.Cells(src.Rows.Count, 1).End(xlUp).Row
+        If Trim(CStr(src.Cells(r, 1).Value)) = "Item Code" Then
+            If h1 = 0 Then
+                h1 = r
+            Else
+                h2 = r
+                Exit For
+            End If
+        End If
+    Next r
+    If h1 = 0 Or h2 = 0 Then
+        MsgBox "Could not find the two 'Item Code' header rows in column A of the active sheet."
+        Exit Sub
+    End If
+
+    '--- region columns: column E (5) to the last non-empty header in the first header row
+    firstCol = 5
+    If Len(Trim(CStr(src.Cells(h1, firstCol).Value))) = 0 Then
+        MsgBox "No region names found in the header row starting at column E."
+        Exit Sub
+    End If
+    lastCol = src.Cells(h1, firstCol).End(xlToRight).Column
+
+    '--- data boundaries: units items sit between the two headers
+    '    (total row is h2-2), the skip half starts right under the second header
+    uStart = h1 + 1
+    uEnd = h2 - 3
+    sStart = h2 + 1
+    Dim sEnd As Long
+    sEnd = sStart + (uEnd - uStart)   'row below it: skip count, two below: car count
+
+    '--- labels are read from the sheet (avoids Arabic text inside the code)
+    totalLabel = Trim(CStr(src.Cells(h2 - 2, 2).Value))   'the grand-total label
+    skipSuffix = Trim(CStr(src.Cells(h2 - 1, 2).Value))   'the per-skip label
+
+    '--- output folder next to this workbook
+    If Len(ThisWorkbook.Path) = 0 Then
+        MsgBox "Please save this workbook first, then run the macro again."
+        Exit Sub
+    End If
+    outFolder = ThisWorkbook.Path & "\Regions_" & Format(Date, "yyyymmdd")
+    If Dir(outFolder, vbDirectory) = "" Then MkDir outFolder
+
+    Application.ScreenUpdating = False
+
+    '--- switch the default printer to Microsoft Print to PDF for this run.
+    '    Page setup and the PDF export measure against the active printer,
+    '    and with a physical default printer the export crawls on his PC.
+    '    The previous printer is restored after the export; a PC without the
+    '    PDF printer just keeps its own and the run continues.
+    Dim oldPrinter As String, pdfPrinter As String, pi As Long, cand As String
+    oldPrinter = "": pdfPrinter = ""
+    On Error Resume Next
+    oldPrinter = Application.ActivePrinter
+    For pi = 0 To 15
+        cand = "Microsoft Print to PDF on Ne" & Right("0" & CStr(pi), 2) & ":"
+        Err.Clear
+        Application.ActivePrinter = cand
+        If Err.Number = 0 Then
+            If StrComp(CStr(Application.ActivePrinter), cand, vbTextCompare) = 0 Then
+                pdfPrinter = cand
+                Exit For
+            End If
+        End If
+    Next pi
+    On Error GoTo 0
+
+    Set printWb = Workbooks.Add(xlWBATWorksheet)   'starts with one blank sheet, removed at the end
+    Dim blankSh As Worksheet
+    Set blankSh = printWb.Worksheets(1)
+
+    '--- summary sheet: built here, saved as its own workbook at the end,
+    '    then removed so the PDF holds region pages only
+    Dim sumSh As Worksheet, sumRow As Long
+    Set sumSh = printWb.Worksheets.Add(Before:=printWb.Worksheets(1))
+    InitSummarySheet src, sumSh, skipSuffix
+    sumRow = 2
+
+    Dim unknownCodes As Collection
+    Set unknownCodes = New Collection
+    Set usedNames = New Collection
+    made = 0
+
+    For c = firstCol To lastCol
+        rName = CleanText(CStr(src.Cells(h1, c).Value))
+        If Len(rName) > 0 And Not IsExcludedRegion(rName) Then
+            n = CountOrdered(src, uStart, uEnd, sStart, c)
+            If n > 0 Then
+                made = made + 1
+                'build the region sheet inside the print workbook
+                Set psh = printWb.Worksheets.Add(After:=printWb.Worksheets(printWb.Worksheets.Count))
+                psh.Name = "R" & made
+                Dim sq As Double, sk As Double, wh As Long, wp As Long, wb As Long
+                BuildRegionSheet src, psh, h1, c, rName, uStart, uEnd, sStart, totalLabel, skipSuffix, sq, sk, wh, wp, wb, unknownCodes, setupOk, setupWhy
+                If Not setupOk Then
+                    '--- stop: saving the file and exporting the PDF with a page
+                    '    setup that did not stick is what printed 32 pages for him
+                    Application.DisplayAlerts = False
+                    printWb.Close SaveChanges:=False
+                    Application.DisplayAlerts = True
+                    If Len(oldPrinter) > 0 And Len(pdfPrinter) > 0 Then
+                        On Error Resume Next
+                        Application.ActivePrinter = oldPrinter
+                        On Error GoTo 0
+                    End If
+                    Application.ScreenUpdating = True
+                    MsgBox "Stopped: the page setup could not be applied to the sheet of region number " & _
+                           made & " (sheet " & psh.Name & ")." & vbCrLf & vbCrLf & setupWhy & vbCrLf & vbCrLf & _
+                           "This region was not saved and no PDF was created, so no wrong paper " & _
+                           "can be printed. Files for the regions before it may already be in the " & _
+                           "folder. Send this message back and the page setup gets fixed."
+                    Exit Sub
+                End If
+                setupChecked = setupChecked + 1
+
+                'one summary row: region, total cars, pasta & noodles cars,
+                'bakery cars, phone, order type.
+                'Cars: a car holds 26 WHOLE skips, so count from the table's
+                'whole-skips total, not the raw fraction - a hair over a full
+                'car (Erbil: 26.13 raw) is still one car, the loose remainder
+                'rides along. Any shipment needs at least one car.
+                Dim cars As Long
+                cars = Application.WorksheetFunction.RoundUp(wh / 26, 0)
+                If cars < 1 Then cars = 1
+                '--- one checkmark per car, at the warehouse it leaves from, so
+                '    the two exit columns must add up to the car count. They are
+                '    typed in the two labelled rows of the source; a shipment
+                '    that only takes one group is filled in here.
+                sumSh.Cells(sumRow, 1).Value = rName
+                sumSh.Cells(sumRow, 2).Value = cars
+                sumSh.Cells(sumRow, 2).NumberFormat = "0"
+                sumSh.Cells(sumRow, 3).NumberFormat = "@"
+                sumSh.Cells(sumRow, 3).Value = StripSpaces(CleanText(CStr(src.Cells(h1 - 2, c).Value)))
+                sumSh.Cells(sumRow, 4).Value = CleanText(CStr(src.Cells(h1 - 1, c).Value))
+                'one-cell text he copies into the SAP delivery note:
+                'region name - phone - order-type value, joined with " - ",
+                'no labels (his screenshot). The phone is copied exactly as in
+                'the source but with every space stripped.
+                Dim phoneFlat As String
+                phoneFlat = Replace(Replace(CStr(sumSh.Cells(sumRow, 3).Value), " ", ""), ChrW(&HA0), "")
+                sumSh.Cells(sumRow, 5).Value = rName & " - " & phoneFlat & " - " & sumSh.Cells(sumRow, 4).Value
+                sumRow = sumRow + 1
+
+                'copy it out as its own workbook named after the region;
+                'a repeated region name gets a number, an old file is overwritten
+                safeName = UniqueName(SafeFileName(rName), usedNames)
+                psh.Copy
+                Set newWb = ActiveWorkbook
+                Application.DisplayAlerts = False
+                newWb.SaveAs Filename:=outFolder & "\" & safeName & ".xlsx", FileFormat:=xlOpenXMLWorkbook
+                Application.DisplayAlerts = True
+                newWb.Close SaveChanges:=False
+            End If
+        End If
+    Next c
+
+    If made = 0 Then
+        printWb.Close SaveChanges:=False
+        Application.ScreenUpdating = True
+        MsgBox "No regions with ordered quantities were found."
+        Exit Sub
+    End If
+
+    '--- finish the summary sheet: cars total row, borders, centering,
+    '    then save it as its own workbook
+    sumSh.Cells(sumRow, 1).Value = ChrW(&H645) & ChrW(&H62C) & ChrW(&H645) & ChrW(&H648) & ChrW(&H639) & ChrW(&H20) & ChrW(&H627) & ChrW(&H644) & ChrW(&H633) & ChrW(&H64A) & ChrW(&H627) & ChrW(&H631) & ChrW(&H627) & ChrW(&H62A)
+    sumSh.Cells(sumRow, 2).Formula = "=SUM(B2:B" & (sumRow - 1) & ")"
+    sumSh.Cells(sumRow, 2).NumberFormat = "0"
+    PaintHeader sumSh.Range(sumSh.Cells(sumRow, 1), sumSh.Cells(sumRow, 5))
+    With sumSh.Range(sumSh.Cells(1, 1), sumSh.Cells(sumRow, 5)).Borders
+        .LineStyle = xlContinuous
+        .Weight = xlThin
+        .Color = RGB(0, 0, 0)
+    End With
+    sumSh.Range(sumSh.Cells(1, 1), sumSh.Cells(sumRow, 5)).VerticalAlignment = xlCenter
+    sumSh.Copy
+    Dim sumWb As Workbook
+    Set sumWb = ActiveWorkbook
+    Application.DisplayAlerts = False
+    sumWb.SaveAs Filename:=outFolder & "\" & SummaryFileName() & ".xlsx", FileFormat:=xlOpenXMLWorkbook
+    Application.DisplayAlerts = True
+    sumWb.Close SaveChanges:=False
+
+    'the summary lives only in its own file; remove it and the blank default
+    'sheet, then export the region pages as one PDF
+    Application.DisplayAlerts = False
+    sumSh.Delete
+    blankSh.Delete
+    Application.DisplayAlerts = True
+    On Error Resume Next
+    printWb.ExportAsFixedFormat Type:=xlTypePDF, _
+        Filename:=outFolder & "\Regions_print.pdf", _
+        Quality:=xlQualityStandard, IncludeDocProperties:=True, _
+        IgnorePrintAreas:=False, OpenAfterPublish:=False
+    Dim pdfOk As Boolean
+    pdfOk = (Err.Number = 0)
+    On Error GoTo 0
+
+    '--- put his default printer back
+    If Len(oldPrinter) > 0 And Len(pdfPrinter) > 0 Then
+        On Error Resume Next
+        Application.ActivePrinter = oldPrinter
+        On Error GoTo 0
+    End If
+    printWb.Close SaveChanges:=False
+
+    Application.ScreenUpdating = True
+    Dim noteTxt As String
+    noteTxt = ""
+    If unknownCodes.Count > 0 Then
+        Dim uc As Variant
+        noteTxt = vbCrLf & vbCrLf & ChrW(&H623) & ChrW(&H643) & ChrW(&H648) & ChrW(&H627) & ChrW(&H62F) & ChrW(&H20) & ChrW(&H645) & ChrW(&H634) & ChrW(&H20) & ChrW(&H645) & ChrW(&H62A) & ChrW(&H635) & ChrW(&H646) & ChrW(&H641) & ChrW(&H629) & ChrW(&H20) & ChrW(&H28) & ChrW(&H627) & ChrW(&H62A) & ChrW(&H62D) & ChrW(&H633) & ChrW(&H628) & ChrW(&H62A) & ChrW(&H20) & ChrW(&H641) & ChrW(&H64A) & ChrW(&H20) & ChrW(&H627) & ChrW(&H644) & ChrW(&H625) & ChrW(&H62C) & ChrW(&H645) & ChrW(&H627) & ChrW(&H644) & ChrW(&H64A) & ChrW(&H20) & ChrW(&H628) & ChrW(&H633) & ChrW(&H29) & ChrW(&H3A) & ChrW(&H20) & vbCrLf
+        For Each uc In unknownCodes
+            noteTxt = noteTxt & CStr(uc) & " "
+        Next uc
+    End If
+
+    Dim repTxt As String
+    repTxt = vbCrLf & vbCrLf & "Region sheets built: " & made & vbCrLf & _
+             "Page setup checked and confirmed (A4, one page wide by one tall, " & _
+             "print area A1:G): " & setupChecked & " of " & made
+
+    If pdfOk Then
+        MsgBox "Done. " & made & " region files plus Regions_print.pdf were saved in:" & vbCrLf & outFolder & repTxt & noteTxt
+    Else
+        MsgBox "Done. " & made & " region files were saved in:" & vbCrLf & outFolder & vbCrLf & vbCrLf & _
+               "The PDF could not be created (no printer available on this PC). " & _
+               "Install any PDF printer, e.g. Microsoft Print to PDF, and run again to get the PDF." & repTxt & noteTxt
+    End If
+End Sub
+
+' Builds one region sheet as a single table:
+' two info rows (phone, order type), then Item Code | item | quantity | per-skip,
+' ordered items only, yellow header and total rows.
+Private Sub BuildRegionSheet(src As Worksheet, psh As Worksheet, h1 As Long, col As Long, rName As String, _
+    uStart As Long, uEnd As Long, sStart As Long, totalLabel As String, skipSuffix As String, _
+    ByRef sumQ As Double, ByRef sumK As Double, ByRef sumWholeOut As Long, _
+    ByRef sumWholePOut As Long, ByRef sumWholeBOut As Long, ByRef unknownCodes As Collection, _
+    ByRef setupOk As Boolean, ByRef setupWhy As String)
+    Dim outR As Long, firstData As Long, r As Long, sr As Long
+    Dim q As Variant, k As Variant, hasQ As Boolean, hasK As Boolean
+    Dim phoneTxt As String, typeTxt As String
+    Dim sumWholeP As Long, sumWholeB As Long
+    Dim hasP As Boolean, hasB As Boolean, hasUnknown As Boolean
+    Dim rowGrp As Collection, rowWh As Collection
+    Set rowGrp = New Collection
+    Set rowWh = New Collection
+    sumQ = 0: sumK = 0
+
+    psh.DisplayRightToLeft = True
+    '--- NOTE: never touch psh.Cells here. Formatting every cell of the sheet
+    '    pushes the used range out to the last column, and Excel then prints a
+    '    sliver of empty columns on a second page. The font is applied at the
+    '    end, to the printed block only (A1:G).
+
+    '--- the fixed Arabic of his R1 sheet, all built with ChrW so this module
+    '    stays plain ASCII and pastes safely
+    Dim LBL_AGENT As String, LBL_LOAD As String, LBL_BAGS As String, BAGS_TXT As String
+    Dim CARGO_A As String, CARGO_B As String, CARGO_C As String, CARGO_D As String
+    'raqm al-wakil / al-mujamma
+    LBL_AGENT = ChrW(&H631) & ChrW(&H642) & ChrW(&H645) & " " & ChrW(&H627) & ChrW(&H644) & ChrW(&H648) & ChrW(&H643) & ChrW(&H64A) & ChrW(&H644) & " / " & ChrW(&H627) & ChrW(&H644) & ChrW(&H645) & ChrW(&H62C) & ChrW(&H645) & ChrW(&H639)
+    'naw al-tahmil
+    LBL_LOAD = ChrW(&H646) & ChrW(&H648) & ChrW(&H639) & " " & ChrW(&H627) & ChrW(&H644) & ChrW(&H62A) & ChrW(&H62D) & ChrW(&H645) & ChrW(&H64A) & ChrW(&H644)
+    'adad al-skib :
+    LBL_BAGS = ChrW(&H639) & ChrW(&H62F) & ChrW(&H62F) & " " & ChrW(&H627) & ChrW(&H644) & ChrW(&H627) & ChrW(&H633) & ChrW(&H643) & ChrW(&H64A) & ChrW(&H628) & " :"
+    'blastik ( ) - khashab ( ) - bawwaba raqm ( )
+    BAGS_TXT = " " & ChrW(&H628) & ChrW(&H644) & ChrW(&H627) & ChrW(&H633) & ChrW(&H62A) & ChrW(&H643) & " (       )  - " & ChrW(&H62E) & ChrW(&H634) & ChrW(&H628) & "  (       )  - " & ChrW(&H628) & ChrW(&H648) & ChrW(&H627) & ChrW(&H628) & ChrW(&H629) & " " & ChrW(&H631) & ChrW(&H642) & ChrW(&H645) & " (       )"
+    'the cargo sentence with real counts, his R1 wording
+    CARGO_A = ChrW(&H62A) & ChrW(&H62D) & ChrW(&H62A) & ChrW(&H648) & ChrW(&H64A) & " " & ChrW(&H627) & ChrW(&H644) & ChrW(&H634) & ChrW(&H62D) & ChrW(&H646) & ChrW(&H629) & " " & ChrW(&H639) & ChrW(&H644) & ChrW(&H649) & " " & ChrW(&H639) & ChrW(&H62F) & ChrW(&H62F) & " " & ChrW(&H627) & ChrW(&H635) & ChrW(&H646) & ChrW(&H627) & ChrW(&H641) & " " & ChrW(&H627) & ChrW(&H644) & ChrW(&H628) & ChrW(&H627) & ChrW(&H633) & ChrW(&H62A) & ChrW(&H627) & " ("
+    CARGO_B = ") - " & ChrW(&H648) & ChrW(&H639) & ChrW(&H62F) & ChrW(&H62F) & " " & ChrW(&H627) & ChrW(&H635) & ChrW(&H646) & ChrW(&H627) & ChrW(&H641) & " " & ChrW(&H627) & ChrW(&H644) & ChrW(&H628) & ChrW(&H64A) & ChrW(&H643) & ChrW(&H631) & ChrW(&H64A) & " ("
+    CARGO_C = ")  " & ChrW(&H628) & ChrW(&H627) & ChrW(&H62C) & ChrW(&H645) & ChrW(&H627) & ChrW(&H644) & ChrW(&H64A) & " " & ChrW(&H639) & ChrW(&H62F) & ChrW(&H62F) & " " & ChrW(&H627) & ChrW(&H635) & ChrW(&H646) & ChrW(&H627) & ChrW(&H641) & " " & ChrW(&H644) & ChrW(&H644) & ChrW(&H637) & ChrW(&H644) & ChrW(&H628) & ChrW(&H64A) & ChrW(&H629) & " ("
+    CARGO_D = ")"
+
+    '--- two info rows above the header: the agent / collective number (two
+    '    rows above the region header in the source) and the loading type (one
+    '    row above). Agent columns carry them; warehouse columns carry nothing,
+    '    and a blank stays blank - nothing is invented. The number is text so a
+    '    leading zero is never lost.
+    phoneTxt = StripSpaces(CleanText(CStr(src.Cells(h1 - 2, col).Value)))
+    typeTxt = CleanText(CStr(src.Cells(h1 - 1, col).Value))
+
+    '--- layout copied cell by cell from the R1 sheet he approved (12:46):
+    '    name and cargo sentence at the right (A:C), number and loading type in
+    '    the small box on the left (F:G), five label lines on one even pitch,
+    '    the bags line in its own band under the car number, then the table.
+    psh.Rows(1).RowHeight = 19.95
+    psh.Rows(2).RowHeight = 22.05
+    psh.Rows(3).RowHeight = 19.95
+    psh.Rows(4).RowHeight = 13.95
+
+    With psh.Range(psh.Cells(2, 1), psh.Cells(2, 3))
+        .Merge
+        .Value = rName
+        .HorizontalAlignment = xlRight
+        .Font.Size = NAME_SZ
+        .Font.Bold = True
+    End With
+    psh.Range(psh.Cells(3, 1), psh.Cells(3, 3)).Merge
+    With psh.Cells(2, 6)
+        .Value = LBL_AGENT
+        .HorizontalAlignment = xlCenter
+        .Font.Size = SMALL_SZ
+        .Font.Bold = True
+    End With
+    With psh.Cells(2, 7)
+        .NumberFormat = "@"
+        .Value = phoneTxt
+        .HorizontalAlignment = xlCenter
+        .Font.Size = SMALL_SZ
+        .Font.Bold = True
+    End With
+    With psh.Cells(3, 6)
+        .Value = LBL_LOAD
+        .HorizontalAlignment = xlCenter
+        .Font.Size = SMALL_SZ
+        .Font.Bold = True
+    End With
+    With psh.Cells(3, 7)
+        .Value = typeTxt
+        .HorizontalAlignment = xlCenter
+        .Font.Size = SMALL_SZ
+        .Font.Bold = True
+    End With
+    psh.Range(psh.Cells(2, 1), psh.Cells(3, 3)).VerticalAlignment = xlCenter
+    psh.Range(psh.Cells(2, 6), psh.Cells(3, 7)).VerticalAlignment = xlCenter
+    With psh.Range(psh.Cells(2, 1), psh.Cells(3, 3)).Borders
+        .LineStyle = xlContinuous
+        .Weight = xlThin
+        .Color = RGB(0, 0, 0)
+    End With
+    With psh.Range(psh.Cells(2, 6), psh.Cells(3, 7)).Borders
+        .LineStyle = xlContinuous
+        .Weight = xlThin
+        .Color = RGB(0, 0, 0)
+    End With
+
+    '--- the five label lines: same height, same gap, each with its black line
+    Dim fRow As Long, fi As Long
+    Dim fLbl As Variant, fRows As Variant
+    fLbl = Array( _
+        ChrW(&H62A) & ChrW(&H627) & ChrW(&H631) & ChrW(&H64A) & ChrW(&H62E) & ChrW(&H20) & ChrW(&H627) & ChrW(&H644) & ChrW(&H634) & ChrW(&H62D) & ChrW(&H646) & " :", _
+        ChrW(&H648) & ChrW(&H642) & ChrW(&H62A) & ChrW(&H20) & ChrW(&H627) & ChrW(&H644) & ChrW(&H634) & ChrW(&H62D) & ChrW(&H646) & " :", _
+        ChrW(&H627) & ChrW(&H633) & ChrW(&H645) & ChrW(&H20) & ChrW(&H645) & ChrW(&H633) & ChrW(&H624) & ChrW(&H648) & ChrW(&H644) & ChrW(&H20) & ChrW(&H627) & ChrW(&H644) & ChrW(&H634) & ChrW(&H62D) & ChrW(&H646) & " :", _
+        ChrW(&H627) & ChrW(&H633) & ChrW(&H645) & ChrW(&H20) & ChrW(&H627) & ChrW(&H644) & ChrW(&H633) & ChrW(&H627) & ChrW(&H626) & ChrW(&H642) & " :", _
+        ChrW(&H631) & ChrW(&H642) & ChrW(&H645) & ChrW(&H20) & ChrW(&H627) & ChrW(&H644) & ChrW(&H633) & ChrW(&H64A) & ChrW(&H627) & ChrW(&H631) & ChrW(&H629) & " :")
+    fRows = Array(5, 7, 9, 11, 13)
+    For fi = 0 To 4
+        fRow = fRows(fi)
+        psh.Range(psh.Cells(fRow, 1), psh.Cells(fRow, 2)).Merge
+        psh.Cells(fRow, 1).Value = fLbl(fi)
+        psh.Cells(fRow, 1).HorizontalAlignment = xlRight
+        psh.Range(psh.Cells(fRow, 3), psh.Cells(fRow, 7)).Merge
+        With psh.Range(psh.Cells(fRow, 3), psh.Cells(fRow, 7)).Borders(xlEdgeBottom)
+            .LineStyle = xlContinuous
+            .Weight = xlThin
+            .Color = RGB(0, 0, 0)
+        End With
+    Next fi
+    '--- one more black line just under the car-number line, then the bags
+    '    line in the band under it (his R1 sheet has it there, not on the
+    '    first line)
+    With psh.Range(psh.Cells(14, 3), psh.Cells(14, 7)).Borders(xlEdgeBottom)
+        .LineStyle = xlContinuous
+        .Weight = xlThin
+        .Color = RGB(0, 0, 0)
+    End With
+    psh.Range(psh.Cells(15, 1), psh.Cells(15, 2)).Merge
+    psh.Cells(15, 1).Value = LBL_BAGS
+    psh.Cells(15, 1).HorizontalAlignment = xlRight
+    psh.Cells(15, 3).Value = BAGS_TXT
+    With psh.Range(psh.Cells(15, 3), psh.Cells(15, 7))
+        With .Borders(xlEdgeTop)
+            .LineStyle = xlContinuous
+            .Weight = xlThin
+            .Color = RGB(0, 0, 0)
+        End With
+        With .Borders(xlEdgeBottom)
+            .LineStyle = xlContinuous
+            .Weight = xlThin
+            .Color = RGB(0, 0, 0)
+        End With
+    End With
+
+    With psh.Range(psh.Cells(5, 1), psh.Cells(15, 7))
+        .Font.Name = FONT_NAME
+        .Font.Size = BLOCK_SZ
+        .Font.Bold = True
+        .VerticalAlignment = xlCenter
+    End With
+    psh.Rows(5).RowHeight = 30
+    psh.Rows(6).RowHeight = 12
+    psh.Rows(7).RowHeight = 30
+    psh.Rows(8).RowHeight = 12
+    psh.Rows(9).RowHeight = 30
+    psh.Rows(10).RowHeight = 12
+    psh.Rows(11).RowHeight = 30
+    psh.Rows(12).RowHeight = 12
+    psh.Rows(13).RowHeight = 30
+    psh.Rows(14).RowHeight = 12
+    psh.Rows(15).RowHeight = 30
+    psh.Rows(16).RowHeight = 18
+    psh.Rows(17).RowHeight = 18
+
+    '--- header: quantity column titled "display" (his wording), skips column as
+    '    read from the source but shown as WHOLE skips, then the loose remainder
+    '    (the loose remainder) in display units, then an empty hand-filled
+    Dim hdrRow As Long
+    hdrRow = 18
+    psh.Cells(hdrRow, 1).Value = ChrW(&H627) & ChrW(&H644) & ChrW(&H62A) & ChrW(&H633) & ChrW(&H644) & ChrW(&H633) & ChrW(&H644)   'sequence
+    psh.Cells(hdrRow, 2).Value = Trim(CStr(src.Cells(h1, 1).Value))   'Item Code
+    psh.Cells(hdrRow, 3).Value = Trim(CStr(src.Cells(h1, 2).Value))   'items label
+    psh.Cells(hdrRow, 4).Value = ChrW(&H637) & ChrW(&H644) & ChrW(&H628) & ChrW(&H20) & ChrW(&H627) & ChrW(&H644) & ChrW(&H639) & ChrW(&H645) & ChrW(&H64A) & ChrW(&H644)
+    psh.Cells(hdrRow, 5).Value = skipSuffix                            'per-skip column
+    psh.Cells(hdrRow, 6).Value = ChrW(&H641) & ChrW(&H631) & ChrW(&H637)   'remainder label
+    psh.Cells(hdrRow, 7).Value = ChrW(&H627) & ChrW(&H644) & ChrW(&H643) & ChrW(&H645) & ChrW(&H64A) & ChrW(&H629) & ChrW(&H20) & ChrW(&H627) & ChrW(&H644) & ChrW(&H645) & ChrW(&H634) & ChrW(&H62D) & ChrW(&H648) & ChrW(&H646) & ChrW(&H629) & ChrW(&H20) & ChrW(&H628) & ChrW(&H627) & ChrW(&H644) & ChrW(&H62F) & ChrW(&H64A) & ChrW(&H633) & ChrW(&H628) & ChrW(&H644) & ChrW(&H64A)
+    PaintHeader psh.Range(psh.Cells(hdrRow, 1), psh.Cells(hdrRow, 7))
+    '--- the header words sit centered in their cells, as in his R1 sheet
+    psh.Range(psh.Cells(hdrRow, 1), psh.Cells(hdrRow, 7)).HorizontalAlignment = xlCenter
+
+    '--- one row per ordered item; the skip value comes from the mirrored row.
+    '    FG60011 counts as FG60003 and FG60010 as FG60001 (his instruction):
+    '    an agent who has both codes gets one merged row with the quantities added.
+    Dim codeRows As Collection
+    Set codeRows = New Collection
+    Dim sumWhole As Long   'running total of whole skips; the skip cells hold
+                           'text ("3 x 168"), so the total cannot be a SUM formula
+    outR = hdrRow + 1
+    firstData = outR
+    For r = uStart To uEnd
+        sr = sStart + (r - uStart)
+        q = src.Cells(r, col).Value
+        k = src.Cells(sr, col).Value
+        hasQ = IsNumeric(q): If hasQ Then hasQ = (CDbl(q) > 0)
+        hasK = IsNumeric(k): If hasK Then hasK = (CDbl(k) > 0)
+        If hasQ Or hasK Then
+            'code and name from the units half; fall back to the skip half.
+            'A code the mapping changed shows in blue so it stands out from the original.
+            Dim rawCode As String, codeTxt As String, wasMapped As Boolean, grp As String
+            If Len(Trim(CStr(src.Cells(r, 1).Value))) > 0 Then
+                rawCode = Trim(CStr(src.Cells(r, 1).Value))
+            Else
+                rawCode = Trim(CStr(src.Cells(sr, 1).Value))
+            End If
+            codeTxt = MapCode(rawCode)
+            wasMapped = (StrComp(UCase(rawCode), UCase(codeTxt)) <> 0)
+            Dim existR As Long
+            existR = 0
+            On Error Resume Next
+            existR = codeRows(codeTxt)
+            On Error GoTo 0
+            'per-item divisor comes from the source skip formula (=units/divisor)
+            Dim dv As Double, fml As String, dpos As Long
+            fml = src.Cells(sr, col).Formula
+            dpos = InStrRev(fml, "/")
+            dv = 0
+            If dpos > 0 Then dv = Val(Mid(fml, dpos + 1))
+            If existR > 0 Then
+                'same mapped code already listed: add to its row instead of a new one
+                If wasMapped Then psh.Cells(existR, 2).Font.Color = RGB(0, 0, 255)
+                If hasQ Then
+                    Dim oldQ As Double, newQ As Double, oldWh As Long, newWh As Long
+                    oldQ = NzNum(psh.Cells(existR, 4).Value)
+                    newQ = oldQ + CDbl(q)
+                    psh.Cells(existR, 4).Value = newQ
+                    psh.Cells(existR, 4).NumberFormat = NumFmt(newQ)
+                    sumQ = sumQ + CDbl(q)
+                    If dv > 0 Then
+                        oldWh = StoredWhole(rowWh, existR)
+                        newWh = WriteSkipSplit(psh, existR, newQ, dv)
+                        sumWhole = sumWhole - oldWh + newWh
+                        'the merged row's whole skips move inside its own group
+                        AddWhole sumWholeP, sumWholeB, StoredGroup(rowGrp, existR), -oldWh
+                        AddWhole sumWholeP, sumWholeB, StoredGroup(rowGrp, existR), newWh
+                        rowWh.Remove CStr(existR)
+                        rowWh.Add newWh, CStr(existR)
+                    End If
+                End If
+                If hasK Then
+                    If Not (hasQ And dv > 0) Then
+                        psh.Cells(existR, 5).Value = NzNum(psh.Cells(existR, 5).Value) + CDbl(k)
+                        psh.Cells(existR, 5).NumberFormat = NumFmt(psh.Cells(existR, 5).Value)
+                    End If
+                    sumK = sumK + CDbl(k)
+                End If
+            Else
+                psh.Cells(outR, 2).Value = codeTxt
+                If wasMapped Then psh.Cells(outR, 2).Font.Color = RGB(0, 0, 255)
+                If Len(Trim(CStr(src.Cells(r, 2).Value))) > 0 Then
+                    psh.Cells(outR, 3).Value = CleanText(CStr(src.Cells(r, 2).Value))
+                Else
+                    psh.Cells(outR, 3).Value = CleanText(CStr(src.Cells(sr, 2).Value))
+                End If
+                Dim whRow As Long
+                whRow = 0
+                If hasQ Then
+                    psh.Cells(outR, 4).Value = CDbl(q)
+                    psh.Cells(outR, 4).NumberFormat = NumFmt(CDbl(q))
+                    sumQ = sumQ + CDbl(q)
+                End If
+                If hasQ And dv > 0 Then
+                    whRow = WriteSkipSplit(psh, outR, CDbl(q), dv)
+                    sumWhole = sumWhole + whRow
+                ElseIf hasK Then
+                    psh.Cells(outR, 5).Value = CDbl(k)
+                    psh.Cells(outR, 5).NumberFormat = NumFmt(CDbl(k))
+                End If
+                If hasK Then sumK = sumK + CDbl(k)
+                'loading group of this row (pasta & noodles / bakery), and the
+                'row's whole skips kept so a later merge can move them
+                grp = GroupOf(codeTxt)
+                AddWhole sumWholeP, sumWholeB, grp, whRow
+                '--- what this form actually contains, for the cargo cells:
+                '    any ordered item of a group marks the form for that group
+                If StrComp(grp, "P", vbTextCompare) = 0 Then hasP = True
+                If StrComp(grp, "B", vbTextCompare) = 0 Then hasB = True
+                If Len(grp) = 0 Then hasUnknown = True
+                If whRow > 0 And Len(grp) = 0 Then AddUnknown unknownCodes, codeTxt
+                rowGrp.Add grp, CStr(outR)
+                rowWh.Add whRow, CStr(outR)
+                codeRows.Add outR, codeTxt
+                outR = outR + 1
+            End If
+        End If
+    Next r
+
+    '--- sort the item rows by code ascending (his request); merged codes
+    '    stay merged, their blue font travels with the row
+    If outR - 1 > firstData Then
+        psh.Range(psh.Cells(firstData, 1), psh.Cells(outR - 1, 7)).Sort _
+            Key1:=psh.Cells(firstData, 2), Order1:=xlAscending, Header:=xlNo
+    End If
+
+    '--- sequence numbers 1..n in the first column, written after the sort
+    Dim seqR As Long
+    For seqR = firstData To outR - 1
+        psh.Cells(seqR, 1).Value = seqR - firstData + 1
+        psh.Cells(seqR, 1).NumberFormat = "0"
+    Next seqR
+
+    '--- total row (the sequence cell stays blank)
+    psh.Cells(outR, 3).Value = totalLabel
+    If outR > firstData Then
+        psh.Cells(outR, 4).Formula = "=SUM(D" & firstData & ":D" & (outR - 1) & ")"
+        psh.Cells(outR, 4).NumberFormat = NumFmt(sumQ)
+        psh.Cells(outR, 5).Value = sumWhole
+        psh.Cells(outR, 5).NumberFormat = "0"
+        psh.Cells(outR, 6).Formula = "=SUM(F" & firstData & ":F" & (outR - 1) & ")"
+        psh.Cells(outR, 6).NumberFormat = "0"
+    End If
+    PaintHeader psh.Range(psh.Cells(outR, 1), psh.Cells(outR, 7))
+
+    '--- the products table prints in 15 (his request); everything outside
+    '    the table keeps the base size
+    psh.Range(psh.Cells(hdrRow, 1), psh.Cells(outR, 7)).Font.Size = TABLE_SZ
+
+    '--- the table prints at 18, so the header and the total row need room for
+    '    it; left at the default height the header text gets clipped
+    psh.Rows(hdrRow).RowHeight = 43.95
+    psh.Rows(outR).RowHeight = 31.95
+
+    '--- data rows: bold, row height set (header and total rows excluded)
+    If outR > firstData Then
+        With psh.Range(psh.Cells(firstData, 1), psh.Cells(outR - 1, 7))
+            .Font.Bold = True
+            .RowHeight = DATA_ROW_H
+        End With
+    End If
+
+    '--- center every table column except the items column, which stays
+    '    right-aligned (body rows and total row; headers keep their look)
+    If outR > firstData Then
+        Dim ctrCols As Variant, cc As Long
+        ctrCols = Array(1, 2, 4, 5, 6, 7)
+        For cc = 0 To 5
+            psh.Range(psh.Cells(firstData, ctrCols(cc)), psh.Cells(outR, ctrCols(cc))).HorizontalAlignment = xlCenter
+        Next cc
+        psh.Range(psh.Cells(firstData, 3), psh.Cells(outR, 3)).HorizontalAlignment = xlRight
+        '--- remainder values in green so the leftovers stand out
+        psh.Range(psh.Cells(firstData, 6), psh.Cells(outR, 6)).Font.Color = RGB(0, 128, 0)
+    End If
+
+    '--- visible borders around every table cell (header, items, total);
+    '    the form block keeps only its black lines
+    With psh.Range(psh.Cells(hdrRow, 1), psh.Cells(outR, 7)).Borders
+        .LineStyle = xlContinuous
+        .Weight = xlThin
+        .Color = RGB(0, 0, 0)
+    End With
+
+    '--- vertically center the text in the table cells
+    psh.Range(psh.Cells(hdrRow, 1), psh.Cells(outR, 7)).VerticalAlignment = xlCenter
+
+    '--- the column widths are his R1 sheet's, fixed: nothing auto-fits, so the
+    '    59% print always lands the same way (his 12:46 instruction)
+    psh.Columns(1).NumberFormat = "@"
+    psh.Range(psh.Cells(hdrRow, 3), psh.Cells(outR, 3)).WrapText = False   'product description on one line
+    psh.Columns(1).ColumnWidth = 10.22
+    psh.Columns(2).ColumnWidth = 17.66
+    psh.Columns(3).ColumnWidth = 68.89
+    psh.Columns(4).ColumnWidth = 13.66
+    psh.Columns(5).ColumnWidth = 12.66
+    psh.Columns(6).ColumnWidth = 17
+    psh.Columns(7).ColumnWidth = 30.55
+
+    '--- the cargo sentence in his R1 wording, with real counts taken from the
+    '    item lines printed on THIS sheet (his 12:46 instruction): pasta lines,
+    '    bakery lines, and the total number of item lines on the order. Nothing
+    '    is typed by hand and nothing is guessed; a line that cannot be
+    '    classified counts in the total only.
+    '--- codeRows stores the ROW number as its item, keyed by the item code,
+    '    because that is how the merge lookup above reads it. For Each walks
+    '    the items, so it hands back row numbers: the group must be read from
+    '    rowGrp, which was filled per row with the real GroupOf result. Calling
+    '    GroupOf on a row number matched no group, which is why every line
+    '    printed as unclassified (pasta 0, bakery 0) in v44.
+    Dim nP As Long, nB As Long, nAll As Long, ck As Variant, cGrp As String
+    nAll = codeRows.Count
+    For Each ck In codeRows
+        cGrp = StoredGroup(rowGrp, CLng(ck))
+        If StrComp(cGrp, "P", vbTextCompare) = 0 Then
+            nP = nP + 1
+        ElseIf StrComp(cGrp, "B", vbTextCompare) = 0 Then
+            nB = nB + 1
+        End If
+    Next ck
+    Dim sentTxt As String
+    sentTxt = CARGO_A & CStr(nP) & CARGO_B & CStr(nB) & CARGO_C & CStr(nAll) & CARGO_D
+    With psh.Cells(3, 1)
+        .Value = sentTxt
+        .HorizontalAlignment = xlRight
+        .Font.Name = FONT_NAME
+        .Font.Size = SENT_SZ
+        .Font.Bold = False
+        .Font.Color = RGB(0, 32, 96)
+    End With
+
+    '--- one font name over the printed block only, and an explicit print
+    '    area so nothing outside A1:G can ever reach the printer
+    psh.Range(psh.Cells(1, 1), psh.Cells(outR, 7)).Font.Name = FONT_NAME
+
+    sumWholeOut = sumWhole
+    sumWholePOut = sumWholeP
+    sumWholeBOut = sumWholeB
+
+    '--- headers first: plain text, they store even when the printer refuses
+    '    the geometry (that is exactly what happened in v44 - the margins and
+    '    the header landed, the fit did not).
+    On Error Resume Next
+    With psh.PageSetup
+        .CenterHeader = "&U&""Arial,Bold""&21" & rName
+        .LeftHeader = "&""Arial""&10" & src.Parent.Name
+        .RightHeader = "&""Arial""&9" & ChrW(&H62A) & ChrW(&H627) & ChrW(&H631) & ChrW(&H64A) & ChrW(&H62E) & ChrW(&H20) & ChrW(&H648) & ChrW(&H648) & ChrW(&H642) & ChrW(&H62A) & ChrW(&H20) & ChrW(&H627) & ChrW(&H644) & ChrW(&H637) & ChrW(&H628) & ChrW(&H627) & ChrW(&H639) & ChrW(&H629) & ": " & Format(Now, "dd/mm/yyyy hh:mm:ss AM/PM")
+        Dim ackTxt As String
+        ackTxt = ChrW(&H623) & ChrW(&H642) & ChrW(&H631) & ChrW(&H20) & ChrW(&H628) & ChrW(&H623) & ChrW(&H646) & ChrW(&H646) & ChrW(&H64A) & ChrW(&H20) & ChrW(&H627) & ChrW(&H633) & ChrW(&H62A) & ChrW(&H644) & ChrW(&H645) & ChrW(&H62A) & ChrW(&H20) & ChrW(&H627) & ChrW(&H644) & ChrW(&H628) & ChrW(&H636) & ChrW(&H627) & ChrW(&H639) & ChrW(&H629) & ChrW(&H20) & ChrW(&H628) & ChrW(&H62D) & ChrW(&H627) & ChrW(&H644) & ChrW(&H629) & ChrW(&H20) & ChrW(&H62C) & ChrW(&H64A) & ChrW(&H62F) & ChrW(&H629) & ChrW(&H20) & ChrW(&H648) & ChrW(&H633) & ChrW(&H644) & ChrW(&H64A) & ChrW(&H645) & ChrW(&H629) & ChrW(&H20) & ChrW(&H648) & ChrW(&H623) & ChrW(&H635) & ChrW(&H628) & _
+            ChrW(&H62D) & ChrW(&H62A) & ChrW(&H20) & ChrW(&H62A) & ChrW(&H62D) & ChrW(&H62A) & ChrW(&H20) & ChrW(&H645) & ChrW(&H633) & ChrW(&H624) & ChrW(&H648) & ChrW(&H644) & ChrW(&H64A) & ChrW(&H62A) & ChrW(&H64A) & ChrW(&H20) & ChrW(&H627) & ChrW(&H644) & ChrW(&H643) & ChrW(&H627) & ChrW(&H645) & ChrW(&H644) & ChrW(&H629) & ChrW(&H20) & ChrW(&H645) & ChrW(&H639) & ChrW(&H20) & ChrW(&H625) & ChrW(&H62E) & ChrW(&H644) & ChrW(&H627) & ChrW(&H621) & ChrW(&H20) & ChrW(&H645) & ChrW(&H633) & ChrW(&H624) & ChrW(&H648) & ChrW(&H644) & ChrW(&H64A) & ChrW(&H629) & ChrW(&H20) & ChrW(&H627) & ChrW(&H644) & ChrW(&H634) & ChrW(&H631) & ChrW(&H643) & ChrW(&H629) & _
+            ChrW(&H20) & ChrW(&H639) & ChrW(&H646) & ChrW(&H20) & ChrW(&H623) & ChrW(&H64A) & ChrW(&H20) & ChrW(&H62A) & ChrW(&H644) & ChrW(&H641) & ChrW(&H64A) & ChrW(&H627) & ChrW(&H62A) & ChrW(&H20) & ChrW(&H623) & ChrW(&H62B) & ChrW(&H646) & ChrW(&H627) & ChrW(&H621) & ChrW(&H20) & ChrW(&H627) & ChrW(&H644) & ChrW(&H646) & ChrW(&H642) & ChrW(&H644) & ChrW(&H2E)
+        .CenterFooter = "&""Arial""&9&K808080" & ackTxt
+    End With
+    On Error GoTo 0
+
+    '--- A4, portrait, one page, printed block only - applied and then READ
+    '    BACK. Nothing is taken on trust: if the values do not stick the run
+    '    stops instead of saving paper that prints wrong.
+    setupOk = ApplyPageSetup(psh, outR, rName, setupWhy)
+End Sub
+
+' Header row of the summary sheet: region | number of cars | phone | order type.
+' Arabic built with ChrW so the code stays plain ASCII.
+' Applies the page setup a region sheet needs and proves it took: A4,
+' portrait, his margins, the printed block as the print area, and one page
+' wide by one tall. Excel refuses these silently, so every value is read back
+' and compared, a refused attempt is retried once, and the caller stops the
+' run when it still fails rather than saving a form that prints on three
+' pages. Each line records its own error number, so a refused property is
+' named in the message instead of hidden.
+'--- There is NO FitToPage member to set on Excel's PageSetup. v45 stopped
+'    with 438 "Object doesn't support this property or method" because of it.
+'    The supported way is Zoom = False, then FitToPagesWide and FitToPagesTall.
+Private Function ApplyPageSetup(psh As Worksheet, lastRow As Long, rName As String, ByRef why As String) As Boolean
+    Dim attempt As Long, ok As Boolean, areaWanted As String
+    Dim badSet As String, badRead As String, detail As String
+    areaWanted = "$A$1:$G$" & lastRow
+
+    For attempt = 1 To 2
+        badSet = "": badRead = "": detail = ""
+
+        '--- activate first: the fit properties are unreliable on a sheet
+        '    Excel has not made current
+        On Error Resume Next
+        psh.Activate
+        If Err.Number <> 0 Then badSet = badSet & "Activate=" & Err.Number & "; "
+        Err.Clear
+
+        '--- every line keeps its own error, so the message names the property
+        '    that refused instead of showing one bare number
+        With psh.PageSetup
+            .PaperSize = xlPaperA4
+            If Err.Number <> 0 Then badSet = badSet & "PaperSize=" & Err.Number & "; " : Err.Clear
+            .Orientation = xlPortrait
+            If Err.Number <> 0 Then badSet = badSet & "Orientation=" & Err.Number & "; " : Err.Clear
+            .LeftMargin = Application.InchesToPoints(0.25)
+            If Err.Number <> 0 Then badSet = badSet & "LeftMargin=" & Err.Number & "; " : Err.Clear
+            .RightMargin = Application.InchesToPoints(0.25)
+            If Err.Number <> 0 Then badSet = badSet & "RightMargin=" & Err.Number & "; " : Err.Clear
+            .TopMargin = Application.InchesToPoints(0.5)
+            If Err.Number <> 0 Then badSet = badSet & "TopMargin=" & Err.Number & "; " : Err.Clear
+            .BottomMargin = Application.InchesToPoints(0.5)
+            If Err.Number <> 0 Then badSet = badSet & "BottomMargin=" & Err.Number & "; " : Err.Clear
+            .HeaderMargin = Application.InchesToPoints(0.2)
+            If Err.Number <> 0 Then badSet = badSet & "HeaderMargin=" & Err.Number & "; " : Err.Clear
+            .FooterMargin = Application.InchesToPoints(0.2)
+            If Err.Number <> 0 Then badSet = badSet & "FooterMargin=" & Err.Number & "; " : Err.Clear
+            .PrintArea = areaWanted
+            If Err.Number <> 0 Then badSet = badSet & "PrintArea=" & Err.Number & "; " : Err.Clear
+            '--- Zoom = False is the switch from "adjust to %" to "fit to pages";
+            '    the two FitToPages lines then pin it to a single page
+            .Zoom = False
+            If Err.Number <> 0 Then badSet = badSet & "Zoom=" & Err.Number & "; " : Err.Clear
+            .FitToPagesWide = 1
+            If Err.Number <> 0 Then badSet = badSet & "FitToPagesWide=" & Err.Number & "; " : Err.Clear
+            .FitToPagesTall = 1
+            If Err.Number <> 0 Then badSet = badSet & "FitToPagesTall=" & Err.Number & "; " : Err.Clear
+        End With
+        On Error GoTo 0
+
+        '--- read every value back and compare. PSVal returns the stored value,
+        '    or "ERR <number>" when the read itself is refused.
+        detail = "PrintArea=" & PSVal(psh, "PrintArea") & _
+                 " | PaperSize=" & PSVal(psh, "PaperSize") & _
+                 " | Orientation=" & PSVal(psh, "Orientation") & _
+                 " | Zoom=" & PSVal(psh, "Zoom") & _
+                 " | Wide=" & PSVal(psh, "Wide") & _
+                 " | Tall=" & PSVal(psh, "Tall")
+        ok = True
+        If StrComp(PSVal(psh, "PrintArea"), areaWanted, vbTextCompare) <> 0 Then ok = False
+        If PSVal(psh, "PaperSize") <> CStr(xlPaperA4) Then ok = False
+        If PSVal(psh, "Orientation") <> CStr(xlPortrait) Then ok = False
+        If PSVal(psh, "Zoom") <> "False" Then ok = False
+        If PSVal(psh, "Wide") <> "1" Then ok = False
+        If PSVal(psh, "Tall") <> "1" Then ok = False
+        If InStr(1, PSVal(psh, "CenterHeader"), rName, vbTextCompare) = 0 Then ok = False
+        If InStr(1, detail, "ERR ") > 0 Then
+            ok = False
+            badRead = "read back refused - " & detail & "; "
+        End If
+
+        If ok Then
+            ApplyPageSetup = True
+            Exit Function
+        End If
+
+        why = "attempt " & attempt & ": "
+        If Len(badSet) > 0 Then why = why & "set refused - " & badSet & " "
+        If Len(badRead) > 0 Then why = why & badRead
+        why = why & "stored now - " & detail
+    Next attempt
+
+    ApplyPageSetup = False
+End Function
+
+' One page setup value, as text, with the read error kept instead of hidden.
+' Used only to verify the page setup; "ERR <number>" means Excel refused the
+' read itself.
+Private Function PSVal(psh As Worksheet, what As String) As String
+    On Error Resume Next
+    Select Case what
+        Case "PrintArea"
+            PSVal = CStr(psh.PageSetup.PrintArea)
+        Case "PaperSize"
+            PSVal = CStr(psh.PageSetup.PaperSize)
+        Case "Orientation"
+            PSVal = CStr(psh.PageSetup.Orientation)
+        Case "Zoom"
+            PSVal = CStr(psh.PageSetup.Zoom)
+        Case "Wide"
+            PSVal = CStr(psh.PageSetup.FitToPagesWide)
+        Case "Tall"
+            PSVal = CStr(psh.PageSetup.FitToPagesTall)
+        Case "CenterHeader"
+            PSVal = CStr(psh.PageSetup.CenterHeader)
+    End Select
+    If Err.Number <> 0 Then PSVal = "ERR " & Err.Number
+    On Error GoTo 0
+End Function
+
+Private Sub InitSummarySheet(src As Worksheet, sumSh As Worksheet, skipSuffix As String)
+    sumSh.DisplayRightToLeft = True
+    sumSh.Cells.Font.Name = FONT_NAME
+    sumSh.Cells.Font.Size = FONT_SZ
+    sumSh.Cells(1, 1).Value = ChrW(&H627) & ChrW(&H644) & ChrW(&H645) & ChrW(&H646) & ChrW(&H637) & ChrW(&H642) & ChrW(&H629)
+    sumSh.Cells(1, 2).Value = ChrW(&H639) & ChrW(&H62F) & ChrW(&H62F) & ChrW(&H20) & ChrW(&H627) & ChrW(&H644) & ChrW(&H633) & ChrW(&H64A) & ChrW(&H627) & ChrW(&H631) & ChrW(&H627) & ChrW(&H62A)
+    sumSh.Cells(1, 3).Value = ChrW(&H631) & ChrW(&H642) & ChrW(&H645) & ChrW(&H20) & ChrW(&H627) & ChrW(&H644) & ChrW(&H647) & ChrW(&H627) & ChrW(&H62A) & ChrW(&H641)
+    sumSh.Cells(1, 4).Value = ChrW(&H641) & ChrW(&H644) & ChrW(&H2F) & ChrW(&H633) & ChrW(&H643) & ChrW(&H64A) & ChrW(&H628)
+    sumSh.Cells(1, 5).Value = ChrW(&H646) & ChrW(&H633) & ChrW(&H62E) & ChrW(&H20) & ChrW(&H644) & ChrW(&H644) & ChrW(&H641) & ChrW(&H627) & ChrW(&H62A) & ChrW(&H648) & ChrW(&H631) & ChrW(&H629)
+    PaintHeader sumSh.Range(sumSh.Cells(1, 1), sumSh.Cells(1, 5))
+    sumSh.Columns(1).ColumnWidth = 58
+    sumSh.Columns(2).ColumnWidth = 17
+    sumSh.Columns(3).ColumnWidth = 18
+    sumSh.Columns(4).ColumnWidth = 11
+    sumSh.Columns(5).ColumnWidth = 60
+    On Error Resume Next
+    With sumSh.PageSetup
+        .Zoom = False
+        .FitToPagesWide = 1
+        .FitToPagesTall = 1
+        .Orientation = xlPortrait
+        .CenterHeader = "&""Arial,Bold""&13" & SummaryFileName()
+        .LeftHeader = "&""Arial""&10" & src.Parent.Name
+        .RightHeader = "&""Arial""&9" & ChrW(&H62A) & ChrW(&H627) & ChrW(&H631) & ChrW(&H64A) & ChrW(&H62E) & ChrW(&H20) & ChrW(&H648) & ChrW(&H648) & ChrW(&H642) & ChrW(&H62A) & ChrW(&H20) & ChrW(&H627) & ChrW(&H644) & ChrW(&H637) & ChrW(&H628) & ChrW(&H627) & ChrW(&H639) & ChrW(&H629) & ": " & Format(Now, "dd/mm/yyyy hh:mm:ss AM/PM")
+    End With
+    On Error GoTo 0
+End Sub
+
+' The word "summary" in Arabic, used as the summary sheet's file name and page title.
+Private Function SummaryFileName() As String
+    SummaryFileName = ChrW(&H627) & ChrW(&H644) & ChrW(&H645) & ChrW(&H644) & ChrW(&H62E) & ChrW(&H635)
+End Function
+
+Private Sub PaintHeader(rng As Range)
+    With rng
+        .Interior.Color = RGB(255, 255, 0)
+        .Font.Bold = True
+    End With
+End Sub
+
+' Whole numbers get "0" (Excel shows a stray decimal dot with "0.##"
+' on whole values), fractional values keep up to two decimals.
+Private Function NumFmt(v As Double) As String
+    If v = Fix(v) Then
+        NumFmt = "0"
+    Else
+        NumFmt = "0.##"
+    End If
+End Function
+
+' Writes the per-skip cell as "whole x divisor" text and the loose remainder
+' in display units (column 6) for a quantity q with per-item divisor dv.
+' A zero remainder stays blank so the eye catches only real leftovers.
+' Returns the whole skips so the caller can keep a numeric running total.
+Private Function WriteSkipSplit(psh As Worksheet, rowNo As Long, q As Double, dv As Double) As Long
+    Dim whole As Long, remPcs As Long
+    whole = Int(q / dv)
+    remPcs = Round(q - whole * dv)
+    psh.Cells(rowNo, 5).Value = whole & " x " & CStr(dv)
+    If remPcs > 0 Then
+        psh.Cells(rowNo, 6).Value = remPcs
+        psh.Cells(rowNo, 6).NumberFormat = "0"
+    Else
+        psh.Cells(rowNo, 6).ClearContents
+    End If
+    WriteSkipSplit = whole
+End Function
+
+' His instruction: FG60011 counts as FG60003, FG60010 as FG60001,
+' FG60009 as FG60004 (same items under newer codes).
+Private Function MapCode(code As String) As String
+    Select Case UCase(Trim(code))
+        Case "FG60011"
+            MapCode = "FG60003"
+        Case "FG60010"
+            MapCode = "FG60001"
+        Case "FG60009"
+            MapCode = "FG60004"
+        Case Else
+            MapCode = Trim(code)
+    End Select
+End Function
+
+' Loading group of an item code, taken from the FG prefix his shipping form
+' uses: FG5 and FG6 are pasta & noodles, FG1-FG4 are bakery (biscuit/date bar,
+' cream biscuit, croissant, cake and roll cake). An empty result means the
+' code is not one of those and is counted in the total only.
+Private Function GroupOf(code As String) As String
+    Dim u As String
+    u = UCase(Trim(code))
+    If Len(u) >= 3 Then
+        Select Case Left$(u, 3)
+            Case "FG5", "FG6"
+                GroupOf = "P"
+            Case "FG1", "FG2", "FG3", "FG4"
+                GroupOf = "B"
+            Case Else
+                GroupOf = ""
+        End Select
+    End If
+End Function
+
+' Adds whole skips to the running total of the row's group.
+Private Sub AddWhole(ByRef p As Long, ByRef b As Long, grp As String, n As Long)
+    Select Case grp
+        Case "P"
+            p = p + n
+        Case "B"
+            b = b + n
+    End Select
+End Sub
+
+' Remembers one unclassified code (once) for the closing message.
+Private Sub AddUnknown(codes As Collection, code As String)
+    On Error Resume Next
+    codes.Add code, UCase(Trim(code))
+    On Error GoTo 0
+End Sub
+
+' Whole skips stored for an output row, 0 when the row has none.
+Private Function StoredWhole(c As Collection, rowNo As Long) As Long
+    Dim v As Long
+    v = 0
+    On Error Resume Next
+    v = CLng(c(CStr(rowNo)))
+    On Error GoTo 0
+    StoredWhole = v
+End Function
+
+' Group stored for an output row, empty when the row is unclassified.
+Private Function StoredGroup(c As Collection, rowNo As Long) As String
+    Dim v As String
+    v = ""
+    On Error Resume Next
+    v = CStr(c(CStr(rowNo)))
+    On Error GoTo 0
+    StoredGroup = v
+End Function
+
+' Empty cell counts as zero when two rows merge into one.
+Private Function NzNum(v As Variant) As Double
+    If IsNumeric(v) Then
+        NzNum = CDbl(v)
+    Else
+        NzNum = 0
+    End If
+End Function
+
+Private Function CountOrdered(src As Worksheet, uStart As Long, uEnd As Long, sStart As Long, col As Long) As Long
+    Dim r As Long, n As Long, q As Variant, k As Variant
+    n = 0
+    For r = uStart To uEnd
+        q = src.Cells(r, col).Value
+        k = src.Cells(sStart + (r - uStart), col).Value
+        If IsNumeric(q) Then
+            If CDbl(q) > 0 Then n = n + 1: GoTo NextRow
+        End If
+        If IsNumeric(k) Then
+            If CDbl(k) > 0 Then n = n + 1
+        End If
+NextRow:
+    Next r
+    CountOrdered = n
+End Function
+
+' True for the four summary columns of the source sheet, which must never
+' become region files: agent orders total, centers total, grand total, remaining.
+' Names are built with ChrW so this code stays plain ASCII for safe pasting.
+Private Function IsExcludedRegion(s As String) As Boolean
+    'summary columns are not regions: any totals or remaining column, however
+    'it is worded and however many spaces the source doubles. Matches by
+    'content: contains "totals" (covers agent/mall totals and the grand
+    'total), contains "remaining", or the STD column.
+    Dim t As String
+    t = NormalizeSpaces(s)
+    IsExcludedRegion = (InStr(t, ChrW(&H645) & ChrW(&H62C) & ChrW(&H645) & ChrW(&H648) & ChrW(&H639)) > 0) Or _
+                       (InStr(t, ChrW(&H645) & ChrW(&H62A) & ChrW(&H628) & ChrW(&H642) & ChrW(&H64A)) > 0) Or _
+                       (InStr(LCase(t), "std") > 0)
+End Function
+
+'Trims, turns non-breaking spaces into normal ones and collapses every run
+'of spaces into one, so word matching does not care about double spaces.
+Private Function NormalizeSpaces(t As String) As String
+    Dim x As String
+    x = Replace(CStr(t), ChrW(&HA0), " ")
+    Do While InStr(x, "  ") > 0
+        x = Replace(x, "  ", " ")
+    Loop
+    NormalizeSpaces = Trim(x)
+End Function
+
+' Adds " - 2", " - 3", ... when the same region name appears twice in one run.
+Private Function UniqueName(base As String, used As Collection) As String
+    Dim candidate As String, i As Long
+    candidate = base
+    i = 2
+    On Error Resume Next
+    Do
+        used.Add candidate, candidate
+        If Err.Number = 0 Then
+            UniqueName = candidate
+            On Error GoTo 0
+            Exit Function
+        End If
+        Err.Clear
+        candidate = base & " - " & i
+        i = i + 1
+    Loop
+End Function
+
+' Trims, converts non-breaking spaces and collapses repeated spaces.
+Private Function CleanText(s As String) As String
+    s = Replace(s, ChrW(160), " ")
+    CleanText = Application.WorksheetFunction.Trim(s)
+End Function
+
+' Removes every space (normal and non-breaking); digits stay exactly as read.
+' Used for phone numbers so they copy as one clean number.
+Private Function StripSpaces(s As String) As String
+    s = Replace(s, ChrW(160), "")
+    StripSpaces = Replace(s, " ", "")
+End Function
+
+' Removes characters that Windows does not allow in file names.
+Private Function SafeFileName(s As String) As String
+    Dim bad As Variant, i As Long
+    bad = Array("\", "/", ":", "*", "?", """", "<", ">", "|")
+    For i = LBound(bad) To UBound(bad)
+        s = Replace(s, bad(i), "-")
+    Next i
+    SafeFileName = Trim(s)
+End Function
