@@ -416,7 +416,8 @@ function balanceHeights(box){
     card.querySelectorAll(".sec pre").forEach(function(pre){
       if(pre===sel) return;
       pre.classList.add("scrolly");
-      pre.style.maxHeight=half+"px";
+      pre.style.height=half+"px";
+      pre.style.maxHeight="none";
     });
   });
 }
