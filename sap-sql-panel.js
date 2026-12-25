@@ -93,31 +93,6 @@
     document.body.removeChild(ta); done();
   }
 
-  function statusPicker() {
-    var wrap = el("div", "sapsql-pick");
-    var opts = [["'Active'", "Active"], ["'Canceled'", "Canceled"], ["'All'", "All"]];
-    var row = el("div", "row");
-    var valRow = el("div", "val");
-    var codeEl = el("code", null, opts[0][0]);
-    var cp = el("button", "sapsql-cp", "نسخ");
-    cp.type = "button";
-    opts.forEach(function (o, i) {
-      var lab = el("label", null, "");
-      var rb = document.createElement("input");
-      rb.type = "radio"; rb.name = "sapsql-status"; rb.checked = (i === 0);
-      rb.addEventListener("change", function () { codeEl.textContent = o[0]; });
-      lab.appendChild(rb);
-      lab.appendChild(document.createTextNode(o[1]));
-      row.appendChild(lab);
-    });
-    cp.addEventListener("click", function () { copy(codeEl.textContent, cp); });
-    valRow.appendChild(codeEl);
-    valRow.appendChild(cp);
-    wrap.appendChild(el("div", "hint", "حالة المستند — [%2]: اختار قيمة واحدة (الافتراضي Active = مستبعد الملغي)، انسخها والصقها في خانة الباراميتر التالتة (Parameter 3). 'All' = كل المستندات."));
-    wrap.appendChild(row);
-    wrap.appendChild(valRow);
-    return wrap;
-  }
 
   function renderBody(data) {
     var body = root.querySelector(".sapsql-body");
@@ -131,8 +106,6 @@
       return;
     }
     var sections = (hit.version && hit.version.sections) || {};
-    var whereCode = String(sections.where || "");
-    if (whereCode.indexOf("[%2]") >= 0) body.appendChild(statusPicker());
     ORDER.forEach(function (k) {
       var code = sections[k];
       if (!code || !String(code).trim()) return;
