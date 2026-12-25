@@ -51,7 +51,7 @@ a{color:inherit}
 .tog svg{width:18px;height:18px;display:block}
 .tools{display:flex;align-items:center;gap:8px}
 main{flex:1;display:flex;align-items:center;justify-content:center;padding:22px 16px 30px}
-.grid{width:100%;max-width:880px;display:grid;grid-template-columns:1fr;gap:14px}
+.grid{width:100%;max-width:880px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .card{
   display:flex;flex-direction:column;justify-content:space-between;gap:16px;
   padding:20px 20px;min-height:138px;border-radius:22px;
@@ -83,11 +83,29 @@ main{flex:1;display:flex;align-items:center;justify-content:center;padding:22px 
 .pill.live{color:var(--green);background:var(--tint-green)}
 .pill.building{color:var(--orange);background:var(--tint-orange)}
 .pill.paused{color:var(--grey);background:color-mix(in srgb,var(--grey) 14%,transparent)}
+/* موبايل: كارتين في الصف، كارت مضغوط (أيقونة فوق النص) */
+@media(max-width:759px){
+  .card{padding:13px 13px;min-height:0;border-radius:18px;gap:10px}
+  .crow{flex-direction:column;gap:8px}
+  .ic{width:38px;height:38px;border-radius:11px}
+  .ic svg{width:21px;height:21px}
+  .tt{font-size:14px;line-height:1.35}
+  .sub{font-size:11px;line-height:1.45;margin-top:2px}
+  .go{font-size:10.5px;justify-content:flex-end}
+  .go>span:first-child{display:none}
+  .go .arr{font-size:18px}
+}
+/* موبايل صغير جدًا: كارت واحد في الصف */
+@media(max-width:339px){.grid{grid-template-columns:1fr}}
+/* لابتوب: تلاتة في الصف */
 @media(min-width:760px){
-  .grid{grid-template-columns:1fr 1fr;gap:20px}
-  .grid .wide{grid-column:1 / -1}
+  .grid{grid-template-columns:repeat(3,1fr);gap:18px}
+  .grid .wide{grid-column:auto}
   main{padding:48px 24px 64px}
-  .card{min-height:176px;padding:26px 26px}
-  .tt{font-size:22px}
+  .card{min-height:170px;padding:22px 22px}
+  .tt{font-size:19px}
+  .sub{font-size:12.5px}
+  .ic{width:48px;height:48px;border-radius:14px}
+  .ic svg{width:25px;height:25px}
 }
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
