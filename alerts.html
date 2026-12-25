@@ -245,7 +245,7 @@ main{align-items:flex-start;padding-top:26px}
       ? follow.map(function(a){ return row(a, false); }).join('')
       : '<div class="aempty">مفيش متابعة مفتوحة.</div>';
 
-    var open = (projs || []).filter(function(p){ return p && p.name && !HIDDEN[String(p.status || '').toLowerCase()] && !inFollow[p.name]; })
+    var open = (projs || []).filter(function(p){ return p && p.name && p.panel !== false && !HIDDEN[String(p.status || '').toLowerCase()] && !inFollow[p.name]; })
       .sort(function(a, b){
         var x = ORDER[a.status] == null ? 9 : ORDER[a.status];
         var y = ORDER[b.status] == null ? 9 : ORDER[b.status];
