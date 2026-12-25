@@ -35,7 +35,14 @@
     ".sapsql-cp.ok{color:#1a7f37;border-color:rgba(26,127,55,.45);background:rgba(26,127,55,.08)}" +
     ".sapsql-sec pre{margin:0;padding:10px;direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Courier New',monospace;font-size:11.5px;line-height:1.55;color:#111;white-space:pre-wrap;word-break:break-word;max-height:240px;overflow:auto;background:#fff}" +
     ".sapsql-note{padding:0 16px 12px;font-size:11.5px;color:#6B7684;line-height:1.6}" +
-    ".sapsql-err{padding:16px;color:#B42318;font-size:13px}";
+    ".sapsql-err{padding:16px;color:#B42318;font-size:13px}" +
+    ".sapsql-pick{border:1px solid #E6EAEF;border-radius:12px;background:#F7F9FB;padding:10px 12px;display:flex;flex-direction:column;gap:8px}" +
+    ".sapsql-pick .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}" +
+    ".sapsql-pick label{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#111;cursor:pointer}" +
+    ".sapsql-pick input{width:16px;height:16px;accent-color:#0071e3}" +
+    ".sapsql-pick .val{display:flex;align-items:center;gap:8px}" +
+    ".sapsql-pick code{flex:1;direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:#fff;border:1px solid #E6EAEF;border-radius:8px;padding:7px 9px;color:#0A5BFF;overflow:auto;white-space:nowrap}" +
+    ".sapsql-pick .hint{font-size:11.5px;color:#6B7684;line-height:1.6}";
 
   function el(tag, cls, html) {
     var e = document.createElement(tag);
@@ -86,6 +93,43 @@
     document.body.removeChild(ta); done();
   }
 
+  function statusPicker() {
+    var wrap = el("div", "sapsql-pick");
+    var opts = ["Active", "Canceled", "Related to Canceled"];
+    var state = { Active: true, Canceled: false, "Related to Canceled": false };
+    var row = el("div", "row");
+    var valRow = el("div", "val");
+    var codeEl = el("code", null, "");
+    var cp = el("button", "sapsql-cp", "نسخ");
+    cp.type = "button";
+    function value() {
+      var picked = opts.filter(function (o) { return state[o]; }).map(function (o) { return "'" + o + "'"; });
+      if (!picked.length) picked = ["'Active'"];
+      return picked.join(",");
+    }
+    function sync() {
+      codeEl.textContent = value();
+    }
+    opts.forEach(function (o) {
+      var lab = el("label", null, "");
+      var cb = document.createElement("input");
+      cb.type = "checkbox"; cb.checked = state[o];
+      cb.addEventListener("change", function () { state[o] = cb.checked; sync(); });
+      lab.appendChild(cb);
+      lab.appendChild(document.createTextNode(o));
+      row.appendChild(lab);
+    });
+    cp.addEventListener("click", function () { copy(codeEl.textContent, cp); });
+    valRow.appendChild(codeEl);
+    valRow.appendChild(cp);
+    wrap.appendChild(el("div", "hint", "حالة المستند — [%2]: اختار حالة أو أكتر، وانسخ القيمة والصقها في خانة الباراميتر التالتة (Parameter 3)."));
+    wrap.appendChild(row);
+    wrap.appendChild(valRow);
+    wrap.appendChild(el("div", "hint", "لو مختارتش حاجة، القيمة الافتراضية 'Active' = نفس نتيجة الفلتر القديم."));
+    sync();
+    return wrap;
+  }
+
   function renderBody(data) {
     var body = root.querySelector(".sapsql-body");
     var note = root.querySelector(".sapsql-note");
@@ -98,6 +142,8 @@
       return;
     }
     var sections = (hit.version && hit.version.sections) || {};
+    var whereCode = String(sections.where || "");
+    if (whereCode.indexOf("[%2]") >= 0) body.appendChild(statusPicker());
     ORDER.forEach(function (k) {
       var code = sections[k];
       if (!code || !String(code).trim()) return;
