@@ -36,6 +36,13 @@ h1{font-size:17px;margin:0;font-weight:800;letter-spacing:-.2px}
 .cards{display:flex;flex-direction:column;gap:14px;min-width:0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:14px}
 .cname{font-size:16px;font-weight:800;margin:0;letter-spacing:-.2px}
+.cardhead{display:flex;align-items:center;gap:10px;width:100%;background:transparent;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.cnames{min-width:0;flex:1}
+.refchip{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;font-weight:800;color:var(--blue);background:rgba(0,113,227,.1);border-radius:7px;padding:2px 7px;letter-spacing:.3px;white-space:nowrap}
+.chev{width:18px;height:18px;color:var(--grey);flex:none;transition:transform .2s}
+.card.open .chev{transform:rotate(180deg)}
+.cbody{display:none}
+.card.open .cbody{display:block;margin-top:10px}
 .cmeta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px}
 .chip{font-size:11.5px;font-weight:700;color:var(--grey);background:var(--chip);border-radius:999px;padding:3px 9px}
 .pill{font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 9px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
@@ -129,7 +136,7 @@ var ORDER=["select","from","where","group","sort"];
 var ST={working:{t:"Working",c:"ok"},broken:{t:"Not working",c:"bad"},final:{t:"Final",c:"final"},untested:{t:"Not tested",c:"new"}};
 var KEY="sap-lib-view-v1";
 var DATA={codes:[],updated:""};
-var state={q:"",type:"All"};
+var state={q:"",type:"All",open:null};
 var view={hidden:{},cur:{}};
 try{view=JSON.parse(localStorage.getItem(KEY))||view;}catch(e){}
 if(!view.hidden)view.hidden={}; if(!view.cur)view.cur={};
@@ -197,12 +204,19 @@ function card(c){
   var v=current(c);
   if(!v)return "";
   var st=ST[v.status]||ST.untested;
-  var h='<article class="card" data-id="'+esc(c.id)+'">';
-  h+='<h2 class="cname">'+esc(c.name)+'</h2>';
+  var open=state.open===c.id;
+  var h='<article class="card'+(open?" open":"")+'" data-id="'+esc(c.id)+'">';
+  h+='<div class="cardhead" data-toggle="'+esc(c.id)+'" role="button" tabindex="0" aria-expanded="'+(open?"true":"false")+'">';
+  h+='<span class="refchip">'+esc(c.ref||"")+'</span>';
+  h+='<div class="cnames"><h2 class="cname">'+esc(c.name)+'</h2>';
   h+='<div class="cmeta"><span class="chip">'+esc(c.type)+'</span>';
   h+='<span class="pill '+st.c+'">'+st.t+'</span>';
   h+='<span class="dt">'+esc(fmt(v.date))+'</span>';
-  h+='<span class="dt">&middot; '+esc(v.label)+'</span></div>';
+  h+='<span class="dt">&middot; '+esc(v.label)+'</span></div></div>';
+  h+='<button class="cp" data-copy-ref="'+esc(c.ref||"")+'">Copy ref</button>';
+  h+='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  h+='</div>';
+  h+='<div class="cbody">';
   if(c.note)h+='<p class="note">'+esc(c.note)+'</p>';
 
   h+='<button class="cpbig" data-copy-whole="'+esc(c.id)+'">'+CPICON+' '+(v.file?"Copy full macro":"Copy full code")+'</button>';
@@ -233,7 +247,7 @@ function card(c){
   h+='<div class="vwrap"><p class="vcap">Versions ('+vs.length+')</p>';
   vs.forEach(function(x){
     var cur=x.id===v.id, s=ST[x.status]||ST.untested;
-    h+='<div class="vrow'+(cur?" cur":"")+'"><span class="vname">'+esc(x.label)+'</span>';
+    h+='<div class="vrow'+(cur?" cur":"")+'"><span class="vname">'+esc(c.ref||"")+' '+esc(x.label)+'</span>';
     h+='<span class="pill '+s.c+'">'+s.t+'</span>';
     h+='<span class="vdate">'+esc(fmt(x.date))+'</span>';
     h+='<div class="vact">';
@@ -241,6 +255,7 @@ function card(c){
     h+='<button class="vbtn del" data-del="'+esc(c.id)+'|'+esc(x.id)+'"'+(vs.length<2?" disabled":"")+'>Delete</button>';
     h+='</div></div>';
   });
+  h+='</div>';
   h+='</div></article>';
   return h;
 }
@@ -264,6 +279,22 @@ function render(){
 }
 
 function wire(box){
+  box.querySelectorAll("[data-toggle]").forEach(function(b){
+    var go=function(e){
+      if(e.target&&e.target.closest&&e.target.closest("[data-copy-ref]"))return;
+      var id=b.getAttribute("data-toggle");
+      state.open=(state.open===id)?null:id;
+      render();
+    };
+    b.addEventListener("click",go);
+    b.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go(e);}});
+  });
+  box.querySelectorAll("[data-copy-ref]").forEach(function(b){
+    b.addEventListener("click",function(e){
+      e.stopPropagation();
+      copyText(b.getAttribute("data-copy-ref"),"Ref copied");
+    });
+  });
   box.querySelectorAll("[data-copy-whole]").forEach(function(b){
     b.addEventListener("click",function(){
       var c=DATA.codes.filter(function(x){return x.id===b.getAttribute("data-copy-whole");})[0];
@@ -276,7 +307,8 @@ function wire(box){
       var p=b.getAttribute("data-copy-sec").split("|");
       var c=DATA.codes.filter(function(x){return x.id===p[0];})[0];
       var v=(c.versions||[]).filter(function(x){return x.id===p[1];})[0];
-      copyText(v.sections[p[2]]||"",LABELS[p[2]]+" copied");
+      var hdr="-- "+(c.ref||"")+" "+v.label+" \u203a "+LABELS[p[2]]+"\n";
+      copyText(hdr+(v.sections[p[2]]||""),LABELS[p[2]]+" copied");
     });
   });
   box.querySelectorAll("[data-copy-file]").forEach(function(b){
