@@ -392,12 +392,18 @@ function buildRows(aoa, head, onProgress, done){
   const headNorm = head.map(normH);
   Object.keys(need).forEach(k=>{ const i=headNorm.indexOf(normH(need[k])); if(i<0) missing.push(need[k]); ix[k]=i; });
   if(missing.length){ done({error:'الملف ناقص أعمدة: '+missing.join(' · ')}); return; }
-  const rows=[]; let i=1;
+  const ixStatus = headNorm.indexOf(normH('Document_Status'));
+  const rows=[]; let i=1, read=0, dropped=0;
   const CH=4000;
   (function step(){
     const end=Math.min(aoa.length, i+CH);
     for(; i<end; i++){
       const r=aoa[i]; if(!r||!r[ix.date]) continue;
+      read++;
+      if(ixStatus>=0){
+        const sv=String(r[ixStatus]==null?'':r[ixStatus]).trim().toLowerCase();
+        if(sv!=='active'){ dropped++; continue; }
+      }
       const d=toDate_(r[ix.date]); const ts=ts_(d, r[ix.time]);
       const type=String(r[ix.type]||'').trim();
       rows.push({date:d, ts, hour: ts?ts.getHours():null, type, doc:String(r[ix.doc]||''),
@@ -409,7 +415,7 @@ function buildRows(aoa, head, onProgress, done){
         fam: type==='Delivery'? familyOf(r[ix.item], r[ix.itemName]) : ''});
     }
     if(onProgress) onProgress(i, aoa.length);
-    if(i<aoa.length) setTimeout(step,0); else done({rows});
+    if(i<aoa.length) setTimeout(step,0); else done({rows, read:read, dropped:dropped, hasStatus:ixStatus>=0});
   })();
 }
 
@@ -873,7 +879,12 @@ function loadFile(file){
               catch(err){ st.textContent='تعذر حساب المؤشرات: '+err.message; setBar(null); return; }
               setBar(100);
               render(data); stampFooter();
-              st.textContent='تم — ' + res.rows.length.toLocaleString('en-US') + ' سطر · الفترة ' + data.settings.from + ' ← ' + data.settings.to;
+              let msg='تم — اتقرا ' + res.read.toLocaleString('en-US') + ' سطر · ';
+              if(!res.hasStatus) msg+='عمود Document_Status مش موجود، فمفيش فلترة حالة';
+              else if(res.dropped) msg+='اتشال ' + res.dropped.toLocaleString('en-US') + ' صف مش Active · الباقي ' + res.rows.length.toLocaleString('en-US') + ' سطر Active';
+              else msg+='كل الصفوف Active (' + res.rows.length.toLocaleString('en-US') + ' سطر)';
+              msg+=' · الفترة ' + data.settings.from + ' ← ' + data.settings.to;
+              st.textContent=msg;
               setTimeout(function(){ setBar(null); }, 900);
             },30);
           });
