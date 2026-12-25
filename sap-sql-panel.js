@@ -42,7 +42,7 @@
     ".sapsql-pick input{width:16px;height:16px;accent-color:#0071e3}" +
     ".sapsql-pick .val{display:flex;align-items:center;gap:8px}" +
     ".sapsql-pick code{flex:1;direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:#fff;border:1px solid #E6EAEF;border-radius:8px;padding:7px 9px;color:#0A5BFF;overflow:auto;white-space:nowrap}" +
-    ".sapsql-pick .hint{font-size:11.5px;color:#6B7684;line-height:1.6}" +
+    ".sapsql-pick .hint{font-size:11.5px;color:#6B7684;line-height:1.6}";
 
   function el(tag, cls, html) {
     var e = document.createElement(tag);
