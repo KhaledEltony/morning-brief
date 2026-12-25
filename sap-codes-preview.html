@@ -422,15 +422,15 @@ function wire(box){
 
 function balanceHeights(box){
   box.querySelectorAll(".card.open").forEach(function(card){
-    var sel=card.querySelector('.sec[data-k="select"] pre');
-    if(!sel) return;
-    var half=Math.round(sel.scrollHeight/2);
-    if(half<60) half=60;
-    card.querySelectorAll(".sec pre").forEach(function(pre){
-      if(pre===sel) return;
-      pre.classList.add("scrolly");
-      pre.style.height=half+"px";
-      pre.style.maxHeight="none";
+    var pres=[].slice.call(card.querySelectorAll(".sec pre"));
+    if(pres.length<2) return;
+    var max=0;
+    pres.forEach(function(p){ p.style.height="auto"; p.style.maxHeight="none"; if(p.scrollHeight>max) max=p.scrollHeight; });
+    var h=Math.max(120, Math.min(360, max));
+    pres.forEach(function(p){
+      p.classList.add("scrolly");
+      p.style.height=h+"px";
+      p.style.maxHeight="none";
     });
   });
 }
