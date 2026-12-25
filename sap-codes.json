@@ -1,0 +1,110 @@
+{
+  "updated": "2026-12-25",
+  "codes": [
+    {
+      "id": "item-movement",
+      "name": "Item Movement by Period",
+      "type": "Stock Movement",
+      "versions": [
+        {
+          "id": "im-v3",
+          "label": "v3",
+          "date": "2026-12-24",
+          "status": "final",
+          "error": { "text": "ORA-00904: \"T0\".\"DocDate\" invalid identifier", "date": "2026-12-22", "fixed": true },
+          "sections": {
+            "select": "SELECT T0.\"ItemCode\" AS \"Code\",\n       T0.\"ItemName\" AS \"Item\",\n       T1.\"WhsCode\"  AS \"Warehouse\",\n       SUM(T1.\"InQty\" - T1.\"OutQty\") AS \"Movement\"",
+            "from": "FROM OITM T0\nINNER JOIN OINM T1 ON T1.\"ItemCode\" = T0.\"ItemCode\"",
+            "where": "WHERE T1.\"DocDate\" >= '[%0]'\n  AND T1.\"DocDate\" <= '[%1]'\n  AND T0.\"ItmsGrpCod\" = 101",
+            "group": "GROUP BY T0.\"ItemCode\", T0.\"ItemName\", T1.\"WhsCode\"",
+            "sort": "ORDER BY T1.\"WhsCode\", T0.\"ItemCode\""
+          }
+        },
+        {
+          "id": "im-v2",
+          "label": "v2",
+          "date": "2026-12-18",
+          "status": "working",
+          "error": { "text": "ORA-00904: \"T0\".\"DocDate\" invalid identifier", "date": "2026-12-18", "fixed": false },
+          "sections": {
+            "select": "SELECT T0.\"ItemCode\", T0.\"ItemName\", SUM(T1.\"InQty\" - T1.\"OutQty\") AS \"Movement\"",
+            "from": "FROM OITM T0\nINNER JOIN OINM T1 ON T1.\"ItemCode\" = T0.\"ItemCode\"",
+            "where": "WHERE T1.\"DocDate\" >= '[%0]' AND T1.\"DocDate\" <= '[%1]'",
+            "group": "GROUP BY T0.\"ItemCode\", T0.\"ItemName\"",
+            "sort": "ORDER BY T0.\"ItemCode\""
+          }
+        },
+        {
+          "id": "im-v1",
+          "label": "v1",
+          "date": "2026-12-12",
+          "status": "broken",
+          "error": { "text": "ORA-00942: table or view does not exist", "date": "2026-12-12", "fixed": true },
+          "sections": {
+            "select": "SELECT ItemCode, ItemName, SUM(InQty - OutQty)",
+            "from": "FROM OITM\nINNER JOIN OINM ON OINM.ItemCode = OITM.ItemCode",
+            "where": "WHERE DocDate >= '[%0]'",
+            "group": "GROUP BY ItemCode, ItemName",
+            "sort": "ORDER BY ItemCode"
+          }
+        }
+      ]
+    },
+    {
+      "id": "shipment-sales",
+      "name": "Shipment Sales by Month",
+      "type": "Sales",
+      "versions": [
+        {
+          "id": "ss-v2",
+          "label": "v2",
+          "date": "2026-12-23",
+          "status": "working",
+          "error": { "text": "No errors on last run", "date": "2026-12-23", "fixed": true },
+          "sections": {
+            "select": "SELECT T0.\"U_Month\" AS \"Month\",\n       T0.\"U_Channel\" AS \"Channel\",\n       COUNT(T0.\"DocEntry\") AS \"Shipments\",\n       SUM(T0.\"DocTotal\") AS \"Value\"",
+            "from": "FROM OINV T0",
+            "where": "WHERE T0.\"CANCELED\" = 'N'\n  AND T0.\"U_Channel\" IN ('Modern','Traditional')\n  AND T0.\"DocDate\" BETWEEN '[%0]' AND '[%1]'",
+            "group": "GROUP BY T0.\"U_Month\", T0.\"U_Channel\"",
+            "sort": "ORDER BY T0.\"U_Month\" DESC"
+          }
+        },
+        {
+          "id": "ss-v1",
+          "label": "v1",
+          "date": "2026-12-16",
+          "status": "broken",
+          "error": { "text": "ORA-00904: \"T0\".\"U_Month\" invalid identifier", "date": "2026-12-16", "fixed": true },
+          "sections": {
+            "select": "SELECT U_Month, U_Channel, SUM(DocTotal)",
+            "from": "FROM OINV",
+            "where": "WHERE CANCELED = 'N'",
+            "group": "GROUP BY U_Month, U_Channel",
+            "sort": "ORDER BY U_Month"
+          }
+        }
+      ]
+    },
+    {
+      "id": "item-balance",
+      "name": "Item Balance (Live)",
+      "type": "Balances",
+      "versions": [
+        {
+          "id": "ib-v1",
+          "label": "v1",
+          "date": "2026-12-20",
+          "status": "final",
+          "error": { "text": "No errors on last run", "date": "2026-12-20", "fixed": true },
+          "sections": {
+            "select": "SELECT T0.\"ItemCode\" AS \"Code\",\n       T0.\"ItemName\" AS \"Item\",\n       T1.\"WhsCode\"  AS \"Warehouse\",\n       T1.\"OnHand\"   AS \"Balance\"",
+            "from": "FROM OITM T0\nINNER JOIN OITW T1 ON T1.\"ItemCode\" = T0.\"ItemCode\"",
+            "where": "WHERE T0.\"ItemCode\" = '[%0]'",
+            "group": "",
+            "sort": "ORDER BY T1.\"WhsCode\""
+          }
+        }
+      ]
+    }
+  ]
+}
