@@ -221,6 +221,10 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
 <style>
 /* الموبايل: التنبيهات لوحة تطلع من تحت بأيقونة جرس في الهيدر */
 #alertBtn{position:relative}
+#refreshBtn.spin svg{animation:kpspin .8s linear infinite}
+@keyframes kpspin{to{transform:rotate(360deg)}}
+.upd{font-size:11px;font-weight:700;color:var(--grey);white-space:nowrap;margin-inline-end:4px}
+@media(max-width:420px){.upd{display:none}}
 .abadge{
   position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;padding:0 4px;
   border-radius:99px;background:#d1443b;color:#fff;font-size:10px;font-weight:800;
@@ -261,6 +265,13 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
         <path d="M17.6 18.4H7.3a4.3 4.3 0 0 1-.8-8.5 5.7 5.7 0 0 1 10.9-1.2 3.9 3.9 0 0 1 .2 9.7z"></path>
       </svg>
       <span class="sdot" id="syncDot" aria-hidden="true"></span>
+    </button>
+    <span class="upd" id="updAt" aria-live="polite"></span>
+    <button class="tog" id="refreshBtn" type="button" aria-label="تحديث كل البيانات" title="تحديث كل البيانات">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 11a8 8 0 1 0-2.3 5.7"></path>
+        <path d="M20 4v7h-7"></path>
+      </svg>
     </button>
     <button class="tog" id="themeBtn" type="button" aria-label="تبديل الوضع الفاتح والداكن">
       <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1076,5 +1087,28 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
 
 })();
 </script>
-<script src="orders.js?v=3"></script></body>
+<script src="orders.js?v=3"></script><script>
+/* تحديث كامل لكل بيانات الصفحة — بالضغط بس، مفيش تحديث تلقائي */
+(function () {
+  var b = document.getElementById('refreshBtn'), lab = document.getElementById('updAt');
+  function stamp() {
+    if (!lab) return;
+    var d = new Date();
+    var h = d.getHours(), m = d.getMinutes();
+    var ap = h < 12 ? 'ص' : 'م';
+    var h12 = h % 12; if (h12 === 0) h12 = 12;
+    lab.textContent = 'آخر تحديث ' + h12 + ':' + (m < 10 ? '0' + m : m) + ' ' + ap;
+  }
+  stamp();
+  if (!b) return;
+  b.addEventListener('click', function () {
+    if (b.classList.contains('spin')) return;
+    b.classList.add('spin');
+    b.setAttribute('aria-busy', 'true');
+    var u = location.pathname + '?r=' + Date.now() + location.hash;
+    location.replace(u);
+  });
+})();
+</script>
+</body>
 </html>
