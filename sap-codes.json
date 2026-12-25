@@ -187,6 +187,20 @@
       "note": "Production BOM components with their stock in RM1 and RM2. Group By stays empty. Change 'P' to 'A' or 'S' for Assembly or Sales BOM.",
       "versions": [
         {
+          "id": "bom1-v0-original",
+          "label": "v0-original",
+          "date": "2026-12-25",
+          "status": "untested",
+          "sections": {
+            "select": "T0.\"Code\" AS \"كود المنتج النهائي\", T3.\"ItemName\" AS \"المنتج النهائي\", T1.\"Code\" AS \"كود المكون\", T2.\"ItemName\" AS \"اسم المكون\", T2.\"InvntryUom\" AS \"وحدة المخزون\", IFNULL(W1.\"OnHand\",0) AS \"رصيد RM1\", IFNULL(W2.\"OnHand\",0) AS \"رصيد RM2\", IFNULL(W1.\"OnHand\",0) + IFNULL(W2.\"OnHand\",0) AS \"إجمالي RM1+RM2\"",
+            "from": "\"OITT\" T0 INNER JOIN \"ITT1\" T1 ON T0.\"Code\" = T1.\"Father\" INNER JOIN \"OITM\" T2 ON T1.\"Code\" = T2.\"ItemCode\" INNER JOIN \"OITM\" T3 ON T0.\"Code\" = T3.\"ItemCode\" INNER JOIN \"OITB\" T4 ON T2.\"ItmsGrpCod\" = T4.\"ItmsGrpCod\" LEFT JOIN \"OITW\" W1 ON W1.\"ItemCode\" = T1.\"Code\" AND W1.\"WhsCode\" = 'RM1' LEFT JOIN \"OITW\" W2 ON W2.\"ItemCode\" = T1.\"Code\" AND W2.\"WhsCode\" = 'RM2'",
+            "where": "T0.\"TreeType\" = 'P' AND T1.\"Type\" = 4 AND T4.\"ItmsGrpNam\" = 'Packaging Materials'",
+            "group": "",
+            "sort": "T3.\"ItemName\", T1.\"Code\""
+          },
+          "note": "Restored verbatim from the original file: BOM_Components_RM1_RM2_Query-f32fe839-1a7c383f.txt"
+        },
+        {
           "id": "bc-v1",
           "label": "v1",
           "date": "2026-12-25",
@@ -210,6 +224,20 @@
       "note": "Open invoices per customer, aged into 0-30, 31-60, 61-90 and over 90 days.",
       "versions": [
         {
+          "id": "ledger2-v0-original",
+          "label": "v0-original",
+          "date": "2026-12-25",
+          "status": "untested",
+          "sections": {
+            "select": "    T0.\"CardCode\" AS \"Customer_Code\",\n    T0.\"CardName\" AS \"Customer_Name\",\n    SUM(T0.\"DocTotal\" - T0.\"PaidToDate\") AS \"Total_Balance\",\n    SUM(CASE WHEN DAYS_BETWEEN(T0.\"DocDueDate\", CURRENT_DATE) <= 30 THEN (T0.\"DocTotal\" - T0.\"PaidToDate\") ELSE 0 END) AS \"Current_30_Days\",\n    SUM(CASE WHEN DAYS_BETWEEN(T0.\"DocDueDate\", CURRENT_DATE) BETWEEN 31 AND 60 THEN (T0.\"DocTotal\" - T0.\"PaidToDate\") ELSE 0 END) AS \"Days_31_60\",\n    SUM(CASE WHEN DAYS_BETWEEN(T0.\"DocDueDate\", CURRENT_DATE) BETWEEN 61 AND 90 THEN (T0.\"DocTotal\" - T0.\"PaidToDate\") ELSE 0 END) AS \"Days_61_90\",\n    SUM(CASE WHEN DAYS_BETWEEN(T0.\"DocDueDate\", CURRENT_DATE) > 90 THEN (T0.\"DocTotal\" - T0.\"PaidToDate\") ELSE 0 END) AS \"Over_90_Days\"",
+            "from": "    OINV T0",
+            "where": "    T0.\"DocStatus\" = 'O'\n    AND T0.\"DocTotal\" > T0.\"PaidToDate\"",
+            "group": "    T0.\"CardCode\",\n    T0.\"CardName\"",
+            "sort": "    \"Total_Balance\" DESC"
+          },
+          "note": "Restored verbatim from the original file: 2. Balance Sheet & Cash Reports-b3d0d0c5.txt"
+        },
+        {
           "id": "ag-v1",
           "label": "v1",
           "date": "2026-12-25",
@@ -232,6 +260,20 @@
       "type": "Sales",
       "note": "Quantity, sales amount, cost, gross profit and margin per item from invoice lines.",
       "versions": [
+        {
+          "id": "sales4-v0-original",
+          "label": "v0-original",
+          "date": "2026-12-25",
+          "status": "untested",
+          "sections": {
+            "select": "    T1.\"ItemCode\",\n    T1.\"Dscription\" AS \"Item_Name\",\n    SUM(T1.\"Quantity\") AS \"Total_Qty_Sold\",\n    SUM(T1.\"LineTotal\") AS \"Total_Sales_Amount\",\n    SUM(T1.\"GrossBuyPr\" * T1.\"Quantity\") AS \"Total_Cost\",\n    SUM(T1.\"GrssProfil\") AS \"Gross_Profit\",\n    CASE \n        WHEN SUM(T1.\"LineTotal\") > 0 \n        THEN (SUM(T1.\"GrssProfil\") / SUM(T1.\"LineTotal\")) * 100 \n        ELSE 0 \n    END AS \"Profit_Margin_Percent\"",
+            "from": "    OINV T0\n    INNER JOIN INV1 T1 ON T0.\"DocEntry\" = T1.\"DocEntry\"",
+            "where": "    T0.\"CANCELED\" = 'N'\n    AND T0.\"DocDate\" >= [%0] \n    AND T0.\"DocDate\" <= [%1]",
+            "group": "    T1.\"ItemCode\",\n    T1.\"Dscription\"",
+            "sort": "    \"Gross_Profit\" DESC"
+          },
+          "note": "Restored verbatim from the original file: 4. تقارير المبيعات وربحية المنتجات-d11aed28.txt"
+        },
         {
           "id": "sp-v1",
           "label": "v1",
