@@ -1,0 +1,168 @@
+/* ============================================================
+   خالد بورتال — الهوية البصرية الأساسية (Design tokens)
+   المصدر: تطبيق الإضافي  https://khaledeltony.github.io/overtime-lookup/
+   استخدم الملف ده في أي تطبيق أو صفحة جديدة.
+   ============================================================ */
+
+:root{
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,"Noto Sans Arabic",Tahoma,Arial,sans-serif;
+
+  /* الأسطح والنص — لايت */
+  --bg:#F2F2F7;
+  --card:#FFFFFF;
+  --card2:#FFFFFF;
+  --label:#000000;
+  --label2:rgba(60,60,67,.6);
+  --sep:rgba(60,60,67,.22);
+  --fill:rgba(120,120,128,.12);
+  --fill2:rgba(120,120,128,.08);
+
+  /* الألوان */
+  --blue:#007AFF;
+  --green:#34C759;
+  --orange:#FF9500;
+  --red:#FF3B30;
+
+  /* أزرار الحركة الأساسية (CTA) */
+  --cta1:#4C8DFF;
+  --cta2:#0A5BFF;
+
+  /* الزجاج والظلال */
+  --glass:rgba(255,255,255,.72);
+  --glass-brd:rgba(255,255,255,.9);
+  --gshadow:0 12px 30px rgba(26,66,140,.10);
+  --shadow:0 1px 3px rgba(0,0,0,.08);
+
+  /* خلفية التطبيق */
+  --app-bg:
+    radial-gradient(120% 70% at 88% -12%,#CFE0FF 0%,rgba(207,224,255,0) 62%),
+    radial-gradient(90% 55% at -5% 105%,#DCE9FF 0%,rgba(220,233,255,0) 60%),
+    linear-gradient(180deg,#F4F8FF 0%,#E7EFFB 100%);
+
+  /* الحواف */
+  --r-sm:10px; --r-md:14px; --r-lg:17px; --r-xl:18px; --r-pill:999px;
+
+  color-scheme:light;
+}
+
+[data-theme="dark"]{
+  --bg:#000000;
+  --card:#1C1C1E;
+  --card2:#2C2C2E;
+  --label:#FFFFFF;
+  --label2:rgba(235,235,245,.6);
+  --sep:rgba(84,84,88,.65);
+  --fill:rgba(120,120,128,.24);
+  --fill2:rgba(120,120,128,.16);
+  --blue:#0A84FF;
+  --cta1:#2E7DFF;
+  --cta2:#0A46D6;
+  --glass:rgba(30,36,48,.66);
+  --glass-brd:rgba(255,255,255,.10);
+  --gshadow:0 12px 30px rgba(0,0,0,.5);
+  --shadow:none;
+  --app-bg:
+    radial-gradient(120% 70% at 88% -12%,#16233C 0%,rgba(22,35,60,0) 62%),
+    radial-gradient(90% 55% at -5% 105%,#101B30 0%,rgba(16,27,48,0) 60%),
+    linear-gradient(180deg,#0B1120 0%,#06090F 100%);
+  color-scheme:dark;
+}
+
+/* ===================== مكوّنات جاهزة ===================== */
+
+.kp{
+  font-family:var(--font);
+  background:var(--app-bg);
+  background-attachment:fixed;
+  color:var(--label);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.5;
+  margin:0;
+}
+
+/* كارت */
+.kp-card{
+  background:var(--card);
+  border-radius:var(--r-lg);
+  box-shadow:var(--shadow);
+  padding:14px;
+}
+[data-theme="dark"] .kp-card{border:1px solid var(--sep)}
+
+/* كارت زجاجي (الهيدر والشرائط) */
+.kp-glass{
+  background:var(--glass);
+  border:1px solid var(--glass-brd);
+  box-shadow:var(--gshadow);
+  backdrop-filter:saturate(180%) blur(20px);
+  border-radius:var(--r-lg);
+}
+
+/* زر أساسي */
+.kp-btn{
+  font:inherit; font-weight:700; font-size:14px;
+  border-radius:var(--r-md);
+  padding:11px 16px;
+  border:1px solid var(--sep);
+  background:var(--card2);
+  color:var(--label);
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.kp-btn-primary{
+  border:0;
+  background:linear-gradient(180deg,var(--cta1),var(--cta2));
+  color:#fff;
+  box-shadow:0 6px 18px color-mix(in srgb,var(--blue) 35%,transparent);
+}
+.kp-btn:active{transform:scale(.985)}
+
+/* شريحة / تصنيف */
+.kp-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11.5px;font-weight:700;
+  background:var(--fill);
+  color:var(--label2);
+  border-radius:var(--r-pill);
+  padding:3px 10px;
+}
+
+/* حالة */
+.kp-pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;border-radius:var(--r-pill);padding:3px 9px}
+.kp-pill-ok{color:var(--green);background:color-mix(in srgb,var(--green) 14%,transparent)}
+.kp-pill-warn{color:var(--orange);background:color-mix(in srgb,var(--orange) 16%,transparent)}
+.kp-pill-bad{color:var(--red);background:color-mix(in srgb,var(--red) 14%,transparent)}
+
+/* نص */
+.kp-title{font-size:17px;font-weight:800;letter-spacing:-.2px;margin:0;color:var(--label)}
+.kp-sub{font-size:12px;font-weight:600;color:var(--label2);margin:0}
+.kp-sep{height:1px;background:var(--sep);border:0;margin:10px 0}
+
+/* صف في قائمة */
+.kp-row{
+  display:flex;align-items:center;gap:10px;
+  background:var(--card);
+  border-radius:var(--r-md);
+  padding:12px 14px;
+}
+[data-theme="dark"] .kp-row{background:var(--card2)}
+
+/* ============================================================
+   أيقونة القائمة (فتح/قفل الشريط الجانبي) — موحّدة في كل الصفحات
+   القاعدة: أول زرار في الهيدر (جهة البداية)، نفس المقاس، نفس الشكل.
+   المصدر: زر القائمة في تطبيق الإضافي (⋯ داخل دايرة زجاج).
+   ============================================================ */
+.kp-menu{
+  width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--glass-brd);
+  background:var(--glass);
+  color:var(--label);
+  font:700 19px/1 var(--font);
+  display:flex;align-items:center;justify-content:center;
+  backdrop-filter:blur(14px);
+  cursor:pointer;flex:0 0 auto;
+  -webkit-tap-highlight-color:transparent;
+}
+.kp-menu:active{transform:scale(.96)}
+.kp-header{display:flex;align-items:center;gap:10px}
+/* الزر لازم يكون أول عنصر جوه الهيدر: <button class="kp-menu" aria-label="القائمة">⋯</button> */
