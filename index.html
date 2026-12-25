@@ -969,7 +969,7 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
       .filter(function (x) { return x && x.name && !HIDDEN[String(x.status || '').toLowerCase()]; });
     var inFollow = {};
     follow.forEach(function (x) { inFollow[x.name] = 1; });
-    var open = (projs || []).filter(function (p) { return p && p.name && !HIDDEN[String(p.status || '').toLowerCase()] && !inFollow[p.name]; })
+    var open = (projs || []).filter(function (p) { return p && p.name && p.panel !== false && !HIDDEN[String(p.status || '').toLowerCase()] && !inFollow[p.name]; })
       .sort(function (a, b) {
         var x = ORDER[a.status] == null ? 9 : ORDER[a.status];
         var y = ORDER[b.status] == null ? 9 : ORDER[b.status];
