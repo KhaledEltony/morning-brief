@@ -43,6 +43,12 @@ h1{font-size:17px;margin:0;font-weight:800;letter-spacing:-.2px}
 .titem:hover{background:var(--chip)}
 .titem.on{background:var(--blue);color:#fff}
 .titem .n{margin-left:auto;font-size:11.5px;font-weight:800;opacity:.7}
+.titem .tname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.titem .pen{margin-left:2px;border:0;background:transparent;color:inherit;opacity:0;padding:0 2px;cursor:pointer;display:inline-flex;align-items:center;transition:opacity .15s}
+.titem .pen svg{width:13px;height:13px}
+.titem:hover .pen,.titem:focus-within .pen{opacity:.75}
+.titem .pen:hover{opacity:1}
+.tedit{font:inherit;font-size:13px;font-weight:700;padding:5px 8px;border-radius:9px;border:1px solid var(--blue);background:var(--card);color:var(--ink);width:100%;outline:none}
 .treset{width:100%;margin-top:6px;border:0;background:transparent;color:var(--grey);font:inherit;font-size:11.5px;font-weight:700;padding:6px;cursor:pointer;text-decoration:underline}
 .cards{display:flex;flex-direction:column;gap:14px;min-width:0}
 .card{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:14px}
@@ -151,6 +157,37 @@ var LABELS={select:"Select",from:"From",where:"Where",group:"Group By",sort:"Sor
 var ORDER=["select","from","where","group","sort"];
 var ST={working:{t:"Working",c:"ok"},broken:{t:"Not working",c:"bad"},final:{t:"Final",c:"final"},untested:{t:"Not tested",c:"new"}};
 var KEY="sap-lib-view-v1";
+var LKEY="sap-lib-typelabels-v1";
+var labels={};
+try{labels=JSON.parse(localStorage.getItem(LKEY))||{};}catch(e){}
+function saveLabels(){try{localStorage.setItem(LKEY,JSON.stringify(labels));}catch(e){}}
+function typeLabel(k){var v=labels[k];return (v&&v.trim())?v:k;}
+function startEdit(row,key){
+  if(!row)return;
+  var input=document.createElement("input");
+  input.className="tedit";
+  input.type="text";
+  input.value=typeLabel(key);
+  input.setAttribute("aria-label","Rename type");
+  row.innerHTML="";
+  row.appendChild(input);
+  input.focus();input.select();
+  var done=false;
+  function finish(save){
+    if(done)return; done=true;
+    if(save){
+      var v=input.value.trim();
+      if(v&&v!==key){labels[key]=v;} else if(v===key){delete labels[key];}
+      saveLabels();
+    }
+    render();
+  }
+  input.addEventListener("keydown",function(e){
+    if(e.key==="Enter"){e.preventDefault();finish(true);}
+    else if(e.key==="Escape"){e.preventDefault();finish(false);}
+  });
+  input.addEventListener("blur",function(){finish(true);});
+}
 var DATA={codes:[],updated:""};
 var state={q:"",type:"All",open:null};
 var view={hidden:{},cur:{}};
@@ -229,18 +266,36 @@ function types(){
   var counts={},order=[];
   DATA.codes.forEach(function(c){ if(!counts[c.type]){counts[c.type]=0;order.push(c.type);} counts[c.type]++; });
   var html='<p class="tcap">Types</p>';
-  html+='<button class="titem'+(state.type==="All"?" on":"")+'" data-type="All"><span>All</span><span class="n">'+DATA.codes.length+'</span></button>';
+  function rowHtml(key,label,n){
+    var on=state.type===key;
+    return '<div class="titem'+(on?" on":"")+'" data-type="'+esc(key)+'">'+
+      '<span class="tname">'+esc(label)+'</span>'+
+      '<span class="n">'+n+'</span>'+
+      '<button class="pen" type="button" data-edit="'+esc(key)+'" aria-label="Rename type" title="Rename type">'+
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10a2.8 2.8 0 0 0-4-4L4 16z"></path></svg>'+
+      '</button></div>';
+  }
+  html+=rowHtml("All",typeLabel("All"),DATA.codes.length);
   order.forEach(function(t){
-    html+='<button class="titem'+(state.type===t?" on":"")+'" data-type="'+esc(t)+'"><span>'+esc(t)+'</span><span class="n">'+counts[t]+'</span></button>';
+    html+=rowHtml(t,typeLabel(t),counts[t]);
   });
   html+='<button class="treset" id="reset">Reset view</button>';
   var box=document.getElementById("types");
   box.innerHTML=html;
   box.querySelectorAll("[data-type]").forEach(function(b){
-    b.addEventListener("click",function(){state.type=b.getAttribute("data-type");render();});
+    b.addEventListener("click",function(e){
+      if(e.target.closest&&e.target.closest("[data-edit]"))return;
+      state.type=b.getAttribute("data-type");render();
+    });
+  });
+  box.querySelectorAll("[data-edit]").forEach(function(b){
+    b.addEventListener("click",function(e){
+      e.stopPropagation();
+      startEdit(b.closest(".titem"),b.getAttribute("data-edit"));
+    });
   });
   var r=document.getElementById("reset");
-  if(r)r.addEventListener("click",function(){view={hidden:{},cur:{}};save();render();toast("View reset");});
+  if(r)r.addEventListener("click",function(){view={hidden:{},cur:{}};labels={};saveLabels();save();render();toast("View reset");});
 }
 
 function card(c){
