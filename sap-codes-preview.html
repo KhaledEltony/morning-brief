@@ -123,7 +123,7 @@ pre.tall{max-height:420px;overflow-y:auto;overflow-x:hidden}
   .titem{white-space:nowrap;border:1px solid var(--line);background:var(--chip);width:auto;padding:7px 12px;font-size:12.5px}
   .titem.on{border-color:var(--blue)}
   h1{font-size:16px}
-  .hdrow{padding:10px 12px;gap:8px}
+  .hdrow{padding:8px 10px;gap:6px}
   .search{order:3;width:100%;min-width:0}
   .back{font-size:11.5px;padding:6px 10px}
   .cardhead{flex-wrap:wrap;row-gap:8px}
@@ -131,8 +131,10 @@ pre.tall{max-height:420px;overflow-y:auto;overflow-x:hidden}
   pre{font-size:11.5px}
 }
 
-.pinned{display:none;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow)}
+.pinned{display:none;gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:center;margin-top:14px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow)}
 .pinned.on{display:flex}
+.pinned::-webkit-scrollbar{display:none}
+.pinned .pchip,.pinned .plab{flex:none}
 .pinned .plab{font-size:10.5px;font-weight:800;color:var(--grey);letter-spacing:.6px;text-transform:uppercase;padding:0 2px}
 .pchip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;font:inherit;font-size:12px;font-weight:700;padding:6px 11px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pchip b{color:var(--blue);font-weight:800}
