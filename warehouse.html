@@ -310,6 +310,7 @@ function hourChart(rows){
 /* ---------- الرسم ---------- */
 /* ===== محرك الحساب داخل المتصفح — نفس تعريفات المؤشرات المعتمدة ===== */
 const EXPECTED = ['Posting_Date','Document_Status','Transfer Request No.','Base_Document_Number','PO_Number','Transaction_Type_Name','Vendor_Code','Vendor_Name','Vendor_Group_Name','BP_Type','Item_Code','Item_Name','Item_Group_Name','Unit_Of_Measure','Warehouse_Code','Warehouse_Name','In_Quantity','Out_Quantity','Net_Quantity','Unit_Price_In_Doc','Item_Line_Total','Document_Total_Value_DoNotSum','User_Name','Transaction_Time','Remarks','Movement_Value_OINM','Running_Balance','Movement_Type'];
+const normH = s => String(s==null?'':s).toLowerCase().replace(/[^a-z0-9]/g,'');
 const DIRECT_CODES = ['C0025','C0001','C0044','C00289','C0026'];
 const PROD_WH = ['PRD1','PRD2','PRD3'];
 const pad_ = n => (n<10?'0':'')+n;
@@ -398,7 +399,8 @@ function buildRows(aoa, head, onProgress, done){
     net:'Net_Quantity',value:'Item_Line_Total',mv:'Movement_Type',user:'User_Name',time:'Transaction_Time',
     rem:'Remarks',bal:'Running_Balance',vendor:'Vendor_Name',vcode:'Vendor_Code',vgroup:'Vendor_Group_Name'};
   const missing=[];
-  Object.keys(need).forEach(k=>{ const i=head.indexOf(need[k]); if(i<0) missing.push(need[k]); ix[k]=i; });
+  const headNorm = head.map(normH);
+  Object.keys(need).forEach(k=>{ const i=headNorm.indexOf(normH(need[k])); if(i<0) missing.push(need[k]); ix[k]=i; });
   if(missing.length){ done({error:'الملف ناقص أعمدة: '+missing.join(' · ')}); return; }
   const rows=[]; let i=1;
   const CH=4000;
@@ -869,7 +871,7 @@ function loadFile(file){
         const ws=wb.Sheets[wb.SheetNames[0]];
         const aoa=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:''});
         const head=(aoa[0]||[]).map(x=>String(x).trim());
-        const missing=EXPECTED.filter(c=>head.indexOf(c)<0);
+        const headNorm=head.map(normH); const missing=EXPECTED.filter(c=>headNorm.indexOf(normH(c))<0);
         if(missing.length){ st.textContent='الملف ناقص أعمدة ('+missing.length+'): '+missing.slice(0,4).join(' · '); setBar(null); return; }
         st.textContent='تحليل ' + (aoa.length-1).toLocaleString('en-US') + ' سطر…';
         buildRows(aoa, head, function(i,n){ setBar(10+Math.round(i/n*80)); st.textContent='تحليل ' + i.toLocaleString('en-US') + ' من ' + (n-1).toLocaleString('en-US') + ' سطر…'; },
