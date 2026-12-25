@@ -43,11 +43,6 @@
     ".sapsql-pick .val{display:flex;align-items:center;gap:8px}" +
     ".sapsql-pick code{flex:1;direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:#fff;border:1px solid #E6EAEF;border-radius:8px;padding:7px 9px;color:#0A5BFF;overflow:auto;white-space:nowrap}" +
     ".sapsql-pick .hint{font-size:11.5px;color:#6B7684;line-height:1.6}" +
-    ".sapsql-qm{border:1px solid #0071e3;border-radius:12px;background:#fff;padding:10px 12px;display:flex;flex-direction:column;gap:6px}" +
-    ".sapsql-qm .row{display:flex;align-items:center;gap:8px}" +
-    ".sapsql-qm .qmbtn{flex:1;border:0;border-radius:9px;background:#0071e3;color:#fff;font:inherit;font-size:13px;font-weight:800;padding:10px 12px;cursor:pointer}" +
-    ".sapsql-qm .qmbtn.ok{background:#1a7f37}" +
-    ".sapsql-qm .hint{font-size:11.5px;color:#6B7684;line-height:1.6}";
 
   function el(tag, cls, html) {
     var e = document.createElement(tag);
@@ -98,55 +93,29 @@
     document.body.removeChild(ta); done();
   }
 
-  function fullQuery(sections) {
-    var parts = [];
-    var sel = String(sections.select || "").trim();
-    var frm = String(sections.from || "").trim();
-    var whr = String(sections.where || "").trim();
-    var grp = String(sections.group || "").trim();
-    var srt = String(sections.sort || "").trim();
-    if (sel) parts.push("SELECT\n" + sel);
-    if (frm) parts.push("FROM\n" + frm);
-    if (whr) parts.push("WHERE\n" + whr);
-    if (grp) parts.push("GROUP BY\n" + grp);
-    if (srt) parts.push("ORDER BY\n" + srt);
-    return parts.join("\n") + ";";
-  }
-
   function statusPicker() {
     var wrap = el("div", "sapsql-pick");
-    var opts = ["Active", "Canceled", "Related to Canceled"];
-    var state = { Active: true, Canceled: false, "Related to Canceled": false };
+    var opts = [["'Active'", "Active"], ["'Canceled'", "Canceled"], ["'All'", "All"]];
     var row = el("div", "row");
     var valRow = el("div", "val");
-    var codeEl = el("code", null, "");
+    var codeEl = el("code", null, opts[0][0]);
     var cp = el("button", "sapsql-cp", "نسخ");
     cp.type = "button";
-    function value() {
-      var picked = opts.filter(function (o) { return state[o]; }).map(function (o) { return "'" + o + "'"; });
-      if (!picked.length) picked = ["'Active'"];
-      return picked.join(",");
-    }
-    function sync() {
-      codeEl.textContent = value();
-    }
-    opts.forEach(function (o) {
+    opts.forEach(function (o, i) {
       var lab = el("label", null, "");
-      var cb = document.createElement("input");
-      cb.type = "checkbox"; cb.checked = state[o];
-      cb.addEventListener("change", function () { state[o] = cb.checked; sync(); });
-      lab.appendChild(cb);
-      lab.appendChild(document.createTextNode(o));
+      var rb = document.createElement("input");
+      rb.type = "radio"; rb.name = "sapsql-status"; rb.checked = (i === 0);
+      rb.addEventListener("change", function () { codeEl.textContent = o[0]; });
+      lab.appendChild(rb);
+      lab.appendChild(document.createTextNode(o[1]));
       row.appendChild(lab);
     });
     cp.addEventListener("click", function () { copy(codeEl.textContent, cp); });
     valRow.appendChild(codeEl);
     valRow.appendChild(cp);
-    wrap.appendChild(el("div", "hint", "حالة المستند — [%2]: اختار حالة أو أكتر، وانسخ القيمة والصقها في خانة الباراميتر التالتة (Parameter 3)."));
+    wrap.appendChild(el("div", "hint", "حالة المستند — [%2]: اختار قيمة واحدة، انسخها، والصقها في خانة الباراميتر التالتة (Parameter 3). 'All' = كل المستندات."));
     wrap.appendChild(row);
     wrap.appendChild(valRow);
-    wrap.appendChild(el("div", "hint", "لو مختارتش حاجة، القيمة الافتراضية 'Active' = نفس نتيجة الفلتر القديم."));
-    sync();
     return wrap;
   }
 
@@ -162,15 +131,6 @@
       return;
     }
     var sections = (hit.version && hit.version.sections) || {};
-    var qm = el("div", "sapsql-qm");
-    var qmRow = el("div", "row");
-    var qmBtn = el("button", "qmbtn", "نسخ الاستعلام كامل — Query Manager");
-    qmBtn.type = "button";
-    qmBtn.addEventListener("click", function () { copy(fullQuery(sections), qmBtn); });
-    qmRow.appendChild(qmBtn);
-    qm.appendChild(qmRow);
-    qm.appendChild(el("div", "hint", "الصقه في Query Manager — Extras ← Queries ← Query Manager. الاستعلام كامل ببارامتراته [%0] [%1] [%2]."));
-    body.appendChild(qm);
     var whereCode = String(sections.where || "");
     if (whereCode.indexOf("[%2]") >= 0) body.appendChild(statusPicker());
     ORDER.forEach(function (k) {
