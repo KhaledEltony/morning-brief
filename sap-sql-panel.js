@@ -95,7 +95,7 @@
 
   function statusPicker() {
     var wrap = el("div", "sapsql-pick");
-    var opts = [["'Active'", "Active"], ["'Canceled'", "Canceled"], ["'All'", "All"]];
+    var opts = [["'Active'", "Active"], ["'Canceled'", "Canceled"], ["'Related to Canceled'", "Related to Canceled"], ["'All'", "All"]];
     var row = el("div", "row");
     var valRow = el("div", "val");
     var codeEl = el("code", null, opts[0][0]);
@@ -113,7 +113,7 @@
     cp.addEventListener("click", function () { copy(codeEl.textContent, cp); });
     valRow.appendChild(codeEl);
     valRow.appendChild(cp);
-    wrap.appendChild(el("div", "hint", "حالة المستند — [%2]: اختار قيمة واحدة، انسخها، والصقها في خانة الباراميتر التالتة (Parameter 3). 'All' = كل المستندات."));
+    wrap.appendChild(el("div", "hint", "حالة المستند — [%2]: اختار قيمة واحدة (الافتراضي Active = مستبعد الملغي والمتعلق بملغي)، انسخها والصقها في خانة الباراميتر التالتة (Parameter 3). 'All' = كل المستندات."));
     wrap.appendChild(row);
     wrap.appendChild(valRow);
     return wrap;
