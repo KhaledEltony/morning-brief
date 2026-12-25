@@ -234,7 +234,7 @@ function flash(btn){
   btn.classList.add('copied');
   btn.textContent='Copied \u2713';
   clearTimeout(btn.__ft);
-  btn.__ft=setTimeout(function(){btn.classList.remove('copied');btn.innerHTML=old;},1600);
+  btn.__ft=setTimeout(function(){btn.classList.remove('copied');btn.innerHTML=old;},180000);
 }
 
 var toastT=0;
