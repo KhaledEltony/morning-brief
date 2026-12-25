@@ -5,11 +5,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SAP Code Library</title>
 <meta name="robots" content="noindex">
+<link rel="stylesheet" href="portal-theme.css?v=1">
 <style>
-:root{--bg:#f5f5f7;--card:#fff;--line:#e8e8ed;--ink:#1d1d1f;--grey:#6e6e73;--blue:#0071e3;--green:#1a7f37;--red:#c0392b;--amber:#9a6700;--chip:#f0f0f4;--shadow:0 1px 3px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05)}
-[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--line:#2c2c2e;--ink:#f5f5f7;--grey:#98989d;--chip:#2c2c2e;--shadow:0 1px 3px rgba(0,0,0,.5)}
+:root{
+  --ink:var(--label);
+  --grey:var(--label2);
+  --line:var(--sep);
+  --chip:var(--fill);
+  --blue:#007AFF;
+  --green:#34C759;
+  --red:#FF3B30;
+  --amber:#FF9500;
+  --shadow:0 1px 3px rgba(0,0,0,.08);
+}
+[data-theme="dark"]{--blue:#0A84FF;--amber:#FF9500}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+html,body{margin:0;background:var(--app-bg);background-attachment:fixed;color:var(--ink);font-family:var(--font);line-height:1.5;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
 .hd{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 @supports (backdrop-filter:blur(20px)){.hd{background:rgba(245,245,247,.86);backdrop-filter:saturate(180%) blur(20px)}[data-theme="dark"] .hd{background:rgba(0,0,0,.8)}}
@@ -26,7 +37,7 @@ h1{font-size:17px;margin:0;font-weight:800;letter-spacing:-.2px}
 .iconbtn{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .iconbtn svg{width:17px;height:17px}
 .layout{display:grid;grid-template-columns:228px 1fr;gap:18px;align-items:start;padding-top:18px;padding-bottom:40px}
-.types{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:10px;position:sticky;top:76px}
+.types{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:10px;position:sticky;top:76px}
 .tcap{font-size:11px;font-weight:800;color:var(--grey);text-transform:uppercase;letter-spacing:.5px;padding:4px 8px 8px}
 .titem{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;padding:9px 10px;border-radius:11px;cursor:pointer}
 .titem:hover{background:var(--chip)}
@@ -34,7 +45,7 @@ h1{font-size:17px;margin:0;font-weight:800;letter-spacing:-.2px}
 .titem .n{margin-left:auto;font-size:11.5px;font-weight:800;opacity:.7}
 .treset{width:100%;margin-top:6px;border:0;background:transparent;color:var(--grey);font:inherit;font-size:11.5px;font-weight:700;padding:6px;cursor:pointer;text-decoration:underline}
 .cards{display:flex;flex-direction:column;gap:14px;min-width:0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:14px}
+.card{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:14px}
 .cname{font-size:16px;font-weight:800;margin:0;letter-spacing:-.2px}
 .cardhead{display:flex;align-items:center;gap:10px;width:100%;background:transparent;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .cnames{min-width:0;flex:1}
@@ -47,14 +58,14 @@ h1{font-size:17px;margin:0;font-weight:800;letter-spacing:-.2px}
 .chip{font-size:11.5px;font-weight:700;color:var(--grey);background:var(--chip);border-radius:999px;padding:3px 9px}
 .pill{font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 9px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.pill.ok{color:var(--green);background:rgba(26,127,55,.12)}
-.pill.bad{color:var(--red);background:rgba(192,57,43,.12)}
-.pill.final{color:var(--blue);background:rgba(0,113,227,.12)}
-.pill.new{color:var(--amber);background:rgba(154,103,0,.12)}
-[data-theme="dark"] .pill.new{color:#e3b341;background:rgba(227,179,65,.14)}
+.pill.ok{color:var(--green);background:color-mix(in srgb,var(--green) 16%,transparent)}
+.pill.bad{color:var(--red);background:color-mix(in srgb,var(--red) 16%,transparent)}
+.pill.final{color:var(--blue);background:color-mix(in srgb,var(--blue) 16%,transparent)}
+.pill.new{color:var(--amber);background:color-mix(in srgb,var(--amber) 18%,transparent)}
+
 .dt{font-size:11.5px;font-weight:700;color:var(--grey)}
 .note{margin:9px 0 0;font-size:12.5px;font-weight:600;color:var(--grey)}
-.cpbig{width:100%;margin:12px 0 2px;border:0;border-radius:13px;background:var(--blue);color:#fff;font:inherit;font-size:14px;font-weight:800;padding:11px 14px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.cpbig{width:100%;margin:12px 0 2px;border:0;border-radius:var(--r-md);background:linear-gradient(180deg,var(--cta1),var(--cta2));color:#fff;font:inherit;font-size:14px;font-weight:800;padding:11px 14px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
 .cpbig svg{width:16px;height:16px}
 .err{display:flex;gap:8px;align-items:flex-start;border-radius:12px;padding:9px 11px;margin-top:10px;font-size:12.5px;font-weight:700;background:rgba(192,57,43,.08);color:var(--red)}
 .err.fixed{background:rgba(26,127,55,.08);color:var(--green)}
@@ -62,7 +73,7 @@ h1{font-size:17px;margin:0;font-weight:800;letter-spacing:-.2px}
 .err .ed{opacity:.8}
 .err code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px}
 .secs{margin-top:10px;display:flex;flex-direction:column;gap:8px}
-.sec{border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.sec{border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
 .sech{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--chip)}
 .sech b{font-size:12px;font-weight:800;letter-spacing:.2px}
 .sech .spacer{flex:1}
@@ -72,7 +83,7 @@ pre{margin:0;padding:10px;overflow-x:hidden;direction:ltr;text-align:left;font-f
 pre.tall{max-height:420px;overflow-y:auto;overflow-x:hidden}
 .vwrap{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
 .vcap{font-size:11.5px;font-weight:800;color:var(--grey);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
-.vrow{display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--line);border-radius:11px;margin-top:6px;font-size:12.5px;flex-wrap:wrap}
+.vrow{display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--line);border-radius:var(--r-sm);margin-top:6px;font-size:12.5px;flex-wrap:wrap}
 .vrow.cur{border-color:var(--blue);background:rgba(0,113,227,.05)}
 .vname{font-weight:800}
 .vdate{color:var(--grey);font-weight:700}
