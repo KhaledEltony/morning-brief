@@ -546,8 +546,7 @@ function wire(box){
       var p=b.getAttribute("data-copy-sec").split("|");
       var c=DATA.codes.filter(function(x){return x.id===p[0];})[0];
       var v=(c.versions||[]).filter(function(x){return x.id===p[1];})[0];
-      var hdr="-- "+(c.ref||"")+" "+v.label+" \u203a "+LABELS[p[2]]+"\n";
-      copyText(hdr+(v.sections[p[2]]||""),LABELS[p[2]]+" copied");
+      copyText((v.sections[p[2]]||"").replace(/^\s+|\s+$/g,""),LABELS[p[2]]+" copied");
       bump(c.id);
       flash(b);
     });
