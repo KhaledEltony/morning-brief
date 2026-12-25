@@ -2,107 +2,205 @@
   "updated": "2026-12-25",
   "codes": [
     {
-      "id": "item-movement",
-      "name": "Item Movement by Period",
-      "type": "Stock Movement",
-      "versions": [
-        {
-          "id": "im-v3",
-          "label": "v3",
-          "date": "2026-12-24",
-          "status": "final",
-          "error": { "text": "ORA-00904: \"T0\".\"DocDate\" invalid identifier", "date": "2026-12-22", "fixed": true },
-          "sections": {
-            "select": "SELECT T0.\"ItemCode\" AS \"Code\",\n       T0.\"ItemName\" AS \"Item\",\n       T1.\"WhsCode\"  AS \"Warehouse\",\n       SUM(T1.\"InQty\" - T1.\"OutQty\") AS \"Movement\"",
-            "from": "FROM OITM T0\nINNER JOIN OINM T1 ON T1.\"ItemCode\" = T0.\"ItemCode\"",
-            "where": "WHERE T1.\"DocDate\" >= '[%0]'\n  AND T1.\"DocDate\" <= '[%1]'\n  AND T0.\"ItmsGrpCod\" = 101",
-            "group": "GROUP BY T0.\"ItemCode\", T0.\"ItemName\", T1.\"WhsCode\"",
-            "sort": "ORDER BY T1.\"WhsCode\", T0.\"ItemCode\""
-          }
-        },
-        {
-          "id": "im-v2",
-          "label": "v2",
-          "date": "2026-12-18",
-          "status": "working",
-          "error": { "text": "ORA-00904: \"T0\".\"DocDate\" invalid identifier", "date": "2026-12-18", "fixed": false },
-          "sections": {
-            "select": "SELECT T0.\"ItemCode\", T0.\"ItemName\", SUM(T1.\"InQty\" - T1.\"OutQty\") AS \"Movement\"",
-            "from": "FROM OITM T0\nINNER JOIN OINM T1 ON T1.\"ItemCode\" = T0.\"ItemCode\"",
-            "where": "WHERE T1.\"DocDate\" >= '[%0]' AND T1.\"DocDate\" <= '[%1]'",
-            "group": "GROUP BY T0.\"ItemCode\", T0.\"ItemName\"",
-            "sort": "ORDER BY T0.\"ItemCode\""
-          }
-        },
-        {
-          "id": "im-v1",
-          "label": "v1",
-          "date": "2026-12-12",
-          "status": "broken",
-          "error": { "text": "ORA-00942: table or view does not exist", "date": "2026-12-12", "fixed": true },
-          "sections": {
-            "select": "SELECT ItemCode, ItemName, SUM(InQty - OutQty)",
-            "from": "FROM OITM\nINNER JOIN OINM ON OINM.ItemCode = OITM.ItemCode",
-            "where": "WHERE DocDate >= '[%0]'",
-            "group": "GROUP BY ItemCode, ItemName",
-            "sort": "ORDER BY ItemCode"
-          }
-        }
-      ]
-    },
-    {
-      "id": "shipment-sales",
-      "name": "Shipment Sales by Month",
+      "id": "sales-lines",
+      "name": "Sales Lines (Delivery, item level)",
       "type": "Sales",
+      "note": "One row per delivery line, 22 columns. Warehouse and year are single-line edits in WHERE. Document_Total_Value_DoNotSum repeats on every line of the same document - never SUM it.",
       "versions": [
         {
-          "id": "ss-v2",
-          "label": "v2",
-          "date": "2026-12-23",
-          "status": "working",
-          "error": { "text": "No errors on last run", "date": "2026-12-23", "fixed": true },
-          "sections": {
-            "select": "SELECT T0.\"U_Month\" AS \"Month\",\n       T0.\"U_Channel\" AS \"Channel\",\n       COUNT(T0.\"DocEntry\") AS \"Shipments\",\n       SUM(T0.\"DocTotal\") AS \"Value\"",
-            "from": "FROM OINV T0",
-            "where": "WHERE T0.\"CANCELED\" = 'N'\n  AND T0.\"U_Channel\" IN ('Modern','Traditional')\n  AND T0.\"DocDate\" BETWEEN '[%0]' AND '[%1]'",
-            "group": "GROUP BY T0.\"U_Month\", T0.\"U_Channel\"",
-            "sort": "ORDER BY T0.\"U_Month\" DESC"
-          }
-        },
-        {
-          "id": "ss-v1",
+          "id": "sl-v1",
           "label": "v1",
-          "date": "2026-12-16",
-          "status": "broken",
-          "error": { "text": "ORA-00904: \"T0\".\"U_Month\" invalid identifier", "date": "2026-12-16", "fixed": true },
+          "date": "2026-12-25",
+          "status": "untested",
           "sections": {
-            "select": "SELECT U_Month, U_Channel, SUM(DocTotal)",
-            "from": "FROM OINV",
-            "where": "WHERE CANCELED = 'N'",
-            "group": "GROUP BY U_Month, U_Channel",
-            "sort": "ORDER BY U_Month"
+            "select": "T0.\"DocDate\" AS \"Posting_Date\",\nCASE\n    WHEN T10.\"CANCELED\" = 'Y' THEN 'Canceled'\n    WHEN EXISTS (SELECT 1 FROM DLN1 L INNER JOIN ODLN B ON L.\"BaseType\" = 15 AND L.\"BaseEntry\" = B.\"DocEntry\" WHERE L.\"DocEntry\" = T0.\"CreatedBy\" AND B.\"CANCELED\" = 'Y') THEN 'Related to Canceled'\n    ELSE 'Active'\nEND AS \"Document_Status\",\nT0.\"BASE_REF\" AS \"Base_Document_Number\",\n'Delivery' AS \"Transaction_Type_Name\",\nT0.\"CardCode\" AS \"Vendor_Code\",\nT0.\"CardName\" AS \"Vendor_Name\",\nT6.\"GroupName\" AS \"Vendor_Group_Name\",\nT5.\"CardType\" AS \"BP_Type\",\nT0.\"ItemCode\" AS \"Item_Code\",\nT1.\"ItemName\" AS \"Item_Name\",\nT3.\"ItmsGrpNam\" AS \"Item_Group_Name\",\nT1.\"InvntryUom\" AS \"Unit_Of_Measure\",\nT0.\"Warehouse\" AS \"Warehouse_Code\",\nT2.\"WhsName\" AS \"Warehouse_Name\",\nT0.\"InQty\" AS \"In_Quantity\",\nT0.\"OutQty\" AS \"Out_Quantity\",\n(T0.\"InQty\" - T0.\"OutQty\") AS \"Net_Quantity\",\nT0.\"Price\" AS \"Unit_Price_In_Doc\",\nT9.\"LineTotal\" AS \"Item_Line_Total\",\nT10.\"DocTotal\" AS \"Document_Total_Value_DoNotSum\",\nCASE\n  WHEN T1.\"ItemCode\" LIKE 'FG3%' THEN 'كرواسون'\n  WHEN T1.\"ItemCode\" LIKE 'FG4%' THEN 'كيك'\n  WHEN T1.\"ItemCode\" LIKE 'FG5%' THEN 'نودلز'\n  WHEN T1.\"ItemCode\" LIKE 'FG2%' THEN 'بسكويت محشي وريو'\n  WHEN T1.\"ItemName\" LIKE '%كرواسون%' THEN 'كرواسون'\n  WHEN T1.\"ItemName\" LIKE '%كيك%' OR T1.\"ItemName\" LIKE '%سويس رول%' THEN 'كيك'\n  WHEN T1.\"ItemName\" LIKE '%بسك%' OR T1.\"ItemName\" LIKE '%ريو%' THEN 'بسكويت محشي وريو'\n  WHEN T1.\"ItemName\" LIKE '%تمرية%' THEN 'تمرية'\n  WHEN T1.\"ItemName\" LIKE '%نودلز%' THEN 'نودلز'\n  WHEN T1.\"ItemName\" LIKE '%شعري%' THEN 'شعريه'\n  WHEN T1.\"ItemName\" LIKE '%باستا%' OR T1.\"ItemName\" LIKE '%معكرون%' THEN 'باستا'\n  WHEN UPPER(T1.\"ItemName\") LIKE '%CROISSANT%' THEN 'كرواسون'\n  WHEN UPPER(T1.\"ItemName\") LIKE '%CAKE%' OR UPPER(T1.\"ItemName\") LIKE '%SWISS ROLL%' THEN 'كيك'\n  WHEN UPPER(T1.\"ItemName\") LIKE '%BISCUIT%' OR UPPER(T1.\"ItemName\") LIKE '%COOKIE%' OR UPPER(T1.\"ItemName\") LIKE '%RIO%' THEN 'بسكويت محشي وريو'\n  WHEN UPPER(T1.\"ItemName\") LIKE '%DATE%' OR UPPER(T1.\"ItemName\") LIKE '%TAMRIYA%' THEN 'تمرية'\n  WHEN UPPER(T1.\"ItemName\") LIKE '%NOODLE%' THEN 'نودلز'\n  WHEN UPPER(T1.\"ItemName\") LIKE '%VERMICELLI%' THEN 'شعريه'\n  WHEN UPPER(T1.\"ItemName\") LIKE '%PASTA%' OR UPPER(T1.\"ItemName\") LIKE '%MACARONI%' OR UPPER(T1.\"ItemName\") LIKE '%SPAGHETTI%' OR UPPER(T1.\"ItemName\") LIKE '%PENNE%' OR UPPER(T1.\"ItemName\") LIKE '%ELBOW%' OR UPPER(T1.\"ItemName\") LIKE '%FUSILLI%' THEN 'باستا'\n  ELSE 'غير مصنف'\nEND AS \"Item_Category\",\nCASE\n  WHEN T0.\"CardCode\" = 'C0044' THEN 'بيع قطاعي'\n  WHEN T0.\"CardCode\" IN (\n      'C0002', 'C0028', 'C00290', 'C00291', 'C00292', 'C00293', 'C00294', 'C00295',\n      'C00296', 'C00297', 'C00298', 'C00299', 'C00300', 'C00301', 'C00302', 'C00303',\n      'C00304', 'C00305', 'C00306', 'C00307', 'C00308', 'C00309', 'C00310', 'C00311',\n      'C00312', 'C00313', 'C00314', 'C00315', 'C00316', 'C00317', 'C00318', 'C00319',\n      'C00320', 'C00321'\n  ) THEN 'العبور'\n  ELSE 'بيع مباشر'\nEND AS \"Sales_Channel\"",
+            "from": "OINM T0\nINNER JOIN OITM T1 ON T0.\"ItemCode\" = T1.\"ItemCode\"\nINNER JOIN ODLN T10 ON T0.\"CreatedBy\" = T10.\"DocEntry\"\nLEFT JOIN DLN1 T9 ON T0.\"CreatedBy\" = T9.\"DocEntry\" AND T0.\"DocLineNum\" = T9.\"LineNum\"\nLEFT JOIN OWHS T2 ON T0.\"Warehouse\" = T2.\"WhsCode\"\nLEFT JOIN OITB T3 ON T1.\"ItmsGrpCod\" = T3.\"ItmsGrpCod\"\nLEFT JOIN OCRD T5 ON T0.\"CardCode\" = T5.\"CardCode\"\nLEFT JOIN OCRG T6 ON T5.\"GroupCode\" = T6.\"GroupCode\"",
+            "where": "T0.\"TransType\" = 15\nAND YEAR(T0.\"DocDate\") = 2026\nAND T0.\"Warehouse\" IN ('FG1', 'FG2')\nAND COALESCE(T10.\"CANCELED\", 'N') = 'N'\nAND NOT EXISTS (SELECT 1 FROM DLN1 L INNER JOIN ODLN B ON L.\"BaseType\" = 15 AND L.\"BaseEntry\" = B.\"DocEntry\" WHERE L.\"DocEntry\" = T0.\"CreatedBy\" AND B.\"CANCELED\" = 'Y')",
+            "group": "",
+            "sort": "T0.\"DocDate\" DESC, T0.\"TransNum\" DESC"
           }
         }
       ]
     },
     {
-      "id": "item-balance",
-      "name": "Item Balance (Live)",
-      "type": "Balances",
+      "id": "sales-by-category",
+      "name": "Sales by Category (V06)",
+      "type": "Sales",
+      "note": "Value comes from invoice lines (INV1.LineTotal), each line once. Category and channel logic live in the SELECT block.",
       "versions": [
         {
-          "id": "ib-v1",
+          "id": "sc-v1",
           "label": "v1",
-          "date": "2026-12-20",
-          "status": "final",
-          "error": { "text": "No errors on last run", "date": "2026-12-20", "fixed": true },
+          "date": "2026-12-25",
+          "status": "untested",
           "sections": {
-            "select": "SELECT T0.\"ItemCode\" AS \"Code\",\n       T0.\"ItemName\" AS \"Item\",\n       T1.\"WhsCode\"  AS \"Warehouse\",\n       T1.\"OnHand\"   AS \"Balance\"",
-            "from": "FROM OITM T0\nINNER JOIN OITW T1 ON T1.\"ItemCode\" = T0.\"ItemCode\"",
-            "where": "WHERE T0.\"ItemCode\" = '[%0]'",
-            "group": "",
-            "sort": "ORDER BY T1.\"WhsCode\""
+            "select": "T0.\"DocDate\" AS \"Invoice_Date\",\nT0.\"CardCode\" AS \"Vendor_Code\",\nT0.\"CardName\" AS \"Vendor_Name\",\nCASE WHEN T0.\"CardCode\" IN ('C0025', 'C0001', 'C0044', 'C00289', 'C0026') THEN 'Direct sales' WHEN T6.\"GroupName\" = 'Customers' THEN 'Al-Eubur Sales' ELSE T6.\"GroupName\" END AS \"Sales Channel\",\nT6.\"GroupName\" AS \"SAP_Master_Group_Name\",\nCOUNT(DISTINCT T0.\"DocEntry\") AS \"Invoices\",\nSUM(T1.\"Quantity\") AS \"Out_Quantity\",\nSUM(T1.\"LineTotal\") AS \"Item_Line_Total_IQD\",\nT1.\"ItemCode\" AS \"Item_Code\",\nT1.\"Dscription\" AS \"Item_Name\",\nCASE\n  WHEN T1.\"ItemCode\" IN ('FG10011','FG10012','FG10013','FG10014') THEN 'سمايلي'\n  WHEN T1.\"ItemCode\" LIKE 'FG1%' THEN 'تمرية'\n  WHEN T1.\"ItemCode\" LIKE 'FG2%' THEN 'بسكويت محشي وريو'\n  WHEN T1.\"ItemCode\" LIKE 'FG3%' THEN 'كرواسون'\n  WHEN T1.\"ItemCode\" IN ('FG40001','FG40006','FG40007','FG40008') THEN 'كيك بار'\n  WHEN T1.\"ItemCode\" IN ('FG40002','FG40003','FG40004','FG40005') THEN 'ديلي كيك'\n  WHEN T1.\"ItemCode\" LIKE 'FG4%' THEN 'كيك'\n  WHEN T1.\"ItemCode\" IN ('FG50006','FG50007','FG50008','FG50009') THEN 'نودلز ابو جنة'\n  WHEN T1.\"ItemCode\" IN ('FG50010','FG50011','FG50012','FG50013') THEN 'نودلز فرانكو'\n  WHEN T1.\"ItemCode\" LIKE 'FG5%' THEN 'نودلز'\n  WHEN T1.\"ItemCode\" IN ('FG60004','FG60005','FG60009','FG60013','FG60014','FG60018','FG60019','FG60023') THEN 'شعرية'\n  WHEN T1.\"ItemCode\" LIKE 'FG6%' THEN 'باستا'\n  ELSE 'غير مصنف'\nEND AS \"Item_Category\"",
+            "from": "OINV T0\nINNER JOIN INV1 T1 ON T1.\"DocEntry\" = T0.\"DocEntry\"\nLEFT JOIN OCRD T5 ON T0.\"CardCode\" = T5.\"CardCode\"\nLEFT JOIN OCRG T6 ON T5.\"GroupCode\" = T6.\"GroupCode\"",
+            "where": "T0.\"CANCELED\" = 'N'\nAND T0.\"DocDate\" >= '2025-01-01' AND T0.\"DocDate\" <= CURRENT_DATE",
+            "group": "T0.\"DocDate\", T0.\"CardCode\", T0.\"CardName\",\nCASE WHEN T0.\"CardCode\" IN ('C0025', 'C0001', 'C0044', 'C00289', 'C0026') THEN 'Direct sales' WHEN T6.\"GroupName\" = 'Customers' THEN 'Al-Eubur Sales' ELSE T6.\"GroupName\" END,\nT6.\"GroupName\",\nT1.\"ItemCode\", T1.\"Dscription\",\nCASE\n  WHEN T1.\"ItemCode\" IN ('FG10011','FG10012','FG10013','FG10014') THEN 'سمايلي'\n  WHEN T1.\"ItemCode\" LIKE 'FG1%' THEN 'تمرية'\n  WHEN T1.\"ItemCode\" LIKE 'FG2%' THEN 'بسكويت محشي وريو'\n  WHEN T1.\"ItemCode\" LIKE 'FG3%' THEN 'كرواسون'\n  WHEN T1.\"ItemCode\" IN ('FG40001','FG40006','FG40007','FG40008') THEN 'كيك بار'\n  WHEN T1.\"ItemCode\" IN ('FG40002','FG40003','FG40004','FG40005') THEN 'ديلي كيك'\n  WHEN T1.\"ItemCode\" LIKE 'FG4%' THEN 'كيك'\n  WHEN T1.\"ItemCode\" IN ('FG50006','FG50007','FG50008','FG50009') THEN 'نودلز ابو جنة'\n  WHEN T1.\"ItemCode\" IN ('FG50010','FG50011','FG50012','FG50013') THEN 'نودلز فرانكو'\n  WHEN T1.\"ItemCode\" LIKE 'FG5%' THEN 'نودلز'\n  WHEN T1.\"ItemCode\" IN ('FG60004','FG60005','FG60009','FG60013','FG60014','FG60018','FG60019','FG60023') THEN 'شعرية'\n  WHEN T1.\"ItemCode\" LIKE 'FG6%' THEN 'باستا'\n  ELSE 'غير مصنف'\nEND",
+            "sort": "T0.\"DocDate\" DESC, T0.\"CardName\""
           }
+        }
+      ]
+    },
+    {
+      "id": "delivery-summary",
+      "name": "Delivery Summary vs Invoice",
+      "type": "Sales",
+      "note": "Flat report, one row per delivery: delivery value, AR invoice value and the difference between them.",
+      "versions": [
+        {
+          "id": "ds-v1",
+          "label": "v1",
+          "date": "2026-12-25",
+          "status": "untested",
+          "sections": {
+            "select": "T0.\"DocNum\" AS \"Delivery_No\",\nT0.\"DocDate\" AS \"Doc_Date\",\nCASE WHEN T0.\"CardCode\" IN ('C0025','C0001','C0044','C00289','C0026') THEN 'بيع مباشر' WHEN T5.\"GroupName\" = 'Customers' THEN 'العبور' ELSE 'بيع مباشر' END AS \"Sales_Channel\",\nT0.\"CardCode\" AS \"Customer_Code\",\nT4.\"CardName\" AS \"Customer_Name\",\nSUM(T1.\"Quantity\") AS \"Out_Quantity\",\nSUM(T1.\"LineTotal\") AS \"Delivery_Value_IQD\",\n(SELECT COALESCE(SUM(T2.\"LineTotal\"),0) FROM INV1 T2 INNER JOIN OINV T3 ON T3.\"DocEntry\" = T2.\"DocEntry\" WHERE T2.\"BaseType\" = 15 AND T2.\"BaseEntry\" = T0.\"DocEntry\" AND T3.\"CANCELED\" = 'N') AS \"AR_Invoice_Value_IQD\",\nSUM(T1.\"LineTotal\") - (SELECT COALESCE(SUM(T2.\"LineTotal\"),0) FROM INV1 T2 INNER JOIN OINV T3 ON T3.\"DocEntry\" = T2.\"DocEntry\" WHERE T2.\"BaseType\" = 15 AND T2.\"BaseEntry\" = T0.\"DocEntry\" AND T3.\"CANCELED\" = 'N') AS \"Difference_IQD\"",
+            "from": "ODLN T0\nINNER JOIN DLN1 T1 ON T0.\"DocEntry\" = T1.\"DocEntry\"\nLEFT JOIN OCRD T4 ON T4.\"CardCode\" = T0.\"CardCode\"\nLEFT JOIN OCRG T5 ON T5.\"GroupCode\" = T4.\"GroupCode\"",
+            "where": "T0.\"CANCELED\" = 'N'\nAND T0.\"DocDate\" >= [%0]\nAND T0.\"DocDate\" <= [%1]",
+            "group": "T0.\"DocEntry\", T0.\"DocNum\", T0.\"DocDate\", T0.\"CardCode\", T4.\"CardName\",\nCASE WHEN T0.\"CardCode\" IN ('C0025','C0001','C0044','C00289','C0026') THEN 'بيع مباشر' WHEN T5.\"GroupName\" = 'Customers' THEN 'العبور' ELSE 'بيع مباشر' END",
+            "sort": "T0.\"DocDate\", T0.\"DocNum\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "ledger-accounts",
+      "name": "Ledger Accounts Ranking",
+      "type": "Accounts",
+      "note": "Accounts ordered by movement value. v2 adds first/last movement dates and maps account types by meaning.",
+      "versions": [
+        {
+          "id": "la-v1",
+          "label": "v1",
+          "date": "2026-12-25",
+          "status": "untested",
+          "sections": {
+            "select": "A.\"AcctCode\" AS \"Account_Code\",\nA.\"AcctName\" AS \"Account_Name\",\nA.\"FrgnName\" AS \"Account_Name_AR\",\nCASE A.\"ActType\" WHEN 'A' THEN 'أصول' WHEN 'L' THEN 'التزامات' WHEN 'E' THEN 'حقوق ملكية' WHEN 'R' THEN 'إيرادات' WHEN 'X' THEN 'مصروفات' ELSE 'غير معروف' END AS \"Account_Type\",\nSUM(T1.\"Debit\") AS \"Debit_Total\",\nSUM(T1.\"Credit\") AS \"Credit_Total\",\nSUM(T1.\"Credit\") - SUM(T1.\"Debit\") AS \"Net\"",
+            "from": "JDT1 T1\nINNER JOIN OACT A ON A.\"AcctCode\" = T1.\"Account\"\nINNER JOIN OJDT T0 ON T0.\"TransId\" = T1.\"TransId\"",
+            "where": "T0.\"RefDate\" >= [%0] AND T0.\"RefDate\" <= [%1]",
+            "group": "A.\"AcctCode\", A.\"AcctName\", A.\"FrgnName\",\nCASE A.\"ActType\" WHEN 'A' THEN 'أصول' WHEN 'L' THEN 'التزامات' WHEN 'E' THEN 'حقوق ملكية' WHEN 'R' THEN 'إيرادات' WHEN 'X' THEN 'مصروفات' ELSE 'غير معروف' END",
+            "sort": "ABS(SUM(T1.\"Credit\") - SUM(T1.\"Debit\")) DESC"
+          }
+        },
+        {
+          "id": "la-v2",
+          "label": "v2",
+          "date": "2026-12-25",
+          "status": "untested",
+          "sections": {
+            "select": "A.\"AcctCode\" AS \"Account_Code\",\nA.\"AcctName\" AS \"Account_Name\",\nA.\"FrgnName\" AS \"Account_Name_AR\",\nCASE A.\"ActType\" WHEN 'A' THEN 'أصول' WHEN 'N' THEN 'أصول' WHEN 'L' THEN 'التزامات' WHEN 'E' THEN 'مصروفات' WHEN 'R' THEN 'إيرادات' WHEN 'I' THEN 'إيرادات' WHEN 'X' THEN 'مصروفات' ELSE 'غير معروف' END AS \"Account_Type\",\nMIN(T0.\"RefDate\") AS \"First_Date\",\nMAX(T0.\"RefDate\") AS \"Last_Date\",\nSUM(T1.\"Debit\") AS \"Debit_Total\",\nSUM(T1.\"Credit\") AS \"Credit_Total\",\nSUM(T1.\"Credit\") - SUM(T1.\"Debit\") AS \"Net\"",
+            "from": "JDT1 T1\nINNER JOIN OACT A ON A.\"AcctCode\" = T1.\"Account\"\nINNER JOIN OJDT T0 ON T0.\"TransId\" = T1.\"TransId\"",
+            "where": "T0.\"RefDate\" >= [%0] AND T0.\"RefDate\" <= [%1]",
+            "group": "A.\"AcctCode\", A.\"AcctName\", A.\"FrgnName\",\nCASE A.\"ActType\" WHEN 'A' THEN 'أصول' WHEN 'N' THEN 'أصول' WHEN 'L' THEN 'التزامات' WHEN 'E' THEN 'مصروفات' WHEN 'R' THEN 'إيرادات' WHEN 'I' THEN 'إيرادات' WHEN 'X' THEN 'مصروفات' ELSE 'غير معروف' END",
+            "sort": "ABS(SUM(T1.\"Credit\") - SUM(T1.\"Debit\")) DESC"
+          }
+        }
+      ]
+    },
+    {
+      "id": "activity-report",
+      "name": "Inventory Activity Report",
+      "type": "Stock Movement",
+      "note": "All inventory movements with document status (Active / Canceled / Related to Canceled), line value and a running balance per item + warehouse.",
+      "versions": [
+        {
+          "id": "ar-v1",
+          "label": "v1",
+          "date": "2026-12-25",
+          "status": "untested",
+          "sections": {
+            "select": "T0.\"DocDate\" AS \"Posting_Date\",\nCASE\n    WHEN (T0.\"TransType\" = 13 AND EXISTS (SELECT 1 FROM OINV WHERE \"DocEntry\" = T0.\"CreatedBy\" AND \"CANCELED\" = 'Y')) OR\n         (T0.\"TransType\" = 14 AND EXISTS (SELECT 1 FROM ORIN WHERE \"DocEntry\" = T0.\"CreatedBy\" AND \"CANCELED\" = 'Y')) OR\n         (T0.\"TransType\" = 15 AND EXISTS (SELECT 1 FROM ODLN WHERE \"DocEntry\" = T0.\"CreatedBy\" AND \"CANCELED\" = 'Y')) OR\n         (T0.\"TransType\" = 16 AND EXISTS (SELECT 1 FROM ORDN WHERE \"DocEntry\" = T0.\"CreatedBy\" AND \"CANCELED\" = 'Y')) OR\n         (T0.\"TransType\" = 20 AND EXISTS (SELECT 1 FROM OPDN WHERE \"DocEntry\" = T0.\"CreatedBy\" AND \"CANCELED\" = 'Y')) OR\n         (T0.\"TransType\" = 21 AND EXISTS (SELECT 1 FROM ORPD WHERE \"DocEntry\" = T0.\"CreatedBy\" AND \"CANCELED\" = 'Y')) OR\n         (T0.\"TransType\" = 59 AND EXISTS (SELECT 1 FROM OIGN WHERE \"DocEntry\" = T0.\"CreatedBy\" AND \"CANCELED\" = 'Y')) OR\n         (T0.\"TransType\" = 60 AND EXISTS (SELECT 1 FROM OIGE WHERE \"DocEntry\" = T0.\"CreatedBy\" AND \"CANCELED\" = 'Y')) OR\n         (T0.\"TransType\" = 67 AND EXISTS (SELECT 1 FROM OWTR WHERE \"DocEntry\" = T0.\"CreatedBy\" AND \"CANCELED\" = 'Y'))\n    THEN 'Canceled'\n    WHEN (T0.\"TransType\" = 15 AND EXISTS (SELECT 1 FROM DLN1 L JOIN ODLN B ON L.\"BaseType\" = 15 AND L.\"BaseEntry\" = B.\"DocEntry\" WHERE L.\"DocEntry\" = T0.\"CreatedBy\" AND B.\"CANCELED\" = 'Y')) OR\n         (T0.\"TransType\" = 20 AND EXISTS (SELECT 1 FROM PDN1 L JOIN OPDN B ON L.\"BaseType\" = 20 AND L.\"BaseEntry\" = B.\"DocEntry\" WHERE L.\"DocEntry\" = T0.\"CreatedBy\" AND B.\"CANCELED\" = 'Y')) OR\n         (T0.\"TransType\" = 13 AND EXISTS (SELECT 1 FROM INV1 L JOIN OINV B ON L.\"BaseType\" = 13 AND L.\"BaseEntry\" = B.\"DocEntry\" WHERE L.\"DocEntry\" = T0.\"CreatedBy\" AND B.\"CANCELED\" = 'Y'))\n    THEN 'Related to Canceled'\n    ELSE 'Active'\nEND AS \"Document_Status\",\nCASE WHEN T7.\"BaseType\" = 1250000001 THEN CAST(T7.\"BaseRef\" AS VARCHAR) ELSE NULL END AS \"Transfer Request No.\",\nT0.\"BASE_REF\" AS \"Base_Document_Number\",\nCASE T0.\"TransType\"\n    WHEN 20 THEN (SELECT OP.\"DocNum\" FROM PDN1 P1 JOIN OPOR OP ON P1.\"BaseType\" = 22 AND P1.\"BaseEntry\" = OP.\"DocEntry\" WHERE P1.\"DocEntry\" = T0.\"CreatedBy\" AND P1.\"LineNum\" = T0.\"DocLineNum\")\n    WHEN 18 THEN (SELECT OP.\"DocNum\" FROM PCH1 PC1 JOIN OPOR OP ON PC1.\"BaseType\" = 22 AND PC1.\"BaseEntry\" = OP.\"DocEntry\" WHERE PC1.\"DocEntry\" = T0.\"CreatedBy\" AND PC1.\"LineNum\" = T0.\"DocLineNum\")\n    ELSE NULL\nEND AS \"PO_Number\",\nCASE T0.\"TransType\"\n    WHEN 13 THEN 'A/R Invoice'\n    WHEN 14 THEN 'A/R Credit Memo'\n    WHEN 15 THEN 'Delivery'\n    WHEN 16 THEN 'Returns'\n    WHEN 18 THEN 'A/P Invoice'\n    WHEN 19 THEN 'A/P Credit Memo'\n    WHEN 20 THEN 'Goods Receipt PO'\n    WHEN 21 THEN 'Goods Return'\n    WHEN 22 THEN 'Purchase Order'\n    WHEN 24 THEN 'Incoming Payment'\n    WHEN 30 THEN 'Journal Entry'\n    WHEN 46 THEN 'Outgoing Payment'\n    WHEN 59 THEN 'Goods Receipt'\n    WHEN 60 THEN 'Goods Issue'\n    WHEN 67 THEN 'Inventory Transfer'\n    WHEN 68 THEN 'Work Order Received'\n    WHEN 69 THEN 'Landed Costs'\n    WHEN 162 THEN 'Inventory Valuation'\n    WHEN 202 THEN 'Production Order'\n    WHEN 10000071 THEN 'Inventory Opening Balance'\n    WHEN 10000072 THEN 'Inventory Posting'\n    ELSE 'Transaction Type (' || CAST(T0.\"TransType\" AS VARCHAR) || ')'\nEND AS \"Transaction_Type_Name\",\nT0.\"CardCode\" AS \"Vendor_Code\",\nT0.\"CardName\" AS \"Vendor_Name\",\nT6.\"GroupName\" AS \"Vendor_Group_Name\",\nT5.\"CardType\" AS \"BP_Type\",\nT0.\"ItemCode\" AS \"Item_Code\",\nT1.\"ItemName\" AS \"Item_Name\",\nT3.\"ItmsGrpNam\" AS \"Item_Group_Name\",\nT1.\"InvntryUom\" AS \"Unit_Of_Measure\",\nT0.\"Warehouse\" AS \"Warehouse_Code\",\nT2.\"WhsName\" AS \"Warehouse_Name\",\nT0.\"InQty\" AS \"In_Quantity\",\nT0.\"OutQty\" AS \"Out_Quantity\",\n(T0.\"InQty\" - T0.\"OutQty\") AS \"Net_Quantity\",\nT0.\"Price\" AS \"Unit_Price_In_Doc\",\nCASE T0.\"TransType\"\n    WHEN 13 THEN (SELECT I1.\"LineTotal\" FROM INV1 I1 WHERE I1.\"DocEntry\" = T0.\"CreatedBy\" AND I1.\"LineNum\" = T0.\"DocLineNum\")\n    WHEN 14 THEN (SELECT R1.\"LineTotal\" FROM RIN1 R1 WHERE R1.\"DocEntry\" = T0.\"CreatedBy\" AND R1.\"LineNum\" = T0.\"DocLineNum\")\n    WHEN 15 THEN (SELECT D1.\"LineTotal\" FROM DLN1 D1 WHERE D1.\"DocEntry\" = T0.\"CreatedBy\" AND D1.\"LineNum\" = T0.\"DocLineNum\")\n    WHEN 16 THEN (SELECT RD1.\"LineTotal\" FROM RDN1 RD1 WHERE RD1.\"DocEntry\" = T0.\"CreatedBy\" AND RD1.\"LineNum\" = T0.\"DocLineNum\")\n    WHEN 18 THEN (SELECT P1.\"LineTotal\" FROM PCH1 P1 WHERE P1.\"DocEntry\" = T0.\"CreatedBy\" AND P1.\"LineNum\" = T0.\"DocLineNum\")\n    WHEN 19 THEN (SELECT RPC1.\"LineTotal\" FROM RPC1 RPC1 WHERE RPC1.\"DocEntry\" = T0.\"CreatedBy\" AND RPC1.\"LineNum\" = T0.\"DocLineNum\")\n    WHEN 20 THEN (SELECT PD1.\"LineTotal\" FROM PDN1 PD1 WHERE PD1.\"DocEntry\" = T0.\"CreatedBy\" AND PD1.\"LineNum\" = T0.\"DocLineNum\")\n    WHEN 21 THEN (SELECT RPD1.\"LineTotal\" FROM RPD1 RPD1 WHERE RPD1.\"DocEntry\" = T0.\"CreatedBy\" AND RPD1.\"LineNum\" = T0.\"DocLineNum\")\n    ELSE T0.\"TransValue\"\nEND AS \"Item_Line_Total\",\nCASE T0.\"TransType\"\n    WHEN 13 THEN (SELECT \"DocTotal\" FROM OINV WHERE \"DocEntry\" = T0.\"CreatedBy\")\n    WHEN 14 THEN (SELECT \"DocTotal\" FROM ORIN WHERE \"DocEntry\" = T0.\"CreatedBy\")\n    WHEN 15 THEN (SELECT \"DocTotal\" FROM ODLN WHERE \"DocEntry\" = T0.\"CreatedBy\")\n    WHEN 16 THEN (SELECT \"DocTotal\" FROM ORDN WHERE \"DocEntry\" = T0.\"CreatedBy\")\n    WHEN 20 THEN (SELECT \"DocTotal\" FROM OPDN WHERE \"DocEntry\" = T0.\"CreatedBy\")\n    WHEN 21 THEN (SELECT \"DocTotal\" FROM ORPD WHERE \"DocEntry\" = T0.\"CreatedBy\")\n    WHEN 59 THEN (SELECT \"DocTotal\" FROM OIGN WHERE \"DocEntry\" = T0.\"CreatedBy\")\n    WHEN 60 THEN (SELECT \"DocTotal\" FROM OIGE WHERE \"DocEntry\" = T0.\"CreatedBy\")\n    WHEN 67 THEN (SELECT \"DocTotal\" FROM OWTR WHERE \"DocEntry\" = T0.\"CreatedBy\")\n    ELSE NULL\nEND AS \"Document_Total_Value_DoNotSum\",\nT4.\"U_NAME\" AS \"User_Name\",\nTO_VARCHAR(TO_TIME(LPAD(CAST(T0.\"DocTime\" AS VARCHAR), 4, '0'), 'HH24MI'), 'HH12:MI AM') AS \"Transaction_Time\",\nT0.\"Comments\" AS \"Remarks\",\nT0.\"TransValue\" AS \"Movement_Value_OINM\",\nT0.\"Running_Balance\" AS \"Running_Balance\",\nCASE\n    WHEN T0.\"InQty\" > 0 AND T0.\"OutQty\" = 0 THEN 'Stock In'\n    WHEN T0.\"OutQty\" > 0 AND T0.\"InQty\" = 0 THEN 'Stock Out'\n    WHEN T0.\"InQty\" > 0 AND T0.\"OutQty\" > 0 THEN 'Transfer'\n    ELSE 'Adjustment'\nEND AS \"Movement_Type\"\n\n--------------------",
+            "from": "(SELECT X.\"TransNum\", X.\"TransType\", X.\"CreatedBy\", X.\"DocLineNum\", X.\"DocDate\", X.\"DocTime\",\n        X.\"ItemCode\", X.\"Warehouse\", X.\"InQty\", X.\"OutQty\", X.\"Price\", X.\"TransValue\",\n        X.\"CardCode\", X.\"CardName\", X.\"BASE_REF\", X.\"Comments\", X.\"UserSign\",\n        G.\"Running_Balance\"\n FROM OINM X\n INNER JOIN (SELECT H.\"ItemCode\", H.\"Warehouse\", H.\"DocDate\", H.\"TransNum\",\n                    SUM(H.\"Net\") OVER (\n                        PARTITION BY H.\"ItemCode\", H.\"Warehouse\"\n                        ORDER BY H.\"DocDate\", H.\"TransNum\"\n                        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS \"Running_Balance\"\n             FROM (SELECT \"ItemCode\", \"Warehouse\", \"DocDate\", \"TransNum\",\n                          SUM(\"InQty\" - \"OutQty\") AS \"Net\"\n                   FROM OINM\n                   GROUP BY \"ItemCode\", \"Warehouse\", \"DocDate\", \"TransNum\") H) G\n   ON (G.\"ItemCode\" = X.\"ItemCode\" OR (G.\"ItemCode\" IS NULL AND X.\"ItemCode\" IS NULL))\n  AND (G.\"Warehouse\" = X.\"Warehouse\" OR (G.\"Warehouse\" IS NULL AND X.\"Warehouse\" IS NULL))\n  AND (G.\"DocDate\" = X.\"DocDate\" OR (G.\"DocDate\" IS NULL AND X.\"DocDate\" IS NULL))\n  AND (G.\"TransNum\" = X.\"TransNum\" OR (G.\"TransNum\" IS NULL AND X.\"TransNum\" IS NULL))) T0\nINNER JOIN OITM T1 ON T0.\"ItemCode\" = T1.\"ItemCode\"\nLEFT JOIN OWHS T2 ON T0.\"Warehouse\" = T2.\"WhsCode\"\nLEFT JOIN OITB T3 ON T1.\"ItmsGrpCod\" = T3.\"ItmsGrpCod\"\nLEFT JOIN OUSR T4 ON T0.\"UserSign\" = T4.\"USERID\"\nLEFT JOIN OCRD T5 ON T0.\"CardCode\" = T5.\"CardCode\"\nLEFT JOIN OCRG T6 ON T5.\"GroupCode\" = T6.\"GroupCode\"\nLEFT JOIN WTR1 T7 ON T0.\"TransType\" = 67 AND T0.\"CreatedBy\" = T7.\"DocEntry\" AND T0.\"DocLineNum\" = T7.\"LineNum\"\n\n--------------------",
+            "where": "T0.\"DocDate\" >= '2026-01-01'\nAND T0.\"TransType\" IN (67, 15, 20)\n\n--------------------",
+            "group": "",
+            "sort": "T0.\"DocDate\" DESC, T0.\"TransNum\" DESC"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bom-components",
+      "name": "BOM Components (RM1 / RM2)",
+      "type": "BOM",
+      "note": "Production BOM components with their stock in RM1 and RM2. Group By stays empty. Change 'P' to 'A' or 'S' for Assembly or Sales BOM.",
+      "versions": [
+        {
+          "id": "bc-v1",
+          "label": "v1",
+          "date": "2026-12-25",
+          "status": "untested",
+          "sections": {
+            "select": "",
+            "from": "\"OITT\" T0 INNER JOIN \"ITT1\" T1 ON T0.\"Code\" = T1.\"Father\" INNER JOIN \"OITM\" T2 ON T1.\"Code\" = T2.\"ItemCode\" INNER JOIN \"OITM\" T3 ON T0.\"Code\" = T3.\"ItemCode\" INNER JOIN \"OITB\" T4 ON T2.\"ItmsGrpCod\" = T4.\"ItmsGrpCod\" LEFT JOIN \"OITW\" W1 ON W1.\"ItemCode\" = T1.\"Code\" AND W1.\"WhsCode\" = 'RM1' LEFT JOIN \"OITW\" W2 ON W2.\"ItemCode\" = T1.\"Code\" AND W2.\"WhsCode\" = 'RM2'",
+            "where": "T0.\"TreeType\" = 'P' AND T1.\"Type\" = 4 AND T4.\"ItmsGrpNam\" = 'Packaging Materials'",
+            "group": "",
+            "sort": "T3.\"ItemName\", T1.\"Code\""
+          }
+        }
+      ]
+    },
+    {
+      "id": "ar-aging",
+      "name": "AR Aging (Balance Sheet & Cash)",
+      "type": "Accounts",
+      "note": "Open invoices per customer, aged into 0-30, 31-60, 61-90 and over 90 days.",
+      "versions": [
+        {
+          "id": "ag-v1",
+          "label": "v1",
+          "date": "2026-12-25",
+          "status": "untested",
+          "sections": {
+            "select": "T0.\"CardCode\" AS \"Customer_Code\",\n    T0.\"CardName\" AS \"Customer_Name\",\n    SUM(T0.\"DocTotal\" - T0.\"PaidToDate\") AS \"Total_Balance\",\n    SUM(CASE WHEN DAYS_BETWEEN(T0.\"DocDueDate\", CURRENT_DATE) <= 30 THEN (T0.\"DocTotal\" - T0.\"PaidToDate\") ELSE 0 END) AS \"Current_30_Days\",\n    SUM(CASE WHEN DAYS_BETWEEN(T0.\"DocDueDate\", CURRENT_DATE) BETWEEN 31 AND 60 THEN (T0.\"DocTotal\" - T0.\"PaidToDate\") ELSE 0 END) AS \"Days_31_60\",\n    SUM(CASE WHEN DAYS_BETWEEN(T0.\"DocDueDate\", CURRENT_DATE) BETWEEN 61 AND 90 THEN (T0.\"DocTotal\" - T0.\"PaidToDate\") ELSE 0 END) AS \"Days_61_90\",\n    SUM(CASE WHEN DAYS_BETWEEN(T0.\"DocDueDate\", CURRENT_DATE) > 90 THEN (T0.\"DocTotal\" - T0.\"PaidToDate\") ELSE 0 END) AS \"Over_90_Days\"",
+            "from": "OINV T0",
+            "where": "T0.\"DocStatus\" = 'O'\n    AND T0.\"DocTotal\" > T0.\"PaidToDate\"",
+            "group": "T0.\"CardCode\",\n    T0.\"CardName\"",
+            "sort": "\"Total_Balance\" DESC"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sales-profit",
+      "name": "Sales & Profitability by Item",
+      "type": "Sales",
+      "note": "Quantity, sales amount, cost, gross profit and margin per item from invoice lines.",
+      "versions": [
+        {
+          "id": "sp-v1",
+          "label": "v1",
+          "date": "2026-12-25",
+          "status": "untested",
+          "sections": {
+            "select": "T1.\"ItemCode\",\n    T1.\"Dscription\" AS \"Item_Name\",\n    SUM(T1.\"Quantity\") AS \"Total_Qty_Sold\",\n    SUM(T1.\"LineTotal\") AS \"Total_Sales_Amount\",\n    SUM(T1.\"GrossBuyPr\" * T1.\"Quantity\") AS \"Total_Cost\",\n    SUM(T1.\"GrssProfil\") AS \"Gross_Profit\",\n    CASE\n        WHEN SUM(T1.\"LineTotal\") > 0\n        THEN (SUM(T1.\"GrssProfil\") / SUM(T1.\"LineTotal\")) * 100\n        ELSE 0\n    END AS \"Profit_Margin_Percent\"",
+            "from": "OINV T0\n    INNER JOIN INV1 T1 ON T0.\"DocEntry\" = T1.\"DocEntry\"",
+            "where": "T0.\"CANCELED\" = 'N'\n    AND T0.\"DocDate\" >= [%0]\n    AND T0.\"DocDate\" <= [%1]",
+            "group": "T1.\"ItemCode\",\n    T1.\"Dscription\"",
+            "sort": "\"Gross_Profit\" DESC"
+          }
+        }
+      ]
+    },
+    {
+      "id": "split-by-region",
+      "name": "Split by Region (VBA)",
+      "type": "VBA",
+      "note": "Macro, not a query. Splits the daily distribution sheet into one workbook per region and exports a combined print PDF.",
+      "versions": [
+        {
+          "id": "sb-v1",
+          "label": "v1",
+          "date": "2026-12-25",
+          "status": "untested",
+          "file": "sap-codes/splitbyregion-v1.txt"
+        },
+        {
+          "id": "sb-v2",
+          "label": "v2",
+          "date": "2026-12-25",
+          "status": "untested",
+          "file": "sap-codes/splitbyregion-v2.txt"
         }
       ]
     }
