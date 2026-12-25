@@ -10,7 +10,7 @@
     var s = document.querySelectorAll('script[src*="sap-sql.js"]');
     return s.length ? s[s.length - 1] : null;
   })();
-  var base = script && script.src ? script.src.replace(/sap-sql\.js.*$/, "") : "https://khaledeltony.github.io/morning-brief/";
+  var base = script && script.src ? script.src.replace(/[^\/]*$/, "") : "https://khaledeltony.github.io/morning-brief/";
   var refs = ((script && script.getAttribute("data-ref")) || "").split(",").map(function (x) { return x.trim(); }).filter(Boolean);
   var cache = null, current = 0, root = null;
 
