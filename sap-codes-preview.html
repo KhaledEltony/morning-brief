@@ -146,6 +146,20 @@ pre.tall{max-height:420px;overflow-y:auto;overflow-x:hidden}
 .sortseg{display:flex;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 .sortseg button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--grey);border-radius:9px;font:inherit;font-size:11.5px;font-weight:800;padding:6px 4px;cursor:pointer}
 .sortseg button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+
+html{--ui-font:var(--font);--code-font:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace}
+body,button,input,select,textarea{font-family:var(--ui-font)}
+pre,code{font-family:var(--code-font)}
+.fontwrap{position:relative;flex:none}
+.fontwrap .iconbtn{font-size:14px;font-weight:800;letter-spacing:-.5px}
+.fontpanel{position:absolute;top:calc(100% + 8px);right:0;z-index:60;width:250px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.18);padding:10px}
+.fontpanel[hidden]{display:none}
+.fcap{font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--grey);margin:6px 4px 6px}
+.flist{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}
+.fopt{border:0;background:transparent;color:var(--ink);text-align:left;border-radius:9px;padding:7px 9px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.fopt:hover{background:var(--chip)}
+.fopt.on{background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue);font-weight:800}
+.fopt .tick{font-size:12px}
 </style>
 </head>
 <body>
@@ -163,6 +177,15 @@ pre.tall{max-height:420px;overflow-y:auto;overflow-x:hidden}
     <div class="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="Search by name, type or code" aria-label="Search codes">
+    </div>
+    <div class="fontwrap">
+      <button class="iconbtn" id="fontBtn" type="button" aria-label="Choose fonts" title="Choose fonts" aria-expanded="false">Aa</button>
+      <div class="fontpanel" id="fontPanel" hidden>
+        <p class="fcap">Page font</p>
+        <div class="flist" id="fontUI"></div>
+        <p class="fcap">Code font</p>
+        <div class="flist" id="fontCode"></div>
+      </div>
     </div>
     <button class="expbtn" id="expBtn" type="button" title="Download a Word backup of all codes">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg><span>Export</span>
@@ -338,7 +361,7 @@ function types(){
     });
   });
   var r=document.getElementById("reset");
-  if(r)r.addEventListener("click",function(){view={hidden:{},cur:{}};labels={};saveLabels();save();render();toast("View reset");});
+  if(r)r.addEventListener("click",function(){view={hidden:{},cur:{}};labels={};fonts={ui:"",code:""};saveFonts();applyFonts();renderFontLists();saveLabels();save();render();toast("View reset");});
 }
 
 function card(c){
@@ -568,6 +591,47 @@ function wire(box){
 }
 
 
+/* ================= Fonts (page + code) ================= */
+var FKEY="sap-lib-fonts-v1";
+var FONTS_UI=[["","Default (system)"],["Segoe UI","Segoe UI"],["Arial","Arial"],["Tahoma","Tahoma"],["Verdana","Verdana"],["Calibri","Calibri"]];
+var FONTS_CODE=[["","Default (monospace)"],["Consolas","Consolas"],["Cascadia Mono","Cascadia Mono"],["Courier New","Courier New"],["Lucida Console","Lucida Console"],["monospace","monospace"]];
+var fonts={ui:"",code:""};
+try{fonts=JSON.parse(localStorage.getItem(FKEY))||fonts;}catch(e){}
+if(!fonts||typeof fonts!=="object")fonts={ui:"",code:""};
+function fontStack(name,isCode){
+  if(name)return '"'+name+'",'+(isCode?"monospace":"system-ui,sans-serif");
+  return isCode?'ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace':'var(--font)';
+}
+function applyFonts(){
+  var r=document.documentElement;
+  r.style.setProperty("--ui-font",fontStack(fonts.ui||"",false));
+  r.style.setProperty("--code-font",fontStack(fonts.code||"",true));
+}
+function saveFonts(){try{localStorage.setItem(FKEY,JSON.stringify(fonts));}catch(e){}}
+function renderFontLists(){
+  var uiBox=document.getElementById("fontUI"), codeBox=document.getElementById("fontCode");
+  if(!uiBox||!codeBox)return;
+  function build(box,list,cur,isCode){
+    box.innerHTML="";
+    list.forEach(function(pair){
+      var b=document.createElement("button");
+      b.type="button";
+      b.className="fopt"+(cur===pair[0]?" on":"");
+      b.setAttribute("data-font",pair[0]);
+      b.setAttribute("data-kind",isCode?"code":"ui");
+      b.style.fontFamily=fontStack(pair[0],isCode);
+      b.innerHTML='<span>'+pair[1]+'</span><span class="tick">'+(cur===pair[0]?"\u2713":"")+'</span>';
+      b.addEventListener("click",function(){
+        fonts[isCode?"code":"ui"]=pair[0];
+        saveFonts();applyFonts();renderFontLists();toast("Font: "+pair[1]);
+      });
+      box.appendChild(b);
+    });
+  }
+  build(uiBox,FONTS_UI,fonts.ui||"",false);
+  build(codeBox,FONTS_CODE,fonts.code||"",true);
+}
+
 /* ================= Export → Word (.docx) ================= */
 function loadJSZip(){
   if(window.JSZip)return Promise.resolve(window.JSZip);
@@ -711,6 +775,21 @@ qi.addEventListener("input",function(){state.q=qi.value;render();});
 
 var expBtn=document.getElementById("expBtn");
 if(expBtn)expBtn.addEventListener("click",function(){exportWord(expBtn);});
+applyFonts();renderFontLists();
+var fbtn=document.getElementById("fontBtn"), fpanel=document.getElementById("fontPanel");
+if(fbtn&&fpanel){
+  fbtn.addEventListener("click",function(e){
+    e.stopPropagation();
+    var open=fpanel.hasAttribute("hidden");
+    if(open){fpanel.removeAttribute("hidden");fbtn.setAttribute("aria-expanded","true");}
+    else{fpanel.setAttribute("hidden","");fbtn.setAttribute("aria-expanded","false");}
+  });
+  document.addEventListener("click",function(e){
+    if(fpanel.hasAttribute("hidden"))return;
+    if(e.target===fbtn||fbtn.contains(e.target)||fpanel.contains(e.target))return;
+    fpanel.setAttribute("hidden","");fbtn.setAttribute("aria-expanded","false");
+  });
+}
 document.getElementById("theme").addEventListener("click",function(){
   var cur=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
   document.documentElement.setAttribute("data-theme",cur);
