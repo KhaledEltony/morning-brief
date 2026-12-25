@@ -866,7 +866,7 @@ function loadFile(file){
         const ws=wb.Sheets[wb.SheetNames[0]];
         const aoa=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:''});
         const head=(aoa[0]||[]).map(x=>String(x).trim());
-        const headNorm=head.map(normH); const missing=EXPECTED.filter(c=>headNorm.indexOf(normH(c))<0);
+        const headNorm=head.map(normH); const missing=EXPECTED.filter(c=>normH(c)!=='documentstatus' && headNorm.indexOf(normH(c))<0);
         if(missing.length){ st.textContent='الملف ناقص أعمدة ('+missing.length+'): '+missing.slice(0,4).join(' · '); setBar(null); return; }
         st.textContent='تحليل ' + (aoa.length-1).toLocaleString('en-US') + ' سطر…';
         buildRows(aoa, head, function(i,n){ setBar(10+Math.round(i/n*80)); st.textContent='تحليل ' + i.toLocaleString('en-US') + ' من ' + (n-1).toLocaleString('en-US') + ' سطر…'; },
