@@ -328,7 +328,8 @@ var OKICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 
 function types(){
   var counts={},order=[];
-  DATA.codes.forEach(function(c){ if(!counts[c.type]){counts[c.type]=0;order.push(c.type);} counts[c.type]++; });
+  var visible=DATA.codes.filter(function(c){return alive(c).length>0;});
+  visible.forEach(function(c){ if(!counts[c.type]){counts[c.type]=0;order.push(c.type);} counts[c.type]++; });
   var html='<p class="tcap">Types</p>';
   function rowHtml(key,label,n){
     var on=state.type===key;
@@ -339,7 +340,7 @@ function types(){
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10a2.8 2.8 0 0 0-4-4L4 16z"></path></svg>'+
       '</button></div>';
   }
-  html+=rowHtml("All",typeLabel("All"),DATA.codes.length);
+  html+=rowHtml("All",typeLabel("All"),visible.length);
   order.forEach(function(t){
     html+=rowHtml(t,typeLabel(t),counts[t]);
   });
@@ -384,7 +385,7 @@ function card(c){
   h+='<span class="dt">&middot; '+esc(v.label)+'</span></div></div>';
   h+='<button class="cp" data-copy-ref="'+esc(c.ref||"")+'">Copy ref</button>';
   h+='<button class="mark'+(td?" on":"")+'" data-mark="'+esc(c.id)+'|'+esc(v.id)+'">'+(td?"Tested \u2713":"Mark as tested")+'</button>';
-  h+='<button class="cp del" data-del="'+esc(c.id)+'|'+esc(v.id)+'"'+(alive(c).length<2?" disabled":"")+'>Delete</button>';
+  h+='<button class="cp del" type="button" data-del="'+esc(c.id)+'|'+esc(v.id)+'">Delete</button>';
   h+='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
   h+='</div>';
   h+='<div class="cbody">';
@@ -582,9 +583,14 @@ function wire(box){
       e.stopPropagation();
       var p=b.getAttribute("data-del").split("|");
       var c=DATA.codes.filter(function(x){return x.id===p[0];})[0];
+      if(!c)return;
       var v=(c.versions||[]).filter(function(x){return x.id===p[1];})[0];
-      if(alive(c).length<2)return;
-      if(!confirm('Delete "'+c.name+' '+v.label+'"?\n\nIt hides in this browser only. To delete it for everyone, ask for it in chat.'))return;
+      if(!v)return;
+      var many=alive(c).length>1;
+      var msg=many
+        ? 'Delete '+(c.ref||"")+' '+v.label+' ("'+c.name+'")?\n\nThis hides that version in this browser only. "Reset view" brings it back. The file in the repo is not touched.'
+        : 'Delete this code: '+(c.ref||"")+' "'+c.name+'"?\n\nThis hides it in this browser only. "Reset view" brings it back. The file in the repo is not touched.';
+      if(!confirm(msg))return;
       view.hidden[p[1]]=1;
       if(view.cur[c.id]===p[1])delete view.cur[c.id];
       save();render();toast(v.label+" hidden");
