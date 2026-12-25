@@ -3,6 +3,7 @@
   "codes": [
     {
       "id": "sales-lines",
+      "ref": "SALES-1",
       "name": "Sales Lines (Delivery, item level)",
       "type": "Sales",
       "note": "One row per delivery line, 22 columns. Warehouse and year are single-line edits in WHERE. Document_Total_Value_DoNotSum repeats on every line of the same document - never SUM it.",
@@ -24,6 +25,7 @@
     },
     {
       "id": "sales-by-category",
+      "ref": "SALES-2",
       "name": "Sales by Category (V06)",
       "type": "Sales",
       "note": "Value comes from invoice lines (INV1.LineTotal), each line once. Category and channel logic live in the SELECT block.",
@@ -45,6 +47,7 @@
     },
     {
       "id": "delivery-summary",
+      "ref": "SALES-3",
       "name": "Delivery Summary vs Invoice",
       "type": "Sales",
       "note": "Flat report, one row per delivery: delivery value, AR invoice value and the difference between them.",
@@ -66,6 +69,7 @@
     },
     {
       "id": "ledger-accounts",
+      "ref": "LEDGER-1",
       "name": "Ledger Accounts Ranking",
       "type": "Accounts",
       "note": "Accounts ordered by movement value. v2 adds first/last movement dates and maps account types by meaning.",
@@ -100,6 +104,7 @@
     },
     {
       "id": "activity-report",
+      "ref": "STOCK-1",
       "name": "Inventory Activity Report",
       "type": "Stock Movement",
       "note": "All inventory movements with document status (Active / Canceled / Related to Canceled), line value and a running balance per item + warehouse.",
@@ -121,6 +126,7 @@
     },
     {
       "id": "bom-components",
+      "ref": "BOM-1",
       "name": "BOM Components (RM1 / RM2)",
       "type": "BOM",
       "note": "Production BOM components with their stock in RM1 and RM2. Group By stays empty. Change 'P' to 'A' or 'S' for Assembly or Sales BOM.",
@@ -142,6 +148,7 @@
     },
     {
       "id": "ar-aging",
+      "ref": "LEDGER-2",
       "name": "AR Aging (Balance Sheet & Cash)",
       "type": "Accounts",
       "note": "Open invoices per customer, aged into 0-30, 31-60, 61-90 and over 90 days.",
@@ -163,6 +170,7 @@
     },
     {
       "id": "sales-profit",
+      "ref": "SALES-4",
       "name": "Sales & Profitability by Item",
       "type": "Sales",
       "note": "Quantity, sales amount, cost, gross profit and margin per item from invoice lines.",
@@ -184,6 +192,7 @@
     },
     {
       "id": "split-by-region",
+      "ref": "VBA-1",
       "name": "Split by Region (VBA)",
       "type": "VBA",
       "note": "Macro, not a query. Splits the daily distribution sheet into one workbook per region and exports a combined print PDF.",
