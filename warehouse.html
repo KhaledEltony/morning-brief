@@ -103,15 +103,39 @@
     <div>
       <button class="btn" onclick="exportPDF()">⬇ تصدير PDF</button>
       <button class="btn ghost" onclick="location.reload()">تحديث</button>
+      <button class="btn ghost" onclick="showSQL()">SQL جاهز لـ SAP</button>
+    </div>
+    <div id="upwrap" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <label class="btn" id="uplabel" style="cursor:pointer">⬆ رفع ملف حركة المخازن
+        <input type="file" id="upfile" accept=".xlsx,.xls,.csv" style="display:none">
+      </label>
+      <span class="mono" id="upstat" style="font-size:11px;color:#6B7684">اسحب الملف هنا أو اضغط الرفع — التحليل يتم داخل المتصفح، الملف ما يترفعش على أي سيرفر</span>
+      <div id="upbar" style="display:none;width:180px;height:6px;background:#E6EAEF;border-radius:3px;overflow:hidden">
+        <div id="upfill" style="height:100%;width:0;background:#1F6FEB;transition:width .15s"></div>
+      </div>
     </div>
     <div class="mono" id="srcnote"></div>
   </div>
+  <div id="sqlmodal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:99;padding:24px">
+  <div style="background:#fff;border-radius:14px;max-width:920px;margin:0 auto;padding:18px 20px;max-height:88vh;display:flex;flex-direction:column;gap:10px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <b style="font-size:15px">استعلام SAP HANA — 28 عمودًا بنفس الأسماء</b>
+      <div style="display:flex;gap:8px">
+        <button class="btn" onclick="copySQL(this)">نسخ</button>
+        <button class="btn ghost" onclick="document.getElementById('sqlmodal').style.display='none'">إغلاق</button>
+      </div>
+    </div>
+    <div style="font-size:12px;color:#6B7684">شغّله في SAP Business One ← أدوات ← استعلامات (Query Generator) أو HANA Studio، عدّل التاريخين في آخر الاستعلام، ثم صدّر النتيجة Excel وارفعها هنا.</div>
+    <pre id="sqltext" dir="ltr" style="flex:1;overflow:auto;background:#F7F9FB;border:1px solid #E6EAEF;border-radius:10px;padding:12px;font-size:11.5px;line-height:1.5;text-align:left"></pre>
+  </div>
+</div>
   <div id="app"></div>
   <div class="printfoot">
     <span>تحليل حركة المخازن — SAP Business One</span>
     <span>الفترة: <span id="pfPeriod"></span> · صُدّر في: <span id="pfTime"></span></span>
   </div>
 </div>
+<script src="xlsx.full.min.js"></script>
 <script>
 const SNAP = {"settings": {"from": "2026-12-01", "to": "2026-12-22", "updated": "22-12-2026 14:58", "rows": 142139, "state": "ok", "msg": ""}, "meta": {"rows": 142139, "items": 554, "customers": 76, "dateMin": "2025-01-01", "dateMax": "2026-12-22", "warehouses": ["RM1 Raw Material Bakery", "PRD1 Production Bakery", "FG1 Finished Goods Bakery", "FG2 Finished Goods Pasta", "PRD2 Production Pasta", "RM2 Raw Material Pasta", "RMRT Croissant", "PRD3 Production inside Main Warehouses"]}, "summary": [["Delivery — قيمة", 5913272840.0, "-13.87%"], ["Delivery — عدد", 302, "-14.20%"], ["الكمية المشحونة", 1532700.0, "-7.89%"], ["مبيعات العبور", 5540374580.0, "-6.49%"], ["البيع المباشر", 372898260.0, "-60.38%"], ["حصة العبور %", 93.69, "86.29%"], ["PRD1 — نسبة التغليف %", 34.42, "37.25%"], ["PRD2 — نسبة التغليف %", 29.54, "24.1%"], ["سطور الحركة", 4923, "-19.26%"], ["مبيعات العبور — حسابات", 31, ""], ["البيع المباشر — حسابات", 9, ""], ["زمن البقاء — الوسيط", 28.8, ""], ["نسبة الخروج في أقل من 24 ساعة %", 35.2, ""], ["نسبة البقاء أكثر من 7 أيام %", 20.0, ""], ["زمن البقاء — أقل من 24 ساعة", 608, ""], ["زمن البقاء — 1 إلى 3 أيام", 461, ""], ["زمن البقاء — 3 إلى 7 أيام", 315, ""], ["زمن البقاء — أكثر من 7 أيام", 345, ""]], "prod": [["2025-01", "", "", 379358072.38, 1185456962.28, 32.0, "", "", 25172369.62, -0.0, NaN], ["2025-02", "", "", 376659121.53, 1177302016.36, 31.99, "", "", 111513339.94, 474703890.53, 23.49], ["2025-03", "", "", 440736966.7, 1260241561.34, 34.97, "", "", 106435583.54, 453711194.82, 23.46], ["2025-04", "", "", 589748246.21, 2011340174.81, 29.32, "", "", 115660207.65, 574435363.19, 20.13], ["2025-05", "", "", 767280284.67, 2415540617.58, 31.76, "", "", 58499794.11, 351141337.31, 16.66], ["2025-06", "", "", 983140154.44, 2509823204.19, 39.17, "", "", 86064463.9, 511155053.65, 16.84], ["2025-07", "", "", 1338256261.37, 3664227870.4, 36.52, "", "", 141834541.43, 756316123.96, 18.75], ["2025-08", "", "", 1176126894.66, 3067175125.08, 38.35, "", "", 140502757.12, 764935049.0, 18.37], ["2025-09", "", "", 1329254525.75, 3911990894.09, 33.98, "", "", 57841690.7, 230788120.47, 25.06], ["2025-10", "", "", 1294027454.38, 3557653458.15, 36.37, "", "", 136064467.03, 572568670.42, 23.76], ["2025-11", "", "", 1208568191.41, 3248441763.28, 37.2, "", "", 51034075.34, 433133467.87, 11.78], ["2025-12", "", "", 747716529.06, 2223489336.21, 33.63, "", "", 33846861.12, 178331527.85, 18.98], ["2026-01", "", "", 936191719.69, 2527343219.04, 37.04, "", "", 137514332.79, 577709363.95, 23.8], ["2026-02", "", "", 731047687.68, 2253428740.82, 32.44, "", "", 251551872.82, 1199010322.19, 20.98], ["2026-03", "", "", 770871743.7, 2476807755.3, 31.12, "", "", 395923940.61, 1887435572.04, 20.98], ["2026-04", "", "", 1037876452.5, 11044821095.93, 9.4, "", "", 551275677.98, 2715342417.18, 20.3], ["2026-05", "", "", 1147686511.32, 4894330392.41, 23.45, "", "", 402320137.31, 2043309493.61, 19.69], ["2026-06", "", "", 1481366730.9, 3995861301.8, 37.07, "", "", 314421011.54, 1277255422.97, 24.62], ["2026-07", "", "", 1549166857.64, 4322040897.31, 35.84, "", "", 107210413.01, 638472481.11, 16.79], ["2026-08", "", "", 1534604426.85, 4151930199.44, 36.96, "", "", 345775270.8, 1245428781.43, 27.76], ["2026-09", "", "", 982927567.92, 2639033768.57, 37.25, "", "", 186453800.7, 855910158.23, 21.78], ["2026-10", "", "", 1051668872.39, 3008143154.71, 34.96, "", "", 512183901.08, 1979027161.86, 25.88], ["2026-11", "", "", 1070685197.45, 2998751905.34, 35.7, "", "", 353917833.85, 1578626105.58, 22.42], ["2026-12", "", "", 662428562.6, 1924413223.63, 34.42, "", "", 207820920.9, 703567837.42, 29.54]], "channels": [["2025-01", 466932000.0, 0.0, 100.0, 97.0], ["2025-02", 0.0, 0.0, "", 106.0], ["2025-03", 0.0, 0.0, "", 91.0], ["2025-04", 0.0, 0.0, "", 157.0], ["2025-05", 0.0, 0.0, "", 198.0], ["2025-06", 0.0, 0.0, "", 246.0], ["2025-07", 0.0, 0.0, "", 269.0], ["2025-08", 1672621356.0, 0.0, 100.0, 276.0], ["2025-09", 6380103291.2, 20500.0, 100.0, 299.0], ["2025-10", 6034739891.2, 58226688.0, 99.04, 274.0], ["2025-11", 5115132823.2, 59408640.0, 98.85, 234.0], ["2025-12", 4432293361.6, 144072582.0, 96.85, 233.0], ["2026-01", 4957980379.2, 590878405.6, 89.35, 294.0], ["2026-02", 5689917394.0, 22170750.0, 99.61, 344.0], ["2026-03", 5005784912.8, 1406228104.0, 78.07, 363.0], ["2026-04", 7199987947.6, 1662397800.0, 81.24, 485.0], ["2026-05", 6919648780.0, 1501012750.0, 82.17, 433.0], ["2026-06", 7797641900.0, 1164026500.0, 87.01, 431.0], ["2026-07", 5698073990.0, 49850300.0, 99.13, 284.0], ["2026-08", 8549370190.0, 113284280.0, 98.69, 429.0], ["2026-09", 8918262353.0, 379465750.0, 95.92, 465.0], ["2026-10", 10237905286.0, 466317500.0, 95.64, 529.0], ["2026-11", 8746303650.0, 1126352100.0, 88.59, 511.0], ["2026-12", 5540374580.0, 372898260.0, 93.69, 302.0]], "topcust": [["مبيعات العبور", "مركز الدورة", 1657617330.0], ["مبيعات العبور", "مركز الحلة", 510051324.0], ["مبيعات العبور", "مركز الجبيلة", 372410492.0], ["مبيعات العبور", "مركز النجف", 354331284.0], ["مبيعات العبور", "مركز الناصرية", 347017804.0], ["البيع المباشر", "Abdul Rahman Muhammad Najm (Abu Jannah)", 93558400.0], ["البيع المباشر", "Mohammed Khaled Al-Helou (Khayrat Nineveh)", 54264000.0], ["البيع المباشر", "Faiz Abbas Obaid", 53088000.0], ["البيع المباشر", "Al Batreeq Food Products Co. - Fad Shi Brand", 47308800.0], ["البيع المباشر", "Qirat Al-Mas General Trading Company - Retail Sales", 39893060.0]], "alerts": [["FG30011", "كرواسون فراولة ميدي 20*4 قطعة شرنك", "Finished Goods", "FG1", "Finished Goods Bakery", 0.0, "2026-12-22", 16, 0, "عالي"], ["FG30010", "كرواسون فانيلا  ميدي 20*4 قطعة شرنك", "Finished Goods", "FG1", "Finished Goods Bakery", 0.0, "2026-12-22", 11, 0, "عالي"], ["PKG2063", "Display Box biscuit Reio x24", "Packaging Materials", "RM1", "Raw Material Bakery", 0.0, "2026-12-21", 8, 0, "عالي"], ["FG30008", "كرواسون شوكلاتة ميدي 4*20 قطعة شرنك", "Finished Goods", "RMRT", "Croissant", 0.0, "2026-12-22", 3, 0, "عالي"], ["ING0180", "Noodles flour private label", "Raw materials", "RM2", "Raw Material Pasta", 0.0, "2026-12-21", 26, 1, "عالي"], ["FG60018", "معكرونة شعرية  250 غرام * 20", "Finished Goods", "FG2", "Finished Goods Pasta", 0.0, "2026-12-20", 4, 1, "عالي"], ["PKG1023", "Master Box Chocolate bar Smiley 45 Gm", "Packaging Materials", "RM1", "Raw Material Bakery", 0.0, "2026-12-17", 5, 4, "عالي"], ["PKG1024", "Master Box Banana bar Smiley 45 Gm", "Packaging Materials", "RM1", "Raw Material Bakery", 0.0, "2026-12-16", 7, 5, "عالي"], ["PKG4014", "Chocolate Daily Cake OPP", "Packaging Materials", "RM1", "Raw Material Bakery", 0.0, "2026-12-16", 8, 6, "عالي"], ["PKG4018", "Orange Daily Cake Display Box 24 PCS", "Packaging Materials", "RM1", "Raw Material Bakery", 0.0, "2026-12-15", 5, 6, "عالي"], ["FG20026", "بسكويت (بسكوتي) محشو بكريمة الشوكولاته عدد 6 في القطعة 24*6", "Finished Goods", "FG1", "Finished Goods Bakery", 0.0, "2026-12-15", 2, 6, "عالي"], ["PKG3001", "Roll cellophane Croissant Strawberry", "Packaging Materials", "RMRT", "Croissant", 0.0, "2026-12-14", 24, 7, "عالي"], ["FG60014", "معكرونة شعرية  100 غرام * 30", "Finished Goods", "FG2", "Finished Goods Pasta", 0.0, "2026-12-15", 6, 7, "عالي"], ["PKG6030", "Carton Hot chili noodles flavor 40 Pcs", "Packaging Materials", "RM2", "Raw Material Pasta", 0.0, "2026-12-15", 1, 7, "عالي"]], "staff": [["Ahmed Hussein", 3217, 1333, 1884, 0, 17, "11:00", 65.3], ["Khaled Eltony", 1263, 396, 664, 203, 21, "8:00", 25.7], ["Yaseen Rabeea", 266, 0, 228, 38, 19, "8:00", 5.4], ["Ali tolbeh", 148, 0, 148, 0, 21, "7:00", 3.0], ["Ahmad Mikawi", 25, 0, 25, 0, 11, "7:00", 0.5], ["Mohammad Abdallah", 2, 0, 2, 0, 1, "13:00", 0.0], ["Youssef Gamel", 2, 0, 2, 0, 2, "7:00", 0.0]], "hours": [["7:00", 234], ["8:00", 715], ["9:00", 711], ["10:00", 817], ["11:00", 732], ["12:00", 338], ["13:00", 427], ["14:00", 681], ["15:00", 187], ["16:00", 72], ["19:00", 9]], "remarks": [["تحويل مخزني (طلب تحويل)", 2698, 54.8], ["سكيب بلاستك (كراتين الشحن)", 1142, 23.2], ["منطقة/عميل (نص عربي)", 587, 11.92], ["بدون ملاحظات", 255, 5.18], ["شراء (طلب/أمر شراء)", 241, 4.9]], "toppkg": [["PKG3004", "Display Box midi Croissant Chocolate", 330669442.94], ["PKG3003", "Roll cellophane Croissant Chocolate", 164141040.86], ["PKG6001", "Noodles Roll Cellophane Vegetable Flavor 70GR", 68166957.57], ["PKG1009", "Mamoul Al Tamr round can", 67003979.84], ["PKG2063", "Display Box biscuit Reio x24", 65397288.23]], "prodcur": {"PRD1": {"pkg_in": 872760113.5699999, "pkg_return": 210331550.97, "pkg_net": 662428562.5999999, "raw_in": 1331717033.01, "fg_out": 1924413223.6299999, "ratio": 34.42}, "PRD2": {"pkg_in": 212680093.04000005, "pkg_return": 4859172.140000001, "pkg_net": 207820920.90000004, "raw_in": 468577126.74, "fg_out": 703567837.4200001, "ratio": 29.54}}, "prodprev": {"PRD1": {"pkg_in": 936063585.3299999, "pkg_return": 134309919.54999998, "pkg_net": 801753665.78, "raw_in": 1439466895.07, "fg_out": 2152595721.7400002, "ratio": 37.25}, "PRD2": {"pkg_in": 337678406.67999995, "pkg_return": 70841329.36, "pkg_net": 266837077.31999993, "raw_in": 871489377.87, "fg_out": 1107272032.13, "ratio": 24.1}}, "priorities": {"منخفض": 214, "عالي": 126, "متوسط": 70}, "alertsByWh": {"FG1": 33, "FG2": 26, "RM1": 185, "RM2": 38, "RMRT": 128}, "alertTotal": 410, "dwell": {"n": 1729, "median": 28.8, "under24": 35.2, "over7d": 20.0}, "rec": {"m": [["2025-01", 118, 1762674, 1875255058], ["2025-02", 122, 1834834, 1842726380], ["2025-03", 177, 2220638, 2271975213], ["2025-04", 162, 2459429, 2804171064], ["2025-05", 225, 3205565, 3379374075], ["2025-06", 200, 4110883, 3478961186], ["2025-07", 225, 4923864, 5115831720], ["2025-08", 225, 4934465, 3989988819], ["2025-09", 162, 3591337, 3602597730], ["2025-10", 223, 4453547, 3871136814], ["2025-11", 223, 4132982, 3742900841], ["2025-12", 110, 2066871, 1999289347], ["2026-01", 224, 3352615, 3393135788], ["2026-02", 197, 3556911, 3309308889], ["2026-03", 268, 4741588, 4056013918], ["2026-04", 296, 6635448, 6329375497], ["2026-05", 218, 5470920, 5452547481], ["2026-06", 207, 4448195, 5170804718], ["2026-07", 200, 4916019, 5368023842], ["2026-08", 227, 4456424, 5048714604], ["2026-09", 249, 4883916, 5422705667], ["2026-10", 292, 5919619, 6044892751], ["2026-11", 294, 6232550, 6331846605], ["2026-12", 192, 4031300, 4069365496]], "sup": [["Etihad food industries co .ltd flour", 9369653810], ["Al Mutahida For Packaging Co.", 8635240129], ["Shin Company For General Trading", 8101980562], ["Advanced Art for Printing and General Trade", 6510202040], ["Das for  Food Industries", 5327770500], ["AL Farah International Company", 4869477488], ["Professional Touch", 4053851955], ["Etihad food industries co .ltd", 2605402900]], "item": [["Granulated Sugar", 5364100100], ["Dough Fat (Shortening)", 5249684977], ["Pasta flour", 5234167700], ["Display Box midi Croissant Chocolate", 4995988728], ["Cake flour", 4915690460], ["Hard Margarin", 4159478190], ["Croissant flour", 3130214750], ["Olein Oil Bakery", 2865571630]]}, "trn": {"m": [["2025-01", 1284789810, 249735131, 0, 1195073296, 22309168, 0], ["2025-02", 1186626666, 368847316, 0, 1199546363, 529173731, 0], ["2025-03", 1438545101, 585852692, 0, 1266500843, 459632775, 0], ["2025-04", 1925871600, 605439285, 0, 2137942050, 577532294, 0], ["2025-05", 2433638942, 312321942, 0, 2522385729, 383655913, 0], ["2025-06", 2946820534, 671028731, 10445348, 2577272708, 540963263, 0], ["2025-07", 3565679273, 913436103, 0, 3708056253, 806382038, 0], ["2025-08", 3253997224, 832634198, 0, 3217788235, 824900714, 0], ["2025-09", 6281839754, 242157978, 0, 5462937170, 234109329, 0], ["2025-10", 3544763840, 560342888, 0, 3768145833, 573360806, 0], ["2025-11", 3533243561, 413198335, 0, 3576437531, 490902117, 0], ["2025-12", 2127239980, 254984657, 0, 2391307532, 290537763, 14960346], ["2026-01", 2829299680, 674992997, 0, 2763185626, 593906721, 0], ["2026-02", 2215884647, 1112118714, 0, 2437595154, 1207961310, 0], ["2026-03", 2499820265, 2008776906, 0, 2605821060, 1910643113, 0], ["2026-04", 3146078819, 2690376979, 0, 11227638330, 2732854265, 0], ["2026-05", 3480008201, 2185269072, 383830824, 5091396136, 2131003946, 91119320], ["2026-06", 4061872408, 1373208849, 0, 4187482287, 1305625217, 0], ["2026-07", 4160103756, 646204755, 0, 4548378810, 699317234, 0], ["2026-08", 4415133913, 1389419579, 256549946, 4605214761, 1271287368, 21626173], ["2026-09", 3046434330, 871029306, 0, 2954585153, 932213137, 177834740], ["2026-10", 3333974652, 2342529024, 0, 3290035555, 2026046319, 402728226], ["2026-11", 3297504251, 1660067979, 0, 3245320215, 1692119555, 45348123], ["2026-12", 2233956454, 681257220, 1056960, 2163631783, 708427010, 83226840]], "item": [["كرواسون شوكلاتة ميدي 4*20 قطعة شرنك", 17765463906], ["كرواسون شوكلاتة ميدي 4*20 قطعة", 6932890312], ["Dough Fat (Shortening)", 5368959132], ["Granulated Sugar", 5237162701], ["Pasta flour", 5109479329], ["Cake flour", 4919089817], ["ديت بار تمرية المبروك شرنك عدد 6 في القطعة 24*4", 4508240811], ["High Frutose", 4428543167]]}, "fam": {"monthly": [["2025-01", 14040000, 0, 187104000, 0, 0, 0, 0, 265788000], ["2025-02", 0, 0, 0, 0, 0, 0, 0, 0], ["2025-03", 0, 0, 0, 0, 0, 0, 0, 0], ["2025-04", 0, 0, 0, 0, 0, 0, 0, 0], ["2025-05", 0, 0, 0, 0, 0, 0, 0, 0], ["2025-06", 0, 0, 0, 0, 0, 0, 0, 0], ["2025-07", 0, 0, 0, 0, 0, 0, 0, 0], ["2025-08", 708230400, 172344000, 617849856, 0, 591500, 80388700, 93216900, 0], ["2025-09", 2249240000, 933572400, 2353344691, 0, 359944000, 138688900, 345333800, 0], ["2025-10", 2614556000, 640658400, 2101626778, 161442202, 228364500, 98081200, 248237500, 0], ["2025-11", 2491465200, 475163400, 959317862, 881130701, 120165500, 101590300, 145708500, 0], ["2025-12", 2497409000, 672718500, 639650125, 427473769, 146528450, 61682500, 130903600, 0], ["2026-01", 2389348000, 884149400, 643707675, 806283210, 289770900, 268470700, 267128900, 0], ["2026-02", 2355077200, 718444050, 448781107, 626407557, 665017950, 694880780, 203479500, 0], ["2026-03", 1899158800, 412849800, 816229399, 869994338, 1593339800, 416269980, 404170900, 0], ["2026-04", 2476558000, 605232900, 1134262401, 1248960246, 2550786600, 422611700, 423973900, 0], ["2026-05", 2338468440, 1089225000, 1354785336, 950558504, 2417835150, 107564800, 162224300, 0], ["2026-06", 2764695000, 1927626000, 1297425600, 955140000, 1745955100, 202818750, 68007950, 0], ["2026-07", 2125179960, 1246872900, 1037545380, 584335000, 202605300, 262347500, 289038250, 0], ["2026-08", 3019684800, 1571543500, 1428941220, 879096900, 986779800, 294980300, 481627950, 0], ["2026-09", 3008670000, 1662504000, 1470363840, 1331791750, 1005654963, 299818050, 518925500, 0], ["2026-10", 3168840000, 1794712500, 1541047680, 1494819250, 1906668006, 295139000, 502996350, 0], ["2026-11", 2845475200, 1593564290, 1559194350, 1513242900, 1532337575, 424832500, 404008935, 0], ["2026-12", 2020862600, 857019360, 1279069050, 1030732400, 613732255, 73606100, 38251075, 0]], "win": [["كرواسون", 2020862600], ["بسكويت محشي وريو", 1279069050], ["تمرية", 1030732400], ["كيك", 857019360], ["نودلز", 613732255], ["شعريه", 73606100], ["باستا", 38251075]], "prev": [["كرواسون", 2049702800], ["كيك", 1156015010], ["بسكويت محشي وريو", 1142251350], ["تمرية", 1080050500], ["نودلز", 957733050], ["شعريه", 263160200], ["باستا", 216981330]]}};
 const CONFIG = {
@@ -284,6 +308,279 @@ function hourChart(rows){
 }
 
 /* ---------- الرسم ---------- */
+/* ===== محرك الحساب داخل المتصفح — نفس تعريفات المؤشرات المعتمدة ===== */
+const EXPECTED = ['Posting_Date','Document_Status','Transfer Request No.','Base_Document_Number','PO_Number','Transaction_Type_Name','Vendor_Code','Vendor_Name','Vendor_Group_Name','BP_Type','Item_Code','Item_Name','Item_Group_Name','Unit_Of_Measure','Warehouse_Code','Warehouse_Name','In_Quantity','Out_Quantity','Net_Quantity','Unit_Price_In_Doc','Item_Line_Total','Document_Total_Value_DoNotSum','User_Name','Transaction_Time','Remarks','Movement_Value_OINM','Running_Balance','Movement_Type'];
+const DIRECT_CODES = ['C0025','C0001','C0044','C00289','C0026'];
+const PROD_WH = ['PRD1','PRD2','PRD3'];
+const pad_ = n => (n<10?'0':'')+n;
+const round2_ = v => Math.round(v*100)/100;
+const fmt_ = d => d ? d.getFullYear()+'-'+pad_(d.getMonth()+1)+'-'+pad_(d.getDate()) : '';
+function num_(v){ if(typeof v==='number') return v; if(v==null||v==='') return 0; return Number(String(v).replace(/,/g,''))||0; }
+function toDate_(v){
+  if(v instanceof Date) return new Date(v.getFullYear(),v.getMonth(),v.getDate());
+  if(typeof v==='number'||/^\d{5}(\.\d+)?$/.test(String(v).trim())){
+    const n=Number(v); const u=new Date(Date.UTC(1899,11,30)+Math.round(n)*86400000);
+    return new Date(u.getUTCFullYear(),u.getUTCMonth(),u.getUTCDate());
+  }
+  const s=String(v).trim().split(' ')[0], p=s.split('-');
+  if(p.length===3) return new Date(+p[0],+p[1]-1,+p[2]);
+  const d=new Date(s); d.setHours(0,0,0,0); return d;
+}
+function ts_(d,t){
+  if(!d) return null;
+  const m=/^(\d{1,2}):(\d{2})\s*([AaPp][Mm])?$/.exec(String(t||'').trim());
+  if(!m) return d;
+  let h=+m[1], mi=+m[2]; const ap=(m[3]||'').toUpperCase();
+  if(ap==='PM'&&h<12) h+=12; if(ap==='AM'&&h===12) h=0;
+  const x=new Date(d.getTime()); x.setHours(h,mi,0,0); return x;
+}
+function channel_(code, group){
+  if(group==='Direct sales') return 'البيع المباشر';
+  if(!code) return 'البيع المباشر';
+  return DIRECT_CODES.indexOf(code)>=0 ? 'البيع المباشر' : 'مبيعات العبور';
+}
+function prodBlock_(rows, wh){
+  let pin=0,pout=0,rin=0,fout=0;
+  rows.forEach(r=>{
+    if(r.type!=='Inventory Transfer'||r.wh!==wh) return;
+    if(r.grp==='Packaging Materials'){ if(r.mv==='Stock In') pin+=r.value; else pout+=r.value; }
+    if(r.grp==='Raw materials'&&r.mv==='Stock In') rin+=r.value;
+    if(r.grp==='Finished Goods'&&r.mv==='Stock Out') fout-=r.value;
+  });
+  const net=pin+pout;
+  return {pin, ret:-pout, net, rin, fout, ratio: fout? round2_(net/fout*100):''};
+}
+function totals_(rows){
+  const t={docs:{},value:0,qty:0,ob:0,di:0,lines:0,users:{},days:{}};
+  rows.forEach(r=>{
+    t.lines++; t.users[r.user]=1; t.days[fmt_(r.date)]=1;
+    if(r.type==='Delivery'){ t.docs[r.doc]=1; t.value+=r.value; t.qty-=r.net;
+      if(r.ch==='مبيعات العبور') t.ob+=r.value; else t.di+=r.value; }
+  });
+  return {docs:Object.keys(t.docs).length,value:t.value,qty:t.qty,ob:t.ob,di:t.di,lines:t.lines,
+          users:Object.keys(t.users).length,days:Object.keys(t.days).length};
+}
+function classify_(s0){
+  const s=String(s0||''); if(!s.trim()) return 'بدون ملاحظات';
+  const l=s.toLowerCase();
+  if(s.indexOf('سكيب')>=0) return 'سكيب بلاستك (كراتين الشحن)';
+  if(l.indexOf('transfer request')>=0) return 'تحويل مخزني (طلب تحويل)';
+  if(l.indexOf('purchase order')>=0||l.indexOf('purchase request')>=0) return 'شراء (طلب/أمر شراء)';
+  if(s.indexOf('مرتجع')>=0||s.indexOf('المرتجعات')>=0) return 'مرتجع / مخزن المرتجعات';
+  if(s.indexOf('تالف')>=0||s.indexOf('هدر')>=0) return 'تالف/هدر';
+  if(s.indexOf('تسوية')>=0) return 'تسوية مخزنية';
+  if(s.indexOf('تحويل')>=0) return 'تحويل مخزني (نص عربي)';
+  if(/[\u0600-\u06FF]/.test(s)) return 'منطقة/عميل (نص عربي)';
+  return 'ملاحظة إنجليزية أخرى';
+}
+function familyOf(code, name){
+  const c=String(code||'').slice(0,3).toUpperCase(); const n=String(name||'');
+  if(c==='FG3') return 'كرواسون';
+  if(c==='FG4') return 'كيك';
+  if(c==='FG2') return 'بسكويت محشي وريو';
+  if(c==='FG5') return n.indexOf('شعري')>=0?'شعريه':'نودلز';
+  if(c==='FG6') return n.indexOf('شعري')>=0?'شعريه':((n.indexOf('معكرون')>=0||n.indexOf('باستا')>=0||/PASTA/i.test(n))?'باستا':'غير مصنف');
+  if(n.indexOf('كرواسون')>=0||/CROISSANT/i.test(n)) return 'كرواسون';
+  if(n.indexOf('بسكويت')>=0||n.indexOf('بسكت')>=0||n.indexOf('ريو')>=0) return 'بسكويت محشي وريو';
+  if(n.indexOf('تمر')>=0||n.indexOf('سمايلي')>=0||n.indexOf('سميلي')>=0||/DATE/i.test(n)) return 'تمرية';
+  if(n.indexOf('نودلز')>=0) return 'نودلز';
+  if(n.indexOf('شعري')>=0) return 'شعريه';
+  if(n.indexOf('معكرون')>=0||n.indexOf('باستا')>=0) return 'باستا';
+  if(n.indexOf('كيك')>=0) return 'كيك';
+  return 'غير مصنف';
+}
+
+/* يحوّل مصفوفة الصفوف إلى سجلات — على دفعات عشان الصفحة ما تتجمدش */
+function buildRows(aoa, head, onProgress, done){
+  const ix={};
+  const need={date:'Posting_Date',type:'Transaction_Type_Name',doc:'Base_Document_Number',item:'Item_Code',
+    itemName:'Item_Name',grp:'Item_Group_Name',uom:'Unit_Of_Measure',wh:'Warehouse_Code',whName:'Warehouse_Name',
+    net:'Net_Quantity',value:'Item_Line_Total',mv:'Movement_Type',user:'User_Name',time:'Transaction_Time',
+    rem:'Remarks',bal:'Running_Balance',vendor:'Vendor_Name',vcode:'Vendor_Code',vgroup:'Vendor_Group_Name'};
+  const missing=[];
+  Object.keys(need).forEach(k=>{ const i=head.indexOf(need[k]); if(i<0) missing.push(need[k]); ix[k]=i; });
+  if(missing.length){ done({error:'الملف ناقص أعمدة: '+missing.join(' · ')}); return; }
+  const rows=[]; let i=1;
+  const CH=4000;
+  (function step(){
+    const end=Math.min(aoa.length, i+CH);
+    for(; i<end; i++){
+      const r=aoa[i]; if(!r||!r[ix.date]) continue;
+      const d=toDate_(r[ix.date]); const ts=ts_(d, r[ix.time]);
+      const type=String(r[ix.type]||'').trim();
+      rows.push({date:d, ts, hour: ts?ts.getHours():null, type, doc:String(r[ix.doc]||''),
+        item:String(r[ix.item]||''), itemName:String(r[ix.itemName]||''), grp:String(r[ix.grp]||''),
+        uom:String(r[ix.uom]||''), wh:String(r[ix.wh]||''), whName:String(r[ix.whName]||''),
+        net:num_(r[ix.net]), value:num_(r[ix.value]), mv:String(r[ix.mv]||'').trim(),
+        user:String(r[ix.user]||'').trim(), rem:String(r[ix.rem]||''), bal:num_(r[ix.bal]),
+        vendor:String(r[ix.vendor]||''), ch: type==='Delivery'? channel_(String(r[ix.vcode]||''), String(r[ix.vgroup]||'')) : '',
+        fam: type==='Delivery'? familyOf(r[ix.item], r[ix.itemName]) : ''});
+    }
+    if(onProgress) onProgress(i, aoa.length);
+    if(i<aoa.length) setTimeout(step,0); else done({rows});
+  })();
+}
+
+/* يبني نفس شكل SNAP اللي الصفحة بتعرضه */
+function computeSnapshot(rows, fileName){
+  const maxD=rows.reduce((a,r)=> (r.date>a?r.date:a), new Date(2000,0,1));
+  const to=maxD, from=new Date(maxD.getTime()); from.setDate(from.getDate()-21);
+  const pFrom=new Date(from.getFullYear(),from.getMonth()-1,from.getDate());
+  const pTo=new Date(to.getFullYear(),to.getMonth()-1,to.getDate());
+  const inWin=rows.filter(r=> r.date>=from && r.date<=to);
+  const prevRows=rows.filter(r=> r.date>=pFrom && r.date<=pTo);
+
+  const byMonth={};
+  rows.forEach(r=>{ if(r.type!=='Inventory Transfer') return; const k=r.date.getFullYear()+'-'+pad_(r.date.getMonth()+1); (byMonth[k]||(byMonth[k]=[])).push(r); });
+  const prod=Object.keys(byMonth).sort().map(k=>{
+    const a=prodBlock_(byMonth[k],'PRD1'), b=prodBlock_(byMonth[k],'PRD2');
+    return [k,round2_(a.pin),round2_(a.ret),round2_(a.net),round2_(a.fout),a.ratio,
+            round2_(b.pin),round2_(b.ret),round2_(b.net),round2_(b.fout),b.ratio];
+  });
+
+  const chM={};
+  rows.forEach(r=>{ if(r.type!=='Delivery') return; const k=r.date.getFullYear()+'-'+pad_(r.date.getMonth()+1);
+    const m=chM[k]||(chM[k]={ob:0,di:0,docs:{}});
+    if(r.ch==='مبيعات العبور') m.ob+=r.value; else m.di+=r.value; m.docs[r.doc]=1; });
+  const channels=Object.keys(chM).sort().map(k=>{ const m=chM[k],t=m.ob+m.di;
+    return [k,round2_(m.ob),round2_(m.di), t?round2_(m.ob/t*100):'', Object.keys(m.docs).length]; });
+
+  const cust={};
+  inWin.forEach(r=>{ if(r.type!=='Delivery') return; const k=r.ch+'|'+r.vendor;
+    const o=cust[k]||(cust[k]={ch:r.ch,name:r.vendor,v:0}); o.v+=r.value; });
+  const byCh={}; Object.keys(cust).forEach(k=>{ const o=cust[k]; (byCh[o.ch]||(byCh[o.ch]=[])).push(o); });
+  const topcust=[];
+  ['مبيعات العبور','البيع المباشر'].forEach(ch=>{
+    (byCh[ch]||[]).sort((a,b)=>b.v-a.v).slice(0,5).forEach(o=>topcust.push([ch,o.name,round2_(o.v)]));
+  });
+
+  const pk={};
+  inWin.forEach(r=>{ if(r.grp!=='Packaging Materials'||r.mv!=='Stock Out') return;
+    const o=pk[r.item]||(pk[r.item]={name:r.itemName,v:0}); o.v-=r.value; });
+  const toppkg=Object.keys(pk).map(k=>[k,pk[k].name,round2_(pk[k].v)]).sort((a,b)=>b[2]-a[2]).slice(0,5);
+
+  const g={};
+  rows.forEach(r=>{ if(PROD_WH.indexOf(r.wh)>=0) return; const k=r.item+'|'+r.wh; (g[k]||(g[k]=[])).push(r); });
+  const maxTs=rows.reduce((a,r)=> r.ts>a?r.ts:a, new Date(0));
+  const alerts=[];
+  Object.keys(g).forEach(k=>{
+    const a=g[k].sort((x,y)=>x.ts-y.ts);
+    const last=a[a.length-1]; let prev=null, events=0;
+    a.forEach(r=>{ if(r.bal<=0 && prev!==null && prev>0) events++; prev=r.bal; });
+    if(last.bal>0) return;
+    const days=Math.floor((maxTs-last.ts)/86400000);
+    const prio=(days<=30||events>=5)?'عالي':((events>=3||days<=90)?'متوسط':'منخفض');
+    alerts.push([last.item,last.itemName,last.grp,last.wh,last.whName,round2_(last.bal),fmt_(last.ts),events,days,prio]);
+  });
+  const rank={'عالي':0,'متوسط':1,'منخفض':2};
+  alerts.sort((x,y)=> rank[x[9]]-rank[y[9]] || x[8]-y[8] || y[7]-x[7]);
+
+  const st={};
+  inWin.forEach(r=>{ const s=st[r.user]||(st[r.user]={n:0,d:0,t:0,gg:0,days:{},hours:{}});
+    s.n++; if(r.type==='Delivery') s.d++; else if(r.type==='Inventory Transfer') s.t++; else if(r.type==='Goods Receipt PO') s.gg++;
+    s.days[fmt_(r.date)]=1; if(r.hour!==null) s.hours[r.hour]=(s.hours[r.hour]||0)+1; });
+  const staff=Object.keys(st).map(u=>{ const s=st[u]; let peak='',best=-1;
+    Object.keys(s.hours).forEach(h=>{ if(s.hours[h]>best){best=s.hours[h];peak=+h;} });
+    return [u,s.n,s.d,s.t,s.gg,Object.keys(s.days).length, peak===''?'':peak+':00', round2_(s.n/(inWin.length||1)*100)];
+  }).sort((a,b)=>b[1]-a[1]);
+
+  const hh={};
+  inWin.forEach(r=>{ if(r.hour!==null) hh[r.hour]=(hh[r.hour]||0)+1; });
+  const hours=Object.keys(hh).map(Number).sort((a,b)=>a-b).map(k=>[k+':00',hh[k]]);
+
+  const rm={};
+  inWin.forEach(r=>{ const c=classify_(r.rem); rm[c]=(rm[c]||0)+1; });
+  const remarks=Object.keys(rm).sort((a,b)=>rm[b]-rm[a]).map(c=>[c,rm[c],round2_(rm[c]/(inWin.length||1)*100)]);
+
+  const ins={};
+  rows.forEach(r=>{ if(r.mv==='Stock In'&&r.ts) (ins[r.item+'|'+r.wh]||(ins[r.item+'|'+r.wh]=[])).push(r.ts); });
+  Object.keys(ins).forEach(k=>ins[k].sort((a,b)=>a-b));
+  const hrs=[];
+  inWin.forEach(r=>{ if(r.type!=='Delivery'||!r.ts) return; const arr=ins[r.item+'|'+r.wh]; if(!arr) return;
+    let lo=0,hi=arr.length-1,idx=-1;
+    while(lo<=hi){ const mid=(lo+hi)>>1; if(arr[mid]<=r.ts){idx=mid;lo=mid+1;} else hi=mid-1; }
+    if(idx>=0) hrs.push((r.ts-arr[idx])/3600000); });
+  hrs.sort((a,b)=>a-b);
+  const dwell = hrs.length? {n:hrs.length, median:round2_(hrs[Math.floor(0.5*hrs.length)]),
+      under24:round2_(hrs.filter(h=>h<24).length/hrs.length*100),
+      over7d:round2_(hrs.filter(h=>h>168).length/hrs.length*100),
+      b0:hrs.filter(h=>h<24).length, b1:hrs.filter(h=>h>=24&&h<72).length,
+      b2:hrs.filter(h=>h>=72&&h<=168).length, b3:hrs.filter(h=>h>168).length}
+    : {n:0,median:0,under24:0,over7d:0,b0:0,b1:0,b2:0,b3:0};
+
+  const cur=totals_(inWin), prev=totals_(prevRows);
+  const p1=prodBlock_(inWin,'PRD1'), q1=prodBlock_(prevRows,'PRD1');
+  const p2=prodBlock_(inWin,'PRD2'), q2=prodBlock_(prevRows,'PRD2');
+  const d=(a,b)=> b? round2_((a-b)/b*100)+'%':'';
+  const cOb={}, cDi={};
+  inWin.forEach(r=>{ if(r.type!=='Delivery') return; if(r.ch==='مبيعات العبور') cOb[r.vendor]=1; else cDi[r.vendor]=1; });
+  const summary=[
+    ['Delivery — قيمة',round2_(cur.value),d(cur.value,prev.value)],
+    ['Delivery — عدد',cur.docs,d(cur.docs,prev.docs)],
+    ['الكمية المشحونة',round2_(cur.qty),d(cur.qty,prev.qty)],
+    ['مبيعات العبور',round2_(cur.ob),d(cur.ob,prev.ob)],
+    ['البيع المباشر',round2_(cur.di),d(cur.di,prev.di)],
+    ['مبيعات العبور — حسابات',Object.keys(cOb).length,''],
+    ['البيع المباشر — حسابات',Object.keys(cDi).length,''],
+    ['حصة العبور %', cur.value?round2_(cur.ob/cur.value*100):'', prev.value?round2_(prev.ob/prev.value*100)+'%':''],
+    ['PRD1 — صافي التغليف',round2_(p1.net),round2_(q1.net)],
+    ['PRD1 — FG Out',round2_(p1.fout),round2_(q1.fout)],
+    ['PRD1 — نسبة التغليف %',p1.ratio,q1.ratio+'%'],
+    ['PRD2 — صافي التغليف',round2_(p2.net),round2_(q2.net)],
+    ['PRD2 — FG Out',round2_(p2.fout),round2_(q2.fout)],
+    ['PRD2 — نسبة التغليف %',p2.ratio,q2.ratio+'%'],
+    ['سطور الحركة',cur.lines,d(cur.lines,prev.lines)],
+    ['أيام عمل',cur.days,prev.days],
+    ['مستخدمين نشطين',cur.users,prev.users],
+    ['سطور الشحن المقاسة (زمن البقاء)',dwell.n,''],
+    ['وسيط زمن البقاء (ساعة)',dwell.median,''],
+    ['نسبة الخروج في أقل من 24 ساعة %',dwell.under24,''],
+    ['نسبة البقاء أكثر من 7 أيام %',dwell.over7d,''],
+    ['زمن البقاء — أقل من 24 ساعة',dwell.b0,''],
+    ['زمن البقاء — 1 إلى 3 أيام',dwell.b1,''],
+    ['زمن البقاء — 3 إلى 7 أيام',dwell.b2,''],
+    ['زمن البقاء — أكثر من 7 أيام',dwell.b3,'']
+  ];
+
+  /* المواضيع الثلاثة */
+  const recM={}, sup={}, ritem={}, trnM={}, titem={};
+  rows.forEach(r=>{
+    const k=r.date.getFullYear()+'-'+pad_(r.date.getMonth()+1);
+    if(r.type==='Goods Receipt PO'){
+      const b=recM[k]||(recM[k]={docs:{},q:0,v:0}); b.docs[r.doc]=1; b.q+=Math.abs(r.net); b.v+=r.value;
+      sup[r.vendor]=(sup[r.vendor]||0)+r.value; ritem[r.itemName]=(ritem[r.itemName]||0)+r.value;
+    } else if(r.type==='Inventory Transfer' && PROD_WH.indexOf(r.wh)>=0){
+      const b=trnM[k]||(trnM[k]={PRD1:0,PRD2:0,PRD3:0,ret:0});
+      if(r.value>=0) b[r.wh]+=r.value; else b.ret+=-r.value;
+      titem[r.itemName]=(titem[r.itemName]||0)+Math.abs(r.value);
+    }
+  });
+  const famW={}, famP={};
+  inWin.forEach(r=>{ if(r.type==='Delivery') famW[r.fam]=(famW[r.fam]||0)+r.value; });
+  prevRows.forEach(r=>{ if(r.type==='Delivery') famP[r.fam]=(famP[r.fam]||0)+r.value; });
+
+  return {
+    settings:{from:fmt_(from),to:fmt_(to),updated:new Date().toLocaleString('en-GB'),rows:rows.length,state:'ok',msg:''},
+    meta:{rows:rows.length, items:new Set(rows.map(r=>r.item)).size, customers:new Set(rows.map(r=>r.vendor)).size,
+      dateMin:fmt_(rows.reduce((a,r)=> r.date<a?a:r.date, rows[0].date)), dateMax:fmt_(to),
+      warehouses:[...new Set(rows.map(r=>r.whName))].sort(), file:fileName||''},
+    summary,
+    prod, channels, topcust, toppkg, alerts, staff, hours, remarks,
+    rec:{m:Object.keys(recM).sort().map(k=>[k,Object.keys(recM[k].docs).length,round2_(recM[k].q),round2_(recM[k].v)]),
+         sup:Object.keys(sup).map(k=>[k,round2_(sup[k])]).sort((a,b)=>b[1]-a[1]).slice(0,8),
+         item:Object.keys(ritem).map(k=>[k,round2_(ritem[k])]).sort((a,b)=>b[1]-a[1]).slice(0,8)},
+    trn:{m:Object.keys(trnM).sort().map(k=>[k,round2_(trnM[k].PRD1),round2_(trnM[k].PRD2),round2_(trnM[k].PRD3),round2_(trnM[k].ret)]),
+         item:Object.keys(titem).map(k=>[k,round2_(titem[k])]).sort((a,b)=>b[1]-a[1]).slice(0,8)},
+    fam:{win:Object.keys(famW).map(k=>[k,round2_(famW[k])]).sort((a,b)=>b[1]-a[1]),
+         prev:Object.keys(famP).map(k=>[k,round2_(famP[k])]).sort((a,b)=>b[1]-a[1])},
+    priorities: (function(){const o={};alerts.forEach(a=>o[a[9]]=(o[a[9]]||0)+1);return o;})(),
+    alertsByWh: (function(){const o={};alerts.forEach(a=>o[a[3]]=(o[a[3]]||0)+1);return o;})(),
+    alertTotal: alerts.length,
+    dwell: dwell,
+    live:true
+  };
+}
+
 function render(d){
   const D = derive(d), S = D.S, get = D.get;
 
@@ -534,7 +831,7 @@ function render(d){
     قيم مبيعات 2025 ناقصة في الملف (فبراير–يوليو Item_Line_Total = صفر)، فالمقارنة السنوية على الكميات مش القيمة.
   </div>`;
 
-  document.getElementById('srcnote').textContent = d.live ? 'المصدر: شيت «حركة المخازن»' : 'نسخة مدمجة — لم يتم ربط الشيت بعد';
+  document.getElementById('srcnote').textContent = (d.meta&&d.meta.file) ? ('المصدر: ملف مرفوع — '+d.meta.file) : 'نسخة مدمجة — ارفع ملف SAP لعرض بياناتك';
   document.getElementById('pfPeriod').textContent = period;
 }
 
@@ -552,14 +849,60 @@ function stampFooter(){
     p(now.getDate()) + '-' + p(now.getMonth()+1) + '-' + now.getFullYear() + ' ' +
     p(now.getHours()) + ':' + p(now.getMinutes());
 }
-(async function(){
-  let data = SNAP;
-  if (CONFIG.sheetId) {
-    try { await readSnapshot(); data = await loadLive(); }
-    catch (e) { data = JSON.parse(JSON.stringify(SNAP));
-      data.settings = Object.assign({}, data.settings, {state:'err', msg:'تعذر قراءة شيت «حركة المخازن»' }); }
-  }
-  render(data);
-  stampFooter();
+const SAP_SQL = "/* =========================================================================\n   حركة المخازن — SAP Business One on HANA\n   يُنتج 28 عمودًا بنفس أسماء تصدير Query Preview بالحرف، جاهزًا للرفع\n   على لوحة «موجز المدير — حركة المخازن». عدّل التاريخين في آخر الاستعلام.\n   ========================================================================= */\nSELECT\n    TO_CHAR(M.\"DocDate\",'YYYY-MM-DD')                             AS \"Posting_Date\",\n    CASE COALESCE(D.\"DocStatus\", P.\"DocStatus\", W.\"DocStatus\")\n         WHEN 'C' THEN 'Closed' WHEN 'O' THEN 'Open' ELSE '' END  AS \"Document_Status\",\n    ''                                                            AS \"Transfer Request No.\",\n    M.\"BASE_REF\"                                                  AS \"Base_Document_Number\",\n    CASE WHEN M.\"TransType\" = 20 THEN TO_NVARCHAR(P.\"NumAtCard\") ELSE '' END\n                                                                  AS \"PO_Number\",\n    CASE M.\"TransType\"\n         WHEN 15 THEN 'Delivery'\n         WHEN 67 THEN 'Inventory Transfer'\n         WHEN 20 THEN 'Goods Receipt PO'\n         WHEN 59 THEN 'Goods Receipt'\n         WHEN 60 THEN 'Goods Issue'\n         WHEN 13 THEN 'A/R Invoice'\n         WHEN 14 THEN 'A/R Credit Memo'\n         WHEN 16 THEN 'Return'\n         WHEN 18 THEN 'A/P Invoice'\n         WHEN 19 THEN 'A/P Credit Memo'\n         WHEN 21 THEN 'Goods Return'\n         WHEN 10000071 THEN 'Inventory Posting'\n         ELSE 'Other' END                                         AS \"Transaction_Type_Name\",\n    M.\"CardCode\"                                                  AS \"Vendor_Code\",\n    COALESCE(NULLIF(M.\"CardName\",''), C.\"CardName\", '')           AS \"Vendor_Name\",\n    COALESCE(G.\"GroupName\", '')                                   AS \"Vendor_Group_Name\",\n    CASE C.\"CardType\" WHEN 'C' THEN 'Customer' WHEN 'S' THEN 'Supplier' ELSE '' END\n                                                                  AS \"BP_Type\",\n    M.\"ItemCode\"                                                  AS \"Item_Code\",\n    COALESCE(NULLIF(I.\"ItemName\",''), M.\"Dscription\", '')         AS \"Item_Name\",\n    COALESCE(TB.\"ItmsGrpNam\", '')                                 AS \"Item_Group_Name\",\n    COALESCE(I.\"InvntryUom\", '')                                  AS \"Unit_Of_Measure\",\n    M.\"Warehouse\"                                                 AS \"Warehouse_Code\",\n    COALESCE(WS.\"WhsName\", '')                                    AS \"Warehouse_Name\",\n    M.\"InQty\"                                                     AS \"In_Quantity\",\n    M.\"OutQty\"                                                    AS \"Out_Quantity\",\n    (M.\"InQty\" - M.\"OutQty\")                                      AS \"Net_Quantity\",\n    M.\"Price\"                                                     AS \"Unit_Price_In_Doc\",\n    CASE WHEN M.\"TransType\" IN (13,14,15,16) THEN ABS(M.\"TransValue\")\n         ELSE M.\"TransValue\" END                                  AS \"Item_Line_Total\",\n    COALESCE(D.\"DocTotal\", P.\"DocTotal\", 0)                       AS \"Document_Total_Value_DoNotSum\",\n    COALESCE(U.\"U_NAME\", '')                                      AS \"User_Name\",\n    TO_CHAR(M.\"CreateDate\",'HH24:MI')                             AS \"Transaction_Time\",\n    COALESCE(M.\"Comments\", '')                                    AS \"Remarks\",\n    M.\"TransValue\"                                                AS \"Movement_Value_OINM\",\n    SUM(M.\"InQty\" - M.\"OutQty\") OVER (PARTITION BY M.\"ItemCode\", M.\"Warehouse\"\n                                      ORDER BY M.\"TransNum\")      AS \"Running_Balance\",\n    CASE WHEN M.\"InQty\" <> 0 AND M.\"OutQty\" = 0 THEN 'Stock In'\n         WHEN M.\"OutQty\" <> 0 AND M.\"InQty\" = 0 THEN 'Stock Out'\n         WHEN M.\"InQty\" <> 0 AND M.\"OutQty\" <> 0 THEN 'Stock In'\n         ELSE '' END                                              AS \"Movement_Type\"\nFROM \"OINM\" M\nLEFT JOIN \"OITM\" I  ON I.\"ItemCode\"  = M.\"ItemCode\"\nLEFT JOIN \"OITB\" TB ON TB.\"ItmsGrpCod\" = I.\"ItmsGrpCod\"\nLEFT JOIN \"OWHS\" WS ON WS.\"WhsCode\"  = M.\"Warehouse\"\nLEFT JOIN \"OCRD\" C  ON C.\"CardCode\"  = M.\"CardCode\"\nLEFT JOIN \"OCRG\" G  ON G.\"GroupCode\" = C.\"GroupCode\"\nLEFT JOIN \"OUSR\" U  ON U.\"USERID\"    = M.\"UserSign\"\nLEFT JOIN \"ODLN\" D  ON M.\"TransType\" = 15 AND D.\"DocEntry\" = M.\"CreatedBy\"\nLEFT JOIN \"OPDN\" P  ON M.\"TransType\" = 20 AND P.\"DocEntry\" = M.\"CreatedBy\"\nLEFT JOIN \"OWTR\" W  ON M.\"TransType\" = 67 AND W.\"DocEntry\" = M.\"CreatedBy\"\nWHERE M.\"DocDate\" >= '2025-01-01'          /* ← من تاريخ */\n  AND M.\"DocDate\" <  '2027-01-01'          /* ← إلى تاريخ (غير شامل) */\n  AND (M.\"InQty\" <> 0 OR M.\"OutQty\" <> 0)  /* يستبعد التقييم وتكاليف الشحن الأرضي */\nORDER BY M.\"DocDate\", M.\"TransNum\";\n";
+function showSQL(){ document.getElementById('sqltext').textContent = SAP_SQL; document.getElementById('sqlmodal').style.display='block'; }
+function copySQL(b){ navigator.clipboard.writeText(SAP_SQL).then(function(){ b.textContent='تم النسخ'; setTimeout(function(){b.textContent='نسخ';},1500); }); }
+function setBar(p){
+  document.getElementById('upbar').style.display = p===null?'none':'block';
+  document.getElementById('upfill').style.width = (p===null?0:p)+'%';
+}
+function loadFile(file){
+  const st=document.getElementById('upstat');
+  st.textContent = 'قراءة الملف: ' + file.name + ' (' + (file.size/1048576).toFixed(1) + ' ميجا)…';
+  setBar(2);
+  const fr=new FileReader();
+  fr.onload=function(e){
+    try{
+      setBar(10); st.textContent='فك ضغط الملف…';
+      setTimeout(function(){
+        const wb=XLSX.read(new Uint8Array(e.target.result),{type:'array',cellDates:true});
+        const ws=wb.Sheets[wb.SheetNames[0]];
+        const aoa=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:''});
+        const head=(aoa[0]||[]).map(x=>String(x).trim());
+        const missing=EXPECTED.filter(c=>head.indexOf(c)<0);
+        if(missing.length){ st.textContent='الملف ناقص أعمدة ('+missing.length+'): '+missing.slice(0,4).join(' · '); setBar(null); return; }
+        st.textContent='تحليل ' + (aoa.length-1).toLocaleString('en-US') + ' سطر…';
+        buildRows(aoa, head, function(i,n){ setBar(10+Math.round(i/n*80)); st.textContent='تحليل ' + i.toLocaleString('en-US') + ' من ' + (n-1).toLocaleString('en-US') + ' سطر…'; },
+          function(res){
+            if(res.error){ st.textContent=res.error; setBar(null); return; }
+            setBar(92); st.textContent='حساب المؤشرات…';
+            setTimeout(function(){
+              let data;
+              try{ data=computeSnapshot(res.rows, file.name); }
+              catch(err){ st.textContent='تعذر حساب المؤشرات: '+err.message; setBar(null); return; }
+              setBar(100);
+              render(data); stampFooter();
+              st.textContent='تم — ' + res.rows.length.toLocaleString('en-US') + ' سطر · الفترة ' + data.settings.from + ' ← ' + data.settings.to;
+              setTimeout(function(){ setBar(null); }, 900);
+            },30);
+          });
+      },30);
+    }catch(err){ st.textContent='تعذر قراءة الملف: '+err.message; setBar(null); }
+  };
+  fr.onerror=function(){ st.textContent='تعذر قراءة الملف'; setBar(null); };
+  fr.readAsArrayBuffer(file);
+}
+(function(){
+  const inp=document.getElementById('upfile');
+  inp.addEventListener('change',function(){ if(inp.files&&inp.files[0]) loadFile(inp.files[0]); });
+  const w=document.getElementById('upwrap');
+  document.addEventListener('dragover',e=>{ e.preventDefault(); });
+  document.addEventListener('drop',e=>{
+    e.preventDefault();
+    if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
+  });
+  if(location.hash==='#snap'||!window.XLSX){ render(SNAP); stampFooter(); return; }
+  render(SNAP); stampFooter();
+  document.getElementById('upstat').textContent='نسخة مدمجة معروضة — ارفع ملف SAP لعرض بياناتك الحالية';
 })();
 </script></body></html>
