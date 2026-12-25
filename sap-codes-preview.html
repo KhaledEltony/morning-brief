@@ -6,7 +6,7 @@
 <title>SAP Code Library</title>
 <meta name="robots" content="noindex">
 <style>
-:root{--bg:#f5f5f7;--card:#fff;--line:#e8e8ed;--ink:#1d1d1f;--grey:#6e6e73;--blue:#0071e3;--green:#1a7f37;--red:#c0392b;--chip:#f0f0f4;--shadow:0 1px 3px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05)}
+:root{--bg:#f5f5f7;--card:#fff;--line:#e8e8ed;--ink:#1d1d1f;--grey:#6e6e73;--blue:#0071e3;--green:#1a7f37;--red:#c0392b;--amber:#9a6700;--chip:#f0f0f4;--shadow:0 1px 3px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05)}
 [data-theme="dark"]{--bg:#000;--card:#1c1c1e;--line:#2c2c2e;--ink:#f5f5f7;--grey:#98989d;--chip:#2c2c2e;--shadow:0 1px 3px rgba(0,0,0,.5)}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
@@ -25,7 +25,6 @@ h1{font-size:17px;margin:0;font-weight:800;letter-spacing:-.2px}
 .search input{border:0;background:transparent;color:var(--ink);font:inherit;font-size:13.5px;outline:none;width:100%}
 .iconbtn{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .iconbtn svg{width:17px;height:17px}
-.previewbadge{font-size:11px;font-weight:800;color:var(--blue);background:rgba(0,113,227,.1);border-radius:999px;padding:3px 9px;white-space:nowrap}
 .layout{display:grid;grid-template-columns:228px 1fr;gap:18px;align-items:start;padding-top:18px;padding-bottom:40px}
 .types{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:10px;position:sticky;top:76px}
 .tcap{font-size:11px;font-weight:800;color:var(--grey);text-transform:uppercase;letter-spacing:.5px;padding:4px 8px 8px}
@@ -44,7 +43,10 @@ h1{font-size:17px;margin:0;font-weight:800;letter-spacing:-.2px}
 .pill.ok{color:var(--green);background:rgba(26,127,55,.12)}
 .pill.bad{color:var(--red);background:rgba(192,57,43,.12)}
 .pill.final{color:var(--blue);background:rgba(0,113,227,.12)}
+.pill.new{color:var(--amber);background:rgba(154,103,0,.12)}
+[data-theme="dark"] .pill.new{color:#e3b341;background:rgba(227,179,65,.14)}
 .dt{font-size:11.5px;font-weight:700;color:var(--grey)}
+.note{margin:9px 0 0;font-size:12.5px;font-weight:600;color:var(--grey)}
 .cpbig{width:100%;margin:12px 0 2px;border:0;border-radius:13px;background:var(--blue);color:#fff;font:inherit;font-size:14px;font-weight:800;padding:11px 14px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
 .cpbig svg{width:16px;height:16px}
 .err{display:flex;gap:8px;align-items:flex-start;border-radius:12px;padding:9px 11px;margin-top:10px;font-size:12.5px;font-weight:700;background:rgba(192,57,43,.08);color:var(--red)}
@@ -60,6 +62,7 @@ h1{font-size:17px;margin:0;font-weight:800;letter-spacing:-.2px}
 .cp{border:1px solid var(--line);background:var(--card);color:var(--blue);border-radius:9px;font:inherit;font-size:11.5px;font-weight:800;padding:3px 8px;display:inline-flex;align-items:center;gap:4px;cursor:pointer}
 .cp svg{width:12px;height:12px}
 pre{margin:0;padding:10px;overflow-x:auto;direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.6;color:var(--ink);white-space:pre}
+pre.tall{max-height:420px;overflow:auto}
 .vwrap{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
 .vcap{font-size:11.5px;font-weight:800;color:var(--grey);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
 .vrow{display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--line);border-radius:11px;margin-top:6px;font-size:12.5px;flex-wrap:wrap}
@@ -100,7 +103,6 @@ pre{margin:0;padding:10px;overflow-x:auto;direction:ltr;text-align:left;font-fam
         <p class="sub" id="subline">Copy any code in one tap</p>
       </div>
     </div>
-    <span class="previewbadge">Preview</span>
     <span class="spacer"></span>
     <div class="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -116,15 +118,15 @@ pre{margin:0;padding:10px;overflow-x:auto;direction:ltr;text-align:left;font-fam
   <aside class="types" id="types" aria-label="Types"></aside>
   <section class="cards" id="cards"><div class="empty">Loading codes…</div></section>
 </main>
-<p class="foot" id="foot">Placeholder data — your real codes will replace this.</p>
+<p class="foot" id="foot">Statuses are updated from what you confirm in chat.</p>
 <div class="toast" id="toast" role="status" aria-live="polite"><span>Copied</span></div>
 
 <script>
 (function(){
 "use strict";
-var LABELS={select:"Select",from:"From",where:"Where",group:"Group By",sort:"Sort By"};
+var LABELS={select:"Select",from:"From",where:"Where",group:"Group By",sort:"Sort By",code:"Code"};
 var ORDER=["select","from","where","group","sort"];
-var ST={working:{t:"Working",c:"ok"},broken:{t:"Not working",c:"bad"},final:{t:"Final",c:"final"}};
+var ST={working:{t:"Working",c:"ok"},broken:{t:"Not working",c:"bad"},final:{t:"Final",c:"final"},untested:{t:"Not tested",c:"new"}};
 var KEY="sap-lib-view-v1";
 var DATA={codes:[],updated:""};
 var state={q:"",type:"All"};
@@ -137,16 +139,25 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return
 function fmt(iso){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||"");return m?(m[3]+"/"+m[2]+"/"+m[1]):(iso||"");}
 function alive(c){return (c.versions||[]).filter(function(v){return !view.hidden[v.id];});}
 function current(c){var vs=alive(c);var id=view.cur[c.id];var f=vs.filter(function(v){return v.id===id;})[0];return f||vs[0];}
-function whole(v){return ORDER.map(function(k){return v.sections[k]||"";}).filter(function(s){return s.trim();}).join("\n\n");}
+function whole(v){
+  if(v.file)return fetchText(v.file);
+  return Promise.resolve(ORDER.map(function(k){return v.sections[k]||"";}).filter(function(s){return s.trim();}).join("\n\n"));
+}
+function fetchText(url){
+  return fetch(url+"?t="+Date.now(),{cache:"no-store"}).then(function(r){
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    return r.text();
+  });
+}
 
 var toastT=0;
 function toast(msg){
   var t=document.getElementById("toast");
   t.querySelector("span").textContent=msg||"Copied";
   t.classList.add("on");clearTimeout(toastT);
-  toastT=setTimeout(function(){t.classList.remove("on");},1600);
+  toastT=setTimeout(function(){t.classList.remove("on");},1800);
 }
-function copy(text,label){
+function copyText(text,label){
   var done=function(){toast(label||"Copied");};
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(done,function(){fallback(text,done);});
@@ -185,35 +196,43 @@ function types(){
 function card(c){
   var v=current(c);
   if(!v)return "";
-  var st=ST[v.status]||ST.working;
+  var st=ST[v.status]||ST.untested;
   var h='<article class="card" data-id="'+esc(c.id)+'">';
   h+='<h2 class="cname">'+esc(c.name)+'</h2>';
   h+='<div class="cmeta"><span class="chip">'+esc(c.type)+'</span>';
   h+='<span class="pill '+st.c+'">'+st.t+'</span>';
   h+='<span class="dt">'+esc(fmt(v.date))+'</span>';
   h+='<span class="dt">&middot; '+esc(v.label)+'</span></div>';
+  if(c.note)h+='<p class="note">'+esc(c.note)+'</p>';
 
-  h+='<button class="cpbig" data-copy-whole="'+esc(c.id)+'">'+CPICON+' Copy full code</button>';
+  h+='<button class="cpbig" data-copy-whole="'+esc(c.id)+'">'+CPICON+' '+(v.file?"Copy full macro":"Copy full code")+'</button>';
 
   if(v.error&&v.error.text){
     var fixed=!!v.error.fixed;
     h+='<div class="err'+(fixed?" fixed":"")+'">'+(fixed?OKICON:ERRICON)+'<div>'+(fixed?"Last error (fixed): ":"Last error: ")+'<code>'+esc(v.error.text)+'</code> <span class="ed">&middot; '+esc(fmt(v.error.date))+'</span></div></div>';
   }
 
-  h+='<div class="secs">';
-  ORDER.forEach(function(k){
-    var code=v.sections[k];
-    if(!code||!code.trim())return;
-    h+='<div class="sec"><div class="sech"><b>'+LABELS[k]+'</b><span class="spacer"></span>';
-    h+='<button class="cp" data-copy-sec="'+esc(c.id)+'|'+esc(v.id)+'|'+k+'">'+CPICON+' Copy</button></div>';
-    h+='<pre>'+esc(code)+'</pre></div>';
-  });
-  h+='</div>';
+  if(v.file){
+    h+='<div class="secs"><div class="sec"><div class="sech"><b>Code</b><span class="spacer"></span>';
+    h+='<button class="cp" data-copy-file="'+esc(v.file)+'">'+CPICON+' Copy</button>';
+    h+='<button class="cp" data-show-file="'+esc(v.file)+'">Show code</button></div>';
+    h+='<pre class="tall" data-file-body="'+esc(v.file)+'" hidden></pre></div></div>';
+  }else{
+    h+='<div class="secs">';
+    ORDER.forEach(function(k){
+      var code=v.sections[k];
+      if(!code||!code.trim())return;
+      h+='<div class="sec"><div class="sech"><b>'+LABELS[k]+'</b><span class="spacer"></span>';
+      h+='<button class="cp" data-copy-sec="'+esc(c.id)+'|'+esc(v.id)+'|'+k+'">'+CPICON+' Copy</button></div>';
+      h+='<pre>'+esc(code)+'</pre></div>';
+    });
+    h+='</div>';
+  }
 
   var vs=alive(c);
   h+='<div class="vwrap"><p class="vcap">Versions ('+vs.length+')</p>';
   vs.forEach(function(x){
-    var cur=x.id===v.id, s=ST[x.status]||ST.working;
+    var cur=x.id===v.id, s=ST[x.status]||ST.untested;
     h+='<div class="vrow'+(cur?" cur":"")+'"><span class="vname">'+esc(x.label)+'</span>';
     h+='<span class="pill '+s.c+'">'+s.t+'</span>';
     h+='<span class="vdate">'+esc(fmt(x.date))+'</span>';
@@ -232,7 +251,8 @@ function render(){
   var list=DATA.codes.filter(function(c){
     if(state.type!=="All"&&c.type!==state.type)return false;
     if(!q)return true;
-    var hay=(c.name+" "+c.type+" "+alive(c).map(function(v){return whole(v);}).join(" ")).toLowerCase();
+    var body=alive(c).map(function(v){return v.file?"":ORDER.map(function(k){return v.sections[k]||"";}).join(" ");}).join(" ");
+    var hay=(c.name+" "+c.type+" "+(c.note||"")+" "+body).toLowerCase();
     return hay.indexOf(q)>=0;
   });
   var box=document.getElementById("cards");
@@ -248,7 +268,7 @@ function wire(box){
     b.addEventListener("click",function(){
       var c=DATA.codes.filter(function(x){return x.id===b.getAttribute("data-copy-whole");})[0];
       var v=current(c);if(!v)return;
-      copy(whole(v),"Full code copied");
+      whole(v).then(function(t){copyText(t,v.file?"Full macro copied":"Full code copied");},function(){toast("Could not load the code");});
     });
   });
   box.querySelectorAll("[data-copy-sec]").forEach(function(b){
@@ -256,7 +276,27 @@ function wire(box){
       var p=b.getAttribute("data-copy-sec").split("|");
       var c=DATA.codes.filter(function(x){return x.id===p[0];})[0];
       var v=(c.versions||[]).filter(function(x){return x.id===p[1];})[0];
-      copy(v.sections[p[2]]||"",LABELS[p[2]]+" copied");
+      copyText(v.sections[p[2]]||"",LABELS[p[2]]+" copied");
+    });
+  });
+  box.querySelectorAll("[data-copy-file]").forEach(function(b){
+    b.addEventListener("click",function(){
+      fetchText(b.getAttribute("data-copy-file")).then(function(t){copyText(t,"Macro copied");},function(){toast("Could not load the code");});
+    });
+  });
+  box.querySelectorAll("[data-show-file]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var url=b.getAttribute("data-show-file");
+      var pre=box.querySelector('[data-file-body="'+url+'"]');
+      if(!pre)return;
+      if(!pre.hidden){pre.hidden=true;b.textContent="Show code";return;}
+      if(pre.getAttribute("data-loaded")){pre.hidden=false;b.textContent="Hide code";return;}
+      b.textContent="Loading…";
+      fetchText(url).then(function(t){
+        pre.textContent=t;
+        pre.setAttribute("data-loaded","1");
+        pre.hidden=false;b.textContent="Hide code";
+      },function(){b.textContent="Show code";toast("Could not load the code");});
     });
   });
   box.querySelectorAll("[data-show]").forEach(function(b){
