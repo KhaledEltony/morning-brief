@@ -1035,6 +1035,7 @@ function readCache(){try{const raw=localStorage.getItem(CK);if(!raw)return null;
   if(!o||!Array.isArray(o.recs)||!o.recs.length)return null;return o;}catch(e){return null;}}
 function useCache(c){RECS=c.recs; SYNC=c.sync?new Date(c.sync):null; if(c.nat)SHEET_NAT=c.nat;
   if(c.file)FILE_INFO=c.file; if(c.checks)DATA_CHECKS=c.checks;
+  try{ restoreFromFile(); }catch(e){}
   try{ fillNat(RECS); }catch(e){}}
 function setNet(ok,txt){document.getElementById("netdot").className="dot"+(ok?"":" off");
   document.getElementById("netTxt").textContent=txt;}
@@ -1097,7 +1098,7 @@ function loadData(bust){
 /* ================= مصدر البيانات: ملف إكسل بيرفعه المستخدم =================
    مفيش شيت جوجل ومفيش سيرفر — كل الحساب بيحصل جوه المتصفح من الملف نفسه. */
 const DEFAULT_H=8;
-let EMP_BY_NAME={};
+let EMP_BY_NAME={}, EMP_BY_CODE={}, BASIS={}, SHIFTS={}, FRIDAY_ALL=true, CUT_DAY=25, SET_FROM='', SET_TO='';
 let FILE_INFO=null, DATA_CHECKS=null, DAY_BASIS='in', PERIOD_CFG=null, RECS_SHOWN=60, UPLOAD_STATE='';
 
 function cfgApp(){ try{ return JSON.parse(localStorage.getItem('ovq_appcfg')||'{}')||{}; }catch(e){ return {}; } }
@@ -1110,6 +1111,18 @@ function cfgAppLoad(){
   if(Number(c.oth)>0)RULES.oth.h=Number(c.oth);
 }
 cfgAppLoad();
+function restoreFromFile(){
+  try{
+    if(!FILE_INFO)return;
+    if(FILE_INFO.basis)BASIS=FILE_INFO.basis;
+    if(FILE_INFO.shifts)SHIFTS=FILE_INFO.shifts||{};
+    if(typeof FILE_INFO.friday==='boolean')FRIDAY_ALL=FILE_INFO.friday;
+    if(Number(FILE_INFO.cut)>0)CUT_DAY=Number(FILE_INFO.cut);
+    if(Number(FILE_INFO.mult)>0)OT_MULT=Number(FILE_INFO.mult);
+    if(Number(FILE_INFO.defH)>0)RULES.def.h=Number(FILE_INFO.defH);
+    rebuildBasis();
+  }catch(e){}
+}
 function curPeriod(){ if(PERIOD_CFG)return PERIOD_CFG; if(FILE_INFO&&FILE_INFO.period)return FILE_INFO.period; return defPeriod(); }
 function addDays(d,n){ const x=new Date(d.t+n*86400000); return mkD(x.getUTCFullYear(),x.getUTCMonth()+1,x.getUTCDate()); }
 function basisOf(rule){ const R=RULES[rule]||RULES.def; return R.h; }
@@ -1145,38 +1158,99 @@ function pickTab(wb,keys){
 
 /* --- تاب الموظفون --- */
 function empFromRows(rows){
-  EMP_MASTER=[]; NAT_EMP={}; NAT_BY_NAME={};
-  const hi=headerRow(rows,'الكود'); if(hi<0)return false;
+  EMP_MASTER=[]; NAT_EMP={}; NAT_BY_NAME={}; EMP_BY_CODE={}; EMP_BY_NAME={};
+  let hi=-1;
+  for(let i=0;i<Math.min(rows.length,12);i++){
+    const r=(rows[i]||[]).map(c=>norm(c));
+    if(r.indexOf(norm('code'))>=0||r.indexOf(norm('الكود'))>=0||r.indexOf(norm('كود'))>=0){ hi=i; break; }
+  }
+  if(hi<0)return false;
   const H=rows[hi].map(c=>norm(c));
-  const iC=H.indexOf(norm('الكود')), iN=H.indexOf(norm('الاسم')),
-        iNat=H.indexOf(norm('الجنسية')), iJ=H.indexOf(norm('المسمى الوظيفي')), iMob=H.indexOf(norm('موبايل'));
+  const idx=function(names){ for(let k=0;k<names.length;k++){ const i=H.indexOf(norm(names[k])); if(i>=0)return i; } return -1; };
+  const iC=idx(['Code','الكود','كود']), iN=idx(['الإسم','الاسم','اسم','Name']),
+        iNat=idx(['Nationality','الجنسية']), iJ=idx(['المسمى الوظيفي','الوظيفة','Job']),
+        iShift=idx(['الوردية','Shift']), iBasis=idx(['أساس الساعات','اساس الساعات','Basis']),
+        iEn=idx(['مفعّل','مفعل','فعال','Active','Enabled']), iTeam=idx(['ضمن فريق','الفريق']),
+        iSup=idx(['المسؤول']), iHire=idx(['Hiring Date','تاريخ التعيين']), iMob=idx(['موبايل','Mobile']);
   RAW_EMP={hi:hi,H:H,rows:rows};
   for(const r of rows.slice(hi+1)){
     const code=arDigits(String(r[iC]||"")).trim(), name=String(r[iN]||"").trim();
     if(!code&&!name)continue;
     const natRaw=(iNat>=0?String(r[iNat]||"").trim():"");
     let nat=natOf(natRaw);
-    if(!nat&&natRaw)nat="oth";   /* جنسية مكتوبة ومش مصر/عراق */
+    if(!nat&&natRaw)nat="oth";
+    const basisRaw=(iBasis>=0?parseFloat(arDigits(String(r[iBasis]==null?'':r[iBasis])).replace(',','.')):NaN);
+    const enRaw=(iEn>=0?norm(String(r[iEn]||'')):'');
+    const enabled=(iEn<0)?true:!(enRaw.indexOf('لا')===0||enRaw==='no'||enRaw==='false'||enRaw==='0'||enRaw.indexOf('غير')===0||enRaw.indexOf('موقوف')>=0);
     if(nat&&code){ NAT_EMP[code]=nat; if(!SHEET_NAT[code])SHEET_NAT[code]=nat; }
     if(nat&&name) NAT_BY_NAME[norm(name)]=nat;
+    const emp={code:code,name:name,nat:nat,natRaw:natRaw,job:String(r[iJ]||"").trim(),
+      shift:String(r[iShift]||"").trim(),basis:(basisRaw>0?basisRaw:0),enabled:enabled,
+      team:(iTeam>=0?String(r[iTeam]||"").trim():''),sup:(iSup>=0?String(r[iSup]||"").trim():''),
+      hired:(iHire>=0?String(r[iHire]||"").trim():''),mobile:(iMob>=0?String(r[iMob]||"").trim():"")};
     if(name&&code&&!EMP_BY_NAME[norm(name)])EMP_BY_NAME[norm(name)]=code;
-    EMP_MASTER.push({code:code,name:name,nat:nat,natRaw:natRaw,job:String(r[iJ]||"").trim(),mobile:(iMob>=0?String(r[iMob]||"").trim():"")});
+    if(code)EMP_BY_CODE[code]=emp;
+    EMP_MASTER.push(emp);
   }
   return true;
 }
 
-/* --- تاب الورديات والإعدادات: أساس الساعات لكل جنسية + الورديات --- */
+/* --- تاب الإعدادات / الورديات والإعدادات: الإعدادات والورديات --- */
 function setFromRows(rows){
   if(!rows||!rows.length)return;
+  SHIFTS={};
+  const KEYS={'بداية الفترة':'from','بدايه الفتره':'from','نهاية الفترة':'to','نهايه الفتره':'to',
+    'معامل الإضافي':'mult','معامل الاضافي':'mult','أساس الساعات الافتراضي':'defH','اساس الساعات الافتراضي':'defH',
+    'الجمعة كلها إضافي':'friday','الجمعه كلها اضافي':'friday','يوم القطع':'cut'};
+  const boolOf=function(v){ const t=norm(String(v==null?'':v)); if(!t)return null;
+    if(t.indexOf('لا')===0||t==='no'||t==='false'||t==='0'||t.indexOf('غير')===0)return false;
+    if(t.indexOf('نعم')===0||t==='yes'||t==='true'||t==='1')return true; return null; };
+  for(let i=0;i<rows.length;i++){
+    const r=rows[i]||[];
+    const k0=norm(r[0]==null?'':r[0]);
+    if(!k0)continue;
+    let key='';
+    for(const kk in KEYS){ if(k0.indexOf(norm(kk))>=0){ key=KEYS[kk]; break; } }
+    if(!key)continue;
+    const v=(r[1]!=null&&String(r[1]).trim()!=='')?r[1]:r[2];
+    if(v==null||String(v).trim()==='')continue;
+    if(key==='from'||key==='to'){ const d=parseDate(v,null,null); if(d){ if(key==='from')SET_FROM=isoOf(d); else SET_TO=isoOf(d); } }
+    else if(key==='mult'){ const n=parseFloat(arDigits(String(v)).replace(',','.')); if(n>0)OT_MULT=n; }
+    else if(key==='defH'){ const n=parseFloat(arDigits(String(v)).replace(',','.')); if(n>0)RULES.def.h=n; }
+    else if(key==='friday'){ const b=boolOf(v); if(b!=null)FRIDAY_ALL=b; }
+    else if(key==='cut'){ const n=parseInt(arDigits(String(v)),10); if(n>=1&&n<=31)CUT_DAY=n; }
+  }
+  /* جدول الورديات: الوردية · بداية · نهاية · أساس الساعات */
   let hdr=-1;
   for(let i=0;i<rows.length;i++){
-    const r=rows[i].map(c=>norm(c));
-    if(r.some(c=>c.indexOf('الجنسيه')>=0)&&r.some(c=>c.indexOf('ساعات')>=0)){ hdr=i; break; }
+    const r=(rows[i]||[]).map(c=>norm(c));
+    if(r.indexOf(norm('الوردية'))>=0&&r.some(c=>c.indexOf('بدايه')===0||c.indexOf('بداية')===0)){ hdr=i; break; }
   }
   if(hdr>=0){
     const H=rows[hdr].map(c=>norm(c));
-    const iN=H.findIndex(c=>c.indexOf('الجنسيه')>=0), iH=H.findIndex(c=>c.indexOf('ساعات')>=0);
+    const iN=H.indexOf(norm('الوردية'));
+    const iB=H.findIndex(c=>c.indexOf('بدايه')===0||c.indexOf('بداية')===0);
+    const iE=H.findIndex(c=>c.indexOf('نهايه')===0||c.indexOf('نهاية')===0);
+    const iH=H.findIndex(c=>c.indexOf('اساس')>=0);
     for(let i=hdr+1;i<rows.length;i++){
+      const r=rows[i]||[];
+      const nm=String(r[iN]||'').trim();
+      if(!nm)continue;
+      const inM=parseTime(r[iB]), outM=parseTime(r[iE]);
+      const bh=(iH>=0?parseFloat(arDigits(String(r[iH]==null?'':r[iH])).replace(',','.')):NaN);
+      SHIFTS[norm(nm)]={name:nm,inM:inM,outM:outM,basis:(bh>0?bh:0)};
+    }
+  }
+  /* الشكل القديم: ساعات الدوام العادي حسب الجنسية */
+  let nh=-1;
+  for(let i=0;i<rows.length;i++){
+    const r=rows[i].map(c=>norm(c));
+    if(r.some(c=>c.indexOf('الجنسيه')>=0)&&r.some(c=>c.indexOf('ساعات')>=0)){ nh=i; break; }
+  }
+  if(nh>=0){
+    const H=rows[nh].map(c=>norm(c));
+    const iN=H.findIndex(c=>c.indexOf('الجنسيه')>=0), iH=H.findIndex(c=>c.indexOf('ساعات')>=0);
+    for(let i=nh+1;i<rows.length;i++){
       const r=rows[i]||[];
       const lab=norm(r[iN]||'');
       const v=parseFloat(arDigits(String(r[iH]==null?'':r[iH])).replace(',','.'));
@@ -1203,61 +1277,103 @@ function periodFromHR(rows){
   return (from&&to)?{from:isoOf(from),to:isoOf(to)}:null;
 }
 
+/* --- أساس الساعات: من الموظف → من الوردية → من الجنسية → الافتراضي --- */
+function natRuleOf(code){
+  if(!code)return '';
+  if(NAT_CODE_EXC[code])return NAT_CODE_EXC[code];
+  if(NAT_EMP[code])return NAT_EMP[code];
+  if(SHEET_NAT[code]&&['iq','ex','oth'].indexOf(SHEET_NAT[code])>=0)return SHEET_NAT[code];
+  return '';
+}
+function computeBasis(){
+  BASIS={};
+  (EMP_MASTER||[]).forEach(function(e){
+    let h=0;
+    if(e.basis>0)h=e.basis;
+    if(!(h>0)){ const sh=SHIFTS[norm(e.shift||'')]; if(sh&&sh.basis>0)h=sh.basis; }
+    if(!(h>0)){ const r=natRuleOf(e.code); if(r&&RULES[r])h=RULES[r].h; }
+    if(!(h>0))h=(RULES.def&&RULES.def.h)||DEFAULT_H;
+    if(e.code)BASIS[e.code]=h;
+  });
+  rebuildBasis();
+}
+function rebuildBasis(){
+  for(const code in BASIS){
+    const h=Number(BASIS[code]); if(!(h>0))continue;
+    RULES['e'+code]={n:'أساس '+h,h:h};
+    if(['iq','ex','oth'].indexOf(SHEET_NAT[code])<0)SHEET_NAT[code]='e'+code;
+  }
+}
+function basisFor(code,shift){
+  if(code&&BASIS[code]>0)return BASIS[code];
+  const sh=SHIFTS[norm(shift||'')];
+  if(sh&&sh.basis>0)return sh.basis;
+  const r=natRuleOf(code);
+  if(r&&RULES[r])return RULES[r].h;
+  return (RULES.def&&RULES.def.h)||DEFAULT_H;
+}
+
 /* --- تاب التسجيل → سجلات + مشاكل --- */
 function recsFromRows(rows,period){
   const out={recs:[],issues:null,err:''};
-  const hi=headerRow(rows,'الاسم');
-  if(hi<0){ out.err='تاب «التسجيل» مفيهوش عمود «الاسم»'; return out; }
+  let hi=-1;
+  for(let i=0;i<Math.min(rows.length,12);i++){
+    const r=(rows[i]||[]).map(c=>norm(c));
+    if(r.indexOf(norm('الاسم'))>=0||r.indexOf(norm('الإسم'))>=0||r.indexOf(norm('name'))>=0){ hi=i; break; }
+  }
+  if(hi<0){ out.err='تاب «التسجيل» مفيهوش عمود «الاسم».'; return out; }
   const H=rows[hi].map(c=>norm(c));
-  const iN=H.indexOf(norm('الاسم'));
-  const pick=(nm,off)=>{const i=H.indexOf(norm(nm));return i>=0?i:iN+off;};
-  const iD=pick('التاريخ',-3), iS=pick('الوردية',-1), iC=pick('الكود',1),
-        iI=pick('دخول',2), iO=pick('خروج',3), iWd=pick('اليوم',-2),
-        iH=pick('الساعات',4), iOT=pick('الإضافي',5), iNo=H.indexOf(norm('ملاحظة'));
+  const idx=function(names){ for(let k=0;k<names.length;k++){ const i=H.indexOf(norm(names[k])); if(i>=0)return i; } return -1; };
+  const iN=idx(['الاسم','الإسم','اسم','Name']), iD=idx(['التاريخ','Date']), iS=idx(['الوردية','Shift']),
+        iC=idx(['الكود','Code','كود']), iI=idx(['دخول','In']), iO=idx(['خروج','Out']),
+        iWd=idx(['اليوم','Day']), iH=idx(['الساعات']), iOT=idx(['الإضافي']), iNo=idx(['ملاحظة','Notes']);
+  if(iD<0||iI<0||iO<0){ out.err='تاب «التسجيل» ناقصه عمود من: التاريخ / دخول / خروج.'; return out; }
   RAW_REG={hi:hi,H:H,rows:rows};
   const empCodes=new Set((EMP_MASTER||[]).map(e=>String(e.code||'').trim()).filter(Boolean));
   const empNames=new Set((EMP_MASTER||[]).map(e=>norm(e.name)).filter(Boolean));
-  const issues={badDate:[],outPeriod:[],dup:[],negOT:[],unknown:[],wdMismatch:[],longShift:[],over24:[],noTime:[]};
+  const issues={badDate:[],outPeriod:[],dup:[],negOT:[],unknown:[],wdMismatch:[],longShift:[],over24:[],noTime:[],inactive:[]};
   const seen={};
   for(let i=hi+1;i<rows.length;i++){
     const r=rows[i]||[];
     const name=String(r[iN]||"").trim();
     let code=arDigits(String(r[iC]||"")).trim();
-    if(/^[؟?\-–—]+$/.test(code))code="";   /* «؟» مش كود */
+    if(/^[؟?\-–—]+$/.test(code))code="";
     if(!name&&!code)continue;
     const row=i+1;
-    const wd=wdOf(r[iWd]);
     const rawD=String(r[iD]||"").trim();
-    const d=parseDate(rawD,null,wd);
+    const d=parseDate(rawD,null,iWd>=0?wdOf(r[iWd]):null);
     if(!d||d.y<2020){ issues.badDate.push({name:name,code:code,detail:(rawD?('مكتوب: '+rawD):'خانة التاريخ فاضية'),row:row}); continue; }
     const inM=parseTime(r[iI]), outM=parseTime(r[iO]);
     const worked=calcWork(inM,outM);
     if(worked==null||worked<=0){ issues.noTime.push({name:name,code:code,detail:'دخول/خروج ناقص أو غلط',row:row}); continue; }
     let dd=d;
     if(DAY_BASIS==='out'&&outM<inM)dd=addDays(d,1);
+    const emp=EMP_BY_CODE[code]||EMP_MASTER.find(e=>norm(e.name)===norm(name))||null;
+    let shift=String(r[iS]||"").trim();
+    if(!shift&&emp)shift=emp.shift||'';
     if(period&&(isoOf(dd)<period.from||isoOf(dd)>period.to))issues.outPeriod.push({name:name,code:code,detail:isoOf(dd),row:row});
-    if(wd!=null&&wd!==d.wd)issues.wdMismatch.push({name:name,code:code,detail:'مكتوب '+AR_D[wd]+' — التاريخ يوم '+AR_D[d.wd],row:row});
+    if(iWd>=0){ const wd=wdOf(r[iWd]); if(wd!=null&&wd!==d.wd)issues.wdMismatch.push({name:name,code:code,detail:'مكتوب '+AR_D[wd]+' — التاريخ يوم '+AR_D[d.wd],row:row}); }
     if(worked>24)issues.over24.push({name:name,code:code,detail:fmtH(worked)+' ساعة',row:row});
     else if(worked>=16)issues.longShift.push({name:name,code:code,detail:fmtH(worked)+' ساعة',row:row});
-    if(!code){
-      const empCode=EMP_BY_NAME[norm(name)]||"";
-      issues.unknown.push({name:name,code:'—',row:row,
-        detail:empCode?('الكود ناقص — اسمه في القايمة بكود '+empCode):'الكود ناقص والاسم مش في قايمة الموظفين'});
-    } else if(empCodes.size&&!empCodes.has(code)&&!empNames.has(norm(name))){
+    if(empCodes.size&&code&&!empCodes.has(code)&&!empNames.has(norm(name)))
       issues.unknown.push({name:name,code:code,detail:'الكود «'+code+'» مش في قايمة الموظفين',row:row});
-    }
+    else if(!code&&empCodes.size)
+      issues.unknown.push({name:name,code:'—',row:row,detail:'الكود ناقص'+(EMP_BY_NAME[norm(name)]?(' — اسمه في القايمة بكود '+EMP_BY_NAME[norm(name)]):'')});
+    if(emp&&emp.enabled===false)issues.inactive.push({name:name,code:code,detail:'مفعّل = لا في قايمة الموظفين',row:row});
     const key=(code||norm(name))+'|'+isoOf(dd);
     if(seen[key])issues.dup.push({name:name,code:code,detail:isoOf(dd),row:row});
     seen[key]=1;
     const storedH=parseFloat(arDigits(String(r[iH]==null?'':r[iH])).replace(',','.'));
     const storedOT=(iOT>=0?parseFloat(arDigits(String(r[iOT]==null?'':r[iOT])).replace(',','.')):NaN);
-    const rec={name:name,code:code,d:dd,shift:String(r[iS]||"").trim(),inM:inM,outM:outM,worked:worked,
+    const basis=basisFor(code,shift);
+    const rule=(code&&BASIS[code]>0)?('e'+code):(natRuleOf(code)||'def');
+    const rec={name:name,code:code,d:dd,shift:shift,inM:inM,outM:outM,worked:worked,basis:basis,
       id:'',natRaw:'',nat:'',natSrc:'',note:(iNo>=0?String(r[iNo]||"").trim():''),
       storedH:isFinite(storedH)?storedH:null,storedOT:isFinite(storedOT)?storedOT:null};
-    const rule=savedRule(code||name);
     const ot=calcOT(worked,dd,rule);
     if(ot<0||(rec.storedOT!=null&&rec.storedOT<0))
-      issues.negOT.push({name:name,code:code,detail:'إضافي '+fmtH(ot)+' · ساعات '+fmtH(worked)+' · أساس '+fmtH(basisOf(rule)),row:row});
+      issues.negOT.push({name:name,code:code,detail:'إضافي '+fmtH(ot)+' · ساعات '+fmtH(worked)+' · أساس '+fmtH(basis),row:row});
+    rec.alert=(worked<basis)?'أقل من الأساس':((worked>=16)?'وردية طويلة':'');
     out.recs.push(rec);
   }
   out.issues=issues;
@@ -1277,6 +1393,7 @@ function buildChecks(issues,period){
   add('longShift','ساعات ≥ ١٦ متصلة',issues.longShift,'راجعها — غالبًا خروج متنسي');
   add('over24','ساعات أكبر من ٢٤',issues.over24,'');
   add('noTime','سجل من غير دخول أو خروج',issues.noTime,'');
+  add('inactive','موظف مفعّل = لا',issues.inactive,'سجلات لموظف متوقف — راجعها قبل ما تتحسب');
   const total=G.reduce((s,g)=>s+g.items.length,0);
   return {period:period,groups:G,total:total,at:Date.now()};
 }
@@ -1286,12 +1403,15 @@ function applyWorkbook(wb,fname,size){
   const regName=pickTab(wb,TAB_KEYS.reg);
   if(!regName){ uploadErr('الملف مفيهوش تاب «التسجيل». التابات اللي فيه: '+(wb.SheetNames||[]).join(' · ')); return; }
   const empName=pickTab(wb,TAB_KEYS.emp), setName=pickTab(wb,TAB_KEYS.set), hrName=pickTab(wb,TAB_KEYS.hr);
-  EMP_MASTER=[]; NAT_EMP={}; SHEET_NAT={};
+  EMP_MASTER=[]; NAT_EMP={}; SHEET_NAT={}; BASIS={}; SHIFTS={}; SET_FROM=''; SET_TO='';
+  FRIDAY_ALL=true; CUT_DAY=25;
   if(empName){ const er=sheetArr(wb,empName); if(er)empFromRows(er); }
   if(setName){ const sr=sheetArr(wb,setName); if(sr)setFromRows(sr); }
+  computeBasis();
+  const setP=(SET_FROM&&SET_TO)?{from:SET_FROM,to:SET_TO}:null;
   const hrP=hrName?periodFromHR(sheetArr(wb,hrName)):null;
   const regRows=sheetArr(wb,regName)||[];
-  let period=PERIOD_CFG||hrP;
+  let period=PERIOD_CFG||setP||hrP;
   if(!period){
     /* لو مفيش فترة في الملف: أقل وأكبر تاريخ في السجلات */
     const hi0=headerRow(regRows,'الاسم');
@@ -1315,7 +1435,9 @@ function applyWorkbook(wb,fname,size){
   fillNat(RECS);
   DATA_CHECKS=buildChecks(res.issues,period);
   FILE_INFO={name:fname||'ملف',size:size||0,at:Date.now(),tabs:(wb.SheetNames||[]).slice(),
-    period:period,records:RECS.length,employees:(EMP_MASTER||[]).length};
+    period:period,records:RECS.length,employees:(EMP_MASTER||[]).length,
+    basis:BASIS,shifts:SHIFTS,friday:FRIDAY_ALL,cut:CUT_DAY,mult:OT_MULT,defH:RULES.def.h,
+    hasEmpTab:!!empName,hasSetTab:!!setName,empRows:(EMP_MASTER||[]).length};
   SYNC=new Date();
   saveCache();
   setNet(true,'ملف: '+FILE_INFO.name+' · '+RECS.length+' سجل · '+clock(SYNC));
@@ -2949,8 +3071,8 @@ let R_RULE="iq";
 function savedRule(code){
   if(!code)return 'def';
   if(NAT_CODE_EXC[code])return NAT_CODE_EXC[code];    /* استثناء متأكد من خالد */
-  if(SHEET_NAT[code])return SHEET_NAT[code];          /* جنسية الموظف من قايمة الموظفين */
   try{ const m=JSON.parse(localStorage.getItem("ovq_rules")||"{}"); if(m[code])return m[code]; }catch(e){}
+  if(SHEET_NAT[code])return SHEET_NAT[code];          /* الأساس المحسوب أو جنسية الموظف */
   return 'def';                                        /* مش معروف → أساس افتراضي 8 ساعات + تنبيه */
 }
 /* كتابة في الشيت عبر الـWeb App — لو مش منشور بترجع false */
