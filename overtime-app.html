@@ -1171,7 +1171,8 @@ function empFromRows(rows){
         iNat=idx(['Nationality','الجنسية']), iJ=idx(['المسمى الوظيفي','الوظيفة','Job']),
         iShift=idx(['الوردية','Shift']), iBasis=idx(['أساس الساعات','اساس الساعات','Basis']),
         iEn=idx(['مفعّل','مفعل','فعال','Active','Enabled']), iTeam=idx(['ضمن فريق','الفريق']),
-        iSup=idx(['المسؤول']), iHire=idx(['Hiring Date','تاريخ التعيين']), iMob=idx(['موبايل','Mobile']);
+        iSup=idx(['المسؤول']), iHire=idx(['Hiring Date','تاريخ التعيين']), iMob=idx(['موبايل','Mobile']),
+        iTerm=idx(['تاريخ الترك','تاريخ الاستقالة','Termination Date','Termination']);
   RAW_EMP={hi:hi,H:H,rows:rows};
   for(const r of rows.slice(hi+1)){
     const code=arDigits(String(r[iC]||"")).trim(), name=String(r[iN]||"").trim();
@@ -1187,7 +1188,8 @@ function empFromRows(rows){
     const emp={code:code,name:name,nat:nat,natRaw:natRaw,job:String(r[iJ]||"").trim(),
       shift:String(r[iShift]||"").trim(),basis:(basisRaw>0?basisRaw:0),enabled:enabled,
       team:(iTeam>=0?String(r[iTeam]||"").trim():''),sup:(iSup>=0?String(r[iSup]||"").trim():''),
-      hired:(iHire>=0?String(r[iHire]||"").trim():''),mobile:(iMob>=0?String(r[iMob]||"").trim():"")};
+      hired:(iHire>=0?String(r[iHire]||"").trim():''),term:(iTerm>=0?String(r[iTerm]||"").trim():''),
+      mobile:(iMob>=0?String(r[iMob]||"").trim():"")};
     if(name&&code&&!EMP_BY_NAME[norm(name)])EMP_BY_NAME[norm(name)]=code;
     if(code)EMP_BY_CODE[code]=emp;
     EMP_MASTER.push(emp);
@@ -1331,7 +1333,7 @@ function recsFromRows(rows,period){
   RAW_REG={hi:hi,H:H,rows:rows};
   const empCodes=new Set((EMP_MASTER||[]).map(e=>String(e.code||'').trim()).filter(Boolean));
   const empNames=new Set((EMP_MASTER||[]).map(e=>norm(e.name)).filter(Boolean));
-  const issues={badDate:[],outPeriod:[],dup:[],negOT:[],unknown:[],wdMismatch:[],longShift:[],over24:[],noTime:[],inactive:[]};
+  const issues={badDate:[],outPeriod:[],dup:[],negOT:[],unknown:[],wdMismatch:[],longShift:[],over24:[],noTime:[],inactive:[],beforeHire:[],afterTerm:[],nameDiff:[]};
   const seen={};
   for(let i=hi+1;i<rows.length;i++){
     const r=rows[i]||[];
@@ -1350,7 +1352,16 @@ function recsFromRows(rows,period){
     if(DAY_BASIS==='out'&&outM<inM)dd=addDays(d,1);
     const emp=EMP_BY_CODE[code]||EMP_MASTER.find(e=>norm(e.name)===norm(name))||null;
     let shift=String(r[iS]||"").trim();
-    if(!shift&&emp)shift=emp.shift||'';
+    if(!shift&&emp)shift=emp.shift||'';   /* وردية السجل هي الصح، ووردية الموظف افتراضية بس */
+    let dispName=name;
+    if(emp){
+      if(norm(emp.name)!==norm(name))issues.nameDiff.push({name:name,code:code,detail:'في القايمة: '+emp.name,row:row});
+      if(emp.name)dispName=emp.name;
+      const hd=emp.hired?parseDate(emp.hired,null,null):null;
+      if(hd&&dd.t<hd.t)issues.beforeHire.push({name:dispName,code:code,detail:isoOf(dd)+' قبل التعيين ('+isoOf(hd)+')',row:row});
+      const td=emp.term?parseDate(emp.term,null,null):null;
+      if(td&&dd.t>td.t)issues.afterTerm.push({name:dispName,code:code,detail:isoOf(dd)+' بعد تاريخ الترك ('+isoOf(td)+')',row:row});
+    }
     if(period&&(isoOf(dd)<period.from||isoOf(dd)>period.to))issues.outPeriod.push({name:name,code:code,detail:isoOf(dd),row:row});
     if(iWd>=0){ const wd=wdOf(r[iWd]); if(wd!=null&&wd!==d.wd)issues.wdMismatch.push({name:name,code:code,detail:'مكتوب '+AR_D[wd]+' — التاريخ يوم '+AR_D[d.wd],row:row}); }
     if(worked>24)issues.over24.push({name:name,code:code,detail:fmtH(worked)+' ساعة',row:row});
@@ -1367,7 +1378,7 @@ function recsFromRows(rows,period){
     const storedOT=(iOT>=0?parseFloat(arDigits(String(r[iOT]==null?'':r[iOT])).replace(',','.')):NaN);
     const basis=basisFor(code,shift);
     const rule=(code&&BASIS[code]>0)?('e'+code):(natRuleOf(code)||'def');
-    const rec={name:name,code:code,d:dd,shift:shift,inM:inM,outM:outM,worked:worked,basis:basis,
+    const rec={name:dispName,rawName:name,code:code,d:dd,shift:shift,inM:inM,outM:outM,worked:worked,basis:basis,
       id:'',natRaw:'',nat:'',natSrc:'',note:(iNo>=0?String(r[iNo]||"").trim():''),
       storedH:isFinite(storedH)?storedH:null,storedOT:isFinite(storedOT)?storedOT:null};
     const ot=calcOT(worked,dd,rule);
@@ -1394,6 +1405,9 @@ function buildChecks(issues,period){
   add('over24','ساعات أكبر من ٢٤',issues.over24,'');
   add('noTime','سجل من غير دخول أو خروج',issues.noTime,'');
   add('inactive','موظف مفعّل = لا',issues.inactive,'سجلات لموظف متوقف — راجعها قبل ما تتحسب');
+  add('beforeHire','سجل بتاريخ قبل التعيين',issues.beforeHire,'');
+  add('afterTerm','سجل بعد تاريخ الترك',issues.afterTerm,'');
+  add('nameDiff','الاسم في السجل مختلف عن قايمة الموظفين',issues.nameDiff,'ملاحظة مش خطأ — الاسم المعروض من القايمة');
   const total=G.reduce((s,g)=>s+g.items.length,0);
   return {period:period,groups:G,total:total,at:Date.now()};
 }
