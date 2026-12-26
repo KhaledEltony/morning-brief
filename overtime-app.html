@@ -1545,7 +1545,7 @@ function rebuildChecks(){
 
 /* ================= شاشات ================= */
 function show(id){
-  ["scHub","scSearch","scEmp","scReport","scSettings","scAppr","scPick"].forEach(x=>{const el=document.getElementById(x); if(el)el.classList.add("hide");});
+  ["scHub","scSearch","scEmp","scReport","scSettings","scAppr","scPick","scRecs","scEmps"].forEach(x=>{const el=document.getElementById(x); if(el)el.classList.add("hide");});
   VIEW = id==="scReport"?"report":(id==="scSettings"?"settings":(id==="scEmp"?"emp":(id==="scSearch"?"search":(id==="scAppr"?"appr":(id==="scPick"?"pick":"home")))));
   saveView();
   const nH=document.getElementById("navHub"), nS=document.getElementById("navSearch"), nR=document.getElementById("navReport");
@@ -1629,12 +1629,16 @@ function renderHome(){
 function kpiRange(){
   if(!RECS.length)return null;
   const ps=periodList();
-  if(MCHIP==="all"||!ps.length){
+  if(MCHIP==="all"){
     const {min,max}=dataRange();
     return {from:isoOf(dateFromT(min)),to:isoOf(dateFromT(max)),label:"كل الفترة"};
   }
-  const p=ps.find(x=>x.key===MCHIP)||ps[ps.length-1];
-  return p?{from:p.from,to:p.to,label:p.short+" · "+p.range}:null;
+  if(MCHIP){
+    const p=ps.find(x=>x.key===MCHIP);
+    if(p)return {from:p.from,to:p.to,label:p.short+" · "+p.range};
+  }
+  const P0=curPeriod();
+  return {from:P0.from,to:P0.to,label:"الفترة المرفوعة"};
 }
 function renderHubKpi(){
   const box=document.getElementById("hubKpi"); if(!box)return;
@@ -4041,7 +4045,7 @@ function delNew(i){
   a.splice(i,1); writeNew(a); renderNew(); toast("اتشال");
 }
 
-let MCHIP="all";
+let MCHIP="";
 const P2=n=>String(n).padStart(2,"0");
 function dataRange(){
   const ds=RECS.map(r=>r.d.t);
