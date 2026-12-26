@@ -760,10 +760,7 @@ header{background:transparent!important;border-bottom:0!important;box-shadow:non
       <div class="note" id="buildTag" style="padding:8px 0 0;opacity:.6;font-size:11px"></div>
     </div>
     <div class="settabs">
-      <button class="on" id="setTab2" onclick="setSetTab('rec')">سجلاتي</button>
-      <button id="setTab4" onclick="setSetTab('clean')">تنظيف</button>
-      <button id="setTab5" onclick="setSetTab('log')">السجل</button>
-      <button id="setTab6" onclick="setSetTab('rules')">القواعد</button>
+      <button class="on" id="setTab6" onclick="setSetTab('rules')">قواعد الحساب</button>
     </div>
     <div id="setBody"></div>
   </section>
@@ -1604,7 +1601,7 @@ function toast(msg){const t=document.createElement("div");t.textContent=msg;
 
 let PENDING=(location.hash||"").replace("#","");
 let VIEW="home";
-function saveView(){ try{ localStorage.setItem("ovq_view",VIEW); }catch(e){} }
+function saveView(){ try{ localStorage.setItem("ovq_app_view",VIEW); }catch(e){} }
 function renderAll(){
   try{updateSetBadge();}catch(e){}
   try{loadPending(true);}catch(e){}
@@ -1614,7 +1611,7 @@ function renderAll(){
   if(PENDING==="search"){PENDING="";goSearch();return;}
   if(PENDING==="add"){PENDING="";renderHome();addSoon();return;}
   let v="home", e=null;
-  try{ v=localStorage.getItem("ovq_view")||"home"; e=localStorage.getItem("ovq_emp")||null; }catch(_){}
+  try{ v=localStorage.getItem("ovq_app_view")||"home"; e=localStorage.getItem("ovq_app_emp")||null; }catch(_){}
   if(v==="emp"&&e&&RECS.length){ EMP=e; renderEmp(); return; }
   if(v==="report"&&RECS.length){ showReport(); return; }
   if(v==="settings"){ openSettings(); return; }
@@ -2194,7 +2191,7 @@ function empList(list){
 
 function renderEmp(){
   show("scEmp");
-  try{ localStorage.setItem("ovq_emp",EMP); }catch(e){}
+  try{ localStorage.setItem("ovq_app_emp",EMP); }catch(e){}
   const all=RECS.filter(r=>(r.code||r.name)===EMP);
   if(!all.length){EMP=null;renderHome();return;}
   document.getElementById("hdTitle").textContent=all[0].name;
@@ -2362,7 +2359,7 @@ function onHour(){
 
 function goHome(){
   EMP=null;
-  try{ localStorage.removeItem("ovq_emp"); }catch(e){}
+  try{ localStorage.removeItem("ovq_app_emp"); }catch(e){}
   document.getElementById("dFrom").value=""; document.getElementById("dTo").value="";
   renderHome();
   window.scrollTo(0,0);
@@ -4479,7 +4476,7 @@ function openSettings(){
   try{ syncThemeUI(); }catch(e){}
   window.scrollTo(0,0);
 }
-let SET_TAB="rec";
+let SET_TAB="rules";
 if(SET_TAB==="imp")SET_TAB="rec";
 function setSetTab(t){
   SET_TAB=t;
@@ -4600,7 +4597,7 @@ function renderSettings(){
   if(SET_TAB==="clean"){ renderClean(box); return; }
   if(SET_TAB==="log"){ renderAudit(box); return; }
   if(SET_TAB==="rules"){ renderRules(box); return; }
-  renderRecords(box);
+  renderRules(box);
 }
 
 function reaudit(){ loadData(true); renderHubFix(); }
