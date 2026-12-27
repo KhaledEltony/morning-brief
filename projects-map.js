@@ -492,10 +492,14 @@
     pts.delete(e.pointerId);
     if (pts.size === 0) {
       canvas.classList.remove("drag");
-      if (wasSingle && panning && dragMoved < 9 && state.collapsed) { explodeAll(); }
+      if (wasSingle && panning && dragMoved < 9 && !tapEl) { closeSheet(); }
       else if (wasSingle && panning && dragMoved < 9 && tapEl) {
         var nd = state.byId[tapEl.dataset.id];
-        if (nd) { openNode(nd); centerOn(nd); }
+        if (nd) {
+          if (nd.open && nd.kids && nd.kids.length) {
+            nd.open = false; closeSheet(); layout(); render(); fitAll(260);
+          } else { openNode(nd); centerOn(nd); }
+        }
       }
       panning = false; tapEl = null; pinch = null;
     } else if (pts.size === 1) {
@@ -833,7 +837,11 @@
     var el = e.target.closest(".node");
     if (!el) return;
     e.preventDefault();
-    if (el.dataset.id && state.byId[el.dataset.id]) { openNode(state.byId[el.dataset.id]); centerOn(state.byId[el.dataset.id]); }
+    var knd = el.dataset.id ? state.byId[el.dataset.id] : null;
+    if (knd) {
+      if (knd.open && knd.kids && knd.kids.length) { knd.open = false; closeSheet(); layout(); render(); fitAll(260); }
+      else { openNode(knd); centerOn(knd); }
+    }
   });
 
   /* ---------------- آخر تحديث لكل تطبيق (من GitHub) ---------------- */
@@ -924,10 +932,20 @@
     setTimeout(function () { eachVisible(function (n) { n.el.style.transitionDelay = ""; }); }, 1300);
     try { localStorage.setItem("kp-map-intro", "1"); } catch (e) {}
   }
+  function collapseEverything() {
+    walkAll(function (n) { n.open = false; });
+    closeSheet();
+    layout();
+    render();
+    fitAll(320);
+  }
+
   function initIntro() {
     // مقدمة بسيطة: fade على نفس العقد — مفيش نسخ ولا إخفاء ولا أي عنصر بيحجب اللمس
     document.body.classList.remove("intro");
     state.collapsed = false;
+    var ca = document.getElementById("collapseAllBtn");
+    if (ca) ca.addEventListener("click", function (ev) { ev.stopPropagation(); collapseEverything(); });
     var btn = document.getElementById("boomBtn");
     if (btn) btn.hidden = true;
     document.body.classList.add("mapfade");
