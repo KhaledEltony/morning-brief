@@ -9,7 +9,8 @@
   var COLORS = { blue: "var(--blue)", orange: "var(--orange)", green: "var(--green)", purple: "var(--purple)",
                  teal: "var(--teal)", indigo: "#5e5ce6", pink: "#ff2d55", grey: "var(--grey)" };
   var G = { leafW: 202, leafH: 70, leafGap: 12, hubW: 178, hubH: 58, colGap: 54,
-            centerW: 238, centerH: 112, groupGap: 44, pad: 46, arm: 58 };
+            centerW: 238, centerH: 112, groupGap: 44, pad: 46, arm: 58,
+            kidW: 196, kidH: 62, kidGap: 9, kidCol: 46 };
   var MIN_S = 0.22, MAX_S = 2.1;
 
   var root = document.documentElement;
@@ -120,6 +121,22 @@
       nodes = nodes.concat(fresh);
     }
 
+    // عقد التفاصيل (kids) — كل عقدة يتيمه
+    function normKids(list, parentId) {
+      if (!Array.isArray(list)) return [];
+      return list.map(function (k, i) {
+        var id = k.id || (parentId + "-" + i);
+        return { id: id, name: k.name || "تفصيلة", short: k.short || k.name || "تفصيلة",
+                 detail: k.detail || "", kind: k.kind || "تفصيلة", status: k.status || "",
+                 updated: k.updated || "", url: k.url || "", gh: "", num: 0, wait: "",
+                 open: false, portal: false, kids: normKids(k.kids, id) };
+      });
+    }
+    (map.nodes || []).forEach(function (src, i) {
+      var n = nodes[i];
+      if (n && src.kids) n.kids = normKids(src.kids, n.id);
+    });
+
     nodes.forEach(function (n) {
       var b = byBranch[n.branch];
       if (!b) { b = byBranch.auto || branches[0]; n.branch = b.id; }
@@ -133,6 +150,11 @@
     }).filter(function (l) { return l.from !== l.to; });
     state.byId = {};
     nodes.forEach(function (n) { state.byId[n.id] = n; });
+    function colorKids(n) {
+      if (!n.kids) return;
+      n.kids.forEach(function (k) { k.color = n.color; k.branchTitle = n.branchTitle; k.branch = n.branch; k.parent = n.id; colorKids(k); state.byId[k.id] = k; });
+    }
+    nodes.forEach(function (n) { if (n.kids) n.kids.forEach(function (k) { k.color = n.color; k.branchTitle = n.branchTitle; k.parent = n.id; colorKids(k); state.byId[k.id] = k; }); });
     state.center = map.center || { title: "خالد", detail: "" };
 
     layout();
@@ -141,29 +163,55 @@
     fitInitial();
     loadDates();
     stamp();
-    setTimeout(function () { document.getElementById("hint").classList.add("on"); }, 500);
+    initIntro();
+    setTimeout(function () { if (!state.collapsed) document.getElementById("hint").classList.add("on"); }, 500);
     setTimeout(function () { document.getElementById("hint").classList.remove("on"); }, 6500);
   }
 
   /* ---------------- التخطيط ---------------- */
+  function subH(n) {
+    if (!n.open || !n.kids || !n.kids.length) return G.leafH;
+    var t = 0;
+    n.kids.forEach(function (k, i) { t += subH(k) + (i ? G.kidGap : 0); });
+    return Math.max(G.leafH, t);
+  }
+  function walkAll(fn) {
+    function rec(n, d) { fn(n, d); if (n.kids) n.kids.forEach(function (k) { rec(k, d + 1); }); }
+    state.branches.forEach(function (b) { b.nodes.forEach(function (n) { rec(n, 0); }); });
+  }
+
   function layout() {
     var sides = { R: [], L: [] };
-    var counts = { R: 0, L: 0 };
-    state.branches.forEach(function (b) { b.nodes.forEach(function () { counts[b.side]++; }); });
     state.branches.forEach(function (b) { sides[b.side].push(b); });
-
     var minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
     function grow(x, y, w, h) {
       if (x < minX) minX = x; if (y < minY) minY = y;
       if (x + w > maxX) maxX = x + w; if (y + h > maxY) maxY = y + h;
+    }
+    function place(n, x, y, allotted, depth, side) {
+      var w = depth === 0 ? G.leafW : G.kidW;
+      var h = depth === 0 ? G.leafH : G.kidH;
+      n.x = x; n.y = y + (allotted - h) / 2; n.w = w; n.h = h; n.depth = depth; n.side = side;
+      grow(n.x, n.y, w, h);
+      if (!n.open || !n.kids || !n.kids.length) return;
+      var total = 0;
+      n.kids.forEach(function (k, i) { total += subH(k) + (i ? G.kidGap : 0); });
+      var cy = y + (allotted - total) / 2;
+      n.kids.forEach(function (k) {
+        var al = subH(k);
+        var kx = side === "R" ? x + w + G.kidCol : x - G.kidCol - G.kidW;
+        place(k, kx, cy, al, depth + 1, side);
+        cy += al + G.kidGap;
+      });
     }
 
     ["R", "L"].forEach(function (side) {
       var list = sides[side];
       var total = 0;
       list.forEach(function (b, i) {
-        var n = b.nodes.length;
-        b.gh = Math.max(n * G.leafH + (n - 1) * G.leafGap, G.hubH);
+        var t = 0;
+        b.nodes.forEach(function (nd, j) { t += subH(nd) + (j ? G.leafGap : 0); });
+        b.gh = Math.max(t, G.hubH);
         total += b.gh + (i < list.length - 1 ? G.groupGap : 0);
       });
       var y = -total / 2;
@@ -171,13 +219,13 @@
       var leafX = side === "R" ? G.centerW / 2 + G.arm + G.hubW + G.colGap
                                : -(G.centerW / 2 + G.arm + G.hubW + G.colGap + G.leafW);
       list.forEach(function (b) {
-        var n = b.nodes.length;
-        var span = n * G.leafH + (n - 1) * G.leafGap;
-        var startY = y + (b.gh - span) / 2;
-        b.nodes.forEach(function (nd, j) {
-          nd.x = leafX; nd.y = startY + j * (G.leafH + G.leafGap);
-          nd.w = G.leafW; nd.h = G.leafH; nd.side = side;
-          grow(nd.x, nd.y, nd.w, nd.h);
+        var t = 0;
+        b.nodes.forEach(function (nd, j) { t += subH(nd) + (j ? G.leafGap : 0); });
+        var cy = y + (b.gh - t) / 2;
+        b.nodes.forEach(function (nd) {
+          var al = subH(nd);
+          place(nd, leafX, cy, al, 0, side);
+          cy += al + G.leafGap;
         });
         b.x = hubX; b.y = y + (b.gh - G.hubH) / 2; b.w = G.hubW; b.h = G.hubH;
         grow(b.x, b.y, b.w, b.h);
@@ -189,7 +237,7 @@
     grow(-G.centerW / 2, -G.centerH / 2, G.centerW, G.centerH);
 
     var dx = -minX + G.pad, dy = -minY + G.pad;
-    state.nodes.forEach(function (n) { n.x += dx; n.y += dy; });
+    walkAll(function (n) { n.x += dx; n.y += dy; });
     state.branches.forEach(function (b) { b.x += dx; b.y += dy; });
     state.cx = -minX + G.pad; state.cy = -minY + G.pad;
     state.W = maxX - minX + G.pad * 2;
@@ -220,11 +268,34 @@
            " " + p1[0].toFixed(1) + "," + p1[1].toFixed(1);
   }
 
+  function nodeEl(nd, depth) {
+    var e = document.createElement("div");
+    e.className = "node " + (depth === 0 ? "leaf" : depth === 1 ? "kid" : "gk") + (nd.side === "L" ? " side-L" : " side-R");
+    e.style.cssText = "left:" + nd.x + "px;top:" + nd.y + "px;width:" + nd.w + "px;height:" + nd.h + "px";
+    e.style.setProperty("--c", nd.color);
+    e.dataset.id = nd.id;
+    e.setAttribute("role", "button");
+    e.setAttribute("tabindex", "0");
+    var num = nd.num ? '<b class="num">' + nd.num + "</b>" : "";
+    var car = (nd.kids && nd.kids.length) ? '<span class="car">' + (nd.open ? "\u2212" : "+") + "</span>" : "";
+    e.innerHTML = '<div class="nm">' + num + "<span>" + esc(nd.name) + "</span>" + car + "</div>" +
+      (nd.detail ? '<div class="dt">' + esc(nd.detail) + "</div>" : "") +
+      '<div class="dtx" data-date></div>';
+    nd.el = e;
+    state.el[nd.id] = e;
+    return e;
+  }
+
   function render() {
-    // العقد
     Object.keys(state.el).forEach(function (k) { var e = state.el[k]; if (e && e.parentNode) e.parentNode.removeChild(e); });
     state.el = {};
     var frag = document.createDocumentFragment();
+    var links = [];
+    function walk(n, parent, depth) {
+      frag.appendChild(nodeEl(n, depth));
+      if (parent) links.push({ a: parent, b: n, color: n.color, w: depth === 0 ? 2 : 1.6, op: depth === 0 ? 0.42 : 0.36 });
+      if (n.open && n.kids) n.kids.forEach(function (k) { walk(k, n, depth + 1); });
+    }
     state.branches.forEach(function (b) {
       var h = document.createElement("div");
       h.className = "node hub" + (b.side === "L" ? " side-L" : " side-R");
@@ -235,54 +306,46 @@
       h.innerHTML = '<div class="nm">' + esc(b.title) + "</div>" + (b.detail ? '<div class="dt">' + esc(b.detail) + "</div>" : "");
       h.addEventListener("click", function (ev) { ev.stopPropagation(); if (dragMoved > 9) return; pickBranch(b); });
       b.el = h; frag.appendChild(h);
-      b.nodes.forEach(function (nd) {
-        var e = document.createElement("div");
-        e.className = "node leaf" + (nd.side === "L" ? " side-L" : " side-R");
-        e.style.cssText = "left:" + nd.x + "px;top:" + nd.y + "px;width:" + nd.w + "px;height:" + nd.h + "px";
-        e.style.setProperty("--c", nd.color);
-        e.dataset.id = nd.id;
-        e.setAttribute("role", "button");
-        e.setAttribute("tabindex", "0");
-        e.innerHTML = '<div class="nm"><b class="num">' + (nd.num || "") + "</b><span>" + esc(nd.name) + "</span></div>" +
-          (nd.detail ? '<div class="dt">' + esc(nd.detail) + "</div>" : "") +
-          '<div class="dtx" data-date></div>';
-        nd.el = e; state.el[nd.id] = e; frag.appendChild(e);
-      });
+      b.nodes.forEach(function (nd) { walk(nd, null, 0); });
     });
     var c = document.createElement("div");
     c.className = "node center";
+    c.id = "centerNode";
+    c.addEventListener("click", function (ev) { ev.stopPropagation(); if (state.collapsed) explodeAll(); });
     c.style.cssText = "left:" + (state.cx - G.centerW / 2) + "px;top:" + (state.cy - G.centerH / 2) + "px;width:" + G.centerW + "px;height:" + G.centerH + "px";
     c.innerHTML = '<div class="nm">' + esc(state.center.title) + "</div>" + (state.center.detail ? '<div class="dt">' + esc(state.center.detail) + "</div>" : "");
     frag.appendChild(c);
     stage.appendChild(frag);
     paintDates();
 
-    // الروابط
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     var paths = [];
     state.branches.forEach(function (b) {
       paths.push({ d: curve({ x: state.cx - G.centerW / 2, y: state.cy - G.centerH / 2, w: G.centerW, h: G.centerH }, b),
-                   color: b.color, cls: "eb" });
+                   color: b.color, cls: "eb", w: 2, op: 0.32 });
       b.nodes.forEach(function (nd) {
-        paths.push({ d: curve(b, nd), color: b.color, cls: "eb" });
+        paths.push({ d: curve(b, nd), color: b.color, cls: "eb", w: 2, op: 0.3 });
       });
+    });
+    links.forEach(function (l) {
+      paths.push({ d: curve(l.a, l.b), color: l.color, cls: "eb", w: l.w, op: l.op });
     });
     state.links.forEach(function (l) {
       var a = state.byId[l.from], b = state.byId[l.to];
       if (!a || !b) return;
       l.d = curve(a, b);
-      paths.push({ d: l.d, color: "var(--grey)", cls: "ex" + (l.type === "probable" ? " probable" : ""), link: l });
+      paths.push({ d: l.d, color: "var(--grey)", cls: "ex" + (l.type === "probable" ? " probable" : ""), link: l, w: 1.4, op: 0.12 });
     });
     paths.forEach(function (p) {
       var el = document.createElementNS("http://www.w3.org/2000/svg", "path");
       el.setAttribute("d", p.d);
       el.setAttribute("class", p.cls);
-      el.setAttribute("stroke-width", p.cls === "eb" ? "2" : "1.4");
+      el.setAttribute("stroke-width", p.w || 2);
+      if (p.op != null) el.style.opacity = p.op;
       el.style.color = p.color;
       if (p.link) { el.dataset.from = p.link.from; el.dataset.to = p.link.to; p.link.el = el; }
       svg.appendChild(el);
     });
-    // أسماء روابط الفروع (تظهر عند التحديد)
     state.links.forEach(function (l) {
       if (!l.d) return;
       var t = document.createElementNS("http://www.w3.org/2000/svg", "text");
@@ -296,10 +359,12 @@
       svg.appendChild(t);
     });
     applyLinksMode();
+    if (state.selId && state.el[state.selId]) state.el[state.selId].classList.add("sel");
+    dimPass();
   }
 
   function paintDates() {
-    state.nodes.forEach(function (n) {
+    walkAll(function (n) {
       if (!n.el) return;
       var box = n.el.querySelector("[data-date]");
       if (!box) return;
@@ -427,7 +492,8 @@
     pts.delete(e.pointerId);
     if (pts.size === 0) {
       canvas.classList.remove("drag");
-      if (wasSingle && panning && dragMoved < 9 && tapEl) {
+      if (wasSingle && panning && dragMoved < 9 && state.collapsed) { explodeAll(); }
+      else if (wasSingle && panning && dragMoved < 9 && tapEl) {
         var nd = state.byId[tapEl.dataset.id];
         if (nd) { openNode(nd); centerOn(nd); }
       }
@@ -499,13 +565,13 @@
   function pickBranch(b) { setBranch(b.id); }
 
   var qEl = document.getElementById("q"), qClear = document.getElementById("qclear");
-  function applyFilter() {
+  function dimPass() {
     var q = state.q.toLowerCase();
     var hits = [];
-    state.nodes.forEach(function (n) {
+    walkAll(function (n) {
       var inBranch = state.branch === "all" || n.branch === state.branch;
-      var hay = (n.name + " " + n.short + " " + n.detail + " " + n.branchTitle + " " + n.kind + " " + (n.num || "")).toLowerCase();
-      var match = !q || (/^\d+$/.test(q) ? String(n.num) === q : hay.indexOf(q) >= 0);
+      var hay = (n.name + " " + (n.short || "") + " " + n.detail + " " + (n.branchTitle || "") + " " + (n.kind || "") + " " + (n.num || "")).toLowerCase();
+      var match = !q || (/^\d+$/.test(q) ? (n.num ? String(n.num) === q : false) : hay.indexOf(q) >= 0);
       var on = inBranch && match;
       if (n.el) {
         n.el.classList.toggle("dim", !on);
@@ -526,6 +592,25 @@
     });
     qClear.classList.toggle("on", !!state.q);
     return hits;
+  }
+  function applyFilter() {
+    if (state.q) {
+      var opened = false;
+      walkAll(function (n) {
+        if (!n.parent || !n.el) return;
+        var hay = (n.name + " " + (n.short || "") + " " + n.detail + " " + (n.kind || "")).toLowerCase();
+        var q = state.q.toLowerCase();
+        var match = /^\d+$/.test(q) ? false : hay.indexOf(q) >= 0;
+        if (!match) return;
+        var p = state.byId[n.parent];
+        while (p) {
+          if (!p.open) { p.open = true; opened = true; }
+          p = p.parent ? state.byId[p.parent] : null;
+        }
+      });
+      if (opened) { layout(); render(); }
+    }
+    return dimPass();
   }
   qEl.addEventListener("input", function () {
     state.q = this.value.trim().replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); }).trim();
@@ -581,8 +666,33 @@
     });
   }
 
+  function copyText(txt, btn) {
+    function done(ok) { if (btn) btn.textContent = ok ? "تم النسخ" : "مش قادر"; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.cssText = "position:fixed;top:-1000px;opacity:0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        ta.remove();
+        done(ok);
+      } catch (e) { done(false); }
+    }
+  }
+
   function openNode(nd) {
     state.sel = nd;
+    state.selId = nd.id;
+    if (nd.kids && nd.kids.length && !nd.open) {
+      nd.open = true;
+      layout();
+      render();
+    }
     Object.keys(state.el).forEach(function (k) { state.el[k].classList.toggle("sel", k === nd.id); });
     shKind.textContent = nd.kind || "مشروع";
     shBranch.style.setProperty("--c", nd.color);
@@ -603,6 +713,34 @@
     else { shGo.hidden = true; shGo.removeAttribute("href"); }
     var rel = state.links.filter(function (l) { return l.from === nd.id || l.to === nd.id; });
     shRelList.innerHTML = "";
+    var head = shRel.querySelector("h3");
+    if (nd.kids && nd.kids.length) {
+      head.textContent = "التفاصيل جواه · " + nd.kids.length;
+      nd.kids.forEach(function (k) {
+        var kb = document.createElement("button");
+        kb.type = "button";
+        kb.style.setProperty("--c", nd.color);
+        kb.innerHTML = "<i></i><span>" + esc(k.name) + '</span><span class="lb">' +
+          esc((k.kids && k.kids.length) ? k.kids.length + " عناصر" : (k.kind || "")) + "</span>";
+        kb.addEventListener("click", function () { openNode(k); centerOn(k); });
+        shRelList.appendChild(kb);
+      });
+      if (nd.open) {
+        var cb = document.createElement("button");
+        cb.type = "button";
+        cb.style.setProperty("--c", "var(--grey)");
+        cb.innerHTML = "<i></i><span>طي الفروع</span>";
+        cb.addEventListener("click", function () {
+          nd.open = false;
+          layout(); render();
+          openNode(nd);
+          centerOn(nd);
+        });
+        shRelList.appendChild(cb);
+      }
+    } else if (rel.length) {
+      head.textContent = "مرتبط بـ";
+    }
     rel.forEach(function (l) {
       var other = state.byId[l.from === nd.id ? l.to : l.from];
       if (!other) return;
@@ -614,13 +752,76 @@
       btn.addEventListener("click", function () { openNode(other); centerOn(other); });
       shRelList.appendChild(btn);
     });
-    shRel.hidden = !rel.length;
+    shRel.hidden = !rel.length && !(nd.kids && nd.kids.length);
+
+    // البروميت الأصلي
+    var pl = document.getElementById("shPromptList");
+    pl.innerHTML = "";
+    var pr = nd.prompts || [];
+    if (pr.length) {
+      pr.forEach(function (x) {
+        var w = document.createElement("div");
+        w.className = "pm";
+        w.innerHTML = '<div class="ptx">\u00ab' + esc(x.text) + '\u00bb</div><div class="pmeta"><span>' +
+          esc(fmtDate(x.date) || "") + (x.source ? " \u00b7 " + esc(x.source) : "") +
+          '</span><button class="cpy" type="button">نسخ</button></div>';
+        var btn = w.querySelector(".cpy");
+        btn.addEventListener("click", function () { copyText(x.text, btn); });
+        pl.appendChild(w);
+      });
+    } else {
+      pl.innerHTML = '<div class="pm"><div class="ptx nomem">البروميت الأصلي مش مسجّل</div>' +
+        '<div class="pmeta"><span>أقرب ملخص من الميموري: ' + esc(nd.detail || "—") + "</span></div></div>";
+    }
+
+    var dl = document.getElementById("dlPrompt");
+    dl.onclick = function () {
+      var lines = ["التطبيق رقم " + (nd.num || (nd.parent ? ((state.byId[nd.parent] || {}).num || "—") : "—")) + " · " + nd.name, ""];
+      if (pr.length) {
+        pr.forEach(function (x) {
+          lines.push("\u00ab" + x.text + "\u00bb");
+          lines.push((fmtDate(x.date) || "") + (x.source ? " \u00b7 " + x.source : ""));
+          lines.push("");
+        });
+      } else {
+        lines.push("البروميت الأصلي مش مسجّل");
+        lines.push("أقرب ملخص من الميموري: " + (nd.detail || "—"));
+      }
+      lines.push("— من خريطة المشاريع · خالد بورتال · " + fmtDate(new Date().toISOString().slice(0, 10)));
+      try {
+        var blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "prompt-" + (nd.num || "app") + ".txt";
+        document.body.appendChild(a); a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+      } catch (e) {}
+    };
+
+    // التالي/السابق بين التطبيقات بالترتيب الرقمي
+    var apps = state.nodes.slice().sort(function (a, b) { return (a.num || 0) - (b.num || 0); });
+    var cur = nd.num ? nd : null;
+    if (!cur && nd.parent) {
+      var p2 = state.byId[nd.parent];
+      while (p2 && !p2.num && p2.parent) p2 = state.byId[p2.parent];
+      cur = p2 && p2.num ? p2 : null;
+    }
+    var idx = cur ? apps.indexOf(cur) : -1;
+    var navPos = document.getElementById("navPos");
+    var prevB = document.getElementById("prevApp");
+    var nextB = document.getElementById("nextApp");
+    navPos.textContent = cur ? "تطبيق " + cur.num + " من " + apps.length : "";
+    prevB.disabled = idx <= 0;
+    nextB.disabled = idx < 0 || idx >= apps.length - 1;
+    prevB.onclick = function () { if (idx > 0) { var t = apps[idx - 1]; openNode(t); centerOn(t); } };
+    nextB.onclick = function () { if (idx >= 0 && idx < apps.length - 1) { var t = apps[idx + 1]; openNode(t); centerOn(t); } };
     sheet.classList.add("open");
     highlightLinks(nd);
   }
   function closeSheet() {
     sheet.classList.remove("open");
     state.sel = null;
+    state.selId = null;
     Object.keys(state.el).forEach(function (k) { state.el[k].classList.remove("sel"); });
     clearHL();
   }
@@ -687,6 +888,57 @@
     try { sessionStorage.removeItem("kp-ghdates"); } catch (e) {}
     location.replace(location.pathname + "?r=" + Date.now());
   });
+
+  /* ---------------- مقدمة الانفجار ---------------- */
+  function eachVisible(fn) {
+    walkAll(function (n) { if (n.el) fn(n); });
+    state.branches.forEach(function (b) { if (b.el) fn(b); });
+  }
+  function collapseAll() {
+    if (state.collapsed) return;
+    state.collapsed = true;
+    var maxD = 1;
+    eachVisible(function (n) {
+      var dx = state.cx - (n.x + n.w / 2), dy = state.cy - (n.y + n.h / 2);
+      n.el.style.setProperty("--ix", dx.toFixed(0) + "px");
+      n.el.style.setProperty("--iy", dy.toFixed(0) + "px");
+      n.el.style.transitionDelay = "0s";
+      maxD = Math.max(maxD, Math.sqrt(dx * dx + dy * dy));
+    });
+    state._maxD = maxD;
+    document.body.classList.add("intro");
+    var cn = document.getElementById("centerNode");
+    if (cn) cn.dataset.hint = "1";
+    document.getElementById("hint").classList.remove("on");
+  }
+  function explodeAll() {
+    if (!state.collapsed) return;
+    state.collapsed = false;
+    var maxD = state._maxD || 1;
+    eachVisible(function (n) {
+      var dx = parseFloat(n.el.style.getPropertyValue("--ix")) || 0;
+      var dy = parseFloat(n.el.style.getPropertyValue("--iy")) || 0;
+      n.el.style.transitionDelay = (Math.min(0.32, Math.sqrt(dx * dx + dy * dy) / maxD * 0.32)).toFixed(2) + "s";
+    });
+    document.body.classList.remove("intro");
+    setTimeout(function () { eachVisible(function (n) { n.el.style.transitionDelay = ""; }); }, 1300);
+    try { localStorage.setItem("kp-map-intro", "1"); } catch (e) {}
+  }
+  function initIntro() {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var seen = false;
+    try { seen = localStorage.getItem("kp-map-intro") === "1"; } catch (e) {}
+    var btn = document.getElementById("boomBtn");
+    if (btn) {
+      btn.hidden = false;
+      btn.addEventListener("click", function () {
+        if (state.collapsed) { explodeAll(); return; }
+        collapseAll();
+        setTimeout(explodeAll, 460);
+      });
+    }
+    if (!seen && !reduce) setTimeout(collapseAll, 380);
+  }
 
   window.addEventListener("resize", function () { apply(); });
 
