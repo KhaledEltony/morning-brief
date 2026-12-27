@@ -1,0 +1,573 @@
+{
+  "meta": {
+    "generated_from": [
+      "projects-map.json",
+      "projects.json"
+    ],
+    "generated_at": "2026-12-27",
+    "count": 44,
+    "portal_cards_matched": 8
+  },
+  "projects": [
+    {
+      "id": "portal-home",
+      "code": "APP-001",
+      "name": "الصفحة الرئيسية",
+      "short_name": "الرئيسية",
+      "url": "https://khaledeltony.github.io/morning-brief/",
+      "gh": "morning-brief/index.html",
+      "status": "live",
+      "branch_id": "portal",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "tasks",
+      "code": "APP-002",
+      "name": "المهام",
+      "short_name": "المهام",
+      "url": "https://khaledeltony.github.io/morning-brief/#tasks",
+      "gh": "morning-brief/index.html",
+      "status": "live",
+      "branch_id": "portal",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "projects-page",
+      "code": "APP-003",
+      "name": "المشاريع والتنبيهات",
+      "short_name": "المشاريع",
+      "url": "https://khaledeltony.github.io/morning-brief/projects.html",
+      "gh": "morning-brief/projects.html",
+      "status": "live",
+      "branch_id": "portal",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "sap-codes",
+      "code": "APP-004",
+      "name": "مكتبة أكواد SAP",
+      "short_name": "مكتبة SAP",
+      "url": "https://khaledeltony.github.io/morning-brief/sap-codes-preview.html",
+      "gh": "morning-brief/sap-codes-preview.html",
+      "status": "live",
+      "branch_id": "portal",
+      "in_portal_cards": true,
+      "portal_card": {
+        "name": "SAP Codes",
+        "desc": "مكتبة أكواد الساب: نسخ الكود كامل أو قسم قسم، مع حالة كل نسخة.",
+        "status": "live"
+      }
+    },
+    {
+      "id": "stock",
+      "code": "APP-005",
+      "name": "أرصدة المخازن",
+      "short_name": "الأرصدة",
+      "url": "https://khaledeltony.github.io/stock-balances/",
+      "gh": "stock-balances",
+      "status": "live",
+      "branch_id": "apps",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "signs",
+      "code": "APP-006",
+      "name": "صفحة اللافتات",
+      "short_name": "اللافتات",
+      "url": "https://khaledeltony.github.io/warehouse-signs/",
+      "gh": "warehouse-signs",
+      "status": "live",
+      "branch_id": "apps",
+      "in_portal_cards": true,
+      "portal_card": {
+        "name": "صفحة اللافتات",
+        "desc": "طباعة لافتات المخزن.",
+        "status": "live"
+      }
+    },
+    {
+      "id": "orders",
+      "code": "APP-007",
+      "name": "تطبيق الطلبيات",
+      "short_name": "الطلبيات",
+      "url": "https://khaledeltony.github.io/orders-form-x7k2m9/",
+      "gh": "orders-form-x7k2m9",
+      "status": "live",
+      "branch_id": "apps",
+      "in_portal_cards": true,
+      "portal_card": {
+        "name": "تطبيق الطلبيات",
+        "desc": "إدخال طلبيات المناطق وطباعة ورقة الطلبية.",
+        "status": "live"
+      }
+    },
+    {
+      "id": "overtime",
+      "code": "APP-008",
+      "name": "تطبيق الإضافي",
+      "short_name": "الإضافي",
+      "url": "https://khaledeltony.github.io/overtime-lookup/",
+      "gh": "overtime-lookup",
+      "status": "live",
+      "branch_id": "apps",
+      "in_portal_cards": true,
+      "portal_card": {
+        "name": "تطبيق الإضافي",
+        "desc": "تسجيل الورديات، الموافقات، وتقرير ساعات الإضافي.",
+        "status": "live"
+      }
+    },
+    {
+      "id": "overtime-file",
+      "code": "APP-009",
+      "name": "الإضافي من ملف إكسل",
+      "short_name": "إكسل الإضافي",
+      "url": "https://khaledeltony.github.io/morning-brief/overtime.html",
+      "gh": "morning-brief/overtime.html",
+      "status": "live",
+      "branch_id": "apps",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "morning-report",
+      "code": "APP-010",
+      "name": "التقرير الصباحي",
+      "short_name": "التقرير الصباحي",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "live",
+      "branch_id": "reports",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "weekly",
+      "code": "APP-011",
+      "name": "ملف الأربعاء",
+      "short_name": "ملف الأربعاء",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "live",
+      "branch_id": "reports",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "movement-report",
+      "code": "APP-012",
+      "name": "تقرير حركة المخازن",
+      "short_name": "حركة المخازن",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "live",
+      "branch_id": "reports",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "dash",
+      "code": "APP-013",
+      "name": "داشبورد حركة المخازن",
+      "short_name": "داشبورد الحركة",
+      "url": "https://khaledeltony.github.io/morning-brief/warehouse.html",
+      "gh": "morning-brief/warehouse.html",
+      "status": "live",
+      "branch_id": "reports",
+      "in_portal_cards": true,
+      "portal_card": {
+        "name": "داشبورد حركة المخازن",
+        "desc": "داشبورد إدارية من ملف حركة المخازن: مؤشرات وتنبيهات الأصناف وحركة الموظفين.",
+        "status": "live"
+      }
+    },
+    {
+      "id": "shipment",
+      "code": "APP-014",
+      "name": "تقرير الشحن",
+      "short_name": "الشحن",
+      "url": "https://khaledeltony.github.io/sales-dashboard/",
+      "gh": "sales-dashboard",
+      "status": "live",
+      "branch_id": "reports",
+      "in_portal_cards": true,
+      "portal_card": {
+        "name": "تقرير الشحن",
+        "desc": "داشبورد الشيبمنتات: العدد والكمية والقيمة بالدينار، مع فلتر الشهر والقناة والصنف.",
+        "status": "live"
+      }
+    },
+    {
+      "id": "analysis-old",
+      "code": "APP-015",
+      "name": "تحليل حركة المخازن",
+      "short_name": "تحليل الحركة",
+      "url": "https://khaledeltony.github.io/sales-dash-q7m2x9k4v1/",
+      "gh": "sales-dash-q7m2x9k4v1",
+      "status": "live",
+      "branch_id": "reports",
+      "in_portal_cards": true,
+      "portal_card": {
+        "name": "تحليل حركة المخازن",
+        "desc": "داشبورد حركة المخازن والمبيعات.",
+        "status": "live"
+      }
+    },
+    {
+      "id": "daily-perf",
+      "code": "APP-016",
+      "name": "أداء المخزن اليومي",
+      "short_name": "الأداء اليومي",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "live",
+      "branch_id": "reports",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "split",
+      "code": "APP-017",
+      "name": "توزيع منتجات اليوم",
+      "short_name": "التوزيع",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "live",
+      "branch_id": "excel",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "forecast",
+      "code": "APP-018",
+      "name": "التوقع الشهري",
+      "short_name": "التوقع",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "live",
+      "branch_id": "excel",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "leaves-sheet",
+      "code": "APP-019",
+      "name": "الإجازات المستحقة",
+      "short_name": "الإجازات",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "live",
+      "branch_id": "excel",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "count-plan",
+      "code": "APP-020",
+      "name": "الجرد الجزئي",
+      "short_name": "الجرد",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "live",
+      "branch_id": "excel",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "forms",
+      "code": "APP-021",
+      "name": "نماذج ورقية",
+      "short_name": "النماذج",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "live",
+      "branch_id": "excel",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "salary-sheet",
+      "code": "APP-022",
+      "name": "محول الراتب والمصاريف",
+      "short_name": "الراتب والمصاريف",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "live",
+      "branch_id": "excel",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "wh1",
+      "code": "APP-023",
+      "name": "WH-1 حركة المخازن",
+      "short_name": "WH-1",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "live",
+      "branch_id": "sap",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "sales-q",
+      "code": "APP-024",
+      "name": "SALES مبيعات الشيبمنتات",
+      "short_name": "SALES",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "live",
+      "branch_id": "sap",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "delivery",
+      "code": "APP-025",
+      "name": "ملخص الدليفري + A/R",
+      "short_name": "الدليفري",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "live",
+      "branch_id": "sap",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "fin",
+      "code": "APP-026",
+      "name": "التقرير المالي المشترك",
+      "short_name": "المالي",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "live",
+      "branch_id": "sap",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "cv",
+      "code": "APP-027",
+      "name": "السيرة الذاتية",
+      "short_name": "السيرة",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "live",
+      "branch_id": "career",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "jobs",
+      "code": "APP-028",
+      "name": "وظايف",
+      "short_name": "وظايف",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "live",
+      "branch_id": "career",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "plan",
+      "code": "APP-029",
+      "name": "خطة مدير التطوير والتخطيط",
+      "short_name": "خطة التطوير",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "live",
+      "branch_id": "career",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "grpo",
+      "code": "APP-030",
+      "name": "دليل GRPO",
+      "short_name": "GRPO",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "live",
+      "branch_id": "career",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "matrix",
+      "code": "APP-031",
+      "name": "هيكل المهام والمسؤوليات",
+      "short_name": "هيكل المهام",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "live",
+      "branch_id": "team",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "leaves-note",
+      "code": "APP-032",
+      "name": "تنويه الإجازات",
+      "short_name": "تنويه الإجازات",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "live",
+      "branch_id": "team",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "field",
+      "code": "APP-033",
+      "name": "الجولة الميدانية",
+      "short_name": "الجولة",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "live",
+      "branch_id": "team",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "mgmt",
+      "code": "APP-034",
+      "name": "عروض الإدارة",
+      "short_name": "عروض الإدارة",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "live",
+      "branch_id": "team",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "shopping",
+      "code": "APP-035",
+      "name": "مشترياتي",
+      "short_name": "مشترياتي",
+      "url": "https://khaledeltony.github.io/7w5pi2n0m45v/",
+      "gh": "7w5pi2n0m45v",
+      "status": "paused",
+      "branch_id": "personal",
+      "in_portal_cards": true,
+      "portal_card": {
+        "name": "مشترياتي",
+        "desc": "قائمة مشتريات وميزانية بالدينار — آخر تحديث ٣ ديسمبر.",
+        "status": "paused"
+      }
+    },
+    {
+      "id": "movies",
+      "code": "APP-036",
+      "name": "تسمية الأفلام",
+      "short_name": "الأفلام",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "live",
+      "branch_id": "personal",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "channel",
+      "code": "APP-037",
+      "name": "قناة الفلسفة",
+      "short_name": "الفلسفة",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "cancelled",
+      "branch_id": "personal",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "sap-link",
+      "code": "APP-038",
+      "name": "الربط مع SAP",
+      "short_name": "ربط SAP",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "idea",
+      "branch_id": "ideas",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "content-channel",
+      "code": "APP-039",
+      "name": "قناة المحتوى",
+      "short_name": "المحتوى",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "idea",
+      "branch_id": "ideas",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "reel",
+      "code": "APP-040",
+      "name": "ريل ياني اليومي",
+      "short_name": "الريل",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "paused",
+      "branch_id": "ideas",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "ncr",
+      "code": "APP-041",
+      "name": "NCR — عدم المطابقة",
+      "short_name": "NCR",
+      "url": "https://khaledeltony.github.io/ncr-demo/",
+      "gh": "ncr-demo",
+      "status": "paused",
+      "branch_id": "parked",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "warehouse-app",
+      "code": "APP-042",
+      "name": "مشروع المخزن",
+      "short_name": "مشروع المخزن",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "paused",
+      "branch_id": "parked",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "task-forms",
+      "code": "APP-043",
+      "name": "نماذج مهام المخزن",
+      "short_name": "نماذج المهام",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "paused",
+      "branch_id": "parked",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "cancelled-ideas",
+      "code": "APP-044",
+      "name": "أفكار اتلغت",
+      "short_name": "أفكار ملغية",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "cancelled",
+      "branch_id": "parked",
+      "in_portal_cards": false,
+      "portal_card": null
+    }
+  ]
+}
