@@ -4464,7 +4464,7 @@
    "branch": "reports",
    "branch_id": "reports",
    "name": "السينما ونشرة IMDb",
-   "detail": "السينما ونشرة IMDb اليومية — مدموجة في التقرير الصباحي (10) وملف الأربعاء (11)",
+   "detail": "السينما ونشرة IMDb — نفس المحتوى في التقرير الصباحي (10.1.9) وملف الأربعاء (11)",
    "kind": "تطبيق",
    "status": "live",
    "url": "",
@@ -4518,9 +4518,9 @@
    "branch": "ideas",
    "branch_id": "ideas",
    "name": "النشرة الفنية",
-   "detail": "نشرة فنية عند الطلب — someday",
+   "detail": "النشرة الفنية عند الطلب («فن») — اتلغت ٢٨ نوفمبر ٢٠٢٦",
    "kind": "تطبيق",
-   "status": "live",
+   "status": "cancelled",
    "url": "",
    "gh": "",
    "updated": "2026-12-27",
@@ -4572,9 +4572,9 @@
    "branch": "personal",
    "branch_id": "personal",
    "name": "تدريب الإنجليزي",
-   "detail": "تمارين إنجليزي مع Instinct — someday",
+   "detail": "تمرين إنجليزي يومي ٢١:٠٠ — اتوقف ٦ ديسمبر ٢٠٢٦",
    "kind": "تطبيق",
-   "status": "live",
+   "status": "cancelled",
    "url": "",
    "gh": "",
    "updated": "2026-12-27",
@@ -4626,9 +4626,9 @@
    "branch": "personal",
    "branch_id": "personal",
    "name": "تنظيف حساب جوجل",
-   "detail": "تنظيف Drive وGmail — someday",
+   "detail": "تنظيم Drive وGmail — اتلغى ٢٨ نوفمبر ٢٠٢٦",
    "kind": "تطبيق",
-   "status": "live",
+   "status": "cancelled",
    "url": "",
    "gh": "",
    "updated": "2026-12-27",
@@ -4829,6 +4829,222 @@
    },
    "prompts": [],
    "project_ref": "new-53",
+   "kids": []
+  },
+  {
+   "id": "new-54",
+   "num": 54,
+   "number": 54,
+   "code": "APP-054",
+   "ref": "54",
+   "short": "الملخص الشخصي",
+   "short_name": "الملخص الشخصي",
+   "branch": "parked",
+   "branch_id": "parked",
+   "name": "الملخص الشخصي 07:00",
+   "detail": "ملخص 07:00 منفصل (مواعيد · مهام · رسائل · متأخرات) — متوقف ٦ ديسمبر نهائيًا، وبقى التقرير الصباحي بس",
+   "kind": "تقرير",
+   "status": "cancelled",
+   "url": "",
+   "gh": "",
+   "updated": "2026-12-27",
+   "last_update": "2026-12-27",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-054-prompt.txt",
+    "items": []
+   },
+   "filters_meta": {
+    "tags": [
+     "parked"
+    ],
+    "has_unregistered": true,
+    "is_isolated": false,
+    "open_notes_count": 0
+   },
+   "prompts": [],
+   "project_ref": "new-54",
+   "kids": []
+  },
+  {
+   "id": "new-55",
+   "num": 55,
+   "number": 55,
+   "code": "APP-055",
+   "ref": "55",
+   "short": "الأصناف والأسعار",
+   "short_name": "الأصناف والأسعار",
+   "branch": "sap",
+   "branch_id": "sap",
+   "name": "استعلام الأصناف والفئات والأسعار",
+   "detail": "Price_Lines_Category_Channel_AR — صنف وفئة وسعر لكل سطر تسليم (١٥ ديسمبر)",
+   "kind": "استعلام",
+   "status": "live",
+   "url": "",
+   "gh": "",
+   "updated": "2026-12-27",
+   "last_update": "2026-12-27",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-055-prompt.txt",
+    "items": []
+   },
+   "filters_meta": {
+    "tags": [
+     "sap"
+    ],
+    "has_unregistered": true,
+    "is_isolated": false,
+    "open_notes_count": 0
+   },
+   "prompts": [],
+   "project_ref": "new-55",
+   "kids": []
+  },
+  {
+   "id": "new-56",
+   "num": 56,
+   "number": 56,
+   "code": "APP-056",
+   "ref": "56",
+   "short": "NCR",
+   "short_name": "NCR",
+   "branch": "apps",
+   "branch_id": "apps",
+   "name": "NCR (مستودع ncr)",
+   "detail": "مستودع KhaledEltony/ncr — نسخة تانية من تطبيق عدم المطابقة غير ncr-demo",
+   "kind": "تطبيق",
+   "status": "live",
+   "url": "https://github.com/KhaledEltony/ncr",
+   "gh": "",
+   "updated": "2026-12-27",
+   "last_update": "2026-12-27",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-056-prompt.txt",
+    "items": []
+   },
+   "filters_meta": {
+    "tags": [
+     "apps"
+    ],
+    "has_unregistered": true,
+    "is_isolated": false,
+    "open_notes_count": 0
+   },
+   "prompts": [],
+   "project_ref": "new-56",
+   "kids": []
+  },
+  {
+   "id": "new-57",
+   "num": 57,
+   "number": 57,
+   "code": "APP-057",
+   "ref": "57",
+   "short": "label-print",
+   "short_name": "label-print",
+   "branch": "apps",
+   "branch_id": "apps",
+   "name": "label-print-test",
+   "detail": "مستودع KhaledEltony/label-print-test — تجربة طباعة الليبلات",
+   "kind": "تجربة",
+   "status": "live",
+   "url": "https://github.com/KhaledEltony/label-print-test",
+   "gh": "",
+   "updated": "2026-12-27",
+   "last_update": "2026-12-27",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-057-prompt.txt",
+    "items": []
+   },
+   "filters_meta": {
+    "tags": [
+     "apps"
+    ],
+    "has_unregistered": true,
+    "is_isolated": false,
+    "open_notes_count": 0
+   },
+   "prompts": [],
+   "project_ref": "new-57",
    "kids": []
   }
  ],
@@ -5040,6 +5256,30 @@
    "notes": "رابط متقاطع",
    "label": "السينما في الاتنين",
    "type": "confirmed"
+  },
+  {
+   "id": "EDG-0016",
+   "from_code": "APP-024",
+   "to_code": "APP-055",
+   "relation_type": "confirmed",
+   "direction": "bidirectional",
+   "label_ar": "نفس بيانات الشيبمنتات",
+   "confidence": 1,
+   "notes": "رابط متقاطع",
+   "label": "نفس بيانات الشيبمنتات",
+   "type": "confirmed"
+  },
+  {
+   "id": "EDG-0017",
+   "from_code": "APP-041",
+   "to_code": "APP-056",
+   "relation_type": "confirmed",
+   "direction": "bidirectional",
+   "label_ar": "نسختين من نفس التطبيق",
+   "confidence": 1,
+   "notes": "رابط متقاطع",
+   "label": "نسختين من نفس التطبيق",
+   "type": "confirmed"
   }
  ],
  "next": 45,
@@ -5055,7 +5295,7 @@
   "numbering": {
    "prefix": "APP-",
    "pad_length": 3,
-   "next_number": 54,
+   "next_number": 58,
    "reuse_deleted_numbers": false
   },
   "missing_value_label": "مش مسجّل",
@@ -5281,6 +5521,26 @@
    "relation_type": "confirmed",
    "direction": "bidirectional",
    "label_ar": "السينما في الاتنين",
+   "confidence": 1,
+   "notes": "رابط متقاطع"
+  },
+  {
+   "id": "EDG-0016",
+   "from_code": "APP-024",
+   "to_code": "APP-055",
+   "relation_type": "confirmed",
+   "direction": "bidirectional",
+   "label_ar": "نفس بيانات الشيبمنتات",
+   "confidence": 1,
+   "notes": "رابط متقاطع"
+  },
+  {
+   "id": "EDG-0017",
+   "from_code": "APP-041",
+   "to_code": "APP-056",
+   "relation_type": "confirmed",
+   "direction": "bidirectional",
+   "label_ar": "نسختين من نفس التطبيق",
    "confidence": 1,
    "notes": "رابط متقاطع"
   }
