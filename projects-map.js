@@ -11,7 +11,7 @@
   var G = { leafW: 202, leafH: 70, leafGap: 12, hubW: 178, hubH: 58, colGap: 54,
             centerW: 238, centerH: 112, groupGap: 44, pad: 46, arm: 58,
             kidW: 196, kidH: 62, kidGap: 9, kidCol: 46 };
-  var MIN_S = 0.22, MAX_S = 2.1;
+  var MIN_S = 0.22, MAX_S = 3.2;
 
   var root = document.documentElement;
   var canvas = document.getElementById("canvas");
