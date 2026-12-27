@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script>window.addEventListener("error",function(e){var b=document.getElementById("errBox");if(b){b.hidden=false;b.textContent=(b.textContent?b.textContent+" | ":"")+e.message;}});</script>
+<meta http-equiv="cache-control" content="no-store">
+<meta http-equiv="expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>خريطة المشاريع · خالد بورتال</title>
+<meta name="description" content="خريطة تفاعلية لكل مشاريع وتطبيقات خالد — زووم وتحريك وتفاصيل كل مشروع.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="البورتال">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="portal.css">
+<link rel="stylesheet" href="apps-map-v14.css?v=20261227g">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html" aria-label="رجوع إلى البورتال">
+    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:scaleX(-1)">
+      <path d="M15 5l-7 7 7 7"></path>
+    </svg>
+    خريطة المشاريع
+  </a>
+  <span class="ver" id="verStamp">v14 · 28 ديسمبر 12:14 ص</span>
+  <button class="replay" id="replayBtn" type="button" title="إعادة الحركة">إعادة</button>
+  <div id="errBox" class="errbox" hidden></div>
+  <span class="upd" id="updAt" aria-live="polite"></span>
+  <button class="tog" id="refreshBtn" type="button" aria-label="تحديث بيانات الخريطة" title="تحديث بيانات الخريطة">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M20 11a8 8 0 1 0-2.3 5.7"></path>
+      <path d="M20 4v7h-7"></path>
+    </svg>
+  </button>
+  <div class="topctl">
+    <button class="tog" id="themeBtn" type="button" aria-label="تبديل الوضع الفاتح والداكن">
+      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+      </svg>
+    </button>
+    <a class="kback" href="https://khaledeltony.github.io/morning-brief/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      <span>خالد بورتال</span>
+    </a>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="sw">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path>
+    </svg>
+    <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="ابحث باسم مشروع أو تطبيق…" aria-label="بحث في الخريطة">
+    <button id="qclear" type="button" aria-label="مسح البحث">✕</button>
+  </div>
+  <button class="tbtn" id="linksBtn" type="button" aria-label="إظهار أو إخفاء روابط المشاريع">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9.5 14.5 14.5 9.5"></path><path d="M12.6 6.4l1.3-1.3a4 4 0 0 1 5.7 5.7l-1.3 1.3"></path>
+      <path d="M11.4 17.6l-1.3 1.3a4 4 0 0 1-5.7-5.7l1.3-1.3"></path>
+    </svg>
+    <span id="linksTxt">الروابط</span>
+  </button>
+</div>
+<div class="chips" id="chips" role="tablist" aria-label="فروع الخريطة"></div>
+
+<main id="canvas" aria-label="خريطة المشاريع">
+  <div id="stage">
+    <svg id="edges" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+  </div>
+  <button id="collapseAllBtn" type="button" aria-label="طوي الكل" title="طوي الكل"><span>طوي الكل</span></button>
+  <div id="zoomctl">
+    <button id="zin" type="button" aria-label="تكبير">+</button>
+    <button id="zout" type="button" aria-label="تصغير">−</button>
+    <button id="boomBtn" type="button" aria-label="إعادة حركة الانفجار" title="إعادة الانفجار" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"></path>
+        <circle cx="12" cy="12" r="2.4"></circle>
+      </svg>
+    </button>
+    <button id="zfit" type="button" aria-label="ملاءمة الخريطة للشاشة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 4H4v5M15 4h5v5M15 20h5v-5M9 20H4v-5"></path>
+      </svg>
+    </button>
+  </div>
+  <div id="legend"><span><i></i> رابط مؤكد</span><span><i class="d"></i> احتمال</span></div>
+  <div id="hint">اسحب للتحريك · اعصر بإصبعين للزووم · دوس على أي عقدة تشوف تفاصيلها</div>
+</main>
+
+<aside id="sheet" aria-live="polite" aria-label="تفاصيل المشروع">
+  <div class="grab"></div>
+  <div class="sh"><span class="pill2" id="shKind">—</span><button class="btncollapse" id="sheetCollapse" type="button">طوي</button><button class="x" id="shClose" type="button" aria-label="إغلاق">✕</button></div>
+  <div class="body">
+    <div class="br" id="shBranch"><i></i><span></span></div>
+    <div class="numline" id="shNum"></div>
+    <h2 id="shName">—</h2>
+    <p class="desc" id="shDesc"></p>
+    <div class="meta" id="shMeta"></div>
+    <div class="row"><b>آخر تحديث</b><span class="v" id="shUpd">—</span></div>
+    <div class="row" id="shStateRow"><b>الحالة</b><span class="v" id="shState">—</span></div>
+    
+    <div class="rel" id="shRel" hidden><h3>مرتبط بـ</h3><div id="shRelList"></div></div>
+    <div class="promptbox">
+      <h3>البروميت الأصلي <button id="dlPrompt" type="button">نزّل نسخة نصية</button></h3>
+      <div id="shPromptList"></div>
+    </div>
+    <div class="navrow">
+      <button id="prevApp" type="button">‹ السابق</button>
+      <span id="navPos"></span>
+      <button id="nextApp" type="button">التالي ›</button>
+    </div>
+  </div>
+</aside>
+
+<script src="apps-map-v14.js?v=20261227g"></script>
+</body>
+</html>

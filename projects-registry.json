@@ -5,7 +5,7 @@
       "projects.json"
     ],
     "generated_at": "2026-12-27",
-    "count": 44,
+    "count": 53,
     "portal_cards_matched": 8
   },
   "projects": [
@@ -566,6 +566,114 @@
       "gh": "مش مسجّل",
       "status": "cancelled",
       "branch_id": "parked",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "new-45",
+      "code": "APP-045",
+      "name": "محل منظفات",
+      "short_name": "محل منظفات",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "idea",
+      "branch_id": "ideas",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "new-46",
+      "code": "APP-046",
+      "name": "سكربت مراقبة الطباعة",
+      "short_name": "مراقبة الطباعة",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "live",
+      "branch_id": "apps",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "new-47",
+      "code": "APP-047",
+      "name": "السينما ونشرة IMDb",
+      "short_name": "السينما",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "live",
+      "branch_id": "reports",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "new-48",
+      "code": "APP-048",
+      "name": "النشرة الفنية",
+      "short_name": "النشرة الفنية",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "live",
+      "branch_id": "ideas",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "new-49",
+      "code": "APP-049",
+      "name": "تدريب الإنجليزي",
+      "short_name": "الإنجليزي",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "live",
+      "branch_id": "personal",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "new-50",
+      "code": "APP-050",
+      "name": "تنظيف حساب جوجل",
+      "short_name": "تنظيف جوجل",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "live",
+      "branch_id": "personal",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "new-51",
+      "code": "APP-051",
+      "name": "قصة حياة المنتج",
+      "short_name": "قصة حياة المنتج",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "live",
+      "branch_id": "sap",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "new-52",
+      "code": "APP-052",
+      "name": "تقرير حد الطلب",
+      "short_name": "حد الطلب",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "live",
+      "branch_id": "sap",
+      "in_portal_cards": false,
+      "portal_card": null
+    },
+    {
+      "id": "new-53",
+      "code": "APP-053",
+      "name": "رفع إكسيل للساب",
+      "short_name": "رفع إكسل",
+      "url": "مش مسجّل",
+      "gh": "مش مسجّل",
+      "status": "live",
+      "branch_id": "excel",
       "in_portal_cards": false,
       "portal_card": null
     }
