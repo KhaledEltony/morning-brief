@@ -1612,6 +1612,7 @@ function buildPrintHTML(){
   /* رأس كل قسم: يبدأ صفحة جديدة (ما عدا الأول) */
   const secs=[...clone.querySelectorAll('.sec')];
   secs.forEach((s,i)=>{ s.classList.add('ps'); s.setAttribute('data-n', String(i+1)); });
+  clone.querySelectorAll('svg').forEach(function(s){ var p=s.parentElement; if(p && !p.querySelector('table')){ p.remove(); } else { s.remove(); } });
   const acts=clone.querySelector('.acts');
   if(acts){ if((MODE||'all')==='stock'){ acts.classList.add('pacts'); } else { acts.remove(); } }
 
