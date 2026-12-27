@@ -325,11 +325,42 @@ svg line,svg path{stroke-opacity:1}
   }
 
 </style>
+<style id="rpt">
+#reportview{display:none}
+.rhead h2{margin:14px 0 2px;font-size:19px}
+.rsub{font-size:12px;color:#6B7684;margin-bottom:10px}
+.rtabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.rtabs button{border:1px solid var(--sep);background:var(--card);color:var(--label);font:inherit;font-size:13px;font-weight:700;padding:8px 16px;border-radius:10px;cursor:pointer}
+.rtabs button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.rcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.rc{background:var(--card);border:1px solid var(--sep);border-radius:14px;padding:12px}
+.rv{font-size:22px;font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.rl{font-size:11.5px;color:var(--label2);margin-top:2px}
+.rcard{background:var(--card);border:1px solid var(--sep);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.rcard h3{margin:0 0 8px;font-size:14px}
+.rt{width:100%;border-collapse:collapse;font-size:12.5px}
+.rt th{background:var(--fill2);color:var(--label);text-align:right;padding:7px 8px;font-weight:700}
+.rt td{padding:7px 8px;border-bottom:1px solid var(--sep);vertical-align:top}
+.rt .num{text-align:left;font-variant-numeric:tabular-nums;font-weight:700;direction:ltr;unicode-bidi:isolate}
+.rt .ok{color:#1F7A5C;font-weight:800}.rt .warn{color:#A8741A;font-weight:800}.rt .bad{color:#B4433A;font-weight:800}
+.rnote{font-size:10.5px;color:#8A94A2;margin-top:8px}
+.rev{background:var(--fill2);border-right:3px solid #C08A2E;border-radius:10px;padding:10px 12px;font-size:12.5px;margin-bottom:10px}
+.rev b{display:block;margin-bottom:2px}
+.rs{color:var(--blue);font-size:11.5px}
+.rbars{display:flex;align-items:flex-end;gap:5px;height:118px;direction:ltr;margin-top:6px}
+.rbcol{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
+.rb{width:100%;background:#D7E0EC;border-radius:5px 5px 0 0;min-height:2px}
+.rbcol.on .rb{background:var(--blue)}
+.rbl{font-size:9.5px;color:#8A94A2;font-variant-numeric:tabular-nums}
+.rbcap{font-size:10.5px;color:#8A94A2;margin-top:4px}
+@media(max-width:600px){.rcards{grid-template-columns:1fr}.rt{font-size:11.5px}.rbars{height:96px}}
+</style>
 </head>
 <body><div class="wrap">
   <div class="topbar noprint">
     <label class="btn ghost" style="gap:6px">الوضع
       <select id="modeSel" onchange="setMode(this.value)" style="border:0;background:transparent;font-family:inherit;font-size:13px;font-weight:700;color:var(--label)">
+        <option value="report">التقرير الرقابي</option>
         <option value="sales">المبيعات</option>
         <option value="receipts">الاستلامات</option>
         <option value="transfers">التحويلات</option>
@@ -390,6 +421,7 @@ svg line,svg path{stroke-opacity:1}
     <button data-m="receipts" onclick="setMode('receipts')">الاستلامات</button>
     <button data-m="transfers" onclick="setMode('transfers')">التحويلات</button>
     <button data-m="stock" onclick="setMode('stock')">المخزون والحركة</button>
+    <button data-m="report" onclick="setMode('report')">التقرير الرقابي</button>
     <button data-m="all" onclick="setMode('all')">الكل</button>
   </div>
   <div class="filters" id="filters" style="display:none">
@@ -430,6 +462,7 @@ svg line,svg path{stroke-opacity:1}
       <div class="pct" id="ovpct">0%</div>
     </div>
   </div>
+  <div id="reportview"></div>
   <div id="app"></div>
   <div class="printfoot">
     <span id="pfTitle">تحليل حركة المخازن — SAP Business One</span>
@@ -783,10 +816,10 @@ function buildRows(aoa, head, onProgress, done){
   const need={date:'Posting_Date',type:'Transaction_Type_Name',doc:'Base_Document_Number',item:'Item_Code',
     itemName:'Item_Name',grp:'Item_Group_Name',uom:'Unit_Of_Measure',wh:'Warehouse_Code',whName:'Warehouse_Name',
     net:'Net_Quantity',value:'Item_Line_Total',mv:'Movement_Type',user:'User_Name',time:'Transaction_Time',
-    rem:'Remarks',dt:'Document_Total_Value_DoNotSum',cat:'Item_Category',bal:'Running_Balance',vendor:'Vendor_Name',vcode:'Vendor_Code',vgroup:'Vendor_Group_Name'};
+    rem:'Remarks',dt:'Document_Total_Value_DoNotSum',cat:'Item_Category',bal:'Running_Balance',vendor:'Vendor_Name',vcode:'Vendor_Code',vgroup:'Vendor_Group_Name',po:'PO_Number',treq:'Transfer Request No.',inq:'In_Quantity',outq:'Out_Quantity',oinm:'Movement_Value_OINM'};
   const missing=[];
   const headNorm = head.map(normH);
-  const OPTIONAL = ['Remarks','Document_Total_Value_DoNotSum','Transfer Request No.','PO_Number','Item_Category'];
+  const OPTIONAL = ['Remarks','Document_Total_Value_DoNotSum','Transfer Request No.','PO_Number','Item_Category','In_Quantity','Out_Quantity','Movement_Value_OINM'];
   Object.keys(need).forEach(k=>{ const i=headNorm.indexOf(normH(need[k]));
     if(i<0 && OPTIONAL.indexOf(need[k])<0) missing.push(need[k]); ix[k]=i; });
   const noRemarks = ix.rem < 0, noDocTotal = ix.dt < 0;
@@ -805,6 +838,8 @@ function buildRows(aoa, head, onProgress, done){
         net:num_(r[ix.net]), value:num_(r[ix.value]), mv:String(r[ix.mv]||'').trim(),
         user:String(r[ix.user]||'').trim(), rem: ix.rem<0?'':String(r[ix.rem]||''), bal:num_(r[ix.bal]),
         dt: ix.dt<0?0:num_(r[ix.dt]),
+        po: ix.po<0?'':String(r[ix.po]||''), treq: ix.treq<0?'':String(r[ix.treq]||''),
+        inq: ix.inq<0?0:num_(r[ix.inq]), outq: ix.outq<0?0:num_(r[ix.outq]), oinm: ix.oinm<0?0:num_(r[ix.oinm]),
         vendor:String(r[ix.vendor]||''), ch: type==='Delivery'? channel_(String(r[ix.vcode]||''), String(r[ix.vgroup]||'')) : '',
         fam: type==='Delivery'? familyOf(r[ix.item], r[ix.itemName]) : '',
         cat: (ix.cat>=0 && String(r[ix.cat]||'').trim()) ? (CAT_DICT.rename[String(r[ix.cat]).trim()]||String(r[ix.cat]).trim())
@@ -1926,6 +1961,9 @@ function showChooser(){
 function setMode(m){
   MODE=m;
   document.getElementById('chooser').style.display='none';
+  var rv=document.getElementById('reportview'), ap=document.getElementById('app');
+  if(rv&&ap){ if(m==='report'){ ap.style.display='none'; rv.style.display='block'; try{ renderReport(); }catch(e){ rv.innerHTML='<div class="rcard">تعذر بناء التقرير: '+e.message+'</div>'; } }
+             else { rv.style.display='none'; ap.style.display=''; } }
   document.querySelectorAll('#modebar button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-m')===m); });
   if(DATA){ render(DATA); stampFooter(); wireUI(); }
 }
@@ -2196,5 +2234,143 @@ function loadFile(file){
     if(b) b.textContent = cur==='dark' ? '☀️' : '🌙';
   });
 })();
+</script>
+<script>
+/* ===== التقرير الرقابي: ٣ أقسام (مبيعات · استلامات · تحويلات) ===== */
+(function(){
+  const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  function N(x){ return (typeof N_==='function')? N_(x) : String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
+  function money_(x){ try{ return money(x); }catch(e){ return N(x); } }
+  function pct_(x){ return (x==null||isNaN(x))?'—':((x>0?'▲ +':(x<0?'▼ ':''))+Math.abs(x).toFixed(1)+'%'); }
+  function med(a){ if(!a.length) return 0; const s=a.slice().sort((x,y)=>x-y); const m=Math.floor(s.length/2); return s.length%2?s[m]:(s[m-1]+s[m])/2; }
+
+  function window_(rows){
+    const moved=rows.filter(r=> (r.net||0)!==0 || (r.value||0)!==0);
+    const maxD=(moved.length?moved:rows).reduce((a,r)=> r.date>a?r.date:a, new Date(2000,0,1));
+    const to=FILTER.to? toDate_(FILTER.to) : maxD;
+    let from=FILTER.from? toDate_(FILTER.from) : new Date(to.getTime());
+    if(!FILTER.from && !FILTER.to) from.setDate(from.getDate()-21);
+    return {from,to,inWin:rows.filter(r=> r.date>=from && r.date<=to)};
+  }
+  function aggType(rows,type){
+    const sel=rows.filter(r=>r.type===type);
+    const docs={}; let qin=0,qout=0,val=0,noPo=0,noTreq=0,noSup=0,negO=0;
+    const oinms=[], prices={};
+    sel.forEach(r=>{ docs[r.doc]=1; qin+=r.inq||0; qout+=r.outq||0; val+=r.value||0;
+      if(!r.po) noPo++; if(!r.treq) noTreq++; if(!r.vendor) noSup++;
+      if((r.oinm||0)<0) negO++;
+      if((r.oinm||0)>0) oinms.push(r.oinm);
+      const q=(r.inq||0)||(r.outq||0); if(q) { (prices[r.item]=prices[r.item]||[]).push((r.value||0)/q); }
+    });
+    let jumps=0; Object.keys(prices).forEach(k=>{ const v=prices[k]; if(v.length>=3){ const m=med(v); jumps+=v.filter(x=> m>0 && (x>2*m || x<0.5*m)).length; } });
+    const m=med(oinms);
+    return {lines:sel.length, docs:Object.keys(docs).length, qin, qout, val,
+      noPo, noTreq, noSup, negO, medOinm:m, maxOinm: oinms.length?Math.max.apply(null,oinms):0,
+      outliers: oinms.filter(x=> m>0 && x>3*m).length, jumps, sel};
+  }
+  function docBalance(sel){
+    const din={}, dout={};
+    sel.forEach(r=>{ din[r.doc]=(din[r.doc]||0)+(r.inq||0); dout[r.doc]=(dout[r.doc]||0)+(r.outq||0); });
+    const docs=Object.keys(din).concat(Object.keys(dout).filter(d=>!(d in din)));
+    let bal=0; docs.forEach(d=>{ const i=din[d]||0,o=dout[d]||0; if(i>0&&o>0&&Math.abs(i-o)<0.001) bal++; });
+    return {docs:docs.length, bal};
+  }
+  function prevWindow(w){
+    const pTo=new Date(w.to.getFullYear(), w.to.getMonth()-1, w.to.getDate());
+    const pFrom=new Date(w.from.getFullYear(), w.from.getMonth()-1, w.from.getDate());
+    return {from:pFrom,to:pTo,inWin:LAST_ROWS.filter(r=> r.date>=pFrom && r.date<=pTo)};
+  }
+  function deltas(cur,prev){ return {v:(prev&&prev.val)? (cur.val-prev.val)/Math.abs(prev.val)*100 : null}; }
+
+  function card(v,l){ return '<div class="rc"><div class="rv">'+v+'</div><div class="rl">'+l+'</div></div>'; }
+  function row(a,b,c,d,e){ return '<tr><td>'+a+'</td><td class="num">'+b+'</td><td class="num">'+c+'</td><td class="'+d+'">'+e+'</td></tr>'; }
+  function ev(t,b,s){ return '<div class="rev"><b>'+t+'</b><br>'+b+'<br><span class="rs">'+s+'</span></div>'; }
+
+  function monthBars(type,label,from,to){
+    const map={};
+    LAST_ROWS.forEach(function(r){ if(r.type!==type) return;
+      const k=r.date.getFullYear()+'-'+String(r.date.getMonth()+1).padStart(2,'0');
+      map[k]=(map[k]||0)+Math.abs((r.inq||0)+(r.outq||0)); });
+    const keys=Object.keys(map).sort(); if(!keys.length) return '';
+    const mx=Math.max.apply(null,keys.map(function(k){return map[k];}))||1;
+    let tot=0;
+    const cols=keys.map(function(k){
+      const v=map[k]; tot+=v;
+      const on=(k>=from.getFullYear()+'-'+String(from.getMonth()+1).padStart(2,'0') && k<=to.getFullYear()+'-'+String(to.getMonth()+1).padStart(2,'0'));
+      return '<div class="rbcol'+(on?' on':'')+'"><div class="rb" style="height:'+Math.max(2,Math.round(v/mx*100))+'%" title="'+k+' · '+N(v)+'"></div><div class="rbl">'+(+k.slice(5))+'</div></div>';
+    }).join('');
+    return '<div class="rcard"><h3>'+label+'</h3><div class="rbars">'+cols+'</div><div class="rbcap">الأعمدة الزرقاء = الشهور داخل الفترة المختارة · إجمالي الملف '+N(tot)+' وحدة</div></div>';
+  }
+
+  window.renderReport=function(){
+    const box=document.getElementById('reportview'); if(!box) return;
+    if(!LAST_ROWS){ box.innerHTML='<div class="rcard">ارفع ملف حركة المخازن الأول.</div>'; return; }
+    const w=window_(LAST_ROWS), p=prevWindow(w), R=w.inWin;
+    const S=aggType(R,'Delivery'), SP=aggType(p.inWin,'Delivery');
+    const G=aggType(R,'Goods Receipt PO'), GP=aggType(p.inWin,'Goods Receipt PO');
+    const T=aggType(R,'Inventory Transfer'), TP=aggType(p.inWin,'Inventory Transfer');
+    const TB=docBalance(T.sel);
+    // مبيعات: تركّز + أرصدة سالبة + شحن قبل التحويل
+    const cust={}, items={};
+    R.forEach(r=>{ if(r.type!=='Delivery') return; cust[r.vendor]=(cust[r.vendor]||0)+(r.value||0); items[r.item]=(items[r.item]||0)+(r.value||0); });
+    const cvals=Object.keys(cust).map(k=>cust[k]).sort((a,b)=>b-a), ivals=Object.keys(items).map(k=>items[k]).sort((a,b)=>b-a);
+    const topCust=Object.keys(cust).sort((a,b)=>cust[b]-cust[a])[0]||'—';
+    const negRows=R.filter(r=>(r.bal||0)< -0.0001).length;
+    const firstTr={}; R.forEach(r=>{ if(r.type!=='Inventory Transfer') return; if(!firstTr[r.item]||r.date<firstTr[r.item]) firstTr[r.item]=r.date; });
+    const before=R.filter(r=> r.type==='Delivery' && firstTr[r.item] && r.date<firstTr[r.item]).length;
+    const share=(a,b)=> b? (a/b*100):0;
+
+    const tabs='<div class="rtabs"><button data-r="sales" class="on">المبيعات</button><button data-r="rec">الاستلامات</button><button data-r="trn">التحويلات</button></div>';
+    const sales=
+      '<div class="rcards">'+card(N(S.docs),'عدد الشحنات')+card(N(S.qin||S.sel.reduce((a,r)=>a+Math.abs(r.net||0),0)),'الكمية المشحونة')+card(money_(S.val),'قيمة الشحنات')+'</div>'+
+      monthBars('Delivery','الكمية المشحونة شهريًا (كل الملف)',w.from,w.to)+
+      '<div class="rcard"><h3>معايير القياس — المبيعات</h3><table class="rt"><thead><tr><th>المعيار</th><th>القيمة من الملف</th><th>المرجع المقترح</th><th>الانحراف</th></tr></thead><tbody>'+
+      row('أرصدة سالبة (Running_Balance &lt; 0)', N(negRows)+' سطر','0','ok','مطابق')+
+      row('تركّز أعلى عميل', topCust+' '+share(cvals[0]||0,S.val).toFixed(1)+'%','≤ 30%', (share(cvals[0]||0,S.val)>30?'warn':'ok'), (share(cvals[0]||0,S.val)>30?'تجاوز':'داخل الحد'))+
+      row('تركّز أعلى 5 عملاء', share(cvals.slice(0,5).reduce((a,b)=>a+b,0),S.val).toFixed(1)+'%','≤ 50%', (share(cvals.slice(0,5).reduce((a,b)=>a+b,0),S.val)>50?'warn':'ok'), (share(cvals.slice(0,5).reduce((a,b)=>a+b,0),S.val)>50?'تجاوز':'داخل الحد'))+
+      row('تركّز أعلى 10 أصناف', share(ivals.slice(0,10).reduce((a,b)=>a+b,0),S.val).toFixed(1)+'%','≤ 60%', (share(ivals.slice(0,10).reduce((a,b)=>a+b,0),S.val)>60?'bad':'ok'), (share(ivals.slice(0,10).reduce((a,b)=>a+b,0),S.val)>60?'مرتفع':'داخل الحد'))+
+      row('شحنات قبل أول تحويل مسجّل للصنف', N(before)+' سطر','0','warn','مراجعة')+
+      '</tbody></table><div class="rnote">المرجع اجتهاد رقابي ومحتاج اعتماد المدير · القيمة = Item_Line_Total.</div></div>'+
+      '<div class="rev"><b>القرار الفوري</b><br>راجع الشحنات اللي اترحّلت قبل التحويل وصحّح ترتيب الترحيل قبل إغلاق الشهر.<br><span class="rs">اقتراح (وليس قرارا): أي تسوية رصيد قبل المراجعة هتتعارض مع شحنات مسجلة.</span></div>';
+
+    const rec=
+      '<div class="rcards">'+card(N(G.docs),'عدد الاستلامات')+card(N(G.qin),'الكمية المستلمة')+card(money_(G.val),'قيمة الاستلام')+'</div>'+
+      monthBars('Goods Receipt PO','الكمية المستلمة شهريًا (كل الملف)',w.from,w.to)+
+      '<div class="rcard"><h3>معايير القياس — الاستلامات</h3><table class="rt"><thead><tr><th>المعيار</th><th>القيمة من الملف</th><th>المرجع المقترح</th><th>الانحراف</th></tr></thead><tbody>'+
+      row('اكتمال PO_Number', (G.lines? ((G.lines-G.noPo)/G.lines*100).toFixed(1):0)+'%', '100%', G.noPo?'warn':'ok', G.noPo?'ناقص':'مطابق')+
+      row('اكتمال بيانات المورد', (G.lines? ((G.lines-G.noSup)/G.lines*100).toFixed(1):0)+'%', '100%', G.noSup?'warn':'ok', G.noSup?'ناقص':'مطابق')+
+      row('قيود سالبة في Movement_Value_OINM', N(G.negO)+' سطر','0', G.negO?'bad':'ok', G.negO?'مرتفع':'مطابق')+
+      row('قيود متطرفة (&gt; 3× وسيط السطر)', N(G.outliers)+' سطر','≤ 2%', G.outliers?'warn':'ok', G.outliers?'مرتفع':'مطابق')+
+      row('فروق سعر الوحدة عن وسيط الصنف', N(G.jumps)+' سطر','0', G.jumps?'warn':'ok', G.jumps?'مرتفع':'مطابق')+
+      row('تطابق الكميات مع الفواتير', 'غير قابل للقياس','—','warn','ناقص بيانات')+
+      '</tbody></table><div class="rnote">المرجع اجتهاد رقابي · وسيط سطر الاستلام '+money_(G.medOinm)+' · أعلى سطر '+money_(G.maxOinm)+'.</div></div>'+
+      ev('القرار الفوري','عزل القيود المتطرفة في الاستلام ومراجعتها مع الحسابات قبل الاعتماد المالي.','اقتراح (وليس قرارا): قائمة القيود اللي أكبر من 3× الوسيط تُراجع مستندًا بمستند.');
+
+    const trn=
+      '<div class="rcards">'+card(N(T.docs),'عدد التحويلات')+card(N(T.qin+T.qout),'الكمية المحوّلة')+card(money_(T.val),'قيمة الحركة')+'</div>'+
+      monthBars('Inventory Transfer','الكمية المحوّلة شهريًا (كل الملف)',w.from,w.to)+
+      '<div class="rcard"><h3>معايير القياس — التحويل الداخلي</h3><table class="rt"><thead><tr><th>المعيار</th><th>القيمة من الملف</th><th>المرجع المقترح</th><th>الانحراف</th></tr></thead><tbody>'+
+      row('اكتمال Transfer Request No.', (T.lines? ((T.lines-T.noTreq)/T.lines*100).toFixed(1):0)+'%','100%', T.noTreq?'warn':'ok', T.noTreq?'ناقص':'مطابق')+
+      row('توازن In/Out داخل المستند', N(TB.bal)+' من '+N(TB.docs)+' مستند','100%', (TB.bal<TB.docs?'bad':'ok'), (TB.bal<TB.docs?'حرج':'مطابق'))+
+      row('صافي الفرق (خارج − داخل)', N(T.qout-T.qin)+' وحدة','0', (Math.abs(T.qout-T.qin)>0?'bad':'ok'), (Math.abs(T.qout-T.qin)>0?'فرق':'مطابق'))+
+      row('قيود متطرفة (&gt; 3× وسيط السطر)', N(T.outliers)+' سطر','≤ 2%', T.outliers?'warn':'ok', T.outliers?'مرتفع':'مطابق')+
+      row('فروق سعر الوحدة عن وسيط الصنف', N(T.jumps)+' سطر','0', T.jumps?'warn':'ok', T.jumps?'مرتفع':'مطابق')+
+      row('سرعة معالجة المرتجعات (RMRT)', 'غير قابل للقياس','—','warn','ناقص بيانات')+
+      '</tbody></table><div class="rnote">المرجع اجتهاد رقابي · قيمة الشهر بإشارتها كما في الملف.</div></div>'+
+      ev('القرار الفوري','إلزام تسجيل طرفي التحويل في نفس المستند وربط كل تحويل برقم طلب نقل قبل الترحيل.','اقتراح (وليس قرارا): منع ترحيل أي تحويل بدون مرجع طلب.');
+
+    const period='الفترة '+fmt_(w.from)+' ← '+fmt_(w.to);
+    box.innerHTML='<div class="rhead"><h2>التقرير الرقابي</h2><div class="rsub">'+period+' · '+N(LAST_ROWS.length)+' سطر في الملف</div></div>'+tabs+
+      '<div class="rpane" data-p="sales">'+sales+'</div>'+
+      '<div class="rpane" data-p="rec" style="display:none">'+rec+'</div>'+
+      '<div class="rpane" data-p="trn" style="display:none">'+trn+'</div>';
+    box.querySelectorAll('.rtabs button').forEach(b=>{ b.onclick=function(){
+      box.querySelectorAll('.rtabs button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+      const k=b.getAttribute('data-r');
+      box.querySelectorAll('.rpane').forEach(pn=>{ pn.style.display = pn.getAttribute('data-p')===k?'':'none'; });
+    };});
+  };
+})();
+
 </script>
 </body></html>
