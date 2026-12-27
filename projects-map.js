@@ -277,7 +277,7 @@
     e.setAttribute("role", "button");
     e.setAttribute("tabindex", "0");
     var num = nd.num ? '<b class="num">' + nd.num + "</b>" : "";
-    var car = (nd.kids && nd.kids.length) ? '<span class="car">' + (nd.open ? "\u2212" : "+") + "</span>" : "";
+    var car = "";
     e.innerHTML = '<div class="nm">' + num + "<span>" + esc(nd.name) + "</span>" + car + "</div>" +
       (nd.detail ? '<div class="dt">' + esc(nd.detail) + "</div>" : "") +
       '<div class="dtx" data-date></div>';
