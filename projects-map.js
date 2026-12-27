@@ -86,7 +86,8 @@
     branches.forEach(function (b) { byBranch[b.id] = b; });
 
     var nodes = (map.nodes || []).map(function (n) {
-      return { id: n.id, branch: n.branch, name: n.name, detail: n.detail || "", url: n.url || "",
+      return { id: n.id, num: n.num || 0, short: n.short || n.name, branch: n.branch, name: n.name,
+               detail: n.detail || "", url: n.url || "",
                gh: n.gh || "", updated: n.updated || "", status: n.status || "live", kind: n.kind || "",
                wait: n.wait || "", portal: false };
     });
@@ -95,6 +96,8 @@
     var byUrl = {};
     nodes.forEach(function (n) { if (n.url) byUrl[normUrl(n.url)] = n; });
     var fresh = [];
+    var nextNum = Number(map.next) || 0;
+    if (!nextNum) { nodes.forEach(function (n) { nextNum = Math.max(nextNum, Number(n.num) || 0); }); nextNum += 1; }
     projects.forEach(function (p, i) {
       if (!p || !p.url) return;
       var n = byUrl[normUrl(p.url)];
@@ -105,7 +108,7 @@
         if (p.wait) n.wait = p.wait;
         n.portal = true;
       } else {
-        fresh.push({ id: "auto-" + i, branch: "auto", name: p.name || "مشروع", detail: p.desc || "",
+        fresh.push({ id: "auto-" + i, num: nextNum++, short: p.name || "مشروع", branch: "auto", name: p.name || "مشروع", detail: p.desc || "",
                      url: p.url, gh: "", updated: "", status: p.status || "live",
                      kind: "تطبيق", wait: p.wait || "", portal: true });
       }
@@ -240,7 +243,7 @@
         e.dataset.id = nd.id;
         e.setAttribute("role", "button");
         e.setAttribute("tabindex", "0");
-        e.innerHTML = '<div class="nm">' + esc(nd.name) + "</div>" +
+        e.innerHTML = '<div class="nm"><b class="num">' + (nd.num || "") + "</b><span>" + esc(nd.name) + "</span></div>" +
           (nd.detail ? '<div class="dt">' + esc(nd.detail) + "</div>" : "") +
           '<div class="dtx" data-date></div>';
         nd.el = e; state.el[nd.id] = e; frag.appendChild(e);
@@ -501,7 +504,8 @@
     var hits = [];
     state.nodes.forEach(function (n) {
       var inBranch = state.branch === "all" || n.branch === state.branch;
-      var match = !q || (n.name + " " + n.detail + " " + n.branchTitle + " " + n.kind).toLowerCase().indexOf(q) >= 0;
+      var hay = (n.name + " " + n.short + " " + n.detail + " " + n.branchTitle + " " + n.kind + " " + (n.num || "")).toLowerCase();
+      var match = !q || (/^\d+$/.test(q) ? String(n.num) === q : hay.indexOf(q) >= 0);
       var on = inBranch && match;
       if (n.el) {
         n.el.classList.toggle("dim", !on);
@@ -523,7 +527,10 @@
     qClear.classList.toggle("on", !!state.q);
     return hits;
   }
-  qEl.addEventListener("input", function () { state.q = this.value.trim(); applyFilter(); });
+  qEl.addEventListener("input", function () {
+    state.q = this.value.trim().replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); }).trim();
+    applyFilter();
+  });
   qClear.addEventListener("click", function () { qEl.value = ""; state.q = ""; applyFilter(); qEl.focus(); });
   qEl.addEventListener("keydown", function (e) {
     if (e.key !== "Enter") return;
@@ -553,6 +560,7 @@
 
   /* ---------------- لوحة التفاصيل ---------------- */
   var shKind = document.getElementById("shKind"), shBranch = document.getElementById("shBranch"),
+      shNum = document.getElementById("shNum"),
       shName = document.getElementById("shName"), shDesc = document.getElementById("shDesc"),
       shMeta = document.getElementById("shMeta"), shUpd = document.getElementById("shUpd"),
       shStateRow = document.getElementById("shStateRow"), shState = document.getElementById("shState"),
@@ -579,6 +587,7 @@
     shKind.textContent = nd.kind || "مشروع";
     shBranch.style.setProperty("--c", nd.color);
     shBranch.querySelector("span").textContent = nd.branchTitle;
+    shNum.innerHTML = "رقم <b>" + (nd.num || "—") + "</b> · " + esc(nd.short || nd.name);
     shName.textContent = nd.name;
     shDesc.textContent = nd.detail || "—";
     shMeta.innerHTML = '<span class="pill2 ' + esc(nd.status) + '">' + esc(STATUS[nd.status] || "شغال") + "</span>" +

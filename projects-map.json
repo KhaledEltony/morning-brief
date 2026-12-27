@@ -5,86 +5,647 @@
     "detail": "الشركة العربية المتحدة للصناعات الغذائية"
   },
   "branches": [
-    { "id": "portal", "title": "البورتال", "detail": "morning-brief · GitHub Pages", "color": "blue", "side": "R" },
-    { "id": "apps", "title": "تطبيقات المخازن", "detail": "صفحات شغالة على الموبايل", "color": "green", "side": "L" },
-    { "id": "reports", "title": "التقارير والتحليل", "detail": "اللي بيطلع كل يوم وأسبوع", "color": "purple", "side": "R" },
-    { "id": "excel", "title": "ملفات الإكسيل والماكرو", "detail": "أدوات على جهازه هو بيشغّلها", "color": "orange", "side": "L" },
-    { "id": "sap", "title": "استعلامات SAP", "detail": "Query Generator · Business One", "color": "teal", "side": "R" },
-    { "id": "career", "title": "الوظيفة والتطوير", "detail": "شغله على نفسه", "color": "indigo", "side": "L" },
-    { "id": "team", "title": "الفريق والتعاميم", "detail": "اللي بيتبعت للفريق والإدارة", "color": "orange", "side": "R" },
-    { "id": "personal", "title": "الشخصي", "detail": "بره الشغل", "color": "pink", "side": "L" },
-    { "id": "ideas", "title": "أفكار مفتوحة", "detail": "في التنبيهات — لسه ما اتنفذتش", "color": "grey", "side": "R" },
-    { "id": "parked", "title": "متوقف / ملغي", "detail": "اتبنى أو اتخطط وبعدين وقف", "color": "grey", "side": "L" }
+    {
+      "id": "portal",
+      "title": "البورتال",
+      "detail": "morning-brief · GitHub Pages",
+      "color": "blue",
+      "side": "R"
+    },
+    {
+      "id": "apps",
+      "title": "تطبيقات المخازن",
+      "detail": "صفحات شغالة على الموبايل",
+      "color": "green",
+      "side": "L"
+    },
+    {
+      "id": "reports",
+      "title": "التقارير والتحليل",
+      "detail": "اللي بيطلع كل يوم وأسبوع",
+      "color": "purple",
+      "side": "R"
+    },
+    {
+      "id": "excel",
+      "title": "ملفات الإكسيل والماكرو",
+      "detail": "أدوات على جهازه هو بيشغّلها",
+      "color": "orange",
+      "side": "L"
+    },
+    {
+      "id": "sap",
+      "title": "استعلامات SAP",
+      "detail": "Query Generator · Business One",
+      "color": "teal",
+      "side": "R"
+    },
+    {
+      "id": "career",
+      "title": "الوظيفة والتطوير",
+      "detail": "شغله على نفسه",
+      "color": "indigo",
+      "side": "L"
+    },
+    {
+      "id": "team",
+      "title": "الفريق والتعاميم",
+      "detail": "اللي بيتبعت للفريق والإدارة",
+      "color": "orange",
+      "side": "R"
+    },
+    {
+      "id": "personal",
+      "title": "الشخصي",
+      "detail": "بره الشغل",
+      "color": "pink",
+      "side": "L"
+    },
+    {
+      "id": "ideas",
+      "title": "أفكار مفتوحة",
+      "detail": "في التنبيهات — لسه ما اتنفذتش",
+      "color": "grey",
+      "side": "R"
+    },
+    {
+      "id": "parked",
+      "title": "متوقف / ملغي",
+      "detail": "اتبنى أو اتخطط وبعدين وقف",
+      "color": "grey",
+      "side": "L"
+    }
   ],
   "nodes": [
-    { "id": "portal-home", "branch": "portal", "name": "الصفحة الرئيسية", "detail": "أخبار · عملات وذهب · سينما · أذكار · تقويم · حاسبة راتب", "url": "https://khaledeltony.github.io/morning-brief/", "gh": "morning-brief/index.html", "updated": "2026-12-26", "status": "live", "kind": "صفحة" },
-    { "id": "tasks", "branch": "portal", "name": "المهام", "detail": "إضافة سريعة · خطوات · مواعيد · عدّاد مفتوح", "url": "https://khaledeltony.github.io/morning-brief/#tasks", "gh": "morning-brief/index.html", "updated": "2026-12-26", "status": "live", "kind": "قسم" },
-    { "id": "projects-page", "branch": "portal", "name": "المشاريع والتنبيهات", "detail": "قائمة المشاريع الحية + تذكيرات", "url": "https://khaledeltony.github.io/morning-brief/projects.html", "gh": "morning-brief/projects.html", "updated": "2026-12-25", "status": "live", "kind": "صفحة" },
-    { "id": "sap-codes", "branch": "portal", "name": "مكتبة أكواد SAP", "detail": "أكواد الاستعلامات ونسخها وتجربتها", "url": "https://khaledeltony.github.io/morning-brief/sap-codes-preview.html", "gh": "morning-brief/sap-codes-preview.html", "updated": "2026-12-25", "status": "live", "kind": "صفحة" },
-
-    { "id": "stock", "branch": "apps", "name": "أرصدة المخازن", "detail": "بحث بالكود أو الاسم + طباعة الليبلات · v3.10.1", "url": "https://khaledeltony.github.io/stock-balances/", "gh": "stock-balances", "updated": "2026-12-25", "status": "live", "kind": "تطبيق" },
-    { "id": "signs", "branch": "apps", "name": "صفحة اللافتات", "detail": "اكتب جملة واطبعها من الموبايل", "url": "https://khaledeltony.github.io/warehouse-signs/", "gh": "warehouse-signs", "updated": "2026-12-25", "status": "live", "kind": "تطبيق" },
-    { "id": "orders", "branch": "apps", "name": "تطبيق الطلبيات", "detail": "طلبيات المناطق: من ملف الأرصدة لورقة الطلبية", "url": "https://khaledeltony.github.io/orders-form-x7k2m9/", "gh": "orders-form-x7k2m9", "updated": "2026-12-25", "status": "live", "kind": "تطبيق" },
-    { "id": "overtime", "branch": "apps", "name": "تطبيق الإضافي", "detail": "تسجيل الورديات · الموافقات · تقرير الساعات", "url": "https://khaledeltony.github.io/overtime-lookup/", "gh": "overtime-lookup", "updated": "2026-12-25", "status": "live", "kind": "تطبيق" },
-    { "id": "overtime-file", "branch": "apps", "name": "الإضافي من ملف إكسل", "detail": "ترفع الشيت — لوحة وسجلات وتقرير HR وتصدير", "url": "https://khaledeltony.github.io/morning-brief/overtime.html", "gh": "morning-brief/overtime.html", "updated": "2026-12-26", "status": "live", "kind": "صفحة" },
-
-    { "id": "morning-report", "branch": "reports", "name": "التقرير الصباحي", "detail": "PDF يومي 7 ص — موبايل · موجز المدير", "status": "live", "kind": "تقرير", "updated": "2026-12-27" },
-    { "id": "weekly", "branch": "reports", "name": "ملف الأربعاء", "detail": "شنط السفر · أفلام ومسلسلات · أسهم", "status": "live", "kind": "تقرير" },
-    { "id": "movement-report", "branch": "reports", "name": "تقرير حركة المخازن", "detail": "VBA: 7 تقارير PDF من تصدير SAP", "status": "live", "kind": "ماكرو" },
-    { "id": "dash", "branch": "reports", "name": "داشبورد حركة المخازن", "detail": "داخل البورتال: ترفع Excel فيحلله", "url": "https://khaledeltony.github.io/morning-brief/warehouse.html", "gh": "morning-brief/warehouse.html", "updated": "2026-12-25", "status": "live", "kind": "تطبيق" },
-    { "id": "shipment", "branch": "reports", "name": "تقرير الشحن", "detail": "الشيبمنتات: عدد وكمية وقيمة بالدينار", "url": "https://khaledeltony.github.io/sales-dashboard/", "gh": "sales-dashboard", "updated": "2026-12-26", "status": "live", "kind": "تطبيق" },
-    { "id": "analysis-old", "branch": "reports", "name": "تحليل حركة المخازن", "detail": "نسخة مستقلة: حركة المخازن والمبيعات", "url": "https://khaledeltony.github.io/sales-dash-q7m2x9k4v1/", "gh": "sales-dash-q7m2x9k4v1", "updated": "2026-12-25", "status": "live", "kind": "تطبيق" },
-    { "id": "daily-perf", "branch": "reports", "name": "أداء المخزن اليومي", "detail": "نسبة إنجاز يومية + سجل شهري", "status": "live", "kind": "تقرير" },
-
-    { "id": "split", "branch": "excel", "name": "توزيع منتجات اليوم", "detail": "SplitByRegion v46: ورقة لكل منطقة + ملخص", "status": "live", "kind": "ماكرو" },
-    { "id": "forecast", "branch": "excel", "name": "التوقع الشهري", "detail": "أصناف تامة ومواد خام + خطة شراء", "status": "live", "kind": "ملف" },
-    { "id": "leaves-sheet", "branch": "excel", "name": "الإجازات المستحقة", "detail": "12 تاب حسب شهر التعيين", "status": "live", "kind": "ملف" },
-    { "id": "count-plan", "branch": "excel", "name": "الجرد الجزئي", "detail": "خطة 5 أيام لكل مخزن قبل الجرد السنوي", "status": "live", "kind": "ملف" },
-    { "id": "forms", "branch": "excel", "name": "نماذج ورقية", "detail": "شحن واستلام منتج تام · حضور · QF-09-23", "status": "live", "kind": "مستند" },
-    { "id": "salary-sheet", "branch": "excel", "name": "محول الراتب والمصاريف", "detail": "دينار ⇄ جنيه ⇄ دولار + متابعة المصاريف", "status": "live", "kind": "ملف" },
-
-    { "id": "wh1", "branch": "sap", "name": "WH-1 حركة المخازن", "detail": "OINM · 28 عمودًا · من/إلى تاريخ", "status": "live", "kind": "استعلام" },
-    { "id": "sales-q", "branch": "sap", "name": "SALES مبيعات الشيبمنتات", "detail": "صنف · فئة · قناة · سعر · A/R", "status": "live", "kind": "استعلام" },
-    { "id": "delivery", "branch": "sap", "name": "ملخص الدليفري + A/R", "detail": "تكلفة الشحنة لكل عميل", "status": "live", "kind": "استعلام" },
-    { "id": "fin", "branch": "sap", "name": "التقرير المالي المشترك", "detail": "مبيعات وربحية + أعمار ديون", "status": "live", "kind": "استعلام" },
-
-    { "id": "cv", "branch": "career", "name": "السيرة الذاتية", "detail": "نسخة واحدة على LinkedIn وWuzzuf وDrive", "status": "live", "kind": "مستند" },
-    { "id": "jobs", "branch": "career", "name": "وظايف", "detail": "مصر · العراق · السعودية · قطر · الأردن", "status": "live", "kind": "قسم" },
-    { "id": "plan", "branch": "career", "name": "خطة مدير التطوير والتخطيط", "detail": "خطوات + نموذج التوقع الشهري", "status": "live", "kind": "مستند" },
-    { "id": "grpo", "branch": "career", "name": "دليل GRPO", "detail": "الاستلام في SAP خطوة بخطوة", "status": "live", "kind": "مستند" },
-
-    { "id": "matrix", "branch": "team", "name": "هيكل المهام والمسؤوليات", "detail": "تعميم إداري + ماتريكس ✓", "status": "live", "kind": "مستند" },
-    { "id": "leaves-note", "branch": "team", "name": "تنويه الإجازات", "detail": "صورة A1 عن الاستحقاق التراكمي", "status": "live", "kind": "مستند" },
-    { "id": "field", "branch": "team", "name": "الجولة الميدانية", "detail": "صورة + فويس ← كابشن جاهز للفريق", "status": "live", "kind": "أسلوب عمل" },
-    { "id": "mgmt", "branch": "team", "name": "عروض الإدارة", "detail": "روتين المدير · الجودة والإنتاج · تقرير القدرات", "status": "live", "kind": "عرض" },
-
-    { "id": "shopping", "branch": "personal", "name": "مشترياتي", "detail": "قائمة مشتريات وميزانية — متوقف", "url": "https://khaledeltony.github.io/7w5pi2n0m45v/", "gh": "7w5pi2n0m45v", "updated": "2026-12-25", "status": "paused", "kind": "تطبيق" },
-    { "id": "movies", "branch": "personal", "name": "تسمية الأفلام", "detail": "سكربت لمجلد الأفلام على جهازه", "status": "live", "kind": "أداة" },
-    { "id": "channel", "branch": "personal", "name": "قناة الفلسفة", "detail": "22 فيلم درس — اتلغت", "status": "cancelled", "kind": "فكرة" },
-
-    { "id": "sap-link", "branch": "ideas", "name": "الربط مع SAP", "detail": "أرصدة تتحدث لوحدها", "status": "idea", "kind": "فكرة" },
-    { "id": "content-channel", "branch": "ideas", "name": "قناة المحتوى", "detail": "اسم القناة وأول فيديو", "status": "idea", "kind": "فكرة" },
-    { "id": "reel", "branch": "ideas", "name": "ريل ياني اليومي", "detail": "ريل موسيقى كل يوم 10 م", "status": "paused", "kind": "فكرة" },
-
-    { "id": "ncr", "branch": "parked", "name": "NCR — عدم المطابقة", "detail": "ديمو على GitHub — متوقف", "url": "https://khaledeltony.github.io/ncr-demo/", "gh": "ncr-demo", "updated": "2026-12-25", "status": "paused", "kind": "تطبيق" },
-    { "id": "warehouse-app", "branch": "parked", "name": "مشروع المخزن", "detail": "خطة 5 مراحل — لم يُبنَ", "status": "paused", "kind": "خطة" },
-    { "id": "task-forms", "branch": "parked", "name": "نماذج مهام المخزن", "detail": "نموذج الاستلام ديمو — متوقف", "status": "paused", "kind": "تطبيق" },
-    { "id": "cancelled-ideas", "branch": "parked", "name": "أفكار اتلغت", "detail": "صفحة نماذج HR · تذكير الصلاة", "status": "cancelled", "kind": "فكرة" }
+    {
+      "id": "portal-home",
+      "num": 1,
+      "short": "الرئيسية",
+      "branch": "portal",
+      "name": "الصفحة الرئيسية",
+      "detail": "أخبار · عملات وذهب · سينما · أذكار · تقويم · حاسبة راتب",
+      "url": "https://khaledeltony.github.io/morning-brief/",
+      "gh": "morning-brief/index.html",
+      "updated": "2026-12-26",
+      "status": "live",
+      "kind": "صفحة"
+    },
+    {
+      "id": "tasks",
+      "num": 2,
+      "short": "المهام",
+      "branch": "portal",
+      "name": "المهام",
+      "detail": "إضافة سريعة · خطوات · مواعيد · عدّاد مفتوح",
+      "url": "https://khaledeltony.github.io/morning-brief/#tasks",
+      "gh": "morning-brief/index.html",
+      "updated": "2026-12-26",
+      "status": "live",
+      "kind": "قسم"
+    },
+    {
+      "id": "projects-page",
+      "num": 3,
+      "short": "المشاريع",
+      "branch": "portal",
+      "name": "المشاريع والتنبيهات",
+      "detail": "قائمة المشاريع الحية + تذكيرات",
+      "url": "https://khaledeltony.github.io/morning-brief/projects.html",
+      "gh": "morning-brief/projects.html",
+      "updated": "2026-12-25",
+      "status": "live",
+      "kind": "صفحة"
+    },
+    {
+      "id": "sap-codes",
+      "num": 4,
+      "short": "مكتبة SAP",
+      "branch": "portal",
+      "name": "مكتبة أكواد SAP",
+      "detail": "أكواد الاستعلامات ونسخها وتجربتها",
+      "url": "https://khaledeltony.github.io/morning-brief/sap-codes-preview.html",
+      "gh": "morning-brief/sap-codes-preview.html",
+      "updated": "2026-12-25",
+      "status": "live",
+      "kind": "صفحة"
+    },
+    {
+      "id": "stock",
+      "num": 5,
+      "short": "الأرصدة",
+      "branch": "apps",
+      "name": "أرصدة المخازن",
+      "detail": "بحث بالكود أو الاسم + طباعة الليبلات · v3.10.1",
+      "url": "https://khaledeltony.github.io/stock-balances/",
+      "gh": "stock-balances",
+      "updated": "2026-12-25",
+      "status": "live",
+      "kind": "تطبيق"
+    },
+    {
+      "id": "signs",
+      "num": 6,
+      "short": "اللافتات",
+      "branch": "apps",
+      "name": "صفحة اللافتات",
+      "detail": "اكتب جملة واطبعها من الموبايل",
+      "url": "https://khaledeltony.github.io/warehouse-signs/",
+      "gh": "warehouse-signs",
+      "updated": "2026-12-25",
+      "status": "live",
+      "kind": "تطبيق"
+    },
+    {
+      "id": "orders",
+      "num": 7,
+      "short": "الطلبيات",
+      "branch": "apps",
+      "name": "تطبيق الطلبيات",
+      "detail": "طلبيات المناطق: من ملف الأرصدة لورقة الطلبية",
+      "url": "https://khaledeltony.github.io/orders-form-x7k2m9/",
+      "gh": "orders-form-x7k2m9",
+      "updated": "2026-12-25",
+      "status": "live",
+      "kind": "تطبيق"
+    },
+    {
+      "id": "overtime",
+      "num": 8,
+      "short": "الإضافي",
+      "branch": "apps",
+      "name": "تطبيق الإضافي",
+      "detail": "تسجيل الورديات · الموافقات · تقرير الساعات",
+      "url": "https://khaledeltony.github.io/overtime-lookup/",
+      "gh": "overtime-lookup",
+      "updated": "2026-12-25",
+      "status": "live",
+      "kind": "تطبيق"
+    },
+    {
+      "id": "overtime-file",
+      "num": 9,
+      "short": "إكسل الإضافي",
+      "branch": "apps",
+      "name": "الإضافي من ملف إكسل",
+      "detail": "ترفع الشيت — لوحة وسجلات وتقرير HR وتصدير",
+      "url": "https://khaledeltony.github.io/morning-brief/overtime.html",
+      "gh": "morning-brief/overtime.html",
+      "updated": "2026-12-26",
+      "status": "live",
+      "kind": "صفحة"
+    },
+    {
+      "id": "morning-report",
+      "num": 10,
+      "short": "التقرير الصباحي",
+      "branch": "reports",
+      "name": "التقرير الصباحي",
+      "detail": "PDF يومي 7 ص — موبايل · موجز المدير",
+      "status": "live",
+      "kind": "تقرير",
+      "updated": "2026-12-27"
+    },
+    {
+      "id": "weekly",
+      "num": 11,
+      "short": "ملف الأربعاء",
+      "branch": "reports",
+      "name": "ملف الأربعاء",
+      "detail": "شنط السفر · أفلام ومسلسلات · أسهم",
+      "status": "live",
+      "kind": "تقرير"
+    },
+    {
+      "id": "movement-report",
+      "num": 12,
+      "short": "حركة المخازن",
+      "branch": "reports",
+      "name": "تقرير حركة المخازن",
+      "detail": "VBA: 7 تقارير PDF من تصدير SAP",
+      "status": "live",
+      "kind": "ماكرو"
+    },
+    {
+      "id": "dash",
+      "num": 13,
+      "short": "داشبورد الحركة",
+      "branch": "reports",
+      "name": "داشبورد حركة المخازن",
+      "detail": "داخل البورتال: ترفع Excel فيحلله",
+      "url": "https://khaledeltony.github.io/morning-brief/warehouse.html",
+      "gh": "morning-brief/warehouse.html",
+      "updated": "2026-12-25",
+      "status": "live",
+      "kind": "تطبيق"
+    },
+    {
+      "id": "shipment",
+      "num": 14,
+      "short": "الشحن",
+      "branch": "reports",
+      "name": "تقرير الشحن",
+      "detail": "الشيبمنتات: عدد وكمية وقيمة بالدينار",
+      "url": "https://khaledeltony.github.io/sales-dashboard/",
+      "gh": "sales-dashboard",
+      "updated": "2026-12-26",
+      "status": "live",
+      "kind": "تطبيق"
+    },
+    {
+      "id": "analysis-old",
+      "num": 15,
+      "short": "تحليل الحركة",
+      "branch": "reports",
+      "name": "تحليل حركة المخازن",
+      "detail": "نسخة مستقلة: حركة المخازن والمبيعات",
+      "url": "https://khaledeltony.github.io/sales-dash-q7m2x9k4v1/",
+      "gh": "sales-dash-q7m2x9k4v1",
+      "updated": "2026-12-25",
+      "status": "live",
+      "kind": "تطبيق"
+    },
+    {
+      "id": "daily-perf",
+      "num": 16,
+      "short": "الأداء اليومي",
+      "branch": "reports",
+      "name": "أداء المخزن اليومي",
+      "detail": "نسبة إنجاز يومية + سجل شهري",
+      "status": "live",
+      "kind": "تقرير"
+    },
+    {
+      "id": "split",
+      "num": 17,
+      "short": "التوزيع",
+      "branch": "excel",
+      "name": "توزيع منتجات اليوم",
+      "detail": "SplitByRegion v46: ورقة لكل منطقة + ملخص",
+      "status": "live",
+      "kind": "ماكرو"
+    },
+    {
+      "id": "forecast",
+      "num": 18,
+      "short": "التوقع",
+      "branch": "excel",
+      "name": "التوقع الشهري",
+      "detail": "أصناف تامة ومواد خام + خطة شراء",
+      "status": "live",
+      "kind": "ملف"
+    },
+    {
+      "id": "leaves-sheet",
+      "num": 19,
+      "short": "الإجازات",
+      "branch": "excel",
+      "name": "الإجازات المستحقة",
+      "detail": "12 تاب حسب شهر التعيين",
+      "status": "live",
+      "kind": "ملف"
+    },
+    {
+      "id": "count-plan",
+      "num": 20,
+      "short": "الجرد",
+      "branch": "excel",
+      "name": "الجرد الجزئي",
+      "detail": "خطة 5 أيام لكل مخزن قبل الجرد السنوي",
+      "status": "live",
+      "kind": "ملف"
+    },
+    {
+      "id": "forms",
+      "num": 21,
+      "short": "النماذج",
+      "branch": "excel",
+      "name": "نماذج ورقية",
+      "detail": "شحن واستلام منتج تام · حضور · QF-09-23",
+      "status": "live",
+      "kind": "مستند"
+    },
+    {
+      "id": "salary-sheet",
+      "num": 22,
+      "short": "الراتب والمصاريف",
+      "branch": "excel",
+      "name": "محول الراتب والمصاريف",
+      "detail": "دينار ⇄ جنيه ⇄ دولار + متابعة المصاريف",
+      "status": "live",
+      "kind": "ملف"
+    },
+    {
+      "id": "wh1",
+      "num": 23,
+      "short": "WH-1",
+      "branch": "sap",
+      "name": "WH-1 حركة المخازن",
+      "detail": "OINM · 28 عمودًا · من/إلى تاريخ",
+      "status": "live",
+      "kind": "استعلام"
+    },
+    {
+      "id": "sales-q",
+      "num": 24,
+      "short": "SALES",
+      "branch": "sap",
+      "name": "SALES مبيعات الشيبمنتات",
+      "detail": "صنف · فئة · قناة · سعر · A/R",
+      "status": "live",
+      "kind": "استعلام"
+    },
+    {
+      "id": "delivery",
+      "num": 25,
+      "short": "الدليفري",
+      "branch": "sap",
+      "name": "ملخص الدليفري + A/R",
+      "detail": "تكلفة الشحنة لكل عميل",
+      "status": "live",
+      "kind": "استعلام"
+    },
+    {
+      "id": "fin",
+      "num": 26,
+      "short": "المالي",
+      "branch": "sap",
+      "name": "التقرير المالي المشترك",
+      "detail": "مبيعات وربحية + أعمار ديون",
+      "status": "live",
+      "kind": "استعلام"
+    },
+    {
+      "id": "cv",
+      "num": 27,
+      "short": "السيرة",
+      "branch": "career",
+      "name": "السيرة الذاتية",
+      "detail": "نسخة واحدة على LinkedIn وWuzzuf وDrive",
+      "status": "live",
+      "kind": "مستند"
+    },
+    {
+      "id": "jobs",
+      "num": 28,
+      "short": "وظايف",
+      "branch": "career",
+      "name": "وظايف",
+      "detail": "مصر · العراق · السعودية · قطر · الأردن",
+      "status": "live",
+      "kind": "قسم"
+    },
+    {
+      "id": "plan",
+      "num": 29,
+      "short": "خطة التطوير",
+      "branch": "career",
+      "name": "خطة مدير التطوير والتخطيط",
+      "detail": "خطوات + نموذج التوقع الشهري",
+      "status": "live",
+      "kind": "مستند"
+    },
+    {
+      "id": "grpo",
+      "num": 30,
+      "short": "GRPO",
+      "branch": "career",
+      "name": "دليل GRPO",
+      "detail": "الاستلام في SAP خطوة بخطوة",
+      "status": "live",
+      "kind": "مستند"
+    },
+    {
+      "id": "matrix",
+      "num": 31,
+      "short": "هيكل المهام",
+      "branch": "team",
+      "name": "هيكل المهام والمسؤوليات",
+      "detail": "تعميم إداري + ماتريكس ✓",
+      "status": "live",
+      "kind": "مستند"
+    },
+    {
+      "id": "leaves-note",
+      "num": 32,
+      "short": "تنويه الإجازات",
+      "branch": "team",
+      "name": "تنويه الإجازات",
+      "detail": "صورة A1 عن الاستحقاق التراكمي",
+      "status": "live",
+      "kind": "مستند"
+    },
+    {
+      "id": "field",
+      "num": 33,
+      "short": "الجولة",
+      "branch": "team",
+      "name": "الجولة الميدانية",
+      "detail": "صورة + فويس ← كابشن جاهز للفريق",
+      "status": "live",
+      "kind": "أسلوب عمل"
+    },
+    {
+      "id": "mgmt",
+      "num": 34,
+      "short": "عروض الإدارة",
+      "branch": "team",
+      "name": "عروض الإدارة",
+      "detail": "روتين المدير · الجودة والإنتاج · تقرير القدرات",
+      "status": "live",
+      "kind": "عرض"
+    },
+    {
+      "id": "shopping",
+      "num": 35,
+      "short": "مشترياتي",
+      "branch": "personal",
+      "name": "مشترياتي",
+      "detail": "قائمة مشتريات وميزانية — متوقف",
+      "url": "https://khaledeltony.github.io/7w5pi2n0m45v/",
+      "gh": "7w5pi2n0m45v",
+      "updated": "2026-12-25",
+      "status": "paused",
+      "kind": "تطبيق"
+    },
+    {
+      "id": "movies",
+      "num": 36,
+      "short": "الأفلام",
+      "branch": "personal",
+      "name": "تسمية الأفلام",
+      "detail": "سكربت لمجلد الأفلام على جهازه",
+      "status": "live",
+      "kind": "أداة"
+    },
+    {
+      "id": "channel",
+      "num": 37,
+      "short": "الفلسفة",
+      "branch": "personal",
+      "name": "قناة الفلسفة",
+      "detail": "22 فيلم درس — اتلغت",
+      "status": "cancelled",
+      "kind": "فكرة"
+    },
+    {
+      "id": "sap-link",
+      "num": 38,
+      "short": "ربط SAP",
+      "branch": "ideas",
+      "name": "الربط مع SAP",
+      "detail": "أرصدة تتحدث لوحدها",
+      "status": "idea",
+      "kind": "فكرة"
+    },
+    {
+      "id": "content-channel",
+      "num": 39,
+      "short": "المحتوى",
+      "branch": "ideas",
+      "name": "قناة المحتوى",
+      "detail": "اسم القناة وأول فيديو",
+      "status": "idea",
+      "kind": "فكرة"
+    },
+    {
+      "id": "reel",
+      "num": 40,
+      "short": "الريل",
+      "branch": "ideas",
+      "name": "ريل ياني اليومي",
+      "detail": "ريل موسيقى كل يوم 10 م",
+      "status": "paused",
+      "kind": "فكرة"
+    },
+    {
+      "id": "ncr",
+      "num": 41,
+      "short": "NCR",
+      "branch": "parked",
+      "name": "NCR — عدم المطابقة",
+      "detail": "ديمو على GitHub — متوقف",
+      "url": "https://khaledeltony.github.io/ncr-demo/",
+      "gh": "ncr-demo",
+      "updated": "2026-12-25",
+      "status": "paused",
+      "kind": "تطبيق"
+    },
+    {
+      "id": "warehouse-app",
+      "num": 42,
+      "short": "مشروع المخزن",
+      "branch": "parked",
+      "name": "مشروع المخزن",
+      "detail": "خطة 5 مراحل — لم يُبنَ",
+      "status": "paused",
+      "kind": "خطة"
+    },
+    {
+      "id": "task-forms",
+      "num": 43,
+      "short": "نماذج المهام",
+      "branch": "parked",
+      "name": "نماذج مهام المخزن",
+      "detail": "نموذج الاستلام ديمو — متوقف",
+      "status": "paused",
+      "kind": "تطبيق"
+    },
+    {
+      "id": "cancelled-ideas",
+      "num": 44,
+      "short": "أفكار ملغية",
+      "branch": "parked",
+      "name": "أفكار اتلغت",
+      "detail": "صفحة نماذج HR · تذكير الصلاة",
+      "status": "cancelled",
+      "kind": "فكرة"
+    }
   ],
   "links": [
-    { "from": "morning-report", "to": "portal-home", "label": "نفس المحتوى اتنقل", "type": "confirmed" },
-    { "from": "dash", "to": "sap-codes", "label": "نفس الأكواد", "type": "confirmed" },
-    { "from": "shipment", "to": "sap-codes", "label": "نفس الأكواد", "type": "confirmed" },
-    { "from": "movement-report", "to": "wh1", "label": "نفس تصدير SAP", "type": "confirmed" },
-    { "from": "daily-perf", "to": "field", "label": "المخالفات", "type": "confirmed" },
-    { "from": "orders", "to": "split", "label": "نفس الشغل", "type": "confirmed" },
-    { "from": "orders", "to": "stock", "label": "يبدأ بملف الأرصدة", "type": "confirmed" },
-    { "from": "stock", "to": "signs", "label": "الليبلات اندمجت جوه الأرصدة", "type": "confirmed" },
-    { "from": "overtime", "to": "salary-sheet", "label": "بدل شيت الأوفر تايم", "type": "confirmed" },
-    { "from": "count-plan", "to": "stock", "label": "ملف ST", "type": "confirmed" },
-    { "from": "fin", "to": "sales-q", "label": "نفس الاستعلامات", "type": "confirmed" },
-    { "from": "jobs", "to": "morning-report", "label": "الوظايف جوه التقرير", "type": "confirmed" },
-    { "from": "dash", "to": "analysis-old", "label": "احتمال: نسختين لنفس الشغل", "type": "probable" },
-    { "from": "ncr", "to": "task-forms", "label": "احتمال", "type": "probable" }
-  ]
+    {
+      "from": "morning-report",
+      "to": "portal-home",
+      "label": "نفس المحتوى اتنقل",
+      "type": "confirmed"
+    },
+    {
+      "from": "dash",
+      "to": "sap-codes",
+      "label": "نفس الأكواد",
+      "type": "confirmed"
+    },
+    {
+      "from": "shipment",
+      "to": "sap-codes",
+      "label": "نفس الأكواد",
+      "type": "confirmed"
+    },
+    {
+      "from": "movement-report",
+      "to": "wh1",
+      "label": "نفس تصدير SAP",
+      "type": "confirmed"
+    },
+    {
+      "from": "daily-perf",
+      "to": "field",
+      "label": "المخالفات",
+      "type": "confirmed"
+    },
+    {
+      "from": "orders",
+      "to": "split",
+      "label": "نفس الشغل",
+      "type": "confirmed"
+    },
+    {
+      "from": "orders",
+      "to": "stock",
+      "label": "يبدأ بملف الأرصدة",
+      "type": "confirmed"
+    },
+    {
+      "from": "stock",
+      "to": "signs",
+      "label": "الليبلات اندمجت جوه الأرصدة",
+      "type": "confirmed"
+    },
+    {
+      "from": "overtime",
+      "to": "salary-sheet",
+      "label": "بدل شيت الأوفر تايم",
+      "type": "confirmed"
+    },
+    {
+      "from": "count-plan",
+      "to": "stock",
+      "label": "ملف ST",
+      "type": "confirmed"
+    },
+    {
+      "from": "fin",
+      "to": "sales-q",
+      "label": "نفس الاستعلامات",
+      "type": "confirmed"
+    },
+    {
+      "from": "jobs",
+      "to": "morning-report",
+      "label": "الوظايف جوه التقرير",
+      "type": "confirmed"
+    },
+    {
+      "from": "dash",
+      "to": "analysis-old",
+      "label": "احتمال: نسختين لنفس الشغل",
+      "type": "probable"
+    },
+    {
+      "from": "ncr",
+      "to": "task-forms",
+      "label": "احتمال",
+      "type": "probable"
+    }
+  ],
+  "next": 45
 }
