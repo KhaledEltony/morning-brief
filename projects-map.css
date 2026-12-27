@@ -212,3 +212,11 @@ body.mapfade #canvas{animation:kpfade .55s ease both}
   color:var(--ink,#111);font:600 13px/1 inherit;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 #collapseAllBtn:hover{filter:brightness(.97)}
 #boomBtn{display:none !important}
+
+/* منع تحديد النص ووميض اللمس على الخريطة */
+html,body{-webkit-text-size-adjust:100%}
+#canvas,.node,.hub,.chip,#edges,#chips,.legend,#hint{
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#canvas{touch-action:manipulation}
+/* الاستثناء: صندوق البروميت يفضل قابل للتحديد والنسخ */
+.ptx,.pm,#shPromptList{-webkit-user-select:text;user-select:text}

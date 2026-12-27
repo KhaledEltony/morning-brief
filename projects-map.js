@@ -496,8 +496,8 @@
       else if (wasSingle && panning && dragMoved < 9 && tapEl) {
         var nd = state.byId[tapEl.dataset.id];
         if (nd) {
-          if (nd.open && nd.kids && nd.kids.length) {
-            nd.open = false; closeSheet(); layout(); render(); fitAll(260);
+          if (state.selId === nd.id) {
+            nd.open = false; closeSheet(); layout(); render(); fitAll(240);
           } else { openNode(nd); centerOn(nd); }
         }
       }
@@ -839,7 +839,7 @@
     e.preventDefault();
     var knd = el.dataset.id ? state.byId[el.dataset.id] : null;
     if (knd) {
-      if (knd.open && knd.kids && knd.kids.length) { knd.open = false; closeSheet(); layout(); render(); fitAll(260); }
+      if (state.selId === knd.id) { knd.open = false; closeSheet(); layout(); render(); fitAll(240); }
       else { openNode(knd); centerOn(knd); }
     }
   });
