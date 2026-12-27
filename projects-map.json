@@ -10,70 +10,130 @@
    "title": "البورتال",
    "detail": "morning-brief · GitHub Pages",
    "color": "blue",
-   "side": "R"
+   "side": "R",
+   "code": "BR-01",
+   "order": 1,
+   "title_ar": "البورتال",
+   "short_name": "البورتال",
+   "color_token": "branch-1",
+   "status": "active"
   },
   {
    "id": "apps",
    "title": "تطبيقات المخازن",
    "detail": "صفحات شغالة على الموبايل",
    "color": "green",
-   "side": "L"
+   "side": "L",
+   "code": "BR-02",
+   "order": 2,
+   "title_ar": "تطبيقات المخازن",
+   "short_name": "تطبيقات المخازن",
+   "color_token": "branch-2",
+   "status": "active"
   },
   {
    "id": "reports",
    "title": "التقارير والتحليل",
    "detail": "اللي بيطلع كل يوم وأسبوع",
    "color": "purple",
-   "side": "R"
+   "side": "R",
+   "code": "BR-03",
+   "order": 3,
+   "title_ar": "التقارير والتحليل",
+   "short_name": "التقارير والتحليل",
+   "color_token": "branch-3",
+   "status": "active"
   },
   {
    "id": "excel",
    "title": "ملفات الإكسيل والماكرو",
    "detail": "أدوات على جهازه هو بيشغّلها",
    "color": "orange",
-   "side": "L"
+   "side": "L",
+   "code": "BR-04",
+   "order": 4,
+   "title_ar": "ملفات الإكسيل والماكرو",
+   "short_name": "ملفات الإكسيل والماكرو",
+   "color_token": "branch-4",
+   "status": "active"
   },
   {
    "id": "sap",
    "title": "استعلامات SAP",
    "detail": "Query Generator · Business One",
    "color": "teal",
-   "side": "R"
+   "side": "R",
+   "code": "BR-05",
+   "order": 5,
+   "title_ar": "استعلامات SAP",
+   "short_name": "استعلامات SAP",
+   "color_token": "branch-5",
+   "status": "active"
   },
   {
    "id": "career",
    "title": "الوظيفة والتطوير",
    "detail": "شغله على نفسه",
    "color": "indigo",
-   "side": "L"
+   "side": "L",
+   "code": "BR-06",
+   "order": 6,
+   "title_ar": "الوظيفة والتطوير",
+   "short_name": "الوظيفة والتطوير",
+   "color_token": "branch-6",
+   "status": "active"
   },
   {
    "id": "team",
    "title": "الفريق والتعاميم",
    "detail": "اللي بيتبعت للفريق والإدارة",
    "color": "orange",
-   "side": "R"
+   "side": "R",
+   "code": "BR-07",
+   "order": 7,
+   "title_ar": "الفريق والتعاميم",
+   "short_name": "الفريق والتعاميم",
+   "color_token": "branch-7",
+   "status": "active"
   },
   {
    "id": "personal",
    "title": "الشخصي",
    "detail": "بره الشغل",
    "color": "pink",
-   "side": "L"
+   "side": "L",
+   "code": "BR-08",
+   "order": 8,
+   "title_ar": "الشخصي",
+   "short_name": "الشخصي",
+   "color_token": "branch-8",
+   "status": "active"
   },
   {
    "id": "ideas",
    "title": "أفكار مفتوحة",
    "detail": "في التنبيهات — لسه ما اتنفذتش",
    "color": "grey",
-   "side": "R"
+   "side": "R",
+   "code": "BR-09",
+   "order": 9,
+   "title_ar": "أفكار مفتوحة",
+   "short_name": "أفكار مفتوحة",
+   "color_token": "branch-9",
+   "status": "active"
   },
   {
    "id": "parked",
    "title": "متوقف / ملغي",
    "detail": "اتبنى أو اتخطط وبعدين وقف",
    "color": "grey",
-   "side": "L"
+   "side": "L",
+   "code": "BR-10",
+   "order": 10,
+   "title_ar": "متوقف / ملغي",
+   "short_name": "متوقف / ملغي",
+   "color_token": "branch-10",
+   "status": "active"
   }
  ],
  "nodes": [
@@ -231,7 +291,47 @@
      "date": "2026-12-14",
      "source": "تطبيق Instinct"
     }
-   ]
+   ],
+   "code": "APP-001",
+   "project_ref": "portal-home",
+   "branch_id": "portal",
+   "short_name": "الرئيسية",
+   "last_update": "2026-12-26",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [
+     "الشاشات"
+    ],
+    "features": [
+     "المميزات"
+    ],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "هو ينفع التقرير يكون على هيئة ملف تفعالي",
+    "date": "2026-12-12",
+    "source": "واتساب",
+    "download_txt_name": "APP-001-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "portal"
+    ],
+    "has_unregistered": true,
+    "is_isolated": false,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "tasks",
@@ -298,7 +398,45 @@
       }
      ]
     }
-   ]
+   ],
+   "code": "APP-002",
+   "project_ref": "tasks",
+   "branch_id": "portal",
+   "short_name": "المهام",
+   "last_update": "2026-12-26",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [
+     "الشاشات"
+    ],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-002-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "portal"
+    ],
+    "has_unregistered": true,
+    "is_isolated": true,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "projects-page",
@@ -347,7 +485,45 @@
       }
      ]
     }
-   ]
+   ],
+   "code": "APP-003",
+   "project_ref": "projects-page",
+   "branch_id": "portal",
+   "short_name": "المشاريع",
+   "last_update": "2026-12-25",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [
+     "الشاشات"
+    ],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-003-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "portal"
+    ],
+    "has_unregistered": true,
+    "is_isolated": true,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "sap-codes",
@@ -415,7 +591,45 @@
       }
      ]
     }
-   ]
+   ],
+   "code": "APP-004",
+   "project_ref": "sap-codes",
+   "branch_id": "portal",
+   "short_name": "مكتبة SAP",
+   "last_update": "2026-12-25",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [
+     "الشاشات"
+    ],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-004-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "portal"
+    ],
+    "has_unregistered": true,
+    "is_isolated": false,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "stock",
@@ -567,7 +781,47 @@
      "date": "2026-12-09",
      "source": "واتساب (رسالة صوتية)"
     }
-   ]
+   ],
+   "code": "APP-005",
+   "project_ref": "stock",
+   "branch_id": "apps",
+   "short_name": "الأرصدة",
+   "last_update": "2026-12-25",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [
+     "الشاشات"
+    ],
+    "features": [
+     "المميزات"
+    ],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "خليها كل نص ساعة",
+    "date": "2026-12-03",
+    "source": "واتساب",
+    "download_txt_name": "APP-005-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "apps"
+    ],
+    "has_unregistered": true,
+    "is_isolated": false,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "signs",
@@ -639,7 +893,45 @@
       }
      ]
     }
-   ]
+   ],
+   "code": "APP-006",
+   "project_ref": "signs",
+   "branch_id": "apps",
+   "short_name": "اللافتات",
+   "last_update": "2026-12-25",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [
+     "الشاشات"
+    ],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-006-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "apps"
+    ],
+    "has_unregistered": true,
+    "is_isolated": false,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "orders",
@@ -684,7 +976,43 @@
       }
      ]
     }
-   ]
+   ],
+   "code": "APP-007",
+   "project_ref": "orders",
+   "branch_id": "apps",
+   "short_name": "الطلبيات",
+   "last_update": "2026-12-25",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-007-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "apps"
+    ],
+    "has_unregistered": true,
+    "is_isolated": false,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "overtime",
@@ -729,7 +1057,43 @@
       }
      ]
     }
-   ]
+   ],
+   "code": "APP-008",
+   "project_ref": "overtime",
+   "branch_id": "apps",
+   "short_name": "الإضافي",
+   "last_update": "2026-12-25",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-008-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "apps"
+    ],
+    "has_unregistered": true,
+    "is_isolated": false,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "overtime-file",
@@ -774,7 +1138,43 @@
       }
      ]
     }
-   ]
+   ],
+   "code": "APP-009",
+   "project_ref": "overtime-file",
+   "branch_id": "apps",
+   "short_name": "إكسل الإضافي",
+   "last_update": "2026-12-26",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-009-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "apps"
+    ],
+    "has_unregistered": true,
+    "is_isolated": true,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "morning-report",
@@ -889,7 +1289,45 @@
      "date": "2026-12-12",
      "source": "واتساب (رسالة صوتية)"
     }
-   ]
+   ],
+   "code": "APP-010",
+   "project_ref": "morning-report",
+   "branch_id": "reports",
+   "short_name": "التقرير الصباحي",
+   "last_update": "2026-12-27",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [
+     "المميزات"
+    ],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "خلي التقرير كله تقرير للموبايل، وقف نسخة اللابتوب دلوقتي، بس محتاج … يبقى شامل كل حاجة … ادمج التقريرين في بعض",
+    "date": "2026-12-12",
+    "source": "واتساب (رسالة صوتية)",
+    "download_txt_name": "APP-010-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "reports"
+    ],
+    "has_unregistered": true,
+    "is_isolated": false,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "weekly",
@@ -935,7 +1373,43 @@
       }
      ]
     }
-   ]
+   ],
+   "code": "APP-011",
+   "project_ref": "weekly",
+   "branch_id": "reports",
+   "short_name": "ملف الأربعاء",
+   "last_update": "مش مسجّل",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-011-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "reports"
+    ],
+    "has_unregistered": true,
+    "is_isolated": true,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "movement-report",
@@ -1027,7 +1501,45 @@
       }
      ]
     }
-   ]
+   ],
+   "code": "APP-012",
+   "project_ref": "movement-report",
+   "branch_id": "reports",
+   "short_name": "حركة المخازن",
+   "last_update": "مش مسجّل",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [
+     "المميزات"
+    ],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-012-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "reports"
+    ],
+    "has_unregistered": true,
+    "is_isolated": false,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "dash",
@@ -1072,7 +1584,43 @@
       }
      ]
     }
-   ]
+   ],
+   "code": "APP-013",
+   "project_ref": "dash",
+   "branch_id": "reports",
+   "short_name": "داشبورد الحركة",
+   "last_update": "2026-12-25",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-013-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "reports"
+    ],
+    "has_unregistered": true,
+    "is_isolated": false,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "shipment",
@@ -1129,7 +1677,45 @@
       }
      ]
     }
-   ]
+   ],
+   "code": "APP-014",
+   "project_ref": "shipment",
+   "branch_id": "reports",
+   "short_name": "الشحن",
+   "last_update": "2026-12-26",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [
+     "الشاشات"
+    ],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-014-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "reports"
+    ],
+    "has_unregistered": true,
+    "is_isolated": false,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "analysis-old",
@@ -1169,7 +1755,43 @@
       }
      ]
     }
-   ]
+   ],
+   "code": "APP-015",
+   "project_ref": "analysis-old",
+   "branch_id": "reports",
+   "short_name": "تحليل الحركة",
+   "last_update": "2026-12-25",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-015-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "reports"
+    ],
+    "has_unregistered": true,
+    "is_isolated": false,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "daily-perf",
@@ -1235,7 +1857,45 @@
      "date": "2026-12-12",
      "source": "واتساب"
     }
-   ]
+   ],
+   "code": "APP-016",
+   "project_ref": "daily-perf",
+   "branch_id": "reports",
+   "short_name": "الأداء اليومي",
+   "last_update": "مش مسجّل",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [
+     "الشاشات"
+    ],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "اعملى الفكرة دى على شيت اكسيل",
+    "date": "2026-12-12",
+    "source": "واتساب",
+    "download_txt_name": "APP-016-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "reports"
+    ],
+    "has_unregistered": true,
+    "is_isolated": false,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "split",
@@ -1276,7 +1936,43 @@
       }
      ]
     }
-   ]
+   ],
+   "code": "APP-017",
+   "project_ref": "split",
+   "branch_id": "excel",
+   "short_name": "التوزيع",
+   "last_update": "مش مسجّل",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-017-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "excel"
+    ],
+    "has_unregistered": true,
+    "is_isolated": false,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "forecast",
@@ -1340,7 +2036,43 @@
       }
      ]
     }
-   ]
+   ],
+   "code": "APP-018",
+   "project_ref": "forecast",
+   "branch_id": "excel",
+   "short_name": "التوقع",
+   "last_update": "مش مسجّل",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-018-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "excel"
+    ],
+    "has_unregistered": true,
+    "is_isolated": true,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "leaves-sheet",
@@ -1387,7 +2119,43 @@
       }
      ]
     }
-   ]
+   ],
+   "code": "APP-019",
+   "project_ref": "leaves-sheet",
+   "branch_id": "excel",
+   "short_name": "الإجازات",
+   "last_update": "مش مسجّل",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-019-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "excel"
+    ],
+    "has_unregistered": true,
+    "is_isolated": true,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "count-plan",
@@ -1451,7 +2219,43 @@
       }
      ]
     }
-   ]
+   ],
+   "code": "APP-020",
+   "project_ref": "count-plan",
+   "branch_id": "excel",
+   "short_name": "الجرد",
+   "last_update": "مش مسجّل",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-020-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "excel"
+    ],
+    "has_unregistered": true,
+    "is_isolated": false,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "forms",
@@ -1503,7 +2307,43 @@
       }
      ]
     }
-   ]
+   ],
+   "code": "APP-021",
+   "project_ref": "forms",
+   "branch_id": "excel",
+   "short_name": "النماذج",
+   "last_update": "مش مسجّل",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-021-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "excel"
+    ],
+    "has_unregistered": true,
+    "is_isolated": true,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "salary-sheet",
@@ -1545,7 +2385,43 @@
       }
      ]
     }
-   ]
+   ],
+   "code": "APP-022",
+   "project_ref": "salary-sheet",
+   "branch_id": "excel",
+   "short_name": "الراتب والمصاريف",
+   "last_update": "مش مسجّل",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-022-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "excel"
+    ],
+    "has_unregistered": true,
+    "is_isolated": false,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "wh1",
@@ -1591,7 +2467,43 @@
       }
      ]
     }
-   ]
+   ],
+   "code": "APP-023",
+   "project_ref": "wh1",
+   "branch_id": "sap",
+   "short_name": "WH-1",
+   "last_update": "مش مسجّل",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-023-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "sap"
+    ],
+    "has_unregistered": true,
+    "is_isolated": false,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "sales-q",
@@ -1662,7 +2574,43 @@
      "date": "2026-12-15",
      "source": "تطبيق Instinct"
     }
-   ]
+   ],
+   "code": "APP-024",
+   "project_ref": "sales-q",
+   "branch_id": "sap",
+   "short_name": "SALES",
+   "last_update": "مش مسجّل",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "المهم عندى السعر والفئة",
+    "date": "2026-12-15",
+    "source": "تطبيق Instinct",
+    "download_txt_name": "APP-024-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "sap"
+    ],
+    "has_unregistered": true,
+    "is_isolated": false,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "delivery",
@@ -1716,7 +2664,43 @@
       }
      ]
     }
-   ]
+   ],
+   "code": "APP-025",
+   "project_ref": "delivery",
+   "branch_id": "sap",
+   "short_name": "الدليفري",
+   "last_update": "مش مسجّل",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-025-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "sap"
+    ],
+    "has_unregistered": true,
+    "is_isolated": true,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "fin",
@@ -1780,7 +2764,43 @@
       }
      ]
     }
-   ]
+   ],
+   "code": "APP-026",
+   "project_ref": "fin",
+   "branch_id": "sap",
+   "short_name": "المالي",
+   "last_update": "مش مسجّل",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-026-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "sap"
+    ],
+    "has_unregistered": true,
+    "is_isolated": false,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "cv",
@@ -1790,7 +2810,43 @@
    "name": "السيرة الذاتية",
    "detail": "نسخة واحدة على LinkedIn وWuzzuf وDrive",
    "status": "live",
-   "kind": "مستند"
+   "kind": "مستند",
+   "code": "APP-027",
+   "project_ref": "cv",
+   "branch_id": "career",
+   "short_name": "السيرة",
+   "last_update": "مش مسجّل",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-027-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "career"
+    ],
+    "has_unregistered": true,
+    "is_isolated": true,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "jobs",
@@ -1801,7 +2857,43 @@
    "detail": "مصر · العراق · السعودية · قطر · الأردن",
    "status": "live",
    "kind": "قسم",
-   "prompts": []
+   "prompts": [],
+   "code": "APP-028",
+   "project_ref": "jobs",
+   "branch_id": "career",
+   "short_name": "وظايف",
+   "last_update": "مش مسجّل",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-028-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "career"
+    ],
+    "has_unregistered": true,
+    "is_isolated": false,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "plan",
@@ -1811,7 +2903,43 @@
    "name": "خطة مدير التطوير والتخطيط",
    "detail": "خطوات + نموذج التوقع الشهري",
    "status": "live",
-   "kind": "مستند"
+   "kind": "مستند",
+   "code": "APP-029",
+   "project_ref": "plan",
+   "branch_id": "career",
+   "short_name": "خطة التطوير",
+   "last_update": "مش مسجّل",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-029-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "career"
+    ],
+    "has_unregistered": true,
+    "is_isolated": true,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "grpo",
@@ -1821,7 +2949,43 @@
    "name": "دليل GRPO",
    "detail": "الاستلام في SAP خطوة بخطوة",
    "status": "live",
-   "kind": "مستند"
+   "kind": "مستند",
+   "code": "APP-030",
+   "project_ref": "grpo",
+   "branch_id": "career",
+   "short_name": "GRPO",
+   "last_update": "مش مسجّل",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-030-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "career"
+    ],
+    "has_unregistered": true,
+    "is_isolated": true,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "matrix",
@@ -1831,7 +2995,43 @@
    "name": "هيكل المهام والمسؤوليات",
    "detail": "تعميم إداري + ماتريكس ✓",
    "status": "live",
-   "kind": "مستند"
+   "kind": "مستند",
+   "code": "APP-031",
+   "project_ref": "matrix",
+   "branch_id": "team",
+   "short_name": "هيكل المهام",
+   "last_update": "مش مسجّل",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-031-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "team"
+    ],
+    "has_unregistered": true,
+    "is_isolated": true,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "leaves-note",
@@ -1841,7 +3041,43 @@
    "name": "تنويه الإجازات",
    "detail": "صورة A1 عن الاستحقاق التراكمي",
    "status": "live",
-   "kind": "مستند"
+   "kind": "مستند",
+   "code": "APP-032",
+   "project_ref": "leaves-note",
+   "branch_id": "team",
+   "short_name": "تنويه الإجازات",
+   "last_update": "مش مسجّل",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-032-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "team"
+    ],
+    "has_unregistered": true,
+    "is_isolated": true,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "field",
@@ -1851,7 +3087,43 @@
    "name": "الجولة الميدانية",
    "detail": "صورة + فويس ← كابشن جاهز للفريق",
    "status": "live",
-   "kind": "أسلوب عمل"
+   "kind": "أسلوب عمل",
+   "code": "APP-033",
+   "project_ref": "field",
+   "branch_id": "team",
+   "short_name": "الجولة",
+   "last_update": "مش مسجّل",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-033-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "team"
+    ],
+    "has_unregistered": true,
+    "is_isolated": false,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "mgmt",
@@ -1861,7 +3133,43 @@
    "name": "عروض الإدارة",
    "detail": "روتين المدير · الجودة والإنتاج · تقرير القدرات",
    "status": "live",
-   "kind": "عرض"
+   "kind": "عرض",
+   "code": "APP-034",
+   "project_ref": "mgmt",
+   "branch_id": "team",
+   "short_name": "عروض الإدارة",
+   "last_update": "مش مسجّل",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-034-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "team"
+    ],
+    "has_unregistered": true,
+    "is_isolated": true,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "shopping",
@@ -1881,7 +3189,43 @@
      "date": "2026-12-03",
      "source": "واتساب"
     }
-   ]
+   ],
+   "code": "APP-035",
+   "project_ref": "shopping",
+   "branch_id": "personal",
+   "short_name": "مشترياتي",
+   "last_update": "2026-12-25",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "اليوم سوف اذهب الى بغداد",
+    "date": "2026-12-03",
+    "source": "واتساب",
+    "download_txt_name": "APP-035-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "personal"
+    ],
+    "has_unregistered": true,
+    "is_isolated": true,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "movies",
@@ -1891,7 +3235,43 @@
    "name": "تسمية الأفلام",
    "detail": "سكربت لمجلد الأفلام على جهازه",
    "status": "live",
-   "kind": "أداة"
+   "kind": "أداة",
+   "code": "APP-036",
+   "project_ref": "movies",
+   "branch_id": "personal",
+   "short_name": "الأفلام",
+   "last_update": "مش مسجّل",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-036-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "personal"
+    ],
+    "has_unregistered": true,
+    "is_isolated": true,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "channel",
@@ -1901,7 +3281,43 @@
    "name": "قناة الفلسفة",
    "detail": "22 فيلم درس — اتلغت",
    "status": "cancelled",
-   "kind": "فكرة"
+   "kind": "فكرة",
+   "code": "APP-037",
+   "project_ref": "channel",
+   "branch_id": "personal",
+   "short_name": "الفلسفة",
+   "last_update": "مش مسجّل",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-037-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "personal"
+    ],
+    "has_unregistered": true,
+    "is_isolated": true,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "sap-link",
@@ -1911,7 +3327,43 @@
    "name": "الربط مع SAP",
    "detail": "أرصدة تتحدث لوحدها",
    "status": "idea",
-   "kind": "فكرة"
+   "kind": "فكرة",
+   "code": "APP-038",
+   "project_ref": "sap-link",
+   "branch_id": "ideas",
+   "short_name": "ربط SAP",
+   "last_update": "مش مسجّل",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-038-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "ideas"
+    ],
+    "has_unregistered": true,
+    "is_isolated": true,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "content-channel",
@@ -1921,7 +3373,43 @@
    "name": "قناة المحتوى",
    "detail": "اسم القناة وأول فيديو",
    "status": "idea",
-   "kind": "فكرة"
+   "kind": "فكرة",
+   "code": "APP-039",
+   "project_ref": "content-channel",
+   "branch_id": "ideas",
+   "short_name": "المحتوى",
+   "last_update": "مش مسجّل",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-039-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "ideas"
+    ],
+    "has_unregistered": true,
+    "is_isolated": true,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "reel",
@@ -1931,7 +3419,43 @@
    "name": "ريل ياني اليومي",
    "detail": "ريل موسيقى كل يوم 10 م",
    "status": "paused",
-   "kind": "فكرة"
+   "kind": "فكرة",
+   "code": "APP-040",
+   "project_ref": "reel",
+   "branch_id": "ideas",
+   "short_name": "الريل",
+   "last_update": "مش مسجّل",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-040-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "ideas"
+    ],
+    "has_unregistered": true,
+    "is_isolated": true,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "ncr",
@@ -1944,7 +3468,43 @@
    "gh": "ncr-demo",
    "updated": "2026-12-25",
    "status": "paused",
-   "kind": "تطبيق"
+   "kind": "تطبيق",
+   "code": "APP-041",
+   "project_ref": "ncr",
+   "branch_id": "parked",
+   "short_name": "NCR",
+   "last_update": "2026-12-25",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-041-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "parked"
+    ],
+    "has_unregistered": true,
+    "is_isolated": false,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "warehouse-app",
@@ -1954,7 +3514,43 @@
    "name": "مشروع المخزن",
    "detail": "خطة 5 مراحل — لم يُبنَ",
    "status": "paused",
-   "kind": "خطة"
+   "kind": "خطة",
+   "code": "APP-042",
+   "project_ref": "warehouse-app",
+   "branch_id": "parked",
+   "short_name": "مشروع المخزن",
+   "last_update": "مش مسجّل",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-042-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "parked"
+    ],
+    "has_unregistered": true,
+    "is_isolated": true,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "task-forms",
@@ -1964,7 +3560,43 @@
    "name": "نماذج مهام المخزن",
    "detail": "نموذج الاستلام ديمو — متوقف",
    "status": "paused",
-   "kind": "تطبيق"
+   "kind": "تطبيق",
+   "code": "APP-043",
+   "project_ref": "task-forms",
+   "branch_id": "parked",
+   "short_name": "نماذج المهام",
+   "last_update": "مش مسجّل",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-043-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "parked"
+    ],
+    "has_unregistered": true,
+    "is_isolated": false,
+    "open_notes_count": 0
+   }
   },
   {
    "id": "cancelled-ideas",
@@ -1974,7 +3606,43 @@
    "name": "أفكار اتلغت",
    "detail": "صفحة نماذج HR · تذكير الصلاة",
    "status": "cancelled",
-   "kind": "فكرة"
+   "kind": "فكرة",
+   "code": "APP-044",
+   "project_ref": "cancelled-ideas",
+   "branch_id": "parked",
+   "short_name": "أفكار ملغية",
+   "last_update": "مش مسجّل",
+   "dates": {
+    "created": "مش مسجّل",
+    "launched": "مش مسجّل",
+    "archived": null
+   },
+   "geometry": {
+    "x": 0,
+    "y": 0,
+    "collapsed_by_default": true
+   },
+   "details": {
+    "screens": [],
+    "features": [],
+    "data_source": "مش مسجّل",
+    "files_and_links": [],
+    "open_notes": []
+   },
+   "original_prompt": {
+    "text": "مش مسجّل",
+    "date": "مش مسجّل",
+    "source": "مش مسجّل",
+    "download_txt_name": "APP-044-prompt.txt"
+   },
+   "filters_meta": {
+    "tags": [
+     "parked"
+    ],
+    "has_unregistered": true,
+    "is_isolated": true,
+    "open_notes_count": 0
+   }
   }
  ],
  "links": [
@@ -1982,86 +3650,232 @@
    "from": "morning-report",
    "to": "portal-home",
    "label": "نفس المحتوى اتنقل",
-   "type": "confirmed"
+   "type": "confirmed",
+   "id": "EDG-0001",
+   "from_code": "APP-010",
+   "to_code": "APP-001",
+   "relation_type": "confirmed",
+   "direction": "directed",
+   "label_ar": "نفس المحتوى اتنقل",
+   "confidence": 1.0,
+   "notes": "مش مسجّل"
   },
   {
    "from": "dash",
    "to": "sap-codes",
    "label": "نفس الأكواد",
-   "type": "confirmed"
+   "type": "confirmed",
+   "id": "EDG-0002",
+   "from_code": "APP-013",
+   "to_code": "APP-004",
+   "relation_type": "confirmed",
+   "direction": "directed",
+   "label_ar": "نفس الأكواد",
+   "confidence": 1.0,
+   "notes": "مش مسجّل"
   },
   {
    "from": "shipment",
    "to": "sap-codes",
    "label": "نفس الأكواد",
-   "type": "confirmed"
+   "type": "confirmed",
+   "id": "EDG-0003",
+   "from_code": "APP-014",
+   "to_code": "APP-004",
+   "relation_type": "confirmed",
+   "direction": "directed",
+   "label_ar": "نفس الأكواد",
+   "confidence": 1.0,
+   "notes": "مش مسجّل"
   },
   {
    "from": "movement-report",
    "to": "wh1",
    "label": "نفس تصدير SAP",
-   "type": "confirmed"
+   "type": "confirmed",
+   "id": "EDG-0004",
+   "from_code": "APP-012",
+   "to_code": "APP-023",
+   "relation_type": "confirmed",
+   "direction": "directed",
+   "label_ar": "نفس تصدير SAP",
+   "confidence": 1.0,
+   "notes": "مش مسجّل"
   },
   {
    "from": "daily-perf",
    "to": "field",
    "label": "المخالفات",
-   "type": "confirmed"
+   "type": "confirmed",
+   "id": "EDG-0005",
+   "from_code": "APP-016",
+   "to_code": "APP-033",
+   "relation_type": "confirmed",
+   "direction": "directed",
+   "label_ar": "المخالفات",
+   "confidence": 1.0,
+   "notes": "مش مسجّل"
   },
   {
    "from": "orders",
    "to": "split",
    "label": "نفس الشغل",
-   "type": "confirmed"
+   "type": "confirmed",
+   "id": "EDG-0006",
+   "from_code": "APP-007",
+   "to_code": "APP-017",
+   "relation_type": "confirmed",
+   "direction": "directed",
+   "label_ar": "نفس الشغل",
+   "confidence": 1.0,
+   "notes": "مش مسجّل"
   },
   {
    "from": "orders",
    "to": "stock",
    "label": "يبدأ بملف الأرصدة",
-   "type": "confirmed"
+   "type": "confirmed",
+   "id": "EDG-0007",
+   "from_code": "APP-007",
+   "to_code": "APP-005",
+   "relation_type": "confirmed",
+   "direction": "directed",
+   "label_ar": "يبدأ بملف الأرصدة",
+   "confidence": 1.0,
+   "notes": "مش مسجّل"
   },
   {
    "from": "stock",
    "to": "signs",
    "label": "الليبلات اندمجت جوه الأرصدة",
-   "type": "confirmed"
+   "type": "confirmed",
+   "id": "EDG-0008",
+   "from_code": "APP-005",
+   "to_code": "APP-006",
+   "relation_type": "confirmed",
+   "direction": "directed",
+   "label_ar": "الليبلات اندمجت جوه الأرصدة",
+   "confidence": 1.0,
+   "notes": "مش مسجّل"
   },
   {
    "from": "overtime",
    "to": "salary-sheet",
    "label": "بدل شيت الأوفر تايم",
-   "type": "confirmed"
+   "type": "confirmed",
+   "id": "EDG-0009",
+   "from_code": "APP-008",
+   "to_code": "APP-022",
+   "relation_type": "confirmed",
+   "direction": "directed",
+   "label_ar": "بدل شيت الأوفر تايم",
+   "confidence": 1.0,
+   "notes": "مش مسجّل"
   },
   {
    "from": "count-plan",
    "to": "stock",
    "label": "ملف ST",
-   "type": "confirmed"
+   "type": "confirmed",
+   "id": "EDG-0010",
+   "from_code": "APP-020",
+   "to_code": "APP-005",
+   "relation_type": "confirmed",
+   "direction": "directed",
+   "label_ar": "ملف ST",
+   "confidence": 1.0,
+   "notes": "مش مسجّل"
   },
   {
    "from": "fin",
    "to": "sales-q",
    "label": "نفس الاستعلامات",
-   "type": "confirmed"
+   "type": "confirmed",
+   "id": "EDG-0011",
+   "from_code": "APP-026",
+   "to_code": "APP-024",
+   "relation_type": "confirmed",
+   "direction": "directed",
+   "label_ar": "نفس الاستعلامات",
+   "confidence": 1.0,
+   "notes": "مش مسجّل"
   },
   {
    "from": "jobs",
    "to": "morning-report",
    "label": "الوظايف جوه التقرير",
-   "type": "confirmed"
+   "type": "confirmed",
+   "id": "EDG-0012",
+   "from_code": "APP-028",
+   "to_code": "APP-010",
+   "relation_type": "confirmed",
+   "direction": "directed",
+   "label_ar": "الوظايف جوه التقرير",
+   "confidence": 1.0,
+   "notes": "مش مسجّل"
   },
   {
    "from": "dash",
    "to": "analysis-old",
    "label": "احتمال: نسختين لنفس الشغل",
-   "type": "probable"
+   "type": "probable",
+   "id": "EDG-0013",
+   "from_code": "APP-013",
+   "to_code": "APP-015",
+   "relation_type": "probable",
+   "direction": "directed",
+   "label_ar": "احتمال: نسختين لنفس الشغل",
+   "confidence": 0.5,
+   "notes": "مش مسجّل"
   },
   {
    "from": "ncr",
    "to": "task-forms",
    "label": "احتمال",
-   "type": "probable"
+   "type": "probable",
+   "id": "EDG-0014",
+   "from_code": "APP-041",
+   "to_code": "APP-043",
+   "relation_type": "probable",
+   "direction": "directed",
+   "label_ar": "احتمال",
+   "confidence": 0.5,
+   "notes": "مش مسجّل"
   }
  ],
- "next": 45
+ "next": 45,
+ "meta": {
+  "version": "1.0.0",
+  "locale": "ar-IQ",
+  "direction": "rtl",
+  "last_updated": "2026-12-27",
+  "source_files": {
+   "portal_projects": "projects.json",
+   "map_config": "projects-map.json"
+  },
+  "numbering": {
+   "prefix": "APP-",
+   "pad_length": 3,
+   "next_number": 45,
+   "reuse_deleted_numbers": false
+  },
+  "missing_value_label": "مش مسجّل",
+  "clean_snapshot_ref": "snapshot-2026-12-27-clean"
+ },
+ "filters_config": {
+  "facets": [
+   "branch_id",
+   "status",
+   "relation_type",
+   "has_unregistered",
+   "is_isolated",
+   "has_open_notes"
+  ],
+  "search_fields": [
+   "code",
+   "short_name",
+   "tags",
+   "original_prompt.text"
+  ]
+ }
 }
