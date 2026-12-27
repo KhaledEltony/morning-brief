@@ -90,7 +90,7 @@
       return { id: n.id, num: n.num || 0, short: n.short || n.name, branch: n.branch, name: n.name,
                detail: n.detail || "", url: n.url || "",
                gh: n.gh || "", updated: n.updated || "", status: n.status || "live", kind: n.kind || "",
-               wait: n.wait || "", portal: false };
+               wait: n.wait || "", portal: false, prompts: n.prompts || [] };
     });
 
     // دمج تطبيقات البورتال (projects.json) — المصدر الحقيقي لحالة التطبيقات
