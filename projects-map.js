@@ -925,19 +925,14 @@
     try { localStorage.setItem("kp-map-intro", "1"); } catch (e) {}
   }
   function initIntro() {
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var seen = false;
-    try { seen = localStorage.getItem("kp-map-intro") === "1"; } catch (e) {}
+    // مقدمة بسيطة: fade على نفس العقد — مفيش نسخ ولا إخفاء ولا أي عنصر بيحجب اللمس
+    document.body.classList.remove("intro");
+    state.collapsed = false;
     var btn = document.getElementById("boomBtn");
-    if (btn) {
-      btn.hidden = false;
-      btn.addEventListener("click", function () {
-        if (state.collapsed) { explodeAll(); return; }
-        collapseAll();
-        setTimeout(explodeAll, 460);
-      });
-    }
-    if (!seen && !reduce) setTimeout(collapseAll, 380);
+    if (btn) btn.hidden = true;
+    document.body.classList.add("mapfade");
+    setTimeout(function () { document.body.classList.remove("mapfade"); }, 700);
+    try { localStorage.setItem("kp-map-intro", "1"); } catch (e) {}
   }
 
   window.addEventListener("resize", function () { apply(); });

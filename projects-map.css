@@ -200,3 +200,8 @@ body.intro .node.center{transform:scale(1.16);
   #sheet .grab{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* مقدمة بسيطة: fade فقط على نفس العقد (بدون نسخ أو تحريك بيحجب اللمس) */
+body.mapfade #canvas{animation:kpfade .55s ease both}
+@keyframes kpfade{from{opacity:.3}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){body.mapfade #canvas{animation:none}}
