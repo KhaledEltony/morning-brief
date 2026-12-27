@@ -468,8 +468,7 @@
     state.branches.forEach(function (b) {
       var c = document.createElement("button");
       c.type = "button"; c.className = "chip"; c.dataset.b = b.id;
-      c.style.color = b.color;
-      c.innerHTML = '<i></i><span style="color:var(--ink)">' + esc(b.title) + " · " + b.nodes.length + "</span>";
+      c.innerHTML = '<i style="background:' + b.color + '"></i><span>' + esc(b.title) + " · " + b.nodes.length + "</span>";
       chipsEl.appendChild(c);
     });
     chipsEl.addEventListener("click", function (e) {
