@@ -496,9 +496,8 @@
       else if (wasSingle && panning && dragMoved < 9 && tapEl) {
         var nd = state.byId[tapEl.dataset.id];
         if (nd) {
-          if (state.selId === nd.id) {
-            nd.open = false; closeSheet(); layout(); render(); fitAll(240);
-          } else { openNode(nd); centerOn(nd); }
+          if (state.selId === nd.id) { closeSheet(); }
+          else { openNode(nd); centerOn(nd); }
         }
       }
       panning = false; tapEl = null; pinch = null;
@@ -692,11 +691,6 @@
   function openNode(nd) {
     state.sel = nd;
     state.selId = nd.id;
-    if (nd.kids && nd.kids.length && !nd.open) {
-      nd.open = true;
-      layout();
-      render();
-    }
     Object.keys(state.el).forEach(function (k) { state.el[k].classList.toggle("sel", k === nd.id); });
     shKind.textContent = nd.kind || "مشروع";
     shBranch.style.setProperty("--c", nd.color);
@@ -839,7 +833,7 @@
     e.preventDefault();
     var knd = el.dataset.id ? state.byId[el.dataset.id] : null;
     if (knd) {
-      if (state.selId === knd.id) { knd.open = false; closeSheet(); layout(); render(); fitAll(240); }
+      if (state.selId === knd.id) { closeSheet(); }
       else { openNode(knd); centerOn(knd); }
     }
   });
