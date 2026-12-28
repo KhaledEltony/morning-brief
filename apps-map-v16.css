@@ -16,12 +16,21 @@ body{min-height:0}
 .topctl{display:flex;align-items:center;gap:8px;flex:0 0 auto}
 
 @media(max-width:560px){
-  .top{padding:10px 12px;gap:8px}
-  .brand{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top{padding:10px 12px;gap:8px;flex-wrap:wrap;row-gap:6px}
+  .brand{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto}
   .upd{display:none}
+  .topctl{flex:0 0 auto;margin-inline-start:auto}
+  /* شارة الإصدار تنزل سطر لوحدها على الموبايل بدل ما تزق زرار «خالد بورتال» برّه الشاشة */
+  .ver{order:9;flex:1 0 100%;text-align:center;font-size:11px}
+  .replay{flex:0 0 auto}
   .kback{padding:8px 10px}
   .kback span{display:none}
   .kback svg{width:17px;height:17px}
+}
+/* على الموبايل الضيق: اسم الزرار يظهر (مش أيقونة بس) عشان الموظف يعرف إنه بيرجّع للبورتال */
+@media(max-width:430px){
+  .kback span{display:inline;font-size:12px}
+  .brand{flex:1 1 auto;min-width:0}
 }
 
 /* ---------- شريط البحث والفلاتر ---------- */
