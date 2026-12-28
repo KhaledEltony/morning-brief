@@ -5196,6 +5196,7 @@ if("serviceWorker" in navigator){
   Array.prototype.forEach.call(document.querySelectorAll('a.pback, .brand a'), function(a){
     a.addEventListener('click', function(ev){ ev.preventDefault(); openGate(); });
   });
+  inp.addEventListener('input', function(){ if(err.textContent)err.textContent=''; });
   okB.addEventListener('click', submit);
   noB.addEventListener('click', closeGate);
   inp.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); submit(); } });
