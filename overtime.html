@@ -5035,5 +5035,76 @@ if("serviceWorker" in navigator){
   loadData(false);
 })();
 </script>
+<style id="pw-gate-style">
+.pwgate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;
+  background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .18s}
+.pwgate.on{opacity:1;pointer-events:auto}
+.pwcard{width:100%;max-width:340px;background:var(--card,#fff);border-radius:20px;padding:20px 18px 16px;
+  box-shadow:0 24px 60px rgba(0,0,0,.28);transform:translateY(8px) scale(.98);transition:transform .2s;
+  font-family:inherit;direction:rtl;text-align:right}
+.pwgate.on .pwcard{transform:none}
+.pwcard h3{margin:0 0 4px;font-size:17px;font-weight:800;color:var(--label,#1d1d1f)}
+.pwcard p{margin:0 0 14px;font-size:12.5px;color:var(--label2,#6e6e73);line-height:1.55}
+.pwcard input{width:100%;border:1px solid var(--sep,#e6e6eb);background:var(--fill2,#f5f5f7);border-radius:12px;
+  padding:13px;font-family:inherit;font-size:17px;text-align:center;letter-spacing:3px;color:var(--label,#1d1d1f);
+  outline:none;direction:ltr;box-sizing:border-box}
+.pwcard input:focus{border-color:#0071e3;box-shadow:0 0 0 3px rgba(0,113,227,.16)}
+.pwerr{min-height:16px;margin:8px 0 0;font-size:12px;font-weight:700;color:#d1443b;text-align:center}
+.pwbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.pwbtns button{font-family:inherit;font-size:14.5px;font-weight:800;padding:12px;border-radius:12px;border:0;cursor:pointer}
+.pwbtns .ok{background:#0071e3;color:#fff}
+.pwbtns .no{background:var(--fill,#f2f2f7);color:var(--label,#1d1d1f)}
+.pwbtns .ok:active,.pwbtns .no:active{transform:scale(.98)}
+</style>
+<div class="pwgate" id="pwGate" role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+  <div class="pwcard">
+    <h3 id="pwTitle">خالد بورتال</h3>
+    <p>البورتال محمي بكلمة مرور. تطبيق الإضافي شغال عادي من غيرها.</p>
+    <input id="pwInput" type="password" inputmode="numeric" autocomplete="off" placeholder="••••••" aria-label="كلمة المرور">
+    <div class="pwerr" id="pwErr"></div>
+    <div class="pwbtns">
+      <button class="ok" type="button" id="pwOk">دخول</button>
+      <button class="no" type="button" id="pwNo">إلغاء</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var SALT='kbp-2026-ovt-7f1c', HASH='e1af32d91ca1875e8580f75364179cd9ef18a231cdd5e0724b3f140e6a886e01';
+  var gate=document.getElementById('pwGate'), inp=document.getElementById('pwInput'),
+      err=document.getElementById('pwErr'), okB=document.getElementById('pwOk'), noB=document.getElementById('pwNo');
+  if(!gate||!inp)return;
+  function hex(buf){ return Array.prototype.map.call(new Uint8Array(buf),function(b){ return ('0'+b.toString(16)).slice(-2); }).join(''); }
+  function sha(txt){
+    if(window.crypto&&crypto.subtle&&crypto.subtle.digest&&window.TextEncoder){
+      return crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt)).then(hex);
+    }
+    return Promise.reject(new Error('no-subtle'));
+  }
+  function openGate(){ err.textContent=''; inp.value=''; gate.classList.add('on');
+    setTimeout(function(){ try{ inp.focus(); }catch(e){} },60); }
+  function closeGate(){ gate.classList.remove('on'); }
+  function goPortal(){ location.href='./'; }
+  function submit(){
+    var v=String(inp.value||'').trim();
+    if(!v){ err.textContent='اكتب كلمة المرور'; return; }
+    sha(SALT+v).then(function(h){
+      if(h===HASH){ closeGate(); goPortal(); }
+      else { err.textContent='كلمة المرور غلط'; inp.value=''; try{ inp.focus(); }catch(e){} }
+    }).catch(function(){
+      err.textContent='التحقق مش متاح هنا — افتح الصفحة على https';
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('a.pback, .brand a'), function(a){
+    a.addEventListener('click', function(ev){ ev.preventDefault(); openGate(); });
+  });
+  okB.addEventListener('click', submit);
+  noB.addEventListener('click', closeGate);
+  inp.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); submit(); } });
+  gate.addEventListener('click', function(e){ if(e.target===gate)closeGate(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape'&&gate.classList.contains('on'))closeGate(); });
+})();
+</script>
+
 </body>
 </html>
