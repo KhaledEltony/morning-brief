@@ -539,6 +539,8 @@ header{background:transparent!important;border-bottom:0!important;box-shadow:non
 .upbtn{margin-top:12px;border:0;background:var(--blue);color:#fff;font-family:inherit;font-size:15px;font-weight:800;
   padding:12px 22px;border-radius:14px;cursor:pointer}
 .upbtn:active{opacity:.8}
+.upreset{min-height:44px;margin-top:12px;border:1px solid color-mix(in srgb,var(--red) 36%,transparent);background:color-mix(in srgb,var(--red) 10%,var(--card));color:var(--red);font-family:inherit;font-size:14px;font-weight:800;padding:11px 20px;border-radius:99px;cursor:pointer}
+.upreset:active{background:color-mix(in srgb,var(--red) 18%,var(--card))}
 .updrag{font-size:11.5px;color:var(--label2);margin-top:9px}
 .uperr{margin:0 0 14px;background:color-mix(in srgb,var(--red) 12%,var(--card));border:.5px solid color-mix(in srgb,var(--red) 45%,transparent);
   color:var(--label);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.7}
@@ -663,6 +665,7 @@ main{
 .upcard.has{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;text-align:center}
 .upcard.has .upd{display:none}
 .upcard.has .upbtn{margin-top:10px!important;padding:9px 18px!important;font-size:13.5px!important}
+.upcard.has .upreset{margin-top:10px!important;padding:9px 18px!important;font-size:13.5px!important}
 .upcard.has .updrag{display:none}
 .upcard{
   border:1.5px dashed color-mix(in srgb,var(--blue) 38%,transparent)!important;
@@ -1679,6 +1682,11 @@ function uploadErr(msg){
   setNet(false,'الملف مش مقروء');
 }
 function pickFile(){ const el=document.getElementById('upFile'); if(el)el.click(); else toast('زرار الرفع لسه بيجهّز'); }
+function resetWorkbook(){
+  if(!window.confirm('هتمسح بيانات ملف الإضافي الحالي من الجهاز وترجع لشاشة رفع الملف. متأكد؟'))return;
+  try{ localStorage.removeItem(CK); }catch(e){ toast('ماقدرتش أمسح البيانات من الجهاز'); return; }
+  window.location.reload();
+}
 function onFilePick(ev){ const f=ev.target.files&&ev.target.files[0]; if(f)readFileObj(f); ev.target.value=''; }
 function readFileObj(file){
   const nm=String(file.name||'').toLowerCase();
@@ -1708,6 +1716,7 @@ function renderUploadCard(){
    +'<div class="upt">'+(UPLOAD_STATE==='reading'?'بيقرا الملف…':(f?'ارفع ملف جديد':'ارفع ملف الإكسل'))+'</div>'
    +'<div class="upd">'+(info||'نفس ملف الأوفر تايم (xlsx / xls / csv). القراءة بتحصل جوه المتصفح — الملف ما بيترفعش على أي سيرفر.')+'</div>'
    +'<button class="upbtn" onclick="pickFile()">'+(f?'اختيار ملف تاني':'اختيار ملف')+'</button>'
+   +(f?'<button class="upreset" type="button" onclick="resetWorkbook()">RESET</button>':'')
    +'<div class="updrag">أو اسحب الملف وارميه هنا</div>'
    +'</div><div id="upErr"></div>';
   const d=document.getElementById('upDrop'); if(!d)return;
