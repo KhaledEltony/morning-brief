@@ -69,6 +69,8 @@ html.kp-locked body > *:not(#kpLock){display:none!important}
     location.reload();
   };
   document.addEventListener("DOMContentLoaded",function(){
+    /* لو الجهاز مفتوح خلاص: نشيل شاشة القفل من الصفحة (مش نخليها تغطي المحتوى) */
+    if(unlocked()){ var l0=document.getElementById("kpLock"); if(l0) l0.remove(); }
     var f=document.getElementById("kpForm");
     if(f) f.addEventListener("submit",function(e){ e.preventDefault(); window.kpUnlock(); });
   });
