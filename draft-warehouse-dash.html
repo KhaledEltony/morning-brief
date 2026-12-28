@@ -372,6 +372,20 @@ body.light .kpi .kpi-value .kpi-sm { font-size:13px; }
 .sec-note{margin:8px 2px 0;font-size:12.8px;line-height:1.9;color:var(--muted);background:rgba(139,92,246,.10);border:1px solid rgba(139,92,246,.35);border-radius:10px;padding:7px 12px}
 .sec-note b{color:var(--txt);font-weight:700}
 
+
+/* ===== الوضع الفاتح (نفس البنية) — المسودة ===== */
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#f4f2fb; --bg-soft:#efeaf9; --card:#ffffff; --card-2:#faf8ff;
+    --line:rgba(17,10,35,.09); --line-2:rgba(139,92,246,.28);
+    --txt:#181229; --muted:#5f5878; --muted-2:#7b7396;
+    --accent:#7c3aed; --accent-2:#a855f7; --accent-3:#5b21b6;
+    --good:#059669; --bad:#dc2626;
+  }
+  body{background:#f4f2fb;color:#181229}
+  body tr:hover td{background:rgba(124,58,237,.06)}
+  .card,.kpi,.hl{box-shadow:0 1px 2px rgba(17,10,35,.06)}
+}
 </style>
 <style media="print" id="printCss">
 html, body { background:#ffffff !important; color:#191227 !important; }
