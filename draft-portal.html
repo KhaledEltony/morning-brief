@@ -317,6 +317,24 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
  background:#ff9f0a;color:#1d1d1f;font:800 10.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;
  padding:5px 10px;border-radius:999px;opacity:.92;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.18)}
 </style>
+<style id="kp3d">
+/* ===== عمق 3D خفيف على أسلوب Apple: ظل خارجي ناعم + لمعة داخلية + غطسة عند الضغط ===== */
+:root{--kp3d-hi:rgba(255,255,255,.92);--kp3d-lo:rgba(0,0,0,.10)}
+@media (prefers-color-scheme:dark){:root{--kp3d-hi:rgba(255,255,255,.10);--kp3d-lo:rgba(0,0,0,.55)}}
+html[data-theme="dark"]{--kp3d-hi:rgba(255,255,255,.10);--kp3d-lo:rgba(0,0,0,.55)}
+.card,.tog,.seg-b,.kplockbtn,.tools a,.x,.ap{
+  box-shadow:0 1px 1px var(--kp3d-lo),0 8px 18px rgba(0,0,0,.10),inset 0 1px 0 var(--kp3d-hi);
+  transition:transform .16s cubic-bezier(.2,.8,.3,1),box-shadow .16s ease}
+.card:hover{transform:translateY(-2px);
+  box-shadow:0 2px 3px var(--kp3d-lo),0 14px 28px rgba(0,0,0,.13),inset 0 1px 0 var(--kp3d-hi)}
+.card:active,.tog:active,.seg-b:active,.kplockbtn:active,.tools a:active,.x:active,.ap:active{
+  transform:translateY(1.5px) scale(.997);
+  box-shadow:0 1px 1px var(--kp3d-lo),0 2px 5px rgba(0,0,0,.08),inset 0 2px 4px rgba(0,0,0,.10),inset 0 -1px 0 var(--kp3d-hi)}
+.ic{background-image:linear-gradient(180deg,var(--kp3d-hi),transparent 70%);
+  box-shadow:inset 0 1px 0 var(--kp3d-hi),inset 0 -2px 4px rgba(0,0,0,.08),0 4px 10px rgba(0,0,0,.12)}
+.card:active .ic{transform:translateY(1px);box-shadow:inset 0 2px 4px rgba(0,0,0,.14),0 1px 3px rgba(0,0,0,.10)}
+.tog{box-shadow:0 1px 1px var(--kp3d-lo),0 4px 10px rgba(0,0,0,.12),inset 0 1px 0 var(--kp3d-hi),inset 0 -1px 0 rgba(0,0,0,.06)}
+</style>
 </head>
 <body>
 <div id="kpLock" role="dialog" aria-modal="true" aria-label="قفل البورتال">
