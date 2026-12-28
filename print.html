@@ -131,6 +131,8 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 
 #recent button{text-align:start;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
 .tpl .chip{font-size:13.5px}
 </style>
+<link rel="stylesheet" href="draft-design.css?v=1">
+<meta name="kpd-live" content="1">
 </head>
 <body>
 <div class="app" id="app">
@@ -227,7 +229,8 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 
     </div>
   </div>
 
-    <footer class="noprint" style="margin:0 auto 10px;text-align:center;font-size:11px;font-weight:600;color:var(--grey);opacity:.85">Design by Khaled Eltony</footer>
+  <div class="noprint" style="display:table;margin:22px auto 6px;background:#ff9f0a;color:#1d1d1f;font:800 10.5px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,Arial,sans-serif;padding:5px 10px;border-radius:999px;opacity:.92">نسخة تجريبية — غير منشورة</div>
+  <footer class="noprint" style="margin:0 auto 10px;text-align:center;font-size:11px;font-weight:600;color:var(--grey);opacity:.85">Design by Khaled Eltony</footer>
 </div>
 
 <div class="bar noprint" id="prevBar" style="display:none">
@@ -688,5 +691,6 @@ window.addEventListener('afterprint',function(){ document.body.classList.remove(
   }).then(function(){ renderAll(); });
 })();
 </script>
+<script src="draft-design.js?v=1" defer></script>
 </body>
 </html>

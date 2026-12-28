@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طباعة ليبلات المخازن</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:#0b1220;color:#e5e7eb;-webkit-text-size-adjust:100%}
+.app{max-width:620px;margin:0 auto;padding:0 0 40px}
+h1{font-size:24px;margin:0 0 6px;text-align:center;color:#fff}
+.demo{background:#fef08a;color:#7c2d12;border:2px solid #f59e0b;border-radius:10px;padding:8px 10px;font-size:14px;font-weight:800;text-align:center;margin:0 12px 12px}
+.sub{text-align:center;font-size:14px;color:#94a3b8;margin:0 12px 10px}
+.land{padding:18px 0 0}
+.top{position:sticky;top:0;padding:12px;background:#0b1220;z-index:3;border-bottom:1px solid #1e293b}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.ttl{font-size:20px;font-weight:800;color:#fff}
+.bk{font-family:inherit;font-size:17px;font-weight:800;padding:10px 16px;border:0;border-radius:12px;background:#22c55e;color:#04210f;cursor:pointer}
+input{width:100%;font-size:18px;padding:13px;border-radius:12px;border:2px solid #334155;background:#16203a;color:#fff;font-family:inherit}
+input:focus{outline:none;border-color:#22c55e}
+.srow{padding:0 12px}
+.cnt{font-size:13px;margin:8px 12px 0;color:#94a3b8}
+.card{margin:10px 12px;padding:14px;border-radius:16px;background:#16203a;cursor:pointer;border:1px solid #1e293b}
+.card:active{background:#1e2a4a}
+.code{font-size:20px;font-weight:900;color:#fff;direction:ltr;text-align:right}
+.d{font-size:17px;font-weight:700;line-height:1.4;color:#cbd5e1;margin:4px 0 6px;white-space:normal;overflow-wrap:anywhere}
+.ref{font-size:13px;color:#64748b}
+.e{text-align:center;padding:26px;color:#94a3b8;font-size:16px}
+.ins2{margin:14px 12px 0;padding:14px;border-radius:14px;border:1px solid #334155;background:#16203a;color:#94a3b8;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;width:calc(100% - 24px);text-align:center}
+.credit{text-align:center;font-size:13px;color:#64748b;margin-top:16px;direction:ltr;letter-spacing:.5px}
+.ver{text-align:center;font-size:12px;color:#475569;margin-top:4px}
+.set{padding:0 12px}
+.fld{margin:12px 0}
+.fld label{display:block;font-size:14px;font-weight:700;color:#94a3b8;margin-bottom:6px}
+.hint2{font-size:13px;color:#64748b;margin-top:6px;line-height:1.6}
+.calc{margin:14px 0;padding:14px;border-radius:14px;background:#16203a;border:1px solid #334155;font-size:17px;line-height:1.9}
+.calc b{color:#4ade80;font-size:22px}
+.calc .warn{color:#fbbf24}
+.go{display:block;width:calc(100% - 24px);margin:16px 12px 0;padding:17px;border:0;border-radius:14px;background:#22c55e;color:#04210f;font-family:inherit;font-size:19px;font-weight:800;cursor:pointer}
+.go:disabled{background:#334155;color:#64748b}
+.pvbox{padding:0 10px 96px}
+.prev{background:#cfd5de;border-radius:12px;padding:8px;overflow:hidden;position:relative;min-height:120px}
+#sheetWrap{transform-origin:top left;zoom:1}
+.page{width:210mm;min-height:297mm;background:#fff;padding:6mm;display:grid;grid-template-columns:1fr;align-content:stretch;gap:3mm;box-shadow:0 2px 8px #0004;margin:0 auto 10px;--pad:4mm;--lc:64pt;--ld:24pt;--lq:64pt;--lu:15pt;--lb:11pt;--qb:46mm;--ql:13pt}
+.page.p5{--pad:3mm;--lc:52pt;--ld:20pt;--lq:52pt;--lu:13pt;--lb:10pt;--qb:39mm;--ql:11pt}
+.lbl{background:#fff;color:#000;border:0.3mm dashed #999;padding:var(--pad);display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:4mm;text-align:center;overflow:hidden;min-height:0}
+.lmain{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2mm;overflow:hidden}
+.lcw{width:100%;overflow:hidden;text-align:center}
+.lbl .lc{display:inline-block;white-space:nowrap;font-size:var(--lc);font-weight:900;direction:ltr;line-height:1;letter-spacing:0.5pt}
+.lbl .ld{width:100%;font-size:var(--ld);font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.lqcol{flex:0 0 var(--qb);width:var(--qb);display:flex;flex-direction:column;align-items:center;gap:1mm}
+.qbox{width:var(--qb);height:var(--qb);border:0.9mm solid #000;border-radius:2mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.6mm;padding:1mm;overflow:hidden}
+.qlab{font-size:var(--ql);font-weight:900;letter-spacing:1.5pt;direction:ltr;line-height:1;color:#000}
+.lbl .lq{display:inline-block;white-space:nowrap;font-size:var(--lq);font-weight:900;line-height:0.95;direction:ltr}
+.lbl .lu{font-size:var(--lu);font-weight:700;line-height:1.1;direction:rtl;max-width:100%;overflow:hidden}
+.lbl .lb{display:inline-block;white-space:nowrap;font-size:var(--lb);color:#333;line-height:1.3}
+.lbl .lb b{font-weight:900}
+.printbtn{display:block;width:calc(100% - 20px);margin:14px 10px 0;padding:18px;border:0;border-radius:14px;background:#2563eb;color:#fff;font-family:inherit;font-size:19px;font-weight:800;cursor:pointer;position:sticky;bottom:10px;box-shadow:0 3px 12px #0006}
+.hint{padding:12px 14px 0;font-size:14px;color:#94a3b8;line-height:1.8;text-align:center}
+.szrow{display:flex;gap:8px;margin:12px 0}
+.sz{flex:1;padding:12px 8px;border-radius:12px;border:2px solid #334155;background:#16203a;color:#94a3b8;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;text-align:center}
+.sz.on{border-color:#22c55e;background:#0f2a1a;color:#4ade80}
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff;color:#000}
+  .app{max-width:none;padding:0}
+  #land,#setup{display:none!important}
+  #pv{display:block!important}
+  #pv .top,#pv .printbtn,#pv .hint{display:none!important}
+  .pvbox{padding:0}
+  .prev{background:none;padding:0;overflow:visible;border-radius:0}
+  #sheetWrap{transform:none!important;zoom:1!important}
+  .page{box-shadow:none;margin:0;break-after:page;page-break-after:always;min-height:0;height:297mm}
+  .page:last-child{break-after:auto;page-break-after:auto}
+}
+
+/* ===== الوضع الفاتح (نفس البنية) — المسودة ===== */
+@media (prefers-color-scheme: light){
+  body{background:#f2f2f7;color:#1d1d1f}
+  .card{background:#fff;border:1px solid #e5e5ea}
+  .card:active{background:#f2f2f7}
+  input,select,textarea{background:#fff;color:#1d1d1f;border-color:#d1d1d6}
+  .bar,.row,.chip{background:#fff;color:#1d1d1f;border-color:#e5e5ea}
+}
+
+@media (prefers-color-scheme: light){
+  h1,h2,.title,.head{color:#1d1d1f}
+}
+</style>
+<link rel="stylesheet" href="draft-theme.css?v=1">
+<link rel="stylesheet" href="draft-design.css?v=1">
+<meta name="kpd-live" content="1">
+</head>
+<body>
+<div class="app">
+
+  <div id="land" class="land">
+    <h1>طباعة ليبلات المخازن</h1>
+    <div class="demo">نسخة تجريبية — البيانات وهمية</div>
+    <p class="sub">ابحث بالكود، اكتب الكمية اللي هتطبعها، وحدد ستاندرد الباليت</p>
+    <div class="srow"><input id="q" type="search" placeholder="ابحث بالكود أو الاسم" autocomplete="off"></div>
+    <div id="cnt" class="cnt"></div>
+    <div id="list"></div>
+    <button class="ins2" onclick="manual()">✎ ليبل لصنف بدون كود (كتابة يدوية)</button>
+    <div class="credit">Design by Khaled Eltony</div>
+    <div class="ver">نسخة تجريبية 0.6</div>
+  </div>
+
+  <div id="setup" style="display:none">
+    <div class="top">
+      <div class="bar"><span class="ttl">إعداد الليبلات</span><button class="bk" onclick="backSetup()">→ رجوع</button></div>
+    </div>
+    <div class="set">
+      <div class="fld"><label>كود الصنف (اختياري)</label><input id="fCode" placeholder="مثال: FG0101"></div>
+      <div class="fld"><label>الوصف</label><input id="fDesc" placeholder="اسم الصنف"></div>
+      <div class="fld"><label>الوحدة</label><input id="fUnit" placeholder="كرتونة / كيس / كجم / رول"></div>
+      <div class="fld"><label>الكمية المطلوب طباعتها (الإجمالي)</label><input id="fQty" type="number" inputmode="numeric" placeholder="مثال: 1200">
+        <div class="hint2" id="refBal"></div>
+      </div>
+      <div class="fld"><label>ستاندرد الباليت (الكمية في الليبل الواحد)</label><input id="fStd" type="number" inputmode="numeric" placeholder="مثال: 1200">
+        <div class="hint2">عدد الليبلات = الكمية ÷ ستاندرد الباليت</div>
+      </div>
+      <div class="szrow">
+        <button class="sz on" id="sz4" onclick="setSize(4)">4 ليبلات في الورقة</button>
+        <button class="sz" id="sz5" onclick="setSize(5)">5 ليبلات في الورقة</button>
+      </div>
+      <div class="calc" id="calc"></div>
+    </div>
+    <button class="go" id="go" onclick="buildSheet()">تجهيز الليبلات</button>
+  </div>
+
+  <div id="pv" style="display:none">
+    <div class="top">
+      <div class="bar"><span class="ttl">معاينة الليبلات</span><button class="bk" onclick="backSetup()">→ رجوع</button></div>
+      <div class="cnt" id="pvInfo"></div>
+    </div>
+    <div class="pvbox">
+      <div class="prev" id="prev"><div id="sheetWrap"><div id="pages"></div></div></div>
+    </div>
+    <button class="printbtn" onclick="doPrint()">🖨 اطبع أو احفظ PDF</button>
+    <div class="hint">الطابعة على نفس الشبكة: اختار الطابعة واطبع.<br>مش على الشبكة: اختار «حفظ كـ PDF» من نافذة الطباعة، وابعت الملف واتساب واطبعه من جهاز تاني.</div>
+  </div>
+
+</div>
+<script>
+var D=[
+["FG0101","بسكويت سادة 40 جم × 24",1200,"كرتونة"],
+["FG0102","بسكويت بالشوكولاتة 40 جم × 24",860,"كرتونة"],
+["FG0103","ويفر بالكريمة 30 جم × 48",1450,"كرتونة"],
+["FG0104","كيك بالتمر 60 جم × 12",320,"كرتونة"],
+["FG0105","معكرونة إسباجتي 400 جم × 20",2400,"كرتونة"],
+["FG0106","شعيرية 400 جم × 20",640,"كرتونة"],
+["FG0107","مقرمشات بالجبنة 20 جم × 40",980,"كرتونة"],
+["FG0108","حلاوة طحينية 500 جم × 12",175,"كرتونة"],
+["ING001","سكر محبب",12000,"كيس"],
+["ING002","دقيق فاخر 50 كجم",480,"كيس"],
+["ING003","زيت أولين نخيل",6200,"كجم"],
+["ING004","كاكاو بودرة 10%",3400,"كجم"],
+["ING005","حليب مجفف منزوع الدسم",2100,"كيس"],
+["ING006","فانيليا بودرة",96,"كجم"],
+["FLV010","نكهة فراولة سائلة",240,"كجم"],
+["FLV011","نكهة شوكولاتة سائلة",180,"كجم"],
+["PKG001","كرتونة تغليف 24 قطعة",16551,"قطعة"],
+["PKG002","كيس ساشيه 5 جم",40000,"قطعة"],
+["PKG003","شرنك رول 50 سم",320,"رول"],
+["PKG004","ستريتش رول 50 سم × 300 م",145,"رول"],
+["PKG005","كرتونة عرض 12 قطعة",8600,"قطعة"],
+["PKG006","ليبل لاصق رول",520,"رول"],
+["PKG007","ورق تغليف مقاوم للدهون",1200,"كجم"]
+];
+var size=4,cur=null;
+function fmt(n){return Number(n).toLocaleString("en-US",{maximumFractionDigits:2});}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+var AR=function(s){return String(s||"").toLowerCase().replace(/[\u064B-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[ؤ]/g,"و").replace(/[ئ]/g,"ي");};
+function match(r,w){return AR(r[0]+" "+r[1]).indexOf(AR(w))>=0;}
+function render(){
+  var q=document.getElementById("q").value.trim();
+  var ws=q.split(/\s+/).filter(Boolean);
+  var out=ws.length?D.filter(function(r){return ws.every(function(w){return match(r,w);});}):[];
+  document.getElementById("cnt").textContent=ws.length?(out.length+" صنف"):"اكتب كود أو جزء من الاسم";
+  var el=document.getElementById("list");
+  if(!ws.length){el.innerHTML="";return;}
+  if(!out.length){el.innerHTML='<p class="e">مفيش نتائج. جرب كود تاني أو جزء من الاسم، أو اكتب الصنف يدوي من تحت.</p>';return;}
+  el.innerHTML=out.map(function(r){
+    return '<div class="card" onclick="choose('+D.indexOf(r)+')"><div class="code">'+esc(r[0])+'</div><div class="d">'+esc(r[1])+'</div><div class="ref">رصيد المخزن: '+fmt(r[2])+' '+esc(r[3])+'</div></div>';
+  }).join("");
+}
+function choose(i){var r=D[i];cur={code:r[0],desc:r[1],unit:r[3],bal:r[2]};openSetup();}
+function manual(){cur={code:"",desc:"",unit:"",bal:null};openSetup();}
+function openSetup(){
+  document.getElementById("land").style.display="none";
+  document.getElementById("pv").style.display="none";
+  document.getElementById("setup").style.display="block";
+  document.getElementById("fCode").value=cur.code||"";
+  document.getElementById("fDesc").value=cur.desc||"";
+  document.getElementById("fUnit").value=cur.unit||"";
+  document.getElementById("fQty").value="";
+  document.getElementById("refBal").textContent=cur.bal!=null?("رصيد المخزن الحالي: "+fmt(cur.bal)+" "+(cur.unit||"")+" — للعلم فقط، والكمية اللي بتكتبها هي اللي هتتطبع"):"";
+  document.getElementById("fStd").value="";
+  calc();window.scrollTo(0,0);
+  document.getElementById("fQty").focus();
+}
+function backSetup(){
+  document.getElementById("pv").style.display="none";
+  document.getElementById("setup").style.display="none";
+  document.getElementById("land").style.display="block";
+  window.scrollTo(0,0);
+}
+function setSize(n){size=n;document.getElementById("sz4").className="sz"+(n===4?" on":"");document.getElementById("sz5").className="sz"+(n===5?" on":"");if(document.getElementById("pv").style.display==="block"){buildSheet();}else{calc();}}
+function readVals(){
+  return {
+    code:document.getElementById("fCode").value.trim(),
+    desc:document.getElementById("fDesc").value.trim(),
+    unit:document.getElementById("fUnit").value.trim(),
+    qty:parseFloat(document.getElementById("fQty").value),
+    std:parseFloat(document.getElementById("fStd").value)
+  };
+}
+function plan(v){
+  if(!(v.qty>0))return {err:"اكتب الكمية المطلوب طباعتها"};
+  if(!(v.std>0))return {err:"اكتب ستاندرد الباليت"};
+  var full=Math.floor(v.qty/v.std),rem=Math.round((v.qty-full*v.std)*100)/100;
+  var n=full+(rem>0?1:0);
+  if(n<=0)return {err:"الكمية أقل من الستاندرد"};
+  return {full:full,rem:rem,n:n};
+}
+function calc(){
+  var v=readVals(),p=plan(v),el=document.getElementById("calc"),btn=document.getElementById("go");
+  if(p.err){el.innerHTML='<span class="warn">'+esc(p.err)+'</span>';btn.disabled=true;return;}
+  btn.disabled=false;
+  var t='عدد الليبلات: <b>'+p.n+'</b><br><span dir="ltr" style="display:inline-block;font-size:15px;color:#94a3b8">'+fmt(v.qty)+' &divide; '+fmt(v.std)+' = '+p.n+'</span>';
+  if(p.rem>0)t+='<br><span style="font-size:14px;color:#fbbf24">'+p.full+' ليبل × '+fmt(v.std)+' + ليبل أخير فيه '+fmt(p.rem)+' '+(v.unit||"")+'</span>';
+  t+='<br><span style="font-size:14px;color:#94a3b8">'+Math.ceil(p.n/size)+' ورقة A4</span>';
+  el.innerHTML=t;
+}
+function labelHTML(v,qty,idx,total){
+  var h='<div class="lbl">';
+  h+='<div class="lmain">';
+  h+= v.code?'<div class="lcw"><div class="lc">'+esc(v.code)+'</div></div>':'<div class="lcw"><div class="lc">&nbsp;</div></div>';
+  h+= '<div class="ld">'+esc(v.desc||"").replace(/\s*[×xX]\s*(?=[0-9])/g,"&nbsp;×&nbsp;").replace(/(\d)\s+(?=[\u0600-\u06FF])/g,"$1&nbsp;")+'</div>';
+  h+='</div>';
+  h+= '<div class="lqcol"><div class="qbox"><div class="qlab">QTY</div><div class="lq">'+fmt(qty)+'</div>'+(v.unit?'<div class="lu">'+esc(v.unit)+'</div>':'')+'</div><div class="lb">ليبل '+idx+' من '+total+'</div></div>';
+  h+='</div>';
+  return h;
+}
+function buildSheet(){
+  var v=readVals(),p=plan(v);
+  if(p.err){calc();return;}
+  var out=[],i;
+  for(i=0;i<p.full;i++)out.push(v.std);
+  if(p.rem>0)out.push(p.rem);
+  var per=size,rows=per,pageCount=Math.ceil(out.length/per),html="";
+  for(var pg=0;pg<pageCount;pg++){
+    html+='<div class="page '+(size===5?"p5":"p4")+'" style="grid-template-rows:repeat('+rows+',1fr)">';
+    for(var k=0;k<per;k++){
+      var j=pg*per+k;
+      if(j<out.length)html+=labelHTML(v,out[j],j+1,out.length);
+      else html+='<div class="lbl" style="border-color:transparent"></div>';
+    }
+    html+='</div>';
+  }
+  document.getElementById("pages").innerHTML=html;
+  document.getElementById("pvInfo").textContent=out.length+' ليبل · '+pageCount+' ورقة A4';
+  document.getElementById("setup").style.display="none";
+  document.getElementById("pv").style.display="block";
+  fit();fitText(".lq");fitText(".lc");fitText(".lb");fitDesc();window.scrollTo(0,0);
+}
+function fitText(sel){
+  document.querySelectorAll("#pages "+sel).forEach(function(el){
+    var wrap=el.parentElement;
+    var fs=parseFloat(getComputedStyle(el).fontSize);
+    var guard=0;
+    while(el.offsetWidth>wrap.clientWidth&&fs>8&&guard++<60){
+      fs=fs*0.95;el.style.fontSize=fs+"px";
+    }
+  });
+}
+function fitDesc(){
+  document.querySelectorAll("#pages .lbl").forEach(function(lbl){
+    var main=lbl.querySelector(".lmain"),ld=lbl.querySelector(".ld");
+    if(!main||!ld)return;
+    var fs=parseFloat(getComputedStyle(ld).fontSize),g=0;
+    while(main.scrollHeight>main.clientHeight+1&&fs>9&&g++<40){fs=fs*0.94;ld.style.fontSize=fs+"px";}
+  });
+}
+function fit(){
+  var prev=document.getElementById("prev"),wrap=document.getElementById("sheetWrap");
+  var pg=document.querySelector(".page");
+  if(!pg)return;
+  var pw=pg.offsetWidth||794;
+  var avail=prev.clientWidth-16;
+  var s=Math.min(1,avail/pw);
+  wrap.style.transform="none";
+  wrap.style.zoom=s;
+  prev.style.height="auto";
+}
+function doPrint(){fit();setTimeout(function(){window.print();},120);}
+document.addEventListener("DOMContentLoaded",function(){
+  document.getElementById("q").addEventListener("input",render);
+  ["fQty","fStd","fCode","fDesc","fUnit"].forEach(function(id){document.getElementById(id).addEventListener("input",calc);});
+  window.addEventListener("resize",fit);
+});
+</script>
+<script src="https://khaledeltony.github.io/morning-brief/portal-nav.js?v=1" defer></script>
+
+
+<script src="draft-design.js?v=1" defer></script>
+</body>
+</html>

@@ -13,8 +13,6 @@
 <meta name="apple-mobile-web-app-title" content="البورتال">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="portal.css?v=3">
-<meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="googlebot" content="noindex,nofollow">
 <style>
 html.kp-locked,html.kp-locked body{overflow:hidden}
 html.kp-locked body > *:not(#kpLock){display:none!important}
@@ -310,6 +308,53 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
   .side-x{display:grid}
 }
 </style>
+<style>
+.kpcredit{margin:30px auto 20px;text-align:center;font-size:11px;font-weight:600;letter-spacing:.2px;color:var(--grey,#6e6e73);opacity:.8;user-select:none}
+.kpcredit.fixed{position:fixed;bottom:calc(4px + env(safe-area-inset-bottom,0px));left:0;right:0;margin:0;pointer-events:none;opacity:.5;font-size:10px;z-index:5}
+#draftbadge{position:static;display:table;margin:22px auto 26px;
+ background:#ff9f0a;color:#1d1d1f;font:800 10.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;
+ padding:5px 10px;border-radius:999px;opacity:.92;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+</style>
+<style id="kp3d">
+/* ===== عمق 3D خفيف على أسلوب Apple: ظل خارجي ناعم + لمعة داخلية + غطسة عند الضغط ===== */
+:root{--kp3d-hi:rgba(255,255,255,.92);--kp3d-lo:rgba(0,0,0,.10)}
+@media (prefers-color-scheme:dark){:root{--kp3d-hi:rgba(255,255,255,.10);--kp3d-lo:rgba(0,0,0,.55)}}
+html[data-theme="dark"]{--kp3d-hi:rgba(255,255,255,.10);--kp3d-lo:rgba(0,0,0,.55)}
+.card,.tog,.seg-b,.kplockbtn,.tools a,.x,.ap{
+  box-shadow:0 1px 1px var(--kp3d-lo),0 8px 18px rgba(0,0,0,.10),inset 0 1px 0 var(--kp3d-hi);
+  transition:transform .16s cubic-bezier(.2,.8,.3,1),box-shadow .16s ease}
+.card:hover{transform:translateY(-2px);
+  box-shadow:0 2px 3px var(--kp3d-lo),0 14px 28px rgba(0,0,0,.13),inset 0 1px 0 var(--kp3d-hi)}
+.card:active,.tog:active,.seg-b:active,.kplockbtn:active,.tools a:active,.x:active,.ap:active{
+  transform:translateY(1.5px) scale(.997);
+  box-shadow:0 1px 1px var(--kp3d-lo),0 2px 5px rgba(0,0,0,.08),inset 0 2px 4px rgba(0,0,0,.10),inset 0 -1px 0 var(--kp3d-hi)}
+.ic{background-image:linear-gradient(180deg,var(--kp3d-hi),transparent 70%);
+  box-shadow:inset 0 1px 0 var(--kp3d-hi),inset 0 -2px 4px rgba(0,0,0,.08),0 4px 10px rgba(0,0,0,.12)}
+.card:active .ic{transform:translateY(1px);box-shadow:inset 0 2px 4px rgba(0,0,0,.14),0 1px 3px rgba(0,0,0,.10)}
+.tog{box-shadow:0 1px 1px var(--kp3d-lo),0 4px 10px rgba(0,0,0,.12),inset 0 1px 0 var(--kp3d-hi),inset 0 -1px 0 rgba(0,0,0,.06)}
+</style>
+<style id="kpd-page">
+/* شريط علوي في سطر واحد */
+.top{flex-wrap:nowrap;gap:8px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top))}
+.brand{font-size:17px;line-height:1.2;white-space:nowrap;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.tools{flex:0 0 auto;flex-wrap:nowrap;gap:6px}
+.tools .tog{width:34px;height:34px}
+.tools .tog svg{width:17px;height:17px}
+.kplockbtn{padding:4px 9px;font-size:11px;box-shadow:var(--kpd-3d);flex:0 0 auto}
+@media(max-width:560px){.upd{display:none}}
+/* التاريخ والوقت: بلا صندوق */
+.hero{background:transparent !important;border:0 !important;box-shadow:none !important;padding:2px 0 0}
+.hero .clocks{gap:18px;align-items:flex-end;flex-wrap:nowrap}
+.clock{min-width:0}
+.clock .t{font-size:44px;letter-spacing:-1.5px}
+.clock.sec .t{font-size:24px;letter-spacing:-.6px}
+.clock .lbl{font-size:11.5px;margin-top:2px}
+.hero .d1{font-size:19px}
+.hero .d2{font-size:14px}
+@media(max-width:430px){.clock .t{font-size:40px}.clock.sec .t{font-size:22px}}
+</style>
+<link rel="stylesheet" href="draft-design.css?v=1">
+<meta name="kpd-live" content="1">
 </head>
 <body>
 <div id="kpLock" role="dialog" aria-modal="true" aria-label="قفل البورتال">
@@ -477,7 +522,7 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
           </div>
           <div>
             <p class="tt">الإضافي من ملف إكسل</p>
-            <p class="sub">ترفع الشيت — لوحة وسجلات وتقرير HR وتصدير</p>
+            <p class="sub">ارفع الجدول — لوحة وسجلات وتقرير HR وتصدير</p>
           </div>
         </div>
         <div class="go"><span>يفتح القسم</span><span class="arr" aria-hidden="true">‹</span></div>
@@ -573,7 +618,7 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
       <h2 id="stitle">حاسبة الراتب</h2>
       <button class="x" id="closeBtn" type="button" aria-label="إغلاق">✕</button>
     </div>
-    <div class="seg" id="curSeg" role="group" aria-label="العملة اللي بتكتب بيها">
+    <div class="seg" id="curSeg" role="group" aria-label="العملة المستخدمة في الكتابة">
       <button class="seg-b on" type="button" data-cur="USD" aria-pressed="true">دولار</button>
       <button class="seg-b" type="button" data-cur="IQD" aria-pressed="false">دينار</button>
       <button class="seg-b" type="button" data-cur="EGP" aria-pressed="false">جنيه</button>
@@ -619,11 +664,12 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
     for(var i=0;i<p.length;i++){ if(p[i].type === type) return p[i].value; }
     return '';
   }
+  function pad2(v){ v = String(v||'').replace(/[^0-9]/g,''); if(v.length<2) v = ('0'+v).slice(-2); return v; }
   function tick(){
     var now = new Date();
-    elB.textContent = pick(fmtHourB, now, 'hour') + ':' + pick(fmtMin, now, 'minute');
+    elB.textContent = pick(fmtHourB, now, 'hour') + ':' + pad2(pick(fmtMin, now, 'minute'));
     elApB.textContent = pick(fmtHourB, now, 'dayPeriod');
-    elC.textContent = pick(fmtHourC, now, 'hour') + ':' + pick(fmtMinC, now, 'minute');
+    elC.textContent = pick(fmtHourC, now, 'hour') + ':' + pad2(pick(fmtMinC, now, 'minute'));
     elApC.textContent = pick(fmtHourC, now, 'dayPeriod');
     elGreg.textContent = fmtGreg.format(now);
     elHij.textContent = fmtHij ? (fmtHij.format(now) + ' هـ') : '';
@@ -890,9 +936,9 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
   function needState(st) {
     st = st || {};
     if (st.busy) return null;
-    if (st.err) return { kind: 'err', text: 'آخر مزامنة فشلت — دوس هنا تجرب تاني' };
-    if (!st.token && st.linked) return { kind: 'auth', text: 'صلاحية جوجل خلصت — دوس هنا تجدد الربط' };
-    if (!st.token && !st.linked) return { kind: 'connect', text: 'المزامنة محتاجة تربط جوجل مرة واحدة — دوس هنا' };
+    if (st.err) return { kind: 'err', text: 'فشلت آخر مزامنة — اضغط هنا لإعادة المحاولة' };
+    if (!st.token && st.linked) return { kind: 'auth', text: 'انتهت صلاحية جوجل — اضغط هنا لتجديد الربط' };
+    if (!st.token && !st.linked) return { kind: 'connect', text: 'تتطلب المزامنة ربط جوجل مرة واحدة — اضغط هنا' };
     return null;
   }
 
@@ -931,7 +977,7 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
     if (window.google && google.accounts && google.accounts.oauth2) { fn(); return; }
     var n = 0, t = setInterval(function () {
       if (window.google && google.accounts && google.accounts.oauth2) { clearInterval(t); fn(); }
-      else if (++n > 24) { clearInterval(t); busy = false; paint(SYNC.status()); msg('مش قادر أوصل لجوجل — جرّب تاني'); }
+      else if (++n > 24) { clearInterval(t); busy = false; paint(SYNC.status()); msg('تعذّر الوصول إلى جوجل — أعد المحاولة'); }
     }, 250);
   }
   function start(interactive) {
@@ -1063,7 +1109,7 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
           b.innerHTML = OK; b.classList.add('ok');
           toast('اتنسخ — افتح الشات والصقه');
           setTimeout(function () { b.innerHTML = COPY; b.classList.remove('ok'); }, 1500);
-        }).catch(function () { toast('مش قادر أنسخ'); });
+        }).catch(function () { toast('تعذّر النسخ'); });
       });
     });
   }
@@ -1112,12 +1158,12 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
   }
   function remBox(err, st) {
     var m = err || '';
-    if (m === 'no-sheet-module') return '<div class="side-empty">مصدر التذكيرات مش متاح.</div>';
-    if (st === 400) return '<div class="side-empty">تاب alerts لسه مش موجود في الشيت.</div>';
+    if (m === 'no-sheet-module') return '<div class="side-empty">مصدر التذكيرات غير متاح.</div>';
+    if (st === 400) return '<div class="side-empty">ورقة alerts غير موجودة بعد في الجدول.</div>';
     if (m === 'auth-cancelled' || m === 'timeout' || !window.SHEET || !SHEET.connected()) {
       return '<div class="side-err">تذكيراتك محتاجة ربط جوجل مرة واحدة.<button type="button" id="sideConnect">ربط جوجل</button></div>';
     }
-    return '<div class="side-err">مش قادر أقرأ الشيت دلوقتي.<button type="button" id="sideConnect">جرّب تاني</button></div>';
+    return '<div class="side-err">تعذّر قراءة الجدول الآن.<button type="button" id="sideConnect">جرّب تاني</button></div>';
   }
 
   function render(side, projs, rem) {
@@ -1137,18 +1183,18 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
 
     var html = '<p class="sec">تذكيرات</p>';
     if (rem.err) html += remBox(rem.err, rem.status);
-    else if (!rem.rows.length) html += '<div class="side-empty">مفيش تذكيرات مكتوبة.</div>';
+    else if (!rem.rows.length) html += '<div class="side-empty">لا توجد تذكيرات مكتوبة.</div>';
     else html += rem.rows.map(function (x) { return row(x, true); }).join('');
 
     html += '<p class="sec">المتابعة</p>' + (follow.length
       ? follow.map(function (a) { return row(a, false); }).join('')
-      : '<div class="side-empty">مفيش متابعة مفتوحة.</div>');
+      : '<div class="side-empty">لا توجد متابعة مفتوحة.</div>');
 
     if (open.length) {
       html += '<p class="sec">مشاريع شغالة</p>' + open.map(function (p) {
         var meta = byName[p.name] || {};
         var note = (meta.note && meta.note.length) ? meta.note : (p.desc || '');
-        return row({ name: p.name, note: note, wait: p.wait || '', chat: (meta.chat || ('عايز نكمل في ' + p.name + ' — إيه الخطوة الجاية؟')), status: p.status }, true);
+        return row({ name: p.name, note: note, wait: p.wait || '', chat: (meta.chat || ('أريد المتابعة في ' + p.name + ' — إيه الخطوة الجاية؟')), status: p.status }, true);
       }).join('');
     }
 
@@ -1190,7 +1236,7 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
       render(res[0], res[1], res[2]);
       if (manual) say('');
     }).catch(function () {
-      say('مش قادر أحمّل التنبيهات', true);
+      say('تعذّر تحميل التنبيهات', true);
     }).then(function () {
       busy = false;
       refreshBtn && refreshBtn.classList.remove('spin');
@@ -1239,5 +1285,26 @@ html[data-theme="dark"] .r{background:#2c2c2e;border-color:#3a3a3c}
   });
 })();
 </script>
+
+<footer class="kpcredit">Design by Khaled Eltony</footer>
+<div id="draftbadge">نسخة تجريبية — غير منشورة</div>
+<script>
+/* النسخة التجريبية: أي رابط للصفحات الحية يفضل جوه المسودة */
+(function(){
+  var M={"/morning-brief/":"/morning-brief/index.html",
+         "/morning-brief/index.html":"/morning-brief/index.html",
+         "/morning-brief/apps-map-v16.html":"/morning-brief/map.html",
+         "/morning-brief/projects.html":"/morning-brief/projects.html",
+         "/morning-brief/alerts.html":"/morning-brief/alerts.html",
+         "/morning-brief/warehouse.html":"/morning-brief/warehouse.html",
+         "/morning-brief/overtime.html":"/morning-brief/overtime.html"};
+  document.addEventListener("click",function(e){
+    var a=e.target&&e.target.closest?e.target.closest("a"):null; if(!a) return;
+    var u; try{u=new URL(a.href,location.href);}catch(_){return;}
+    var k=M[u.pathname]; if(k){e.preventDefault(); e.stopPropagation(); location.href=k;}
+  },true);
+})();
+</script>
+<script src="draft-design.js?v=1" defer></script>
 </body>
 </html>

@@ -57,6 +57,15 @@ main{align-items:flex-start;padding-top:26px}
 .upd{font-size:11px;font-weight:700;color:var(--grey);white-space:nowrap;margin-inline-end:4px}
 @media(max-width:420px){.upd{display:none}}
 </style>
+<style>
+.kpcredit{margin:30px auto 20px;text-align:center;font-size:11px;font-weight:600;letter-spacing:.2px;color:var(--grey,#6e6e73);opacity:.8;user-select:none}
+.kpcredit.fixed{position:fixed;bottom:calc(4px + env(safe-area-inset-bottom,0px));left:0;right:0;margin:0;pointer-events:none;opacity:.5;font-size:10px;z-index:5}
+#draftbadge{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:2147483001;
+ background:#ff9f0a;color:#1d1d1f;font:800 10.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;
+ padding:5px 10px;border-radius:999px;opacity:.92;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+</style>
+<link rel="stylesheet" href="draft-design.css?v=1">
+<meta name="kpd-live" content="1">
 </head>
 <body>
 <header class="top">
@@ -168,7 +177,7 @@ main{align-items:flex-start;padding-top:26px}
     count.textContent = parts.join(' · ');
   }
   function fail(){
-    grid.innerHTML = '<div class="empty">مش قادر أحمّل قائمة المشاريع دلوقتي.' +
+    grid.innerHTML = '<div class="empty">تعذّر تحميل قائمة المشاريع الآن.' +
       '<div><button class="retry" type="button" id="retryBtn">جرّب تاني</button></div></div>';
     var b = document.getElementById('retryBtn');
     if(b) b.addEventListener('click', load);
@@ -202,5 +211,26 @@ main{align-items:flex-start;padding-top:26px}
 })();
 </script>
 <script src="portal-gate.js" defer></script>
+
+<footer class="kpcredit">Design by Khaled Eltony</footer>
+<div id="draftbadge">نسخة تجريبية — غير منشورة</div>
+<script>
+/* النسخة التجريبية: أي رابط للصفحات الحية يفضل جوه المسودة */
+(function(){
+  var M={"/morning-brief/":"/morning-brief/index.html",
+         "/morning-brief/index.html":"/morning-brief/index.html",
+         "/morning-brief/apps-map-v16.html":"/morning-brief/map.html",
+         "/morning-brief/projects.html":"/morning-brief/projects.html",
+         "/morning-brief/alerts.html":"/morning-brief/alerts.html",
+         "/morning-brief/warehouse.html":"/morning-brief/warehouse.html",
+         "/morning-brief/overtime.html":"/morning-brief/overtime.html"};
+  document.addEventListener("click",function(e){
+    var a=e.target&&e.target.closest?e.target.closest("a"):null; if(!a) return;
+    var u; try{u=new URL(a.href,location.href);}catch(_){return;}
+    var k=M[u.pathname]; if(k){e.preventDefault(); e.stopPropagation(); location.href=k;}
+  },true);
+})();
+</script>
+<script src="draft-design.js?v=1" defer></script>
 </body>
 </html>

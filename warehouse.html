@@ -4,13 +4,16 @@
 <title>تحليل حركة المخازن — داشبورد إدارية</title>
 <style>
   *{box-sizing:border-box}
-  body{margin:0;background:#F2F3F5;color:#1E2530;font-family:Arial,"Segoe UI",Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
+  body{margin:0;background:#F2F3F5;color:#1E2530;font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;-webkit-font-smoothing:antialiased}
   .wrap{max-width:1120px;margin:0 auto;padding:24px 22px 48px}
   .n{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums}
   .mono{font-variant-numeric:tabular-nums;color:#5A6573;font-size:12.5px}
-  .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+  .topbar .acts-row{display:flex;gap:8px;align-items:center;overflow-x:auto;flex:1 1 auto;min-width:0;scrollbar-width:none}
+  .topbar .acts-row::-webkit-scrollbar{display:none}
+  .topbar .acts-row .btn{flex:0 0 auto}
   .btn{background:#2F3A4A;color:#fff;border:none;border-radius:10px;padding:9px 16px;font-size:13px;
-       font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+       font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;line-height:1.2}
   .btn:hover{background:#1E2530}
   .btn.ghost{background:#fff;color:#3B4654;border:1px solid #DDE3EA}
   .head{background:#fff;border-radius:16px;padding:22px 26px;display:flex;justify-content:space-between;
@@ -76,7 +79,7 @@
     .catname{width:auto;flex:1} .name{max-width:none;white-space:normal}
     .sec{padding:16px 14px} table{font-size:11.5px} td,th{padding:6px 5px}
   }
-  @media(max-width:560px){ .grid{grid-template-columns:1fr} .hide-sm{display:none} .kpi-value{font-size:22px} }
+  @media(max-width:560px){ .grid{grid-template-columns:repeat(2,1fr);gap:10px} .hide-sm{display:none} .kpi-value{font-size:22px} }
 
   @media print{
     @page{ size:A4; margin:10mm 9mm 15mm 9mm; }
@@ -98,19 +101,48 @@
     .pagebreak{ break-before:page; page-break-before:always; }
   }
 .kback{display:inline-flex;align-items:center;gap:7px;background:#0071e3;color:#fff;border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:800;text-decoration:none;white-space:nowrap;flex:none;box-shadow:0 2px 8px rgba(0,113,227,.25);-webkit-tap-highlight-color:transparent}.kback:hover{opacity:.92}.kback:active{transform:scale(.97)}.kback svg{width:15px;height:15px;flex:none}
-</style></head>
+
+/* ---------- الوضع الداكن (نفس البنية) ---------- */
+@media (prefers-color-scheme: dark){
+  html{color-scheme:dark}
+  html,body{background:#0b0b0c;color:#f5f5f7}
+  .btn{background:#3a3a3c;color:#fff}
+  .btn:hover{background:#48484a}
+  .btn.ghost{background:#1c1c1e;color:#f5f5f7;border-color:#3a3a3c}
+  .head,.card,.act,.sec,.status{background:#1c1c1e;box-shadow:0 1px 2px rgba(0,0,0,.6)}
+  .head .sub,.kpi-label,.mono,.note,.act b,.kpi-sub{color:#a1a1a6}
+  .chip{background:#2c2c2e;color:#f5f5f7}
+  .catbar{background:#2c2c2e}
+  .status.err{background:#3a1f1c;color:#ff9f9a}
+  .p-md,.flag{background:#3a2f16;color:#ffd27a}
+  .note{border-top-color:#2c2c2e}
+  th{color:#a1a1a6;border-bottom-color:#2c2c2e}
+  td{border-bottom-color:#232325}
+  .tscroll table{color:#f5f5f7}
+  .kback{box-shadow:none}
+}
+.kpcredit{margin:34px auto 10px;text-align:center;font-size:11px;font-weight:600;color:#8A94A2;opacity:.85;user-select:none}
+@media (prefers-color-scheme: dark){.kpcredit{color:#8e8e93}}
+@media print{.kpcredit{display:none}}
+#draftbadge{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:2147483001;
+ background:#ff9f0a;color:#1d1d1f;font:800 10.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;
+ padding:5px 10px;border-radius:999px;opacity:.92;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+</style>
+<link rel="stylesheet" href="draft-design.css?v=1">
+<meta name="kpd-live" content="1">
+</head>
 <body><div class="wrap">
   <div class="topbar noprint">
-    <div>
+    <div class="acts-row">
       <button class="btn" onclick="exportPDF()">⬇ تصدير PDF</button>
       <button class="btn ghost" onclick="location.reload()">تحديث</button>
       <button class="btn ghost" type="button" data-sapsql>SQL جاهز لـ SAP</button>
     </div>
     <div id="upwrap" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-      <label class="btn" id="uplabel" style="cursor:pointer">⬆ رفع ملف حركة المخازن
+      <label class="btn" id="uplabel" style="cursor:pointer">⬆ رفع ملف الحركة
         <input type="file" id="upfile" accept=".xlsx,.xls,.csv" style="display:none">
       </label>
-      <span class="mono" id="upstat" style="font-size:11px;color:#6B7684">اسحب الملف هنا أو اضغط الرفع — التحليل يتم داخل المتصفح، الملف ما يترفعش على أي سيرفر</span>
+      <span class="mono" id="upstat" style="font-size:11px;color:#6B7684">اسحب الملف هنا أو اضغط «رفع» — يجري التحليل داخل المتصفح، ولا يُرفع الملف إلى أي خادم</span>
       <div id="upbar" style="display:none;width:180px;height:6px;background:#E6EAEF;border-radius:3px;overflow:hidden">
         <div id="upfill" style="height:100%;width:0;background:#1F6FEB;transition:width .15s"></div>
       </div>
@@ -642,8 +674,8 @@ function render(d){
     '</div><div class="kpi-value">'+c[2]+'</div><div class="kpi-sub">'+c[3]+'</div></div>').join('');
 
   const statusHtml = (d.settings.state === 'ok')
-    ? '<div class="status ok"><span class="dot"></span>الشيت محدّث — آخر تحديث '+N(String(d.settings.updated))+
-      ' · '+int(d.settings.rows)+' سطر · الحساب جوه الشيت، والصفحة بتقرا الملخص وقت الفتح</div>'
+    ? '<div class="status ok"><span class="dot"></span>الجدول محدّث — آخر تحديث '+N(String(d.settings.updated))+
+      ' · '+int(d.settings.rows)+' سطر · الحساب داخل الجدول، وتقرأ الصفحة الملخص عند الفتح</div>'
     : '<div class="status err"><span class="dot"></span>التحديث متوقف: '+String(d.settings.msg||'خطأ غير معروف')+
       '. الأرقام المعروضة من آخر تحديث ناجح ('+N(String(d.settings.updated))+') — صلّح التصدير والزق تاني</div>';
 
@@ -698,25 +730,30 @@ function render(d){
   <div class="head">
     <div>
       <h1>تحليل حركة المخازن</h1>
-      <div class="sub">داشبورد إدارية من حركة SAP Business One — 8 مخازن: ${whLine}<br>
-      ${int(d.settings.rows)} سطر حركة · ${int((d.meta||{}).items)} صنف · ${int((d.meta||{}).customers)} عميل ·
-      من ${N((d.meta||{}).dateMin||'')} إلى ${N((d.meta||{}).dateMax||'')}</div>
+      <div class="sub">لوحة إدارية من حركة SAP Business One</div>
     </div>
     <div class="chip">الفترة: <b>${period}</b></div>
   </div>
-  ${statusHtml}
 
   <div class="grid">${cardsHtml}</div>
 
+  ${statusHtml}
+
+  <div class="headmeta note">
+    المخازن (${(d.meta&&d.meta.warehouses?d.meta.warehouses:[]).length}): ${whLine} ·
+    ${int(d.settings.rows)} سطر حركة · ${int((d.meta||{}).items)} صنف · ${int((d.meta||{}).customers)} عميل ·
+    من ${N((d.meta||{}).dateMin||'')} إلى ${N((d.meta||{}).dateMax||'')}
+  </div>
+
   <div class="acts">
-    <div class="act"><b>قرار 1</b>راجع أمر صرف التغليف في الأيام اللي النسبة فيها فوق الطبيعي — الرقم فيها أكبر من الإنتاج المسجل.</div>
+    <div class="act"><b>قرار 1</b>راجع أمر صرف التغليف في الأيام التي تتجاوز فيها النسبة الحد الطبيعي — الرقم فيها أكبر من الإنتاج المسجل.</div>
     <div class="act" style="border-right-color:#C0574B"><b>قرار 2</b>أصناف الأولوية «عالي» محتاجة قرار شراء أو إغلاق — إما تتورّد أو تتوقف.</div>
-    <div class="act" style="border-right-color:#5B6BA8"><b>قرار 3</b>الجزء اللي بيقعد أكثر من أسبوع في المخزن بيستهلك مساحة — يستحق مراجعة سياسة الشحن.</div>
+    <div class="act" style="border-right-color:#5B6BA8"><b>قرار 3</b>الجزء الذي يبقى أكثر من أسبوع في المخزن بيستهلك مساحة — يستحق مراجعة سياسة الشحن.</div>
   </div>
 
   <div class="sec pagebreak"><div class="blk">
     <div class="sechead">
-      <div><h2>١ · الاستلام — Goods Receipt PO</h2>
+      <div><h2>1 · الاستلام — Goods Receipt PO</h2>
         <div class="hint">كل استلامات الموردين في الفترة: عدد المستندات، الكمية، والقيمة بقيمة Item_Line_Total. تحته أكبر الموردين وأكبر الأصناف المستلمة.</div></div>
       <div class="chip">${recChip}</div>
     </div>
@@ -730,7 +767,7 @@ function render(d){
 
   <div class="sec pagebreak"><div class="blk">
     <div class="sechead">
-      <div><h2>٢ · التحويل الداخلي للمخازن للإنتاج</h2>
+      <div><h2>2 · التحويل الداخلي للمخازن للإنتاج</h2>
         <div class="hint">الوارد لكل مخزن إنتاج (PRD1 · PRD2 · PRD3) والمرتجع منه، بقيمة Item_Line_Total. تحته أكبر الأصناف المحوّلة للإنتاج.</div></div>
       <div class="chip">${trnChip}</div>
     </div>
@@ -742,8 +779,8 @@ function render(d){
 
   <div class="sec pagebreak"><div class="blk">
     <div class="sechead">
-      <div><h2>٣ · المبيعات — بعائلة المنتج</h2>
-        <div class="hint">التجميع بعائلة المنتج مش بكود الصنف: كرواسون · كيك · بسكويت محشي وريو · تمرية · نودلز · شعريه · باستا. التصنيف بالكود أول (FG3 كرواسون · FG4 كيك · FG2 بسكويت · FG5 نودلز · FG6 باستا/شعريه) وبعدها بالاسم للأكواد المختلطة.</div></div>
+      <div><h2>3 · المبيعات — بعائلة المنتج</h2>
+        <div class="hint">التجميع بعائلة المنتج لا بكود الصنف: كرواسون · كيك · بسكويت محشي وريو · تمرية · نودلز · شعريه · باستا. التصنيف بالكود أول (FG3 كرواسون · FG4 كيك · FG2 بسكويت · FG5 نودلز · FG6 باستا/شعريه) وبعدها بالاسم للأكواد المختلطة.</div></div>
       <div class="chip">${famChip}</div>
     </div>
     <div class="tscroll"><table><thead><tr><th>عائلة المنتج</th><th class="num">القيمة</th><th class="num">الحصة</th><th class="num">نوفمبر</th><th class="num">التغيير</th></tr></thead>
@@ -753,7 +790,7 @@ function render(d){
   <div class="sec"><div class="blk">
     <div class="sechead">
       <div><h2>الإنتاج — التغليف مقابل المنتج النهائي</h2>
-        <div class="hint">صافي التغليف = Packaging Materials Stock In إلى مخزن الإنتاج ناقص المرتجع. المنتج النهائي = Finished Goods Stock Out من نفس المخزن. الاتنين بقيمة Item_Line_Total. القياس لكل مستند مش ممكن: مفيش Transfer Request No. مشترك بين أمر صرف التغليف ومستند إنتاج المنتج النهائي.</div></div>
+        <div class="hint">صافي التغليف = Packaging Materials Stock In إلى مخزن الإنتاج ناقص المرتجع. المنتج النهائي = Finished Goods Stock Out من نفس المخزن. الاتنين بقيمة Item_Line_Total. القياس لكل مستند مش ممكن: لا يوجد Transfer Request No. مشترك بين أمر صرف التغليف ومستند إنتاج المنتج النهائي.</div></div>
       <div class="chip">أدق قياس متاح: لكل مخزن إنتاج</div>
     </div>
     <div class="tscroll"><table><thead><tr><th>مخزن الإنتاج</th><th class="num">صافي التغليف</th>
@@ -765,7 +802,7 @@ function render(d){
       <div><div class="hint" style="margin-bottom:8px">أعلى أصناف التغليف بالتكلفة</div>
         <table><thead><tr><th>الصنف</th><th>الاسم</th><th class="num">القيمة</th></tr></thead><tbody>${pkgRows}</tbody></table></div>
       <div><div class="hint" style="margin-bottom:8px">قراءة سريعة</div>
-        <div class="note" style="border:none;padding:0;margin:0">التغليف والإنتاج الاتنين بيتكلفوا بأساس SAP، فالنسبة مقارنة بتكلفة الإنتاج مش بسعر البيع. أعلى خمسة أصناف تغليف لو اتحسن استخدامها بيتأثر الرقم كله.</div></div>
+        <div class="note" style="border:none;padding:0;margin:0">التغليف والإنتاج الاتنين تُحتسب بأساس SAP، فالنسبة مقارنة بتكلفة الإنتاج لا بسعر البيع. أعلى خمسة أصناف تغليف لو اتحسن استخدامها بيتأثر الرقم كله.</div></div>
   </div></div>
 
   <div class="sec"><div class="blk">
@@ -791,7 +828,7 @@ function render(d){
     <div class="tscroll"><table><thead><tr><th class="hide-sm">الكود</th><th>الصنف</th><th class="ctr">المخزن</th>
       <th class="num">الرصيد</th><th class="ctr hide-sm">آخر حركة</th><th class="num">مرات النفاد</th>
       <th class="ctr">الأولوية</th></tr></thead><tbody>${alertsTop}</tbody></table></div>
-    <div class="note">إجمالي الحالات ${int(D.alertTotal)} على مخازن التخزين. مفيش أي رصيد سالب في الملف.</div>
+    <div class="note">إجمالي الحالات ${int(D.alertTotal)} على مخازن التخزين. لا يوجد أي رصيد سالب في الملف.</div>
   </div></div>
 
   <div class="sec"><div class="blk">
@@ -826,7 +863,7 @@ function render(d){
 
   <div class="note" style="text-align:center;border:none;margin-top:18px">
     المصدر: تصدير Query Preview من SAP B1 · الفترة ${period}<br>
-    قيم مبيعات 2025 ناقصة في الملف (فبراير–يوليو Item_Line_Total = صفر)، فالمقارنة السنوية على الكميات مش القيمة.
+    قيم مبيعات 2025 ناقصة في الملف (فبراير–يوليو Item_Line_Total = صفر)، فالمقارنة السنوية على الكميات لا القيمة.
   </div>`;
 
   document.getElementById('srcnote').textContent = (d.meta&&d.meta.file) ? ('المصدر: ملف مرفوع — '+d.meta.file) : 'نسخة مدمجة — ارفع ملف SAP لعرض بياناتك';
@@ -880,8 +917,8 @@ function loadFile(file){
               setBar(100);
               render(data); stampFooter();
               let msg='تم — اتقرا ' + res.read.toLocaleString('en-US') + ' سطر · ';
-              if(!res.hasStatus) msg+='عمود Document_Status مش موجود، فمفيش فلترة حالة';
-              else if(res.dropped) msg+='اتشال ' + res.dropped.toLocaleString('en-US') + ' صف مش Active · الباقي ' + res.rows.length.toLocaleString('en-US') + ' سطر Active';
+              if(!res.hasStatus) msg+='عمود Document_Status غير موجود، فلا تُطبَّق فلترة الحالة';
+              else if(res.dropped) msg+='اتشال ' + res.dropped.toLocaleString('en-US') + ' صف غير Active · والباقي ' + res.rows.length.toLocaleString('en-US') + ' سطر Active';
               else msg+='كل الصفوف Active (' + res.rows.length.toLocaleString('en-US') + ' سطر)';
               msg+=' · الفترة ' + data.settings.from + ' ← ' + data.settings.to;
               st.textContent=msg;
@@ -909,4 +946,25 @@ function loadFile(file){
 })();
 </script><script src="https://khaledeltony.github.io/morning-brief/sap-sql-panel.js?v=10" data-ref="STOCK-2" defer></script>
 <script src="portal-gate.js" defer></script>
+
+<footer class="kpcredit">Design by Khaled Eltony</footer>
+<div id="draftbadge">نسخة تجريبية — غير منشورة</div>
+<script>
+/* النسخة التجريبية: أي رابط للصفحات الحية يفضل جوه المسودة */
+(function(){
+  var M={"/morning-brief/":"/morning-brief/index.html",
+         "/morning-brief/index.html":"/morning-brief/index.html",
+         "/morning-brief/apps-map-v16.html":"/morning-brief/map.html",
+         "/morning-brief/projects.html":"/morning-brief/projects.html",
+         "/morning-brief/alerts.html":"/morning-brief/alerts.html",
+         "/morning-brief/warehouse.html":"/morning-brief/warehouse.html",
+         "/morning-brief/overtime.html":"/morning-brief/overtime.html"};
+  document.addEventListener("click",function(e){
+    var a=e.target&&e.target.closest?e.target.closest("a"):null; if(!a) return;
+    var u; try{u=new URL(a.href,location.href);}catch(_){return;}
+    var k=M[u.pathname]; if(k){e.preventDefault(); e.stopPropagation(); location.href=k;}
+  },true);
+})();
+</script>
+<script src="draft-design.js?v=1" defer></script>
 </body></html>

@@ -1,6 +1,36 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>خالد بورتال</title>
-<link rel="stylesheet" href="app.css"></head><body>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>خالد بورتال — مسودة</title>
+<link rel="stylesheet" href="draft-app.css"><link rel="stylesheet" href="draft-design.css?v=1">
+<style id="kpd-page">
+body{background:var(--kpd-bg);color:var(--kpd-ink)}
+.top{position:sticky;top:0;z-index:20;padding:10px 0 6px;margin-bottom:8px;
+  background:color-mix(in srgb,var(--kpd-bg) 86%,transparent);
+  -webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);
+  border-bottom:1px solid var(--kpd-line)}
+.top .wrap{padding:0 14px !important;max-width:820px}
+.clocks{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.clk{display:inline-flex;align-items:center;gap:6px;background:var(--kpd-card);border:1px solid var(--kpd-line);
+  border-radius:12px;padding:6px 10px;font-size:11.5px;color:var(--kpd-ink2);font-weight:700;box-shadow:var(--kpd-shadow)}
+.clk b{font-size:13px;color:var(--kpd-ink);font-variant-numeric:tabular-nums}
+.wxmini{display:inline-flex;gap:6px;font-size:11.5px;color:var(--kpd-ink2);font-weight:700}
+.wxmini i{font-style:normal}
+.tog{border:1px solid var(--kpd-line2);background:var(--kpd-card);color:var(--kpd-ink);border-radius:999px;
+  padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer;box-shadow:var(--kpd-3d)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 0 4px;scrollbar-width:none;-ms-overflow-style:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button,.tabs a{flex:none;border:1px solid var(--kpd-line);background:var(--kpd-card);color:var(--kpd-ink);
+  border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;
+  box-shadow:var(--kpd-3d)}
+.tabs .on,.tabs button.on{background:var(--kpd-blue);color:#fff;border-color:transparent}
+.tick{font-size:12px;color:var(--kpd-ink2);font-weight:600;padding:2px 0 8px}
+main{display:block}
+html,body{overflow-x:hidden}
+.top{padding-top:max(10px,env(safe-area-inset-top))}
+footer{border-top:1px solid var(--kpd-line);margin-top:22px;padding-top:12px;font-size:11.5px;
+  color:var(--kpd-ink2);text-align:center;font-weight:600}
+</style>
+<meta name="kpd-live" content="1">
+</head><body>
 <div class="top"><div class="wrap" style="padding:0">
   <div class="clocks"><div class="clk"><span>بغداد</span><b id="clkIQ">—</b></div><div class="clk"><span>القاهرة</span><b id="clkEG">—</b></div>
   <div class="wxmini" id="wxmini"></div><button class="tog" id="tog">٢٤ ساعة</button></div>
@@ -9,5 +39,7 @@
 </div></div>
 <div class="wrap"><main id="view"></main>
 <footer>خالد بورتال · <span id="fdate"></span> · مفيش توصية، أرقام بس.</footer></div>
-<script src="app2.js"></script>
+<script src="draft-app2.js"></script>
+<div id="draftbadge" style="position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:2147483001;background:#ff9f0a;color:#1d1d1f;font:800 10.5px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,Arial,sans-serif;padding:5px 10px;border-radius:999px;opacity:.92;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.18)">نسخة تجريبية — غير منشورة</div>
+<script src="draft-design.js?v=1" defer></script>
 </body></html>

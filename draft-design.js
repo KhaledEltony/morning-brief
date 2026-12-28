@@ -96,6 +96,7 @@
 
   function mountBadge() {
     if (document.getElementById('draftbadge')) return;
+    if (document.querySelector('meta[name="kpd-live"]')) return;
     var d = document.createElement('div');
     d.id = 'draftbadge';
     d.textContent = 'نسخة تجريبية — غير منشورة';
