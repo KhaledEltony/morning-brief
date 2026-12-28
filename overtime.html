@@ -817,13 +817,13 @@ main{
 
 <main>
   <section id="scHub">
-    <div class="hubdesc">ارفع ملف الأوفر تايم (إكسل) والصفحة تحسب كل حاجة منه — مفيش شيت جوجل ومفيش سيرفر. <span class="ver">v6 · 28 ديسمبر</span></div>
+    <div class="hubdesc">ارفع ملف الأوفر تايم (Excel) لتحسب الصفحة كل شيء منه — بلا Google Sheets وبلا خادم. <span class="ver">v8 · 28 ديسمبر</span></div>
     <div id="upCard"></div>
     <div id="rangeCard"></div>
     <div class="qgrid">
       <button class="qtile" onclick="goSearchTile()"><span class="qi g-blue">⌕</span><span class="ql">استعلام</span></button>
       <button class="qtile" onclick="openRecs()"><span class="qi g-green">▤</span><span class="ql">السجلات</span></button>
-      <button class="qtile" onclick="openEmps()"><span class="qi g-orange">◎</span><span class="ql">الموظفين</span></button>
+      <button class="qtile" onclick="openEmps()"><span class="qi g-orange">◎</span><span class="ql">الموظفون</span></button>
       <button class="qtile" onclick="showReport()"><span class="qi g-indigo">▥</span><span class="ql">HR</span></button>
       <button class="qtile" onclick="openSettings()"><span class="qi g-gray">⚙</span><span class="ql">الإعدادات</span></button>
     </div>
@@ -836,7 +836,7 @@ main{
 
   <section id="scRecs" class="hide">
     <div class="shead">جدول السجلات</div>
-    <div class="ssub" id="recsSub">كل سجلات الملف — بحث بالاسم أو الكود، فلتر بالوردية، وترتيب.</div>
+    <div class="ssub" id="recsSub">جميع سجلات الملف — بحث بالاسم أو الكود، وتصفية بالوردية، وترتيب.</div>
     <div class="search">
       <span class="mag">🔍</span>
       <input id="rq" type="search" inputmode="search" autocomplete="off" placeholder="بحث بالاسم أو الكود" oninput="renderRecs()">
@@ -873,7 +873,7 @@ main{
 
   <section id="scSearch" class="hide">
     <div class="shead">اكتب كود أو اسم الموظف</div>
-    <div class="ssub">وبعدها تحدد الفترة وتطلعلك خلاصة الساعات والإضافي.</div>
+    <div class="ssub">ثم حدّد الفترة لتظهر خلاصة الساعات والإضافي.</div>
     <div class="search">
       <span class="mag">🔍</span>
       <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="بحث" oninput="onSearch()">
@@ -1106,9 +1106,11 @@ main{
 .secttl{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:14px 4px 8px;font-size:15px;font-weight:800;color:var(--label)}
 .secttl .sectsub{font-size:11.5px;font-weight:600;color:var(--label2)}
 .supcard{background:var(--card);border:1px solid var(--sep);border-radius:16px;margin:0 0 10px;overflow:hidden;box-shadow:var(--gshadow)}
+.suphead:active{background:var(--fill2)}
+.suprow:active{background:var(--fill2)}
 .suphead{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:6px 10px;width:100%;border:0;background:transparent;font-family:inherit;text-align:right;padding:13px 14px;cursor:pointer;color:var(--label)}
 .suphead .supn{font-size:14.5px;font-weight:800;line-height:1.35}
-.suphead .supv{font-size:16px;font-weight:800;color:var(--blue);white-space:nowrap}
+.suphead .supv{font-size:16px;font-weight:800;color:var(--blue);white-space:nowrap;font-variant-numeric:tabular-nums}
 .suphead .supv small{font-size:10.5px;font-weight:600;color:var(--label2);margin-inline-start:3px}
 .suphead .sups{grid-column:1/3;font-size:11.5px;color:var(--label2);font-weight:600}
 .suphead .supchev{grid-column:3;grid-row:1;font-size:15px;color:var(--label2);width:18px;text-align:center}
@@ -1122,7 +1124,7 @@ main{
 .suprow .sn{font-size:13px;font-weight:700;color:var(--label);line-height:1.3}
 .suprow .sn small{display:block;font-size:10.5px;font-weight:600;color:var(--label2);margin-top:2px}
 .suprow .sd{font-size:11px;color:var(--label2);white-space:nowrap}
-.suprow .sv{font-size:14px;font-weight:800;color:var(--blue);min-width:42px;text-align:left}
+.suprow .sv{font-variant-numeric:tabular-nums;font-size:14px;font-weight:800;color:var(--blue);min-width:42px;text-align:left}
 .supimg{font-family:inherit;font-size:11.5px;font-weight:800;color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,transparent);border:1px solid color-mix(in srgb,var(--blue) 26%,transparent);border-radius:99px;padding:7px 11px;cursor:pointer;white-space:nowrap}
 .supimg:active{background:color-mix(in srgb,var(--blue) 18%,transparent)}
 .supzip{display:block;width:calc(100% - 20px);margin:10px;padding:12px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
@@ -1854,7 +1856,7 @@ function onFilePick(ev){ const f=ev.target.files&&ev.target.files[0]; if(f)readF
 function readFileObj(file){
   const nm=String(file.name||'').toLowerCase();
   if(!/\.(xlsx|xls|csv)$/.test(nm)){ uploadErr('الملف «'+file.name+'» مش إكسل — المسموح xlsx أو xls أو csv.'); return; }
-  if(typeof XLSX==='undefined'){ uploadErr('مكتبة قراءة الإكسل مش محمّلة — اتأكد من النت واضغط «اختيار ملف» تاني.'); return; }
+  if(typeof XLSX==='undefined'){ uploadErr('مكتبة قراءة Excel غير محمّلة — تحقّق من الاتصال ثم اضغط «اختيار ملف» مرة أخرى.'); return; }
   UPLOAD_STATE='reading'; renderUploadCard();
   const fr=new FileReader();
   fr.onerror=function(){ UPLOAD_STATE=''; renderUploadCard(); uploadErr('تعذر قراءة الملف من الجهاز.'); };
@@ -1872,15 +1874,15 @@ function renderUploadCard(){
   const box=document.getElementById('upCard'); if(!box)return;
   const f=FILE_INFO;
   const P=curPeriod();
-  const info=f?('<b>'+esc(f.name)+'</b> · '+f.records+' سجل · '+f.employees+' موظف · '+fmtBytes(f.size)+'<br>الفترة: '+shortDate(parseDate(P.from,null,null))+' – '+shortDate(parseDate(P.to,null,null))+' · اتقرأ '+clock(new Date(f.at))):'';
+  const info=f?('<b>'+esc(f.name)+'</b> · '+f.records+' سجل · '+f.employees+' موظف · '+fmtBytes(f.size)+'<br>الفترة: '+shortDate(parseDate(P.from,null,null))+' – '+shortDate(parseDate(P.to,null,null))+' · قُرئ '+clock(new Date(f.at))):'';
   box.innerHTML='<div class="upcard'+(f?' has':'')+'" id="upDrop">'
    +'<input type="file" id="upFile" accept=".xlsx,.xls,.csv" onchange="onFilePick(event)" hidden>'
    +'<div class="upic">⤒</div>'
-   +'<div class="upt">'+(UPLOAD_STATE==='reading'?'بيقرا الملف…':(f?'ارفع ملف جديد':'ارفع ملف الإكسل'))+'</div>'
-   +'<div class="upd">'+(info||'نفس ملف الأوفر تايم (xlsx / xls / csv). القراءة بتحصل جوه المتصفح — الملف ما بيترفعش على أي سيرفر.')+'</div>'
-   +'<button class="upbtn" onclick="pickFile()">'+(f?'اختيار ملف تاني':'اختيار ملف')+'</button>'
+   +'<div class="upt">'+(UPLOAD_STATE==='reading'?'جارٍ قراءة الملف…':(f?'رفع ملف جديد':'رفع ملف Excel'))+'</div>'
+   +'<div class="upd">'+(info||'ملف الأوفر تايم نفسه (xlsx / xls / csv). تُجرى القراءة داخل المتصفح، ولا يُرفع الملف إلى أي خادم.')+'</div>'
+   +'<button class="upbtn" onclick="pickFile()">'+(f?'اختيار ملف آخر':'اختيار ملف')+'</button>'
    +(f?'<button class="upreset" type="button" onclick="resetWorkbook()">RESET</button>':'')
-   +'<div class="updrag">أو اسحب الملف وارميه هنا</div>'
+   +'<div class="updrag">أو اسحب الملف وأفلته هنا</div>'
    +'</div><div id="upErr"></div>';
   const d=document.getElementById('upDrop'); if(!d)return;
   ['dragenter','dragover'].forEach(function(ev){ d.addEventListener(ev,function(e){ e.preventDefault(); d.classList.add('over'); }); });
@@ -1947,7 +1949,7 @@ function recsFiltered(){
 }
 function renderRecs(){
   const box=document.getElementById('recsBody'); if(!box)return;
-  if(!RECS.length){ box.innerHTML='<div class="empty">ارفع ملف الأول من «لوحة المتابعة».</div>'; return; }
+  if(!RECS.length){ box.innerHTML='<div class="empty">ارفع ملفًا أولًا من «لوحة المتابعة».</div>'; return; }
   const a=recsFiltered();
   const cnt=document.getElementById('rCount'); if(cnt)cnt.textContent=a.length+' سجل';
   const sub=document.getElementById('recsSub');
@@ -1984,10 +1986,10 @@ function rebuildEmpIdx(){
   });
 }
 function noSupReason(){
-  if(EMP_STATE.oldCache) return 'البيانات المحفوظة على الجهاز دي من نسخة قديمة ومعهاش قايمة الموظفين — ارفع نفس الملف تاني مرة واحدة وهترجع المجموعات.';
-  if(!EMP_STATE.tab) return 'مفيش شيت «الموظفون» في الملف — عشان كده المسؤولين مش ظاهرين. ارفع ملف فيه شيت «الموظفون» وعمود «المسؤول».';
-  if(!EMP_STATE.header) return 'شيت «الموظفون» مفيهوش صف عناوين بعمود «كود» — مش عارف أقرا القايمة.';
-  if(!EMP_STATE.supCol) return 'شيت «الموظفون» مفيهوش عمود «المسؤول» — كل الموظفين هيتحطوا هنا.';
+  if(EMP_STATE.oldCache) return 'البيانات المحفوظة على هذا الجهاز من نسخة قديمة ولا تتضمن قائمة الموظفين — ارفع الملف نفسه مرة أخرى لتظهر المجموعات.';
+  if(!EMP_STATE.tab) return 'لا يوجد شيت «الموظفون» في الملف، لذلك لا يظهر المسؤولون. ارفع ملفًا يحتوي شيت «الموظفون» وعمود «المسؤول».';
+  if(!EMP_STATE.header) return 'لا يحتوي شيت «الموظفون» على صف عناوين بعمود «كود» — تعذّرت قراءة القائمة.';
+  if(!EMP_STATE.supCol) return 'لا يحتوي شيت «الموظفون» على عمود «المسؤول» — سيُدرج جميع الموظفين هنا.';
   return '';
 }
 
@@ -2059,9 +2061,9 @@ function renderSupCards(){
   html+='<div class="supbar">'
     +(supOvrCount()?'<button class="sheet" data-sheet="1">تنزيل شيت الموظفين</button>':'')
     +'</div>';
-  html+='<div class="supnote" style="background:transparent;border:0;padding:2px 4px 8px;color:var(--label2,#8e8e93)">افتح أي موظف وهتلاقي جواه «نقل لمسؤول تاني».</div>';
+  html+='<div class="supnote" style="background:transparent;border:0;padding:2px 4px 8px;color:var(--label2,#8e8e93)">افتح أي موظف لتجد داخله «نقل إلى مسؤول آخر».</div>';
   if(supOvrCount())
-    html+='<div class="supnote">فيه <b>'+supOvrCount()+'</b> موظف مسؤولهم متغيّر — التعديل محفوظ على الجهاز ده بس. اضغط «تنزيل شيت الموظفين» عشان تثبّته في ملفك.</div>';
+    html+='<div class="supnote">يوجد <b>'+supOvrCount()+'</b> موظف تغيّر مسؤوله — التعديل محفوظ على هذا الجهاز فقط. اضغط «تنزيل شيت الموظفين» لتثبيته في ملفك.</div>';
   gs.forEach(function(g,i){
     const open=SUPOPEN.has(g.sup)||(!SUP_INIT&&i===0);
     let why='';
@@ -2070,8 +2072,8 @@ function renderSupCards(){
       if(!why){
         const notIn=g.list.filter(function(e){ const c=codeKey(e.code); return !c||!EMP_BY_CODE[c]; }).length;
         const empty=g.list.length-notIn, parts=[];
-        if(notIn)parts.push(notIn+' موظف كودهم مش موجود في شيت «الموظفون»');
-        if(empty)parts.push(empty+' موظف موجودين في الشيت بس خانة «المسؤول» فاضية');
+        if(notIn)parts.push(notIn+' موظفًا كودهم غير موجود في شيت «الموظفون»');
+        if(empty)parts.push(empty+' موظفًا موجودون في الشيت وخانة «المسؤول» فارغة');
         why=parts.join(' · ');
       }
     }
@@ -2082,7 +2084,7 @@ function renderSupCards(){
         +'<span class="supchev"></span>'
         +'<span class="sups">'+g.empCount+' موظف · '+fmtH(g.work)+' ساعة عمل · '+g.days.size+' يوم</span>'
       +'</button>'
-      +(why?'<div class="supwhy" style="font-size:12.5px;line-height:1.7;color:#8a5a00;background:#fff6e5;border:1px solid #ffe1b3;border-radius:10px;padding:7px 10px;margin:0 0 8px">'+esc(why)+(EMP_STATE.oldCache?' <button type="button" onclick="pickFile()" style="margin-top:4px;border:0;border-radius:8px;background:#8a5a00;color:#fff;font:inherit;font-size:12.5px;padding:5px 10px;cursor:pointer">ارفع الملف تاني</button>':'')+'</div>':'')+'<div class="suplist">'
+      +(why?'<div class="supwhy" style="font-size:12.5px;line-height:1.7;color:#8a5a00;background:#fff6e5;border:1px solid #ffe1b3;border-radius:10px;padding:7px 10px;margin:0 0 8px">'+esc(why)+(EMP_STATE.oldCache?' <button type="button" onclick="pickFile()" style="margin-top:4px;border:0;border-radius:8px;background:#8a5a00;color:#fff;font:inherit;font-size:12.5px;padding:5px 10px;cursor:pointer">رفع الملف مرة أخرى</button>':'')+'</div>':'')+'<div class="suplist">'
         +g.list.map(function(e){
           const on=MOVESEL.has(String(e.key));
           return '<div class="suprow'+(on?' sel':'')+'" data-emp="'+esc(e.key)+'">'
@@ -2325,14 +2327,14 @@ function empsSummary(){
 }
 function renderEmps(){
   const box=document.getElementById('empsBody'); if(!box)return;
-  if(!RECS.length){ box.innerHTML='<div class="empty">ارفع ملف الأول من «لوحة المتابعة».</div>'; return; }
+  if(!RECS.length){ box.innerHTML='<div class="empty">ارفع ملفًا أولًا من «لوحة المتابعة».</div>'; return; }
   const P=curPeriod();
   const sub=document.getElementById('empsSub');
-  if(sub)sub.textContent='الفترة '+shortDate(parseDate(P.from,null,null))+' – '+shortDate(parseDate(P.to,null,null))+' · دوس على أي موظف تشوف تفاصيله.';
+  if(sub)sub.textContent='الفترة '+shortDate(parseDate(P.from,null,null))+' – '+shortDate(parseDate(P.to,null,null))+' · اضغط على أي موظف لعرض تفاصيله.';
   const q=norm((document.getElementById('eq')||{}).value||'');
   const all=empsSummary();
   const a=q?all.filter(function(e){ return norm(e.name).indexOf(q)>=0||String(e.code).indexOf(q)>=0; }):all;
-  if(!a.length){ box.innerHTML='<div class="empty">مفيش موظفين مطابقين.</div>'; return; }
+  if(!a.length){ box.innerHTML='<div class="empty">لا يوجد موظفون مطابقون.</div>'; return; }
   const tWork=all.reduce(function(s,e){return s+e.work;},0), tOT=all.reduce(function(s,e){return s+e.ot;},0);
   let h='<div class="total" style="margin-bottom:12px"><div class="lbl">ملخص الفترة</div>'
     +'<div><span class="big">'+fmtH(tOT)+'</span><span class="unit">ساعة إضافي</span></div>'
@@ -3070,10 +3072,10 @@ function renderEmpMover(rec){
     +'<div style="font-size:13px;color:var(--label2,#8e8e93);margin-bottom:8px">المسؤول الحالي: <b style="color:var(--label,#111)">'+esc(cur)+'</b>'+(has?' <span style="color:#0a84ff">· معدّل يدوي</span>':'')+'</div>'
     +'<div style="display:flex;gap:8px;align-items:center">'
       +'<select id="supSel" aria-label="نقل لمسؤول تاني" style="flex:1;min-width:0;font:inherit;font-size:14px;padding:9px 10px;border-radius:10px;border:1px solid var(--sep,#d1d1d6);background:var(--bg2,#f2f2f7);color:inherit">'
-        +'<option value="">نقل لمسؤول تاني…</option>'+opt+'</select>'
+        +'<option value="">نقل إلى مسؤول آخر…</option>'+opt+'</select>'
       +'<button type="button" onclick="moveEmpHere()" style="border:0;border-radius:10px;background:#0a84ff;color:#fff;font:inherit;font-size:14px;font-weight:600;padding:10px 16px;cursor:pointer">نقل</button>'
     +'</div>'
-    +(has?'<button type="button" onclick="revertEmpHere()" style="margin-top:8px;width:100%;border:1px solid var(--sep,#d1d1d6);border-radius:10px;background:transparent;color:inherit;font:inherit;font-size:13px;padding:8px;cursor:pointer">رجّع لمسؤول الشيت</button>':'')
+    +(has?'<button type="button" onclick="revertEmpHere()" style="margin-top:8px;width:100%;border:1px solid var(--sep,#d1d1d6);border-radius:10px;background:transparent;color:inherit;font:inherit;font-size:13px;padding:8px;cursor:pointer">إرجاع إلى مسؤول الشيت</button>':'')
     +'</div>';
 }
 function afterSupMove(){
@@ -3084,17 +3086,17 @@ function afterSupMove(){
 function moveEmpHere(){
   const sel=document.getElementById('supSel'); if(!sel)return;
   const to=String(sel.value||'').trim();
-  if(!to){ toast('اختار المسؤول الجديد الأول'); return; }
+  if(!to){ toast('اختر المسؤول الجديد أولًا'); return; }
   if(!EMP)return;
   moveEmpsTo([EMP],to);
   afterSupMove();
-  toast('اتنقل لـ '+to);
+  toast('تم النقل إلى '+to);
 }
 function revertEmpHere(){
   if(!EMP)return;
   revertEmps([EMP]);
   afterSupMove();
-  toast('رجّع لمسؤول الشيت');
+  toast('تم الإرجاع إلى مسؤول الشيت');
 }
 function renderEmp(){
   show("scEmp");
@@ -3155,7 +3157,7 @@ function drawEmp(){
       </div>
     </div>`;
   if(!days.length){
-    html+=`<div class="empty">مفيش أيام إضافي في الفترة دي.</div>`;
+    html+=`<div class="empty">لا توجد أيام إضافي في هذه الفترة.</div>`;
   }else{
     html+=`<div class="days">
       <div class="dhead"><span class="d">اليوم</span><span class="t">دخول / خروج</span><span class="h">إضافي</span></div>
