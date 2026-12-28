@@ -1,38 +1,55 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>مشترياتي</title>
 <style>
-body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#eef5ee;color:#1b3a1b}
-header{background:#2e7d32;color:#fff;padding:12px 14px;position:sticky;top:0;z-index:5}
-h1{margin:0;font-size:19px}.sub{font-size:13px;opacity:.9;margin-top:3px}
-.box{background:#fff;margin:10px;padding:10px;border-radius:10px;box-shadow:0 1px 3px #0002}
-.row{display:flex;gap:6px;align-items:center;margin:5px 0;font-size:14px}
-.row label{flex:1}
-input[type=number]{width:90px;padding:6px;border:1px solid #9ab;border-radius:6px;background:#fff9c4;font-size:15px;text-align:center}
-h2{margin:0 0 6px;font-size:16px;color:#2e7d32}
-.it{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #eee}
-.it .n{flex:1;font-size:15px}.it button{border:0;background:#2e7d32;color:#fff;border-radius:6px;padding:7px 10px;font-size:14px}
-.it input{width:80px}.done .n{text-decoration:line-through;color:#777}.done button{background:#999}
-.tot{font-size:14px;line-height:1.9}.tot b{color:#c62828}
-.bar{height:8px;background:#cde;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:#2e7d32}
-.sm{font-size:12px;border:0;background:#c62828;color:#fff;border-radius:6px;padding:6px 10px}
-
-/* ===== الوضع الداكن (نفس البنية) — المسودة ===== */
-@media (prefers-color-scheme: dark){
-  body{background:#000;color:#f5f5f7}
-  header{background:#1c3b1e;color:#f5f5f7}
-  .box{background:#1c1c1e;box-shadow:0 1px 2px rgba(0,0,0,.6);border:1px solid #2c2c2e}
-  h2{color:#7ee08a}
-  input[type=number]{background:#2c2c2e;color:#f5f5f7;border-color:#3a3a3c}
-  .it button,.bar i{background:#3fae4a}
-  .done button{background:#3a3a3c}
-  .bar{background:#2c2c2e}
-  .tot b{color:#ff6b6b}
-  .sm{background:#c0392b}
-  .done .n{color:#8e8e93}
-}
+body{margin:0;background:var(--kpd-bg);color:var(--kpd-ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;line-height:1.55}
+header{position:sticky;top:0;z-index:5;padding:14px 16px 12px;
+  background:color-mix(in srgb,var(--kpd-bg) 86%,transparent);
+  -webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);
+  border-bottom:1px solid var(--kpd-line)}
+h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.3px}
+.sub{font-size:12.5px;color:var(--kpd-ink2);margin-top:4px;font-weight:600}
+.box{background:var(--kpd-card);margin:12px;padding:14px 14px 12px;border-radius:18px;
+  border:1px solid var(--kpd-line);box-shadow:var(--kpd-shadow)}
+.row{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:14px}
+.row label{flex:1;font-weight:600}
+h2{margin:0 0 8px;font-size:15px;font-weight:800;color:var(--kpd-ink)}
+input{font:inherit;font-size:15px;padding:9px 11px;border-radius:12px;border:1px solid var(--kpd-line2);
+  background:var(--kpd-card2);color:var(--kpd-ink);box-shadow:inset 0 1px 2px rgba(16,24,40,.06);min-width:0}
+input[type=number]{width:104px;text-align:center;font-variant-numeric:tabular-nums}
+.it{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--kpd-line)}
+.it:last-child{border-bottom:0}
+.it .n{flex:1;font-size:14.5px;font-weight:600}
+.it input{width:92px}
+button{font:inherit;font-size:13.5px;font-weight:700;padding:9px 14px;border-radius:12px;border:1px solid var(--kpd-line2);
+  background:var(--kpd-card2);color:var(--kpd-ink);cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 1px rgba(16,24,40,.08),0 4px 10px rgba(16,24,40,.07)}
+button:active{transform:translateY(1px);box-shadow:inset 0 2px 5px rgba(16,24,40,.18)}
+.it button{background:var(--kpd-blue);border-color:transparent;color:#fff;padding:8px 12px;font-size:12.5px}
+.done .n{text-decoration:line-through;color:var(--kpd-ink2)}
+.done button{background:var(--kpd-card2);color:var(--kpd-ink);border-color:var(--kpd-line2)}
+.tot{font-size:13.5px;line-height:1.95;color:var(--kpd-ink);margin-top:6px}
+.tot b{color:var(--kpd-blue);font-size:16px}
+.bar{height:8px;background:var(--kpd-card2);border-radius:999px;overflow:hidden;margin-top:8px;border:1px solid var(--kpd-line)}
+.bar i{display:block;height:100%;background:var(--kpd-blue);border-radius:999px;transition:width .3s ease}
+.sm{font-size:12.5px;padding:8px 12px}
+/* شاشة القفل */
+#lock{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:color-mix(in srgb,var(--kpd-bg) 72%,#000 12%);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.lockcard{width:100%;max-width:330px;background:var(--kpd-card);border:1px solid var(--kpd-line);
+  border-radius:22px;padding:26px 22px 20px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.28)}
+.lockcard h1{font-size:19px;margin:0 0 4px}
+.lockcard p{margin:0 0 16px;font-size:12.5px;color:var(--kpd-ink2);font-weight:600}
+.lockcard input[type=password]{width:100%;text-align:center;font-size:17px;letter-spacing:3px;padding:12px}
+.lockcard .rem{display:flex;align-items:center;gap:7px;justify-content:center;font-size:12.5px;
+  color:var(--kpd-ink2);margin:12px 0 14px;font-weight:600}
+.lockcard .go{width:100%;background:var(--kpd-blue);color:#fff;border:0;border-radius:14px;padding:12px;font-size:16px;font-weight:800}
+#err{min-height:18px;margin-top:10px;font-size:12.5px;font-weight:700;color:#d70015}
 </style><meta name="robots" content="noindex,nofollow,noarchive"><link rel="stylesheet" href="draft-theme.css?v=1">
+<link rel="stylesheet" href="draft-design.css?v=1">
 </head><body>
-<div id="lock" style="position:fixed;inset:0;background:#2e7d32;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;padding:20px"><h1>🔒 مشترياتي</h1><input id="pw" type="password" placeholder="كلمة السر" style="width:80%;max-width:280px;padding:12px;font-size:18px;border-radius:8px;border:0;text-align:center;background:#fff"><label style="font-size:13px"><input type="checkbox" id="rem"> تذكرني على هذا الجهاز</label><button onclick="unlock()" style="padding:10px 30px;font-size:17px;border:0;border-radius:8px;background:#fff;color:#2e7d32">فتح</button><div id="err" style="color:#ffd;min-height:20px"></div></div>
+<div id="lock"><div class="lockcard"><h1>🔒 مشترياتي</h1><p>أدخل كلمة السر لعرض القائمة</p><input id="pw" type="password" placeholder="كلمة السر"><label class="rem"><input type="checkbox" id="rem"> تذكرني على هذا الجهاز</label><button class="go" onclick="unlock()">فتح</button><div id="err"></div></div></div>
 <header><h1>قائمة مشترياتي</h1><div class="sub" id="cnt"></div><div class="bar" style="margin-top:6px"><i id="pb"></i></div></header>
 <div class="box"><h2>الحساب</h2>
 <div class="row"><label>الميزانية (دينار عراقي)</label><input type="number" id="bud" inputmode="decimal"></div>
@@ -80,4 +97,5 @@ var mk=localStorage.getItem('mk');if(mk)unlock(b64(mk));
 </script><script src="https://khaledeltony.github.io/morning-brief/portal-nav.js?v=1" defer></script>
 <div id="draftbadge" style="display:table;margin:22px auto 26px;background:#ff9f0a;color:#1d1d1f;font:800 10.5px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,Arial,sans-serif;padding:5px 10px;border-radius:999px;opacity:.92;pointer-events:none">نسخة تجريبية — غير منشورة</div>
 <footer style="margin:18px auto 24px;text-align:center;font-size:11px;font-weight:600;color:#8e8e93;opacity:.85">Design by Khaled Eltony</footer>
+<script src="draft-design.js?v=1" defer></script>
 </body></html>

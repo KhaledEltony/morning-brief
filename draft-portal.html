@@ -335,6 +335,27 @@ html[data-theme="dark"]{--kp3d-hi:rgba(255,255,255,.10);--kp3d-lo:rgba(0,0,0,.55
 .card:active .ic{transform:translateY(1px);box-shadow:inset 0 2px 4px rgba(0,0,0,.14),0 1px 3px rgba(0,0,0,.10)}
 .tog{box-shadow:0 1px 1px var(--kp3d-lo),0 4px 10px rgba(0,0,0,.12),inset 0 1px 0 var(--kp3d-hi),inset 0 -1px 0 rgba(0,0,0,.06)}
 </style>
+<style id="kpd-page">
+/* شريط علوي في سطر واحد */
+.top{flex-wrap:nowrap;gap:8px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top))}
+.brand{font-size:17px;line-height:1.2;white-space:nowrap;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.tools{flex:0 0 auto;flex-wrap:nowrap;gap:6px}
+.tools .tog{width:34px;height:34px}
+.tools .tog svg{width:17px;height:17px}
+.kplockbtn{padding:4px 9px;font-size:11px;box-shadow:var(--kpd-3d);flex:0 0 auto}
+@media(max-width:560px){.upd{display:none}}
+/* التاريخ والوقت: بلا صندوق */
+.hero{background:transparent !important;border:0 !important;box-shadow:none !important;padding:2px 0 0}
+.hero .clocks{gap:18px;align-items:flex-end;flex-wrap:nowrap}
+.clock{min-width:0}
+.clock .t{font-size:44px;letter-spacing:-1.5px}
+.clock.sec .t{font-size:24px;letter-spacing:-.6px}
+.clock .lbl{font-size:11.5px;margin-top:2px}
+.hero .d1{font-size:19px}
+.hero .d2{font-size:14px}
+@media(max-width:430px){.clock .t{font-size:40px}.clock.sec .t{font-size:22px}}
+</style>
+<link rel="stylesheet" href="draft-design.css?v=1">
 </head>
 <body>
 <div id="kpLock" role="dialog" aria-modal="true" aria-label="قفل البورتال">
@@ -1285,5 +1306,6 @@ html[data-theme="dark"]{--kp3d-hi:rgba(255,255,255,.10);--kp3d-lo:rgba(0,0,0,.55
   },true);
 })();
 </script>
+<script src="draft-design.js?v=1" defer></script>
 </body>
 </html>

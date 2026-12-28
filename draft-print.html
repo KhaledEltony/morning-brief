@@ -132,6 +132,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 
 #recent button{text-align:start;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
 .tpl .chip{font-size:13.5px}
 </style>
+<link rel="stylesheet" href="draft-design.css?v=1">
 </head>
 <body>
 <div class="app" id="app">
@@ -690,5 +691,6 @@ window.addEventListener('afterprint',function(){ document.body.classList.remove(
   }).then(function(){ renderAll(); });
 })();
 </script>
+<script src="draft-design.js?v=1" defer></script>
 </body>
 </html>
