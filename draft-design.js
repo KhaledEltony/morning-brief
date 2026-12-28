@@ -1,1 +1,1 @@
-(function(){var s=document.createElement('script');s.src='design-core.js?v=1';s.async=false;document.head.appendChild(s);})();
+(function(){if(document.querySelector('meta[name="kpd-live"]')){var b=document.querySelectorAll('#draftbadge');for(var i=0;i<b.length;i++){if(b[i].parentNode)b[i].parentNode.removeChild(b[i]);}}var s=document.createElement('script');s.src='design-core.js?v=1';document.head.appendChild(s);})();
