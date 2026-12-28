@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مسودة التصميم · خالد بورتال</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="googlebot" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#f5f5f7">
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--line:#e6e6eb;--ink:#1d1d1f;--grey:#6e6e73;--blue:#0071e3;
+ --shadow:0 1px 2px rgba(0,0,0,.05),0 10px 30px rgba(0,0,0,.06)}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--line:#2c2c2e;--ink:#f5f5f7;--grey:#98989d;--blue:#0a84ff;
+ --shadow:0 1px 2px rgba(0,0,0,.5),0 10px 30px rgba(0,0,0,.45)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+ font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+ line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100dvh}
+.wrap{max-width:880px;margin:0 auto;padding:26px 16px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+h1{font-size:24px;font-weight:800;letter-spacing:-.5px;margin:0}
+.badge{background:#ff9f0a;color:#1d1d1f;font-size:10.5px;font-weight:800;border-radius:999px;padding:5px 10px}
+.note{font-size:12.5px;color:var(--grey);margin:0 0 18px;line-height:1.8}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+.card{display:flex;align-items:center;gap:13px;padding:16px 18px;border-radius:18px;background:var(--card);
+ border:1px solid var(--line);box-shadow:var(--shadow);text-decoration:none;color:inherit;
+ transition:transform .16s ease,box-shadow .16s ease}
+.card:hover{transform:translateY(-2px)}
+.card:active{transform:scale(.995)}
+.ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none;
+ background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue);font-size:18px;font-weight:800}
+.t{flex:1;min-width:0}
+.t b{display:block;font-size:16px;font-weight:800}
+.t span{display:block;font-size:12.5px;color:var(--grey);margin-top:2px}
+.go{color:var(--grey);font-size:18px}
+.kpcredit{margin:30px auto 6px;text-align:center;font-size:11px;font-weight:600;color:var(--grey);opacity:.8}
+#kpgate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px;
+ background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#kpgate[hidden]{display:none}
+#kpgate .c{width:100%;max-width:330px;background:var(--card);color:var(--ink);border-radius:20px;padding:24px 20px 18px;
+ text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+#kpgate h2{margin:0 0 6px;font-size:19px;font-weight:900}
+#kpgate p{margin:0 0 16px;font-size:13px;color:var(--grey);font-weight:600}
+#kpgate input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);
+ font:inherit;font-size:17px;text-align:center;letter-spacing:3px;color:var(--ink);outline:none}
+#kpgate input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,113,227,.15)}
+#kpgate .err{min-height:17px;margin:8px 0 4px;font-size:12.5px;font-weight:800;color:#d70015}
+#kpgate button{width:100%;border:0;border-radius:12px;padding:12px;font:inherit;font-size:16px;font-weight:800;
+ cursor:pointer;background:var(--blue);color:#fff}
+html.kp-locked body>*:not(#kpgate){display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>مسودة التصميم</h1>
+    <span class="badge">نسخة تجريبية — غير منشورة</span>
+  </div>
+  <p class="note">نسخة منفصلة عن الصفحات الحية لتجربة قاعدة التصميم: أسلوب Apple، ترتيب التحكم ثم المؤشرات ثم التفاصيل، عربي فصيح، أرقام لاتينية، وضع فاتح وداكن. الصفحات الحية لم تتغير.</p>
+  <div class="grid">
+    <a class="card" href="draft-portal.html"><span class="ic">⌂</span><span class="t"><b>البورتال</b><span>الصفحة الرئيسية</span></span><span class="go">‹</span></a>
+    <a class="card" href="draft-map.html"><span class="ic">◈</span><span class="t"><b>خريطة المشاريع</b><span>العقد والتفاصيل</span></span><span class="go">‹</span></a>
+    <a class="card" href="draft-overtime.html"><span class="ic">⏱</span><span class="t"><b>الإضافي</b><span>ساعات وموافقات</span></span><span class="go">‹</span></a>
+    <a class="card" href="draft-warehouse.html"><span class="ic">▦</span><span class="t"><b>تحليل المخازن</b><span>مؤشرات وتقارير</span></span><span class="go">‹</span></a>
+    <a class="card" href="draft-alerts.html"><span class="ic">◔</span><span class="t"><b>التنبيهات</b><span>متابعة ومشاريع</span></span><span class="go">‹</span></a>
+    <a class="card" href="draft-projects.html"><span class="ic">▤</span><span class="t"><b>المشاريع</b><span>قائمة وحالات</span></span><span class="go">‹</span></a>
+  </div>
+  <footer class="kpcredit">Design by Khaled Eltony</footer>
+</div>
+
+<div id="kpgate" role="dialog" aria-modal="true" aria-labelledby="gt" hidden>
+  <div class="c">
+    <h2 id="gt">خالد بورتال</h2>
+    <p>اكتب كلمة المرور للدخول</p>
+    <input id="gp" type="password" inputmode="numeric" autocomplete="off" aria-label="كلمة المرور">
+    <div class="err" id="ge" role="alert"></div>
+    <button type="button" id="gb">دخول</button>
+  </div>
+</div>
+<script>
+(function(){
+  var SALT="kp-portal-2026", HASH="5a16472ec84d11f3b8bfa59b70877d4121d1637857afc723ce1f9ccdd29b196f", KEY="kp-draft-unlocked";
+  var root=document.documentElement, g=document.getElementById('kpgate'), inp=document.getElementById('gp'),
+      err=document.getElementById('ge'), btn=document.getElementById('gb');
+  function unlocked(){ try{ return localStorage.getItem(KEY)==="1"; }catch(e){ return false; } }
+  function show(){ if(unlocked()){ g.hidden=true; root.classList.remove('kp-locked'); } else { g.hidden=false; root.classList.add('kp-locked'); setTimeout(function(){try{inp.focus()}catch(e){}},60); } }
+  async function sha(s){ var b=await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+    return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join(""); }
+  async function go(){
+    err.textContent=""; var v=(inp.value||"").trim();
+    if(!v){ err.textContent="اكتب كلمة المرور"; return; }
+    var h=""; try{ h=await sha(SALT+v); }catch(e){ err.textContent="المتصفح لا يدعم التحقق"; return; }
+    if(h===HASH){ try{ localStorage.setItem(KEY,"1"); }catch(e){} g.hidden=true; root.classList.remove('kp-locked'); }
+    else { err.textContent="كلمة المرور غلط"; inp.value=""; inp.focus(); }
+  }
+  btn.addEventListener('click', go);
+  inp.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); go(); } });
+  show();
+})();
+</script>
+</body>
+</html>
