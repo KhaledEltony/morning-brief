@@ -274,7 +274,7 @@ function fmt(n){ if(n==null||isNaN(n))return '0'; return Number(n).toLocaleStrin
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function ARN(s){return String(s||'').toLowerCase()
   .replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي');}
-function NUM(v){ if(v==null)return 0; var s=String(v).replace(/[^\d.\-]/g,''); var n=parseFloat(s); return isNaN(n)?0:n; }
+function NUM(v){ if(v==null)return 0; var s=String(v).replace(/[^\d.\-]/g,''); var n=parseFloat(s); if(isNaN(n))return 0; return Math.round(n*1000)/1000; }
 
 function parseCSV(text){
   var rows=[],row=[],cur='',q=false,i=0,c;
@@ -467,7 +467,7 @@ function renderQty(){
   if(!arr.length){ document.getElementById('qtyList').innerHTML='<div class="empty">لم تحدد أي صنف.</div>'; return; }
   var html='';
   arr.forEach(function(it){
-    var b=balOf(it);
+    var b=Math.round(balOf(it)*1000)/1000;
     if(ST.qty[it.code]==null) ST.qty[it.code]=(b>0?b:'');
     if(ST.std[it.code]==null) ST.std[it.code]=(b>0?b:'');
     html+='<div class="qrow" data-code="'+esc(it.code)+'">'
@@ -518,7 +518,7 @@ function updBarQty(){
 }
 function fillAll(mode){
   selectedItems().forEach(function(it){
-    var b=balOf(it);
+    var b=Math.round(balOf(it)*1000)/1000;
     if(b>0){ ST.qty[it.code]=b; ST.std[it.code]=b; }
     else if(mode==='one'){ ST.qty[it.code]=ST.qty[it.code]||''; ST.std[it.code]=ST.std[it.code]||''; }
   });
@@ -723,8 +723,12 @@ window.addEventListener('afterprint',function(){ document.body.classList.remove(
 (function init(){
   var cached=readCache();
   renderAll();
-  loadData().catch(function(){ /* offline: keep cache */ })
-    .then(function(){ renderAll(); });
+  loadData().catch(function(){
+    if(!ITEMS.length){
+      document.getElementById('cnt').textContent='';
+      document.getElementById('list').innerHTML='<div class="empty">تعذر تحميل الأرصدة من الشيت. تأكد من الاتصال بالإنترنت ثم اضغط «تحديث».</div>';
+    }
+  }).then(function(){ renderAll(); });
 })();
 </script>
 </body>
