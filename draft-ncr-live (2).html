@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1b2d">
+<title>سجل NCR — معاينة</title>
+<style>
+:root{
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+  --bg:#F2F2F7; --card:#FFFFFF; --ink:#000000; --muted:rgba(60,60,67,.6);
+  --sep:rgba(60,60,67,.22); --fill:rgba(120,120,128,.12); --fill2:rgba(120,120,128,.08);
+  --line:rgba(120,120,128,.16);
+  --accent:#007AFF; --accent2:#0A84FF; --green:#34C759; --orange:#FF9500; --red:#FF3B30; --purple:#AF52DE;
+  --amber:#B45309; --amberbg:#FFF4E5;
+  --open:#FF9500; --appr:#AF52DE; --evid:#007AFF; --closed:#34C759; --late:#FF3B30;
+  --shadow:0 1px 3px rgba(0,0,0,.08);
+  --r:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.35;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{padding-bottom:calc(env(safe-area-inset-bottom) + 84px)}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+/* شريط علوي شفاف */
+.hdr{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);
+  backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:.5px solid var(--sep);padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;display:flex;align-items:center;gap:10px}
+.hdr h1{font-size:17px;margin:0;font-weight:700;letter-spacing:-.2px;flex:1;line-height:1.25;color:var(--ink);min-width:0}
+.hdr .sub{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:3px;letter-spacing:0}
+.lang{min-width:38px;height:34px;padding:0 11px;border:0;border-radius:17px;background:var(--fill);color:var(--ink);font-size:15px;font-weight:700;flex:0 0 auto}
+.lang:active{opacity:.72}
+.trial{color:var(--muted);font-size:12px;font-weight:500;padding:10px 16px 0;max-width:1040px;margin:0 auto;line-height:1.4;text-align:center}
+@media print{.trial{display:none}}
+main{padding:14px;max-width:1040px;margin:0 auto}
+/* بحث */
+.search{position:relative;margin-bottom:14px}
+.search input{width:100%;padding:11px 40px 11px 14px;border-radius:12px;border:0;background:var(--fill);font-size:16px;font-family:var(--font);color:var(--ink);outline:none}
+.search input::placeholder{color:var(--muted)}
+.search .ic{position:absolute;top:50%;transform:translateY(-50%);inset-inline-end:14px;font-size:15px;color:var(--muted)}
+/* بطاقة رئيسية */
+.hero{display:block;background:linear-gradient(160deg,#0A84FF 0%,#0062CC 100%);color:#fff;border-radius:20px;padding:18px;margin-bottom:12px;box-shadow:0 8px 22px rgba(10,132,255,.28)}
+.hero .hn{font-size:46px;font-weight:800;letter-spacing:-1.6px;line-height:1}
+.hero .hl{font-size:13px;font-weight:600;opacity:.92;margin-top:6px}
+.hero .hm{display:flex;gap:16px;margin-top:14px;font-size:12.5px;opacity:.95;flex-wrap:wrap}
+.hero a{color:#fff;text-decoration:none}
+.hero .hm a{display:flex;flex-direction:column;gap:2px;font-size:12.5px}
+.hero .hm a:active{opacity:.7}
+.hero .hm b{font-size:16px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border-radius:var(--r);padding:14px;box-shadow:var(--shadow);border:0}
+.stat{display:block;position:relative;overflow:hidden;padding:13px 14px}
+.stat .n{font-size:30px;font-weight:800;line-height:1;letter-spacing:-1px}
+.stat .l{font-size:12px;color:var(--muted);margin-top:5px;font-weight:600;line-height:1.25}
+.stat .bar{display:none}
+.stat.total .n{color:var(--ink)} .stat.open .n{color:var(--open)}
+.stat.appr .n{color:var(--appr)} .stat.evid .n{color:var(--evid)}
+.stat.late .n{color:var(--late)} .stat.closed .n{color:var(--closed)}
+.stat.dispo .n{color:var(--amber)} .stat.dup .n{color:var(--red)}
+h2.sec{font-size:13px;margin:22px 2px 9px;color:var(--muted);font-weight:700;text-transform:none}
+/* قوائم مجمّعة */
+.grp{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.irow{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:.5px solid var(--sep);color:var(--ink)}
+.irow:last-child{border-bottom:0}
+.irow:active{background:var(--fill2)}
+.irow .t{flex:1;font-size:16px;font-weight:600;min-width:0}
+.irow .v{font-size:15px;font-weight:700;color:var(--accent);white-space:nowrap}
+.irow .ch{color:var(--muted);font-size:15px}
+.mbar{display:block;height:4px;background:rgba(120,120,128,.18);border-radius:99px;margin-top:8px;overflow:hidden}
+.mbar i{display:block;height:100%;border-radius:99px;background:var(--accent)}
+/* كروت الحالات */
+.row{display:block;background:var(--card);border-radius:14px;padding:13px 14px;margin-bottom:10px;box-shadow:var(--shadow);border:0}
+.row:active{background:var(--fill2)}
+.row .top{display:flex;align-items:center;gap:8px}
+.idchip{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;font-size:13px;background:rgba(0,122,255,.12);color:var(--accent);border-radius:9px;padding:4px 8px;letter-spacing:.4px}
+.row .pr{flex:1;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .meta{font-size:12.5px;color:var(--muted);margin-top:7px;display:flex;gap:10px;flex-wrap:wrap}
+.pill{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:9px;white-space:nowrap}
+.pill.OPEN{background:rgba(255,149,0,.15);color:#B26A00}
+.pill.AWAITING_APPROVAL{background:rgba(175,82,222,.14);color:#7B2FA8}
+.pill.AWAITING_EVIDENCE{background:rgba(0,122,255,.12);color:#0062CC}
+.pill.CLOSED{background:rgba(52,199,89,.16);color:#1E8A3C}
+.pill.LATE{background:rgba(255,59,48,.14);color:#C4271D}
+/* شريط سفلي */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:flex-end;
+  background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-top:.5px solid var(--sep);padding:6px 2px calc(env(safe-area-inset-bottom) + 4px)}
+.nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--muted);padding:6px 0;text-decoration:none}
+.nav a.on{color:var(--accent)}
+.nav a svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nav a .i{display:none}
+/* حقول */
+label.f{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:13px 0 6px}
+label.f .req{color:var(--red)}
+input.f,select.f,textarea.f{width:100%;padding:12px 14px;border-radius:12px;border:0;background:var(--fill2);font-size:16px;font-family:var(--font);color:var(--ink)}
+input.f:focus,select.f:focus,textarea.f:focus{outline:2px solid rgba(0,122,255,.35);border-color:transparent}
+input.f.err,select.f.err{background:rgba(255,59,48,.1);outline:2px solid rgba(255,59,48,.5)}
+textarea.f{min-height:64px;resize:vertical}
+/* أزرار */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px;border-radius:14px;border:0;background:var(--accent);color:#fff;font-size:16px;font-weight:700;margin-top:12px}
+.btn:active{opacity:.86}
+.btn.sec{background:var(--fill);color:var(--ink)}
+.btn.dark{background:var(--ink)}
+.btn.sm{width:auto;padding:9px 14px;font-size:13.5px;margin-top:0;border-radius:12px}
+.btn:disabled{opacity:.45}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.itline{background:var(--fill2);border:0;border-radius:14px;padding:12px;margin-top:10px;position:relative}
+.itline .del{position:absolute;top:8px;inset-inline-end:8px;background:rgba(255,59,48,.12);border:0;border-radius:50%;width:30px;height:30px;font-size:15px;color:var(--red);font-weight:700}
+.itline .num{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.empty{text-align:center;color:var(--muted);padding:36px 10px;font-size:14px}
+.toast{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 92px);left:50%;transform:translateX(-50%);background:rgba(28,28,30,.94);color:#fff;padding:11px 18px;border-radius:999px;font-size:13.5px;font-weight:600;z-index:99;opacity:0;transition:.2s;pointer-events:none;max-width:88%;text-align:center;backdrop-filter:blur(10px)}
+.toast.on{opacity:1}
+.toast.bad{background:rgba(255,59,48,.96)}
+.flag{background:rgba(255,149,0,.12);border:0;color:#A05E00;font-size:12.5px;padding:10px 12px;border-radius:12px;margin-top:10px;font-weight:600}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0;line-height:1.6}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:600;color:var(--accent);margin:0 0 12px}
+.savebar{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);font-weight:600;margin-top:14px}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(120,120,128,.4)}
+.dot.on{background:var(--green)}
+.dot.dirty{background:var(--orange)}
+.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;margin-top:12px}
+.meta-grid .k{font-size:11.5px;color:var(--muted);font-weight:600;margin-bottom:3px}
+.meta-grid .v{font-size:15px;font-weight:600;word-break:break-word}
+table.it{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+table.it th{text-align:start;font-size:11.5px;color:var(--muted);font-weight:600;padding:7px 6px;border-bottom:.5px solid var(--sep)}
+table.it td{padding:10px 6px;border-bottom:.5px solid var(--sep);vertical-align:top}
+.tl{margin:14px 0 4px;padding:0;list-style:none}
+.tl li{position:relative;padding-inline-start:26px;padding-bottom:16px;font-size:14px}
+.tl li:before{content:"";position:absolute;inset-inline-start:6px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--fill);border:2px solid var(--card);box-shadow:0 0 0 1px var(--sep)}
+.tl li:after{content:"";position:absolute;inset-inline-start:10px;top:16px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child:after{display:none}
+.tl li.done:before{background:var(--closed);box-shadow:0 0 0 1px var(--closed)}
+.tl li.now:before{background:var(--orange);box-shadow:0 0 0 1px var(--orange)}
+.tl .h{font-weight:600} .tl .s{color:var(--muted);font-size:12.5px;margin-top:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{border:.5px solid var(--sep);background:var(--card);border-radius:999px;padding:9px 14px;font-size:13.5px;font-weight:600;color:var(--ink);white-space:nowrap}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+#print{display:none}
+@media print{
+  html,body{background:#fff !important;padding:0}
+  .hdr,.trial,.nav,main,.toast{display:none !important}
+  #print{display:block;direction:ltr;text-align:left;font-size:12px;color:#000;padding:10mm;font-family:Arial,sans-serif}
+  #print .ph{display:flex;justify-content:space-between;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:10px}
+  #print h3{font-size:15px;margin:0 0 2px}
+  #print .meta{font-size:11px}
+  #print table{width:100%;border-collapse:collapse;font-size:11px;margin-top:8px}
+  #print th,#print td{border:1px solid #333;padding:5px;vertical-align:top}
+  #print th{background:#eee;text-align:left}
+  #print .sig{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+  #print .sig div{border-top:1px solid #333;padding-top:6px;font-size:11px}
+  #print .sig .ar{display:block;color:#444;font-size:10px}
+  #print .foot{margin-top:14px;font-size:10px;color:#444}
+}
+
+/* ===== الوضع الداكن (نفس البنية) — المسودة ===== */
+@media (prefers-color-scheme: dark){
+  :root{--bg:#000000; --card:#1C1C1E; --ink:#FFFFFF; --muted:rgba(235,235,245,.6);
+    --sep:rgba(84,84,88,.65); --fill:rgba(120,120,128,.24); --fill2:rgba(120,120,128,.16);
+    --line:rgba(84,84,88,.5);
+    --accent:#0A84FF; --accent2:#0A84FF; --green:#30D158; --orange:#FF9F0A; --red:#FF453A; --purple:#BF5AF2;
+    --amber:#FFD27A; --amberbg:#3A2F16;
+    --shadow:none;}
+  body{background:#000;color:#fff}
+}
+</style>
+<meta name="robots" content="noindex,nofollow,noarchive"><link rel="stylesheet" href="draft-theme.css?v=1">
+</head>
+<body>
+<header class="hdr">
+  <div style="flex:1"><h1 id="ttl">سجل عدم المطابقة<span class="sub" id="sub">QF-04-05 — إدارة الجودة</span></h1></div>
+</header>
+<div class="trial" id="pv"><span id="pvtxt"><b>نسخة معاينة.</b> البيانات تُحفظ على هذا الجهاز فقط ولا تُرسل إلى Google Sheets. لا تُدخل حالات حقيقية تتوقع بقاءها.</span></div>
+<main id="app"></main>
+<nav class="nav" id="nav"></nav>
+<div class="toast" id="toast"></div>
+<div id="print"></div>
+<script id="seed" type="application/json">{"meta": {"generated": "2026-12-24", "source": "Google Sheet", "cases": 77, "lines": 132}, "settings": {"overdue_hours": {"value": 72, "type": "number", "ar": "ساعات التأخير", "en": "Overdue after (hours)", "note": "A case counts as overdue after this many hours from the reported date. 72 = three days."}, "duplicate_window_hours": {"value": 24, "type": "number", "ar": "نافذة كشف التكرار (ساعات)", "en": "Duplicate window (hours)", "note": "Two cases with the same product and quantity inside this window raise a duplicate flag."}, "default_language": {"value": "en", "type": "text", "ar": "اللغة الافتراضية", "en": "Default language", "note": "ar or en"}, "id_padding": {"value": 2, "type": "number", "ar": "عدد خانات الرقم", "en": "ID digits", "note": "PR01, PR02"}, "close_requires_qm_approval": {"value": true, "type": "boolean", "ar": "الإغلاق يتطلب موافقة مدير الجودة", "en": "Closing requires QM approval", "note": ""}, "close_requires_signed_doc": {"value": true, "type": "boolean", "ar": "الإغلاق يتطلب المستند الموقّع", "en": "Closing requires the signed document", "note": ""}, "allow_close_with_remaining": {"value": true, "type": "boolean", "ar": "السماح بالإغلاق مع كمية متبقية", "en": "Allow closing with a remaining quantity", "note": ""}, "photos_required": {"value": false, "type": "boolean", "ar": "الصور إلزامية", "en": "Photos required", "note": "Optional, as he asked."}, "dashboard_cards": {"value": "TOTAL,OPEN,AWAITING_APPROVAL,AWAITING_EVIDENCE,OVERDUE,DISPOSAL_PENDING,DUPLICATES,CLOSED", "type": "list", "ar": "بطاقات لوحة المتابعة", "en": "Dashboard cards", "note": "Order of the cards on the dashboard."}, "duplicate_review": {"value": "", "type": "text", "ar": "قرار التكرار WR21/WR22", "en": "Duplicate review", "note": "Write your decision here (e.g. two separate events) so the item clears from Missing.", "note_ar": "اكتب قرارك هنا (مثال: حدثان منفصلان) ليختفي البند من ورقة بيانات ناقصة."}}, "lists": {"department": [{"code": "Finished Goods Warehouse", "ar": "مخزن تام الصنع", "en": "Finished goods warehouse", "sort": 10, "active": true, "color": "", "note": ""}, {"code": "Raw Material Warehouse", "ar": "مخزن المواد الخام", "en": "Raw material warehouse", "sort": 10, "active": true, "color": "", "note": ""}, {"code": "Production - Bakery", "ar": "إنتاج - مخبوزات", "en": "Production - bakery", "sort": 10, "active": true, "color": "", "note": ""}, {"code": "Production - Pasta / Noodles", "ar": "إنتاج - معكرونة", "en": "Production - pasta / noodles", "sort": 10, "active": true, "color": "", "note": ""}, {"code": "Packaging", "ar": "التعبئة", "en": "Packaging", "sort": 10, "active": true, "color": "", "note": ""}, {"code": "Laboratory", "ar": "المختبر", "en": "Laboratory", "sort": 10, "active": true, "color": "", "note": ""}, {"code": "Procurement", "ar": "المشتريات", "en": "Procurement", "sort": 10, "active": true, "color": "", "note": ""}, {"code": "Quality", "ar": "الجودة", "en": "Quality", "sort": 10, "active": true, "color": "", "note": ""}, {"code": "Maintenance", "ar": "الصيانة", "en": "Maintenance", "sort": 10, "active": true, "color": "", "note": ""}, {"code": "Logistics", "ar": "اللوجستيات", "en": "Logistics", "sort": 10, "active": true, "color": "", "note": ""}, {"code": "Housekeeping", "ar": "النظافة", "en": "Housekeeping", "sort": 10, "active": true, "color": "", "note": ""}, {"code": "Other", "ar": "أخرى", "en": "Other", "sort": 10, "active": true, "color": "", "note": ""}], "category": [{"code": "Raw Material", "ar": "مادة خام", "en": "Raw material", "sort": 20, "active": true, "color": "", "note": ""}, {"code": "Packaging Material", "ar": "مادة تعبئة", "en": "Packaging material", "sort": 20, "active": true, "color": "", "note": ""}, {"code": "Work in Process", "ar": "تحت التشغيل", "en": "Work in process", "sort": 20, "active": true, "color": "", "note": ""}, {"code": "Finished Product", "ar": "منتج تام", "en": "Finished product", "sort": 20, "active": true, "color": "", "note": ""}, {"code": "Equipment / Facility", "ar": "معدات ومرافق", "en": "Equipment / facility", "sort": 20, "active": true, "color": "", "note": ""}, {"code": "Hygiene / GMP", "ar": "نظافة", "en": "Hygiene / GMP", "sort": 20, "active": true, "color": "", "note": ""}, {"code": "Other", "ar": "أخرى", "en": "Other", "sort": 20, "active": true, "color": "", "note": ""}], "status": [{"code": "OPEN", "ar": "مفتوحة", "en": "Open", "sort": 30, "active": true, "color": "#C2410C", "note": "counts_as_open=TRUE; counts_as_closed=FALSE"}, {"code": "AWAITING_APPROVAL", "ar": "بانتظار موافقة مدير الجودة", "en": "Awaiting QM approval", "sort": 30, "active": true, "color": "#6D28D9", "note": "counts_as_open=TRUE; counts_as_closed=FALSE"}, {"code": "AWAITING_EVIDENCE", "ar": "بانتظار المستند الموقّع", "en": "Awaiting signed document", "sort": 30, "active": true, "color": "#0369A1", "note": "counts_as_open=TRUE; counts_as_closed=FALSE"}, {"code": "CLOSED", "ar": "مغلقة", "en": "Closed", "sort": 30, "active": true, "color": "#15803D", "note": "counts_as_open=FALSE; counts_as_closed=TRUE"}], "disposition": [{"code": "Dispose / Destroy", "ar": "إعدام", "en": "Dispose / destroy", "sort": 40, "active": true, "color": "", "note": ""}, {"code": "Return Supplier", "ar": "إرجاع للمورد", "en": "Return to supplier", "sort": 40, "active": true, "color": "", "note": ""}, {"code": "Rework", "ar": "إعادة تشغيل", "en": "Rework", "sort": 40, "active": true, "color": "", "note": ""}, {"code": "Regrade / Relabel", "ar": "إعادة تصنيف / ملصق", "en": "Regrade / relabel", "sort": 40, "active": true, "color": "", "note": ""}, {"code": "Release after QA Check", "ar": "إفراج بعد فحص الجودة", "en": "Release after QA check", "sort": 40, "active": true, "color": "", "note": ""}, {"code": "Other", "ar": "أخرى", "en": "Other", "sort": 40, "active": true, "color": "", "note": ""}], "tag": [{"code": "Yellow", "ar": "أصفر", "en": "Yellow", "sort": 50, "active": true, "color": "#EAB308", "note": ""}, {"code": "Red", "ar": "أحمر", "en": "Red", "sort": 50, "active": true, "color": "#DC2626", "note": ""}, {"code": "Green", "ar": "أخضر", "en": "Green", "sort": 50, "active": true, "color": "#16A34A", "note": ""}], "unit": [{"code": "kg", "ar": "كغم", "en": "kg", "sort": 60, "active": true, "color": "", "note": ""}, {"code": "cartons", "ar": "كرتون", "en": "cartons", "sort": 60, "active": true, "color": "", "note": ""}, {"code": "pcs", "ar": "قطعة", "en": "pcs", "sort": 60, "active": true, "color": "", "note": ""}, {"code": "bags", "ar": "كيس", "en": "bags", "sort": 60, "active": true, "color": "", "note": ""}, {"code": "t", "ar": "طن", "en": "tonne", "sort": 60, "active": true, "color": "", "note": ""}, {"code": "display", "ar": "ستاند", "en": "display", "sort": 60, "active": true, "color": "", "note": ""}, {"code": "pallets", "ar": "طبلية", "en": "pallets", "sort": 60, "active": true, "color": "", "note": ""}, {"code": "L", "ar": "لتر", "en": "litre", "sort": 60, "active": true, "color": "", "note": ""}, {"code": "roll", "ar": "رول", "en": "roll", "sort": 60, "active": true, "color": "", "note": ""}], "location": [{"code": "Bakery warehouse", "ar": "مخزن المخبوزات", "en": "Bakery warehouse", "sort": 70, "active": true, "color": "", "note": ""}, {"code": "Bakery preparation", "ar": "تحضير المخبوزات", "en": "Bakery preparation", "sort": 70, "active": true, "color": "", "note": ""}, {"code": "Bakery silo", "ar": "سايلو المخبوزات", "en": "Bakery silo", "sort": 70, "active": true, "color": "", "note": ""}, {"code": "Pasta warehouse", "ar": "مخزن المعكرونة", "en": "Pasta warehouse", "sort": 70, "active": true, "color": "", "note": ""}, {"code": "Pasta preparation", "ar": "تحضير المعكرونة", "en": "Pasta preparation", "sort": 70, "active": true, "color": "", "note": ""}, {"code": "Cake line", "ar": "خط الكيك", "en": "Cake line", "sort": 70, "active": true, "color": "", "note": ""}, {"code": "R&D lab", "ar": "مختبر البحث والتطوير", "en": "R&D lab", "sort": 70, "active": true, "color": "", "note": ""}, {"code": "Hold area", "ar": "منطقة الحجز", "en": "Hold area", "sort": 70, "active": true, "color": "", "note": ""}, {"code": "Warehouse (general)", "ar": "مخزن عام", "en": "Warehouse (general)", "sort": 70, "active": true, "color": "", "note": ""}], "person": [{"code": "Ahmed Qais", "ar": "Ahmed Qais", "en": "Ahmed Qais", "sort": 80, "active": true, "color": "", "note": ""}, {"code": "Ali Tolba", "ar": "Ali Tolba", "en": "Ali Tolba", "sort": 80, "active": true, "color": "", "note": ""}, {"code": "Ayob", "ar": "Ayob", "en": "Ayob", "sort": 80, "active": true, "color": "", "note": ""}, {"code": "Azab", "ar": "Azab", "en": "Azab", "sort": 80, "active": true, "color": "", "note": ""}, {"code": "Emad", "ar": "Emad", "en": "Emad", "sort": 80, "active": true, "color": "", "note": ""}, {"code": "M. Azab", "ar": "M. Azab", "en": "M. Azab", "sort": 80, "active": true, "color": "", "note": ""}, {"code": "Mahmoud Ayob", "ar": "Mahmoud Ayob", "en": "Mahmoud Ayob", "sort": 80, "active": true, "color": "", "note": ""}, {"code": "Makawi", "ar": "Makawi", "en": "Makawi", "sort": 80, "active": true, "color": "", "note": ""}, {"code": "Quality", "ar": "Quality", "en": "Quality", "sort": 80, "active": true, "color": "", "note": ""}], "site": [{"code": "Warehouse Basaten", "ar": "Warehouse Basaten", "en": "Warehouse Basaten", "sort": 90, "active": true, "color": "", "note": ""}, {"code": "Warehouse External Abo Graib Center", "ar": "Warehouse External Abo Graib Center", "en": "Warehouse External Abo Graib Center", "sort": 90, "active": true, "color": "", "note": ""}, {"code": "Warehouse External Dijla Center", "ar": "Warehouse External Dijla Center", "en": "Warehouse External Dijla Center", "sort": 90, "active": true, "color": "", "note": ""}, {"code": "Warehouse Karbala", "ar": "Warehouse Karbala", "en": "Warehouse Karbala", "sort": 90, "active": true, "color": "", "note": ""}, {"code": "Warehouse Mosel", "ar": "Warehouse Mosel", "en": "Warehouse Mosel", "sort": 90, "active": true, "color": "", "note": ""}, {"code": "Warehouse Senter Babel", "ar": "Warehouse Senter Babel", "en": "Warehouse Senter Babel", "sort": 90, "active": true, "color": "", "note": ""}, {"code": "Warehouse Senter Baquba", "ar": "Warehouse Senter Baquba", "en": "Warehouse Senter Baquba", "sort": 90, "active": true, "color": "", "note": ""}, {"code": "Warehouse Senter Jidida", "ar": "Warehouse Senter Jidida", "en": "Warehouse Senter Jidida", "sort": 90, "active": true, "color": "", "note": ""}, {"code": "Warehouse Senter Kemical", "ar": "Warehouse Senter Kemical", "en": "Warehouse Senter Kemical", "sort": 90, "active": true, "color": "", "note": ""}, {"code": "Warehouse Senter Khaldia", "ar": "Warehouse Senter Khaldia", "en": "Warehouse Senter Khaldia", "sort": 90, "active": true, "color": "", "note": ""}, {"code": "Warehouse Senter Mahmoudia", "ar": "Warehouse Senter Mahmoudia", "en": "Warehouse Senter Mahmoudia", "sort": 90, "active": true, "color": "", "note": ""}, {"code": "Warehouse Senter Nasig", "ar": "Warehouse Senter Nasig", "en": "Warehouse Senter Nasig", "sort": 90, "active": true, "color": "", "note": ""}, {"code": "Warehouse Senter Ramadi", "ar": "Warehouse Senter Ramadi", "en": "Warehouse Senter Ramadi", "sort": 90, "active": true, "color": "", "note": ""}, {"code": "Warehouse Shorja", "ar": "Warehouse Shorja", "en": "Warehouse Shorja", "sort": 90, "active": true, "color": "", "note": ""}, {"code": "Warehouse Shorja1", "ar": "Warehouse Shorja1", "en": "Warehouse Shorja1", "sort": 90, "active": true, "color": "", "note": ""}], "reason": [{"code": "أخرى", "ar": "أخرى", "en": "Other", "sort": 100, "active": true, "color": "", "note": ""}, {"code": "انتهاء صلاحية / مرتجع من مخزن خارجي", "ar": "انتهاء صلاحية / مرتجع من مخزن خارجي", "en": "Expiry return from external warehouse", "sort": 100, "active": true, "color": "", "note": ""}, {"code": "انقطاع كهرباء", "ar": "انقطاع كهرباء", "en": "Power cut", "sort": 100, "active": true, "color": "", "note": ""}, {"code": "تصميم عبوات غير معتمد", "ar": "تصميم عبوات غير معتمد", "en": "Packaging design not approved", "sort": 100, "active": true, "color": "", "note": ""}, {"code": "تغيير SKU", "ar": "تغيير SKU", "en": "SKU change", "sort": 100, "active": true, "color": "", "note": ""}, {"code": "تلف العبوة / رافعة شوكية", "ar": "تلف العبوة / رافعة شوكية", "en": "Bag damage / forklift", "sort": 100, "active": true, "color": "", "note": ""}, {"code": "تلف بسبب الماء", "ar": "تلف بسبب الماء", "en": "Water damage", "sort": 100, "active": true, "color": "", "note": ""}, {"code": "حرارة عالية", "ar": "حرارة عالية", "en": "High temperature", "sort": 100, "active": true, "color": "", "note": ""}, {"code": "حشرات", "ar": "حشرات", "en": "Insects", "sort": 100, "active": true, "color": "", "note": ""}, {"code": "رطوبة عالية / توقف الفرن", "ar": "رطوبة عالية / توقف الفرن", "en": "High moisture / oven stop", "sort": 100, "active": true, "color": "", "note": ""}, {"code": "سقوط / تسريب من السايلو", "ar": "سقوط / تسريب من السايلو", "en": "Silo spill", "sort": 100, "active": true, "color": "", "note": ""}, {"code": "سقوط على الأرض", "ar": "سقوط على الأرض", "en": "Dropped on floor", "sort": 100, "active": true, "color": "", "note": ""}, {"code": "سلامة غذائية", "ar": "سلامة غذائية", "en": "Food safety", "sort": 100, "active": true, "color": "", "note": ""}, {"code": "شوائب بلاستيك", "ar": "شوائب بلاستيك", "en": "Plastic foreign body", "sort": 100, "active": true, "color": "", "note": ""}, {"code": "شوائب معدنية", "ar": "شوائب معدنية", "en": "Metal foreign body", "sort": 100, "active": true, "color": "", "note": ""}, {"code": "عطل ماكينة الخلاط", "ar": "عطل ماكينة الخلاط", "en": "Mixer breakdown", "sort": 100, "active": true, "color": "", "note": ""}, {"code": "غير قابل لإعادة التشغيل", "ar": "غير قابل لإعادة التشغيل", "en": "Not usable for rework", "sort": 100, "active": true, "color": "", "note": ""}, {"code": "قوارض", "ar": "قوارض", "en": "Rodents", "sort": 100, "active": true, "color": "", "note": ""}, {"code": "متبقي تجربة إنتاج", "ar": "متبقي تجربة إنتاج", "en": "Trial run leftover", "sort": 100, "active": true, "color": "", "note": ""}, {"code": "مقاس غير مطابق", "ar": "مقاس غير مطابق", "en": "Off size", "sort": 100, "active": true, "color": "", "note": ""}, {"code": "منتهي الصلاحية", "ar": "منتهي الصلاحية", "en": "Expired", "sort": 100, "active": true, "color": "", "note": ""}], "prefix": [{"code": "PR", "ar": "PR", "en": "PR", "sort": 110, "active": true, "color": "", "note": "department=Production - Bakery"}, {"code": "PR", "ar": "PR", "en": "PR", "sort": 110, "active": true, "color": "", "note": "department=Production - Pasta / Noodles"}, {"code": "WR", "ar": "WR", "en": "WR", "sort": 110, "active": true, "color": "", "note": "department=Finished Goods Warehouse"}, {"code": "WR", "ar": "WR", "en": "WR", "sort": 110, "active": true, "color": "", "note": "department=Raw Material Warehouse"}, {"code": "WR", "ar": "WR", "en": "WR", "sort": 110, "active": true, "color": "", "note": "department=Packaging"}, {"code": "RD", "ar": "RD", "en": "RD", "sort": 110, "active": true, "color": "", "note": "department=Laboratory"}, {"code": "SP", "ar": "SP", "en": "SP", "sort": 110, "active": true, "color": "", "note": "department=Procurement"}, {"code": "SP", "ar": "SP", "en": "SP", "sort": 110, "active": true, "color": "", "note": "department=Other"}]}, "ncrs": [{"id": "WR001", "date": "2026-03-18", "dept": "Packaging", "by": "Ahmed Qais", "site": "", "cat": "Packaging Material", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Packaging", "lot": "pkc1014", "expiry": "", "location": "Bakery warehouse", "qty": 7500, "unit": "cartons", "desc": "Defect due to water in warehouse", "reason": "تلف بسبب الماء"}]}, {"id": "WR002", "date": "2026-03-30", "dept": "Finished Goods Warehouse", "by": "", "site": "Warehouse External Dijla Center", "cat": "Finished Product", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "Some lines have no unit", "notes": "الوحدة فارغة | مدى تواريخ: 16/03/26- 12/03/26 | مدى تواريخ: 18/03/26-05/03/26", "source": "imported", "items": [{"line": 1, "product": "EXP  strawber cake bar", "lot": "", "expiry": "2026-09-18", "location": "Bakery warehouse", "qty": 21, "unit": "", "desc": "Product expire return from external warehouse", "reason": "انتهاء صلاحية / مرتجع من مخزن خارجي"}, {"line": 2, "product": "EXP  vanilla  daily  cake", "lot": "", "expiry": "2026-03-15", "location": "Bakery warehouse", "qty": 48, "unit": "", "desc": "Product expire return from external warehouse", "reason": "انتهاء صلاحية / مرتجع من مخزن خارجي"}, {"line": 3, "product": "EXP  choco  daily  cake", "lot": "", "expiry": "2026-03-13", "location": "Bakery warehouse", "qty": 125, "unit": "", "desc": "Product expire return from external warehouse", "reason": "انتهاء صلاحية / مرتجع من مخزن خارجي"}, {"line": 4, "product": "EXP  port  daily  cake", "lot": "", "expiry": "16/03/26- 12/03/26", "location": "Bakery warehouse", "qty": 48, "unit": "", "desc": "Product expire return from external warehouse", "reason": "انتهاء صلاحية / مرتجع من مخزن خارجي"}, {"line": 5, "product": "EXP  choco cake bar", "lot": "", "expiry": "2026-03-24", "location": "Bakery warehouse", "qty": 113, "unit": "", "desc": "Product expire return from external warehouse", "reason": "انتهاء صلاحية / مرتجع من مخزن خارجي"}, {"line": 6, "product": "EXP  vanilla cake bar", "lot": "", "expiry": "18/03/26-05/03/26", "location": "Bakery warehouse", "qty": 35, "unit": "", "desc": "Product expire return from external warehouse", "reason": "انتهاء صلاحية / مرتجع من مخزن خارجي"}]}, {"id": "WR03", "date": "2026-03-30", "dept": "Finished Goods Warehouse", "by": "", "site": "Warehouse External Abo Graib Center", "cat": "Finished Product", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "Some lines have no unit", "notes": "تاريخ كان مخزّن كتاريخ فعلي في الإكسل | الوحدة فارغة", "source": "imported", "items": [{"line": 1, "product": "EXP vanilla cake bar", "lot": "", "expiry": "2026-10-03", "location": "Bakery warehouse", "qty": 11, "unit": "", "desc": "Product expire return from external warehouse", "reason": "انتهاء صلاحية / مرتجع من مخزن خارجي"}, {"line": 2, "product": "EXP strawber cake bar", "lot": "", "expiry": "2026-03-19", "location": "Bakery warehouse", "qty": 19, "unit": "", "desc": "Product expire return from external warehouse", "reason": "انتهاء صلاحية / مرتجع من مخزن خارجي"}, {"line": 3, "product": "EXP  choco  daily  cake", "lot": "", "expiry": "2026-03-27", "location": "Bakery warehouse", "qty": 78, "unit": "", "desc": "Product expire return from external warehouse", "reason": "انتهاء صلاحية / مرتجع من مخزن خارجي"}, {"line": 4, "product": "EXP  vanilla  daily  cake", "lot": "", "expiry": "2026-02-03", "location": "Bakery warehouse", "qty": 7, "unit": "", "desc": "Product expire return from external warehouse", "reason": "انتهاء صلاحية / مرتجع من مخزن خارجي"}, {"line": 5, "product": "EXP  choco cake bar", "lot": "", "expiry": "2026-03-20", "location": "Bakery warehouse", "qty": 48, "unit": "", "desc": "Product expire return from external warehouse", "reason": "انتهاء صلاحية / مرتجع من مخزن خارجي"}, {"line": 6, "product": "EXP  port  daily  cake", "lot": "", "expiry": "2026-03-15", "location": "Bakery warehouse", "qty": 3, "unit": "", "desc": "Product expire return from external warehouse", "reason": "انتهاء صلاحية / مرتجع من مخزن خارجي"}]}, {"id": "PR01", "date": "2026-04-13", "dept": "Production - Bakery", "by": "Ali Tolba", "site": "", "cat": "Finished Product", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Swiss roll vanilla cake", "lot": "FG40013", "expiry": "", "location": "Bakery warehouse", "qty": 1440, "unit": "cartons", "desc": "Food safety issue", "reason": "سلامة غذائية"}]}, {"id": "PR02", "date": "2026-04-14", "dept": "Production - Bakery", "by": "Ali Tolba", "site": "", "cat": "Raw Material", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Flour from Silo", "lot": "ing 0111", "expiry": "", "location": "Bakery warehouse", "qty": 225, "unit": "kg", "desc": "Flour from Silo  on the floor.", "reason": "سقوط / تسريب من السايلو"}]}, {"id": "WR04", "date": "2026-04-22", "dept": "Finished Goods Warehouse", "by": "", "site": "Warehouse External Dijla Center", "cat": "Finished Product", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "Some lines have no unit", "notes": "الوحدة فارغة | تاريخ كان مخزّن كتاريخ فعلي في الإكسل | مدى تواريخ: 14/04-17/03/26 | مدى تواريخ: 18/02-05/02/26", "source": "imported", "items": [{"line": 1, "product": "EXP  strawber cake bar", "lot": "", "expiry": "2026-02-18", "location": "Bakery warehouse", "qty": 6, "unit": "", "desc": "Product expire return from external warehouse", "reason": "انتهاء صلاحية / مرتجع من مخزن خارجي"}, {"line": 2, "product": "EXP  vanilla  daily  cake", "lot": "", "expiry": "2026-02-02", "location": "Bakery warehouse", "qty": 31, "unit": "cartons", "desc": "Product expire return from external warehouse", "reason": "انتهاء صلاحية / مرتجع من مخزن خارجي"}, {"line": 3, "product": "EXP  choco  daily  cake", "lot": "", "expiry": "", "location": "Bakery warehouse", "qty": 68, "unit": "cartons", "desc": "Product expire return from external warehouse", "reason": "انتهاء صلاحية / مرتجع من مخزن خارجي"}, {"line": 4, "product": "EXP  port  daily  cake", "lot": "", "expiry": "2026-01-28", "location": "Bakery warehouse", "qty": 26, "unit": "cartons", "desc": "Product expire return from external warehouse", "reason": "انتهاء صلاحية / مرتجع من مخزن خارجي"}, {"line": 5, "product": "EXP  choco cake bar", "lot": "", "expiry": "2026-08-03", "location": "Bakery warehouse", "qty": 21, "unit": "cartons", "desc": "Product expire return from external warehouse", "reason": "انتهاء صلاحية / مرتجع من مخزن خارجي"}, {"line": 6, "product": "EXP  vanilla cake bar", "lot": "", "expiry": "", "location": "Bakery warehouse", "qty": 38, "unit": "cartons", "desc": "Product expire return from external warehouse", "reason": "انتهاء صلاحية / مرتجع من مخزن خارجي"}]}, {"id": "WR05", "date": "2026-04-22", "dept": "Finished Goods Warehouse", "by": "", "site": "Warehouse External Abo Graib Center", "cat": "Finished Product", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "EXP str/cho cake bar", "lot": "", "expiry": "", "location": "Bakery warehouse", "qty": 556, "unit": "cartons", "desc": "Product expire return from external warehouse", "reason": "انتهاء صلاحية / مرتجع من مخزن خارجي"}]}, {"id": "WR06", "date": "2026-04-23", "dept": "Finished Goods Warehouse", "by": "", "site": "Warehouse Karbala", "cat": "Finished Product", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "EXP str/cho/vanilla cake bar /daily cake", "lot": "", "expiry": "", "location": "Bakery warehouse", "qty": 404, "unit": "cartons", "desc": "Product expire return from external warehouse", "reason": "انتهاء صلاحية / مرتجع من مخزن خارجي"}]}, {"id": "WR07", "date": "2026-04-25", "dept": "Finished Goods Warehouse", "by": "", "site": "Warehouse Shorja", "cat": "Finished Product", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "EXP cho/vanilla/str cake bar/ daily cake", "lot": "", "expiry": "", "location": "Bakery warehouse", "qty": 206, "unit": "cartons", "desc": "Product expire return from external warehouse", "reason": "انتهاء صلاحية / مرتجع من مخزن خارجي"}]}, {"id": "WR08", "date": "2026-04-25", "dept": "Finished Goods Warehouse", "by": "", "site": "Warehouse Shorja1", "cat": "Finished Product", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "EXP cho/vanilla/str cake bar/ daily cake/ tamrie", "lot": "", "expiry": "", "location": "Bakery warehouse", "qty": 196, "unit": "cartons", "desc": "Product expire return from external warehouse", "reason": "انتهاء صلاحية / مرتجع من مخزن خارجي"}]}, {"id": "WR09", "date": "2026-04-26", "dept": "Finished Goods Warehouse", "by": "", "site": "Warehouse Mosel", "cat": "Finished Product", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "EXP cho/vanilla/str cake bar/ daily cake/ tamrie", "lot": "", "expiry": "", "location": "Bakery warehouse", "qty": 1129, "unit": "cartons", "desc": "Product expire return from external warehouse", "reason": "انتهاء صلاحية / مرتجع من مخزن خارجي"}]}, {"id": "WR10", "date": "2026-04-29", "dept": "Finished Goods Warehouse", "by": "", "site": "Warehouse Mosel", "cat": "Finished Product", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "EXP cho/vanilla/str cake bar/ daily cake/ tamrie", "lot": "", "expiry": "", "location": "Bakery warehouse", "qty": 75, "unit": "cartons", "desc": "Product expire return from external warehouse", "reason": "انتهاء صلاحية / مرتجع من مخزن خارجي"}]}, {"id": "WR11", "date": "2026-04-30", "dept": "Finished Goods Warehouse", "by": "", "site": "Warehouse Basaten", "cat": "Finished Product", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "EXP cho/vanilla/str cake bar/ daily cake/ tamrie", "lot": "", "expiry": "", "location": "Bakery warehouse", "qty": 21, "unit": "cartons", "desc": "Product expire return from external warehouse", "reason": "انتهاء صلاحية / مرتجع من مخزن خارجي"}]}, {"id": "WR12", "date": "2026-04-30", "dept": "Finished Goods Warehouse", "by": "", "site": "Warehouse Senter Jidida", "cat": "Finished Product", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "EXP cho/vanilla/str cake bar/ daily cake/ tamrie", "lot": "", "expiry": "", "location": "Bakery warehouse", "qty": 56, "unit": "cartons", "desc": "Product expire return from external warehouse", "reason": "انتهاء صلاحية / مرتجع من مخزن خارجي"}]}, {"id": "WR13", "date": "2026-05-02", "dept": "Finished Goods Warehouse", "by": "", "site": "Warehouse Senter Ramadi", "cat": "Finished Product", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "EXP cho/vanilla/str cake bar/ daily cake/ tamrie", "lot": "", "expiry": "", "location": "Bakery warehouse", "qty": 254, "unit": "cartons", "desc": "Product expire return from external warehouse", "reason": "انتهاء صلاحية / مرتجع من مخزن خارجي"}]}, {"id": "WR14", "date": "2026-05-02", "dept": "Finished Goods Warehouse", "by": "", "site": "Warehouse Senter Khaldia", "cat": "Finished Product", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "EXP cho/vanilla/str cake bar/ daily cake/ tamrie", "lot": "", "expiry": "", "location": "Bakery warehouse", "qty": 53, "unit": "cartons", "desc": "Product expire return from external warehouse", "reason": "انتهاء صلاحية / مرتجع من مخزن خارجي"}]}, {"id": "WR15", "date": "2026-05-03", "dept": "Finished Goods Warehouse", "by": "", "site": "Warehouse Senter Kemical", "cat": "Finished Product", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "EXP cho/vanilla/str cake bar/ daily cake/ tamrie", "lot": "", "expiry": "", "location": "Bakery warehouse", "qty": 41, "unit": "cartons", "desc": "Product expire return from external warehouse", "reason": "انتهاء صلاحية / مرتجع من مخزن خارجي"}]}, {"id": "WR16", "date": "2026-05-04", "dept": "Finished Goods Warehouse", "by": "", "site": "Warehouse Senter Babel", "cat": "Finished Product", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "EXP cho/vanilla/str cake bar/ daily cake/ tamrie", "lot": "", "expiry": "", "location": "Bakery warehouse", "qty": 920, "unit": "cartons", "desc": "Product expire return from external warehouse", "reason": "انتهاء صلاحية / مرتجع من مخزن خارجي"}]}, {"id": "WR17", "date": "2026-05-05", "dept": "Finished Goods Warehouse", "by": "", "site": "Warehouse Senter Mahmoudia", "cat": "Finished Product", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "EXP cho/vanilla/str cake bar/ daily cake/ tamrie", "lot": "", "expiry": "", "location": "Bakery warehouse", "qty": 43, "unit": "cartons", "desc": "Product expire return from external warehouse", "reason": "انتهاء صلاحية / مرتجع من مخزن خارجي"}]}, {"id": "WR18", "date": "2026-05-05", "dept": "Finished Goods Warehouse", "by": "", "site": "Warehouse Senter Baquba", "cat": "Finished Product", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "EXP cho/vanilla/str cake bar/ daily cake/ tamrie", "lot": "", "expiry": "", "location": "Bakery warehouse", "qty": 501, "unit": "cartons", "desc": "Product expire return from external warehouse", "reason": "انتهاء صلاحية / مرتجع من مخزن خارجي"}]}, {"id": "WR19", "date": "2026-05-05", "dept": "Finished Goods Warehouse", "by": "", "site": "Warehouse Senter Nasig", "cat": "Finished Product", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "EXP cho/vanilla/str cake bar/ daily cake/ tamrie", "lot": "", "expiry": "", "location": "Bakery warehouse", "qty": 89, "unit": "cartons", "desc": "Product expire return from external warehouse", "reason": "انتهاء صلاحية / مرتجع من مخزن خارجي"}]}, {"id": "WR20", "date": "2026-06-19", "dept": "Raw Material Warehouse", "by": "Ahmed Qais", "site": "", "cat": "Raw Material", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Guargam", "lot": "Ing0099", "expiry": "", "location": "Pasta warehouse", "qty": 25, "unit": "kg", "desc": "The bag was damaged", "reason": "تلف العبوة / رافعة شوكية"}]}, {"id": "RD01", "date": "2026-06-16", "dept": "Other", "by": "Mahmoud Ayob", "site": "", "cat": "Raw Material", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Fistiq", "lot": "", "expiry": "", "location": "R&D lab", "qty": 45, "unit": "kg", "desc": "The ingredient was expired", "reason": "منتهي الصلاحية"}]}, {"id": "PR03", "date": "2026-06-21", "dept": "Production - Bakery", "by": "M. Azab", "site": "", "cat": "Work in Process", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Condensed milk", "lot": "", "expiry": "", "location": "Bakery preparation", "qty": 200, "unit": "kg", "desc": "Condensed Milk because of high temp  in process  has been overheated", "reason": "حرارة عالية"}]}, {"id": "PR04", "date": "2026-06-24", "dept": "Production - Bakery", "by": "Ali Tolba", "site": "", "cat": "Work in Process", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Chocolate cream", "lot": "", "expiry": "", "location": "Bakery preparation", "qty": 34, "unit": "kg", "desc": "Due to operator  the cream felt down on the floor.", "reason": "سقوط / تسريب من السايلو"}]}, {"id": "RD02", "date": "2026-06-30", "dept": "Other", "by": "Ali Tolba", "site": "", "cat": "Raw Material", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "No defect description in the original register", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Flavor", "lot": "", "expiry": "", "location": "R&D lab", "qty": 139, "unit": "bags", "desc": "", "reason": ""}, {"line": 2, "product": "Fragola strawberry flavor", "lot": "FIV10030", "expiry": "", "location": "R&D lab", "qty": 17, "unit": "kg", "desc": "", "reason": ""}, {"line": 3, "product": "Gelly  strawbery", "lot": "", "expiry": "", "location": "R&D lab", "qty": 2, "unit": "kg", "desc": "", "reason": ""}, {"line": 4, "product": "Chocolate Flavor", "lot": "F1V019", "expiry": "", "location": "R&D lab", "qty": 12, "unit": "kg", "desc": "", "reason": ""}]}, {"id": "RD03", "date": "2026-07-08", "dept": "Other", "by": "", "site": "", "cat": "Raw Material", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "No defect description in the original register | Some lines have no location", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Aktiv carbon", "lot": "", "expiry": "", "location": "", "qty": 145, "unit": "other", "desc": "", "reason": ""}, {"line": 2, "product": "Blue Carm color", "lot": "", "expiry": "", "location": "", "qty": 330, "unit": "other", "desc": "", "reason": ""}]}, {"id": "PR05", "date": "2026-07-08", "dept": "Production - Bakery", "by": "Ali Tolba", "site": "", "cat": "Work in Process", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Dough biscuit", "lot": "", "expiry": "", "location": "Bakery preparation", "qty": 265.5, "unit": "kg", "desc": "Due to broken arm in mixer biscuit line", "reason": "عطل ماكينة الخلاط"}]}, {"id": "PR06", "date": "2026-07-09", "dept": "Production - Bakery", "by": "Ali Tolba", "site": "", "cat": "Work in Process", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Strawberry jam", "lot": "", "expiry": "", "location": "Bakery preparation", "qty": 15, "unit": "kg", "desc": "Jam left after trail from the line", "reason": "متبقي تجربة إنتاج"}]}, {"id": "PR07", "date": "2026-07-12", "dept": "Production - Bakery", "by": "Ayob", "site": "", "cat": "Work in Process", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Oil", "lot": "", "expiry": "", "location": "Cake line", "qty": 709.6, "unit": "kg", "desc": "Oil from oven line production cake", "reason": "أخرى"}]}, {"id": "PR08", "date": "2026-07-13", "dept": "Production - Bakery", "by": "Ali Tolba", "site": "", "cat": "Work in Process", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Strawberry jam", "lot": "", "expiry": "", "location": "Bakery preparation", "qty": 19.8, "unit": "kg", "desc": "Jam left after trail from the line", "reason": "متبقي تجربة إنتاج"}]}, {"id": "PR09", "date": "2026-07-14", "dept": "Production - Bakery", "by": "Ayob", "site": "", "cat": "Work in Process", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Flour from Silo", "lot": "", "expiry": "", "location": "Bakery preparation", "qty": 79.95, "unit": "kg", "desc": "Flour  dropped  on floor in Silo", "reason": "سقوط / تسريب من السايلو"}]}, {"id": "PR10", "date": "2026-07-23", "dept": "Production - Bakery", "by": "Ayob", "site": "", "cat": "Work in Process", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Dough biscuit", "lot": "", "expiry": "", "location": "Bakery preparation", "qty": 386.05, "unit": "kg", "desc": "Due to broken arm in mixer biscuit line", "reason": "عطل ماكينة الخلاط"}]}, {"id": "PR11", "date": "2026-07-29", "dept": "Production - Bakery", "by": "Ayob", "site": "", "cat": "Work in Process", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Fiiling date bar", "lot": "", "expiry": "", "location": "Bakery preparation", "qty": 112.649, "unit": "kg", "desc": "Different filling for trail in date bar", "reason": "متبقي تجربة إنتاج"}]}, {"id": "PR12", "date": "2026-07-30", "dept": "Production - Bakery", "by": "Ayob", "site": "", "cat": "Work in Process", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "No defect description in the original register", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Maltitol", "lot": "", "expiry": "", "location": "Bakery preparation", "qty": 24.9, "unit": "kg", "desc": "", "reason": ""}, {"line": 2, "product": "S.M.S", "lot": "", "expiry": "", "location": "Bakery preparation", "qty": 24, "unit": "kg", "desc": "", "reason": ""}, {"line": 3, "product": "Arozyne", "lot": "", "expiry": "", "location": "Bakery preparation", "qty": 15.17, "unit": "kg", "desc": "", "reason": ""}]}, {"id": "PR13", "date": "2026-08-13", "dept": "Production - Bakery", "by": "Ayob", "site": "", "cat": "Work in Process", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Dough cake", "lot": "", "expiry": "", "location": "Bakery preparation", "qty": 803, "unit": "kg", "desc": "Trial dough cake with egg", "reason": "متبقي تجربة إنتاج"}]}, {"id": "PR14", "date": "2026-08-03", "dept": "Production - Bakery", "by": "Ayob", "site": "", "cat": "Work in Process", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Date bar Dough", "lot": "", "expiry": "", "location": "Bakery preparation", "qty": 94.6, "unit": "kg", "desc": "Due to oil dropp in  dough from mixer date bar", "reason": "عطل ماكينة الخلاط"}]}, {"id": "SP01", "date": "2026-08-05", "dept": "Procurement", "by": "", "site": "", "cat": "Packaging Material", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "No defect description in the original register", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Silofan Rio Biscuit", "lot": "", "expiry": "", "location": "Warehouse (general)", "qty": 10.2, "unit": "t", "desc": "", "reason": ""}]}, {"id": "WR21", "date": "2026-08-08", "dept": "Raw Material Warehouse", "by": "Emad", "site": "", "cat": "Raw Material", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "Possible duplicate of WR22: same date, product, qty and reason", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Flour bag", "lot": "", "expiry": "", "location": "Warehouse (general)", "qty": 50, "unit": "kg", "desc": "Due to forklift damage", "reason": "تلف العبوة / رافعة شوكية"}]}, {"id": "WR22", "date": "2026-08-08", "dept": "Raw Material Warehouse", "by": "Emad", "site": "", "cat": "Raw Material", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "Possible duplicate of WR21: same date, product, qty and reason", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Flour bag", "lot": "", "expiry": "", "location": "Warehouse (general)", "qty": 50, "unit": "kg", "desc": "Due to forklift damage", "reason": "تلف العبوة / رافعة شوكية"}]}, {"id": "WR23", "date": "2026-08-09", "dept": "Raw Material Warehouse", "by": "Emad", "site": "", "cat": "Raw Material", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Flour bag", "lot": "", "expiry": "", "location": "Warehouse (general)", "qty": 50, "unit": "kg", "desc": "Due to forklift damage", "reason": "تلف العبوة / رافعة شوكية"}]}, {"id": "PR15", "date": "2026-08-13", "dept": "Production - Bakery", "by": "Azab", "site": "", "cat": "Work in Process", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Dough biscuit", "lot": "", "expiry": "", "location": "Bakery preparation", "qty": 73.86, "unit": "kg", "desc": "Mixer  broken  in biskin REIO line", "reason": "عطل ماكينة الخلاط"}]}, {"id": "RD04", "date": "2026-08-16", "dept": "Laboratory", "by": "", "site": "", "cat": "Raw Material", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "No defect description in the original register | Some lines have no unit | Some lines have no location", "notes": "الوحدة فارغة", "source": "imported", "items": [{"line": 1, "product": "Propylene glycol", "lot": "", "expiry": "", "location": "", "qty": 1, "unit": "", "desc": "", "reason": ""}, {"line": 2, "product": "Flavor aroma ban,van,cho,coco", "lot": "", "expiry": "", "location": "", "qty": 1, "unit": "", "desc": "", "reason": ""}, {"line": 3, "product": "Flavor IPRA,cheese ,str,butter", "lot": "", "expiry": "", "location": "", "qty": 0.4, "unit": "", "desc": "", "reason": ""}, {"line": 4, "product": "Flavor test", "lot": "", "expiry": "", "location": "", "qty": 0.1, "unit": "kg", "desc": "", "reason": ""}, {"line": 5, "product": "Grindsted Pectin", "lot": "", "expiry": "", "location": "", "qty": 1, "unit": "", "desc": "", "reason": ""}, {"line": 6, "product": "Opti cake", "lot": "", "expiry": "", "location": "", "qty": 1.5, "unit": "", "desc": "", "reason": ""}, {"line": 7, "product": "Flavor taste", "lot": "", "expiry": "", "location": "", "qty": 2, "unit": "", "desc": "", "reason": ""}, {"line": 8, "product": "Flavor Takasago", "lot": "", "expiry": "", "location": "", "qty": 0.6, "unit": "", "desc": "", "reason": ""}, {"line": 9, "product": "Sponge cake", "lot": "", "expiry": "", "location": "", "qty": 9, "unit": "", "desc": "", "reason": ""}, {"line": 10, "product": "Chocolate liqued", "lot": "", "expiry": "", "location": "", "qty": 4.4, "unit": "", "desc": "", "reason": ""}, {"line": 11, "product": "Chocolate", "lot": "", "expiry": "", "location": "", "qty": 9, "unit": "", "desc": "", "reason": ""}, {"line": 12, "product": "Hazelnut Spread", "lot": "", "expiry": "", "location": "", "qty": 9.5, "unit": "", "desc": "", "reason": ""}, {"line": 13, "product": "Crème Fistiq", "lot": "", "expiry": "", "location": "", "qty": 5, "unit": "", "desc": "", "reason": ""}, {"line": 14, "product": "Intense", "lot": "", "expiry": "", "location": "", "qty": 5, "unit": "", "desc": "", "reason": ""}, {"line": 15, "product": "Vizion chocolate filling", "lot": "", "expiry": "", "location": "", "qty": 6, "unit": "", "desc": "", "reason": ""}, {"line": 16, "product": "Roshe fistiq", "lot": "", "expiry": "", "location": "", "qty": "", "unit": "", "desc": "", "reason": ""}]}, {"id": "WR24", "date": "2026-08-22", "dept": "Finished Goods Warehouse", "by": "Ahmed Qais", "site": "", "cat": "Finished Product", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "Some lines have no location", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Vermicelli", "lot": "", "expiry": "", "location": "Pasta warehouse", "qty": 181, "unit": "cartons", "desc": "Trial expired in Pasta Warehouse", "reason": "منتهي الصلاحية"}, {"line": 2, "product": "Penne", "lot": "", "expiry": "", "location": "", "qty": 7, "unit": "cartons", "desc": "", "reason": ""}, {"line": 3, "product": "Fussili", "lot": "", "expiry": "", "location": "", "qty": 1, "unit": "cartons", "desc": "", "reason": ""}, {"line": 4, "product": "Spaghetti", "lot": "", "expiry": "", "location": "", "qty": 25, "unit": "cartons", "desc": "", "reason": ""}]}, {"id": "PR16", "date": "2026-08-30", "dept": "Raw Material Warehouse", "by": "Ahmed Qais", "site": "", "cat": "Raw Material", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Betacaroten", "lot": "ING0046", "expiry": "2026-08-05", "location": "Bakery preparation", "qty": 25.3, "unit": "kg", "desc": "Expired product", "reason": "منتهي الصلاحية"}]}, {"id": "WR25", "date": "2026-08-31", "dept": "Raw Material Warehouse", "by": "Ahmed Qais", "site": "", "cat": "Raw Material", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Flour in pasta", "lot": "", "expiry": "", "location": "Pasta warehouse", "qty": 50, "unit": "kg", "desc": "Bag of flour damaged in warehouse pasta because  forklift", "reason": "تلف العبوة / رافعة شوكية"}]}, {"id": "PR17", "date": "2026-09-01", "dept": "Raw Material Warehouse", "by": "", "site": "", "cat": "Raw Material", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Flour in bakery silo", "lot": "", "expiry": "", "location": "Bakery silo", "qty": 31.34, "unit": "kg", "desc": "Flour  down becaue of  transfer from bulk to silo", "reason": "سقوط / تسريب من السايلو"}]}, {"id": "PR18", "date": "2026-09-06", "dept": "Production - Bakery", "by": "Azab", "site": "", "cat": "Raw Material", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Simid", "lot": "", "expiry": "", "location": "Bakery preparation", "qty": 33, "unit": "kg", "desc": "Presence of  insects in simid product", "reason": "حشرات"}]}, {"id": "PR19", "date": "2026-09-13", "dept": "Production - Bakery", "by": "Azab", "site": "", "cat": "Work in Process", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Scrab Biscuit", "lot": "", "expiry": "", "location": "Bakery preparation", "qty": 167, "unit": "kg", "desc": "Due  the presence of metal in dough of biscuit", "reason": "شوائب معدنية"}]}, {"id": "PR20", "date": "2026-09-10", "dept": "Production - Pasta / Noodles", "by": "Makawi", "site": "", "cat": "Work in Process", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Flour", "lot": "ING0128", "expiry": "", "location": "Pasta preparation", "qty": 50, "unit": "kg", "desc": "Bag of flour damaged in warehouse pasta because  forklift", "reason": "تلف العبوة / رافعة شوكية"}]}, {"id": "PR21", "date": "2026-09-14", "dept": "Production - Bakery", "by": "Azab", "site": "", "cat": "Work in Process", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Date paste", "lot": "", "expiry": "", "location": "Bakery preparation", "qty": 108, "unit": "kg", "desc": "Presence of  nylon paste", "reason": "شوائب بلاستيك"}]}, {"id": "RD05", "date": "2026-09-14", "dept": "Laboratory", "by": "", "site": "", "cat": "Raw Material", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "No defect description in the original register | Some lines have no unit", "notes": "الوحدة فارغة", "source": "imported", "items": [{"line": 1, "product": "Flavor", "lot": "", "expiry": "", "location": "R&D lab", "qty": 69, "unit": "kg", "desc": "", "reason": ""}, {"line": 2, "product": "Different colorant", "lot": "", "expiry": "", "location": "R&D lab", "qty": 10, "unit": "", "desc": "", "reason": ""}, {"line": 3, "product": "Pasta kat", "lot": "", "expiry": "", "location": "R&D lab", "qty": 7, "unit": "", "desc": "", "reason": ""}, {"line": 4, "product": "Strw  spreed", "lot": "", "expiry": "", "location": "R&D lab", "qty": 29, "unit": "", "desc": "", "reason": ""}, {"line": 5, "product": "cacao  boster", "lot": "", "expiry": "", "location": "R&D lab", "qty": 2, "unit": "", "desc": "", "reason": ""}, {"line": 6, "product": "Chocolate Flavor", "lot": "", "expiry": "", "location": "R&D lab", "qty": 2.6, "unit": "", "desc": "", "reason": ""}, {"line": 7, "product": "TBHQ", "lot": "", "expiry": "", "location": "R&D lab", "qty": 1, "unit": "", "desc": "", "reason": ""}, {"line": 8, "product": "DR GUSTO", "lot": "", "expiry": "", "location": "R&D lab", "qty": 0.6, "unit": "", "desc": "", "reason": ""}, {"line": 9, "product": "Bakemate", "lot": "", "expiry": "", "location": "R&D lab", "qty": 2, "unit": "", "desc": "", "reason": ""}, {"line": 10, "product": "kerry sponge", "lot": "", "expiry": "", "location": "R&D lab", "qty": 7, "unit": "", "desc": "", "reason": ""}, {"line": 11, "product": "milk", "lot": "", "expiry": "", "location": "R&D lab", "qty": 11, "unit": "", "desc": "", "reason": ""}, {"line": 12, "product": "starch", "lot": "", "expiry": "", "location": "R&D lab", "qty": 24, "unit": "", "desc": "", "reason": ""}]}, {"id": "PR22", "date": "2026-09-27", "dept": "Production - Bakery", "by": "", "site": "", "cat": "", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "No material category in the original register | Some lines have no unit", "notes": "الوحدة فارغة", "source": "imported", "items": [{"line": 1, "product": "Rework biscuit", "lot": "", "expiry": "", "location": "Bakery preparation", "qty": 726.6, "unit": "", "desc": "Rework form biscuit  due to metal inside", "reason": "شوائب معدنية"}]}, {"id": "PR23", "date": "2026-09-29", "dept": "Production - Bakery", "by": "", "site": "", "cat": "Raw Material", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "Some lines have no location", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Hel", "lot": "", "expiry": "", "location": "", "qty": 23, "unit": "kg", "desc": "Hel  is big size", "reason": "مقاس غير مطابق"}, {"line": 2, "product": "Flour", "lot": "", "expiry": "", "location": "", "qty": 39.78, "unit": "kg", "desc": "Flour  down on cr line", "reason": "سقوط / تسريب من السايلو"}]}, {"id": "WR26", "date": "2026-10-07", "dept": "", "by": "", "site": "", "cat": "Raw Material", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "No department in the original register | Some lines have no location", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Granulated sugar", "lot": "ING0002", "expiry": "", "location": "", "qty": 50, "unit": "kg", "desc": "The bag  was damaged", "reason": "تلف العبوة / رافعة شوكية"}]}, {"id": "WR27", "date": "2026-10-08", "dept": "", "by": "", "site": "", "cat": "", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "No department in the original register | No material category in the original register | Some lines have no location", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Date sirop", "lot": "", "expiry": "", "location": "", "qty": 100, "unit": "kg", "desc": "When receiving droped on floor", "reason": "سقوط على الأرض"}]}, {"id": "PR24", "date": "2026-10-14", "dept": "Finished Goods Warehouse", "by": "", "site": "", "cat": "Raw Material", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "Some lines have no unit", "notes": "الوحدة فارغة", "source": "imported", "items": [{"line": 1, "product": "Whole grain flour pasta", "lot": "", "expiry": "", "location": "Pasta warehouse", "qty": 1300, "unit": "", "desc": "Trial for  whole grain flour in pasta production", "reason": "متبقي تجربة إنتاج"}]}, {"id": "WR28", "date": "2026-10-15", "dept": "Packaging", "by": "", "site": "", "cat": "Packaging Material", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "No defect description in the original register", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Master biscuit port", "lot": "", "expiry": "", "location": "Bakery warehouse", "qty": 768, "unit": "pcs", "desc": "", "reason": ""}, {"line": 2, "product": "MASTER biscuit coconut", "lot": "", "expiry": "", "location": "Bakery warehouse", "qty": 686, "unit": "pcs", "desc": "", "reason": ""}, {"line": 3, "product": "Master cr strawb", "lot": "", "expiry": "", "location": "Bakery warehouse", "qty": 1140, "unit": "pcs", "desc": "", "reason": ""}, {"line": 4, "product": "Display tamrie", "lot": "", "expiry": "", "location": "Bakery warehouse", "qty": 5396, "unit": "pcs", "desc": "", "reason": ""}]}, {"id": "PR25", "date": "2026-10-21", "dept": "", "by": "", "site": "", "cat": "", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "No department in the original register | No material category in the original register | Some lines have no location", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Crème strw /banana", "lot": "", "expiry": "", "location": "", "qty": 14.1, "unit": "kg", "desc": "Due to change SKU", "reason": "تغيير SKU"}]}, {"id": "WR29", "date": "2026-10-25", "dept": "", "by": "", "site": "", "cat": "", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "No department in the original register | No material category in the original register | No defect description in the original register", "notes": "", "source": "imported", "items": [{"line": 1, "product": "White carton", "lot": "", "expiry": "", "location": "Bakery preparation", "qty": 7100, "unit": "pcs", "desc": "", "reason": ""}]}, {"id": "PR26", "date": "2026-10-27", "dept": "", "by": "", "site": "", "cat": "", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "No department in the original register | No material category in the original register | Some lines have no location", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Flour", "lot": "", "expiry": "", "location": "", "qty": 28.26, "unit": "kg", "desc": "Silo drop flour in bakery", "reason": "سقوط / تسريب من السايلو"}]}, {"id": "PR27", "date": "2026-11-01", "dept": "", "by": "", "site": "", "cat": "", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "No department in the original register | No material category in the original register | Some lines have no location", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Scrab cake", "lot": "", "expiry": "", "location": "", "qty": 136, "unit": "kg", "desc": "Due to  electric cut", "reason": "انقطاع كهرباء"}]}, {"id": "PR28", "date": "2026-11-05", "dept": "", "by": "", "site": "", "cat": "", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "No department in the original register | No material category in the original register | Some lines have no location", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Scrab cake", "lot": "", "expiry": "", "location": "", "qty": 211, "unit": "kg", "desc": "Due to  electric cut", "reason": "انقطاع كهرباء"}]}, {"id": "WR30", "date": "2026-11-08", "dept": "", "by": "", "site": "", "cat": "", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "No department in the original register | No material category in the original register | Some lines have no location", "notes": "الموقع كان كود مادة (ING0053) فتُرك فارغاً", "source": "imported", "items": [{"line": 1, "product": "Caramel", "lot": "", "expiry": "", "location": "", "qty": 275, "unit": "kg", "desc": "Due to rodents presence", "reason": "قوارض"}]}, {"id": "PR29", "date": "2026-11-10", "dept": "Production - Bakery", "by": "", "site": "", "cat": "", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "No material category in the original register | Some lines have no location", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Cream chocolate", "lot": "", "expiry": "", "location": "", "qty": 5.4, "unit": "kg", "desc": "Cream from crois dropped on floor at production", "reason": "سقوط / تسريب من السايلو"}]}, {"id": "PR30", "date": "2026-11-11", "dept": "Production - Bakery", "by": "", "site": "", "cat": "", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "No material category in the original register | Some lines have no location", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Biscuit dough", "lot": "", "expiry": "", "location": "", "qty": 476.58, "unit": "kg", "desc": "Arm  mixer was broken", "reason": "عطل ماكينة الخلاط"}]}, {"id": "PR31", "date": "2026-11-11", "dept": "Production - Bakery", "by": "", "site": "", "cat": "", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "No material category in the original register | Some lines have no location", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Starch corn", "lot": "", "expiry": "", "location": "", "qty": 2.6, "unit": "kg", "desc": "Dropped on the floor", "reason": "سقوط / تسريب من السايلو"}]}, {"id": "PR32", "date": "2026-11-11", "dept": "Production - Bakery", "by": "", "site": "", "cat": "", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "No material category in the original register | Some lines have no location", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Dough cake", "lot": "", "expiry": "", "location": "", "qty": 236.9, "unit": "kg", "desc": "Can not be used in rework  because is very hard", "reason": "غير قابل لإعادة التشغيل"}]}, {"id": "PR33", "date": "2026-11-16", "dept": "Production - Bakery", "by": "", "site": "", "cat": "Work in Process", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "Some lines have no location", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Date bar cardamon", "lot": "", "expiry": "", "location": "", "qty": 24, "unit": "kg", "desc": "High  moisture due zone 3 stop  in oven", "reason": "رطوبة عالية / توقف الفرن"}]}, {"id": "PR34", "date": "2026-11-19", "dept": "Production - Bakery", "by": "", "site": "", "cat": "Work in Process", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "Some lines have no location", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Date bar cardamon", "lot": "", "expiry": "", "location": "", "qty": 280, "unit": "pcs", "desc": "High  moisture due zone 3 stop  in oven", "reason": "رطوبة عالية / توقف الفرن"}]}, {"id": "PR35", "date": "2026-12-01", "dept": "Production - Bakery", "by": "", "site": "", "cat": "Work in Process", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "Some lines have no location", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Flour", "lot": "", "expiry": "", "location": "", "qty": 45, "unit": "kg", "desc": "Silo drop flour in bakery", "reason": "سقوط / تسريب من السايلو"}]}, {"id": "PR36", "date": "2026-12-02", "dept": "Production - Bakery", "by": "", "site": "", "cat": "Work in Process", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "Some lines have no location", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Sugar", "lot": "", "expiry": "", "location": "", "qty": 42.35, "unit": "kg", "desc": "Silo drop Sugar in bakery", "reason": "سقوط / تسريب من السايلو"}]}, {"id": "PR37", "date": "2026-12-02", "dept": "Production - Bakery", "by": "", "site": "", "cat": "Work in Process", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "Some lines have no unit | Some lines have no location", "notes": "الوحدة فارغة", "source": "imported", "items": [{"line": 1, "product": "Egg powder", "lot": "", "expiry": "", "location": "", "qty": 40, "unit": "", "desc": "Damaged  due to rodents", "reason": "تلف العبوة / رافعة شوكية"}]}, {"id": "WR31", "date": "2026-12-07", "dept": "Raw Material Warehouse", "by": "Ahmed Qais", "site": "", "cat": "Raw Material", "status": "CLOSED", "stageSince": "", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "Some lines have no location", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Caramel", "lot": "ING0053", "expiry": "", "location": "", "qty": 75, "unit": "kg", "desc": "Damaged  due to rodents", "reason": "تلف العبوة / رافعة شوكية"}, {"line": 2, "product": "Cardamon flavor", "lot": "FIV1036", "expiry": "", "location": "", "qty": 20, "unit": "kg", "desc": "Damaged  due to rodents", "reason": "تلف العبوة / رافعة شوكية"}]}, {"id": "WR32", "date": "2026-12-07", "dept": "Packaging", "by": "Ahmed Qais", "site": "", "cat": "Packaging Material", "status": "OPEN", "stageSince": "2026-12-07", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "Some lines have no location", "notes": "", "source": "imported", "items": [{"line": 1, "product": "Master case Noodles", "lot": "T-22412/25465", "expiry": "", "location": "", "qty": 900, "unit": "pcs", "desc": "Not aproved design for packaging", "reason": "تصميم عبوات غير معتمد"}]}, {"id": "PR38", "date": "2026-12-09", "dept": "Production - Bakery", "by": "Quality", "site": "", "cat": "Finished Product", "status": "CLOSED", "stageSince": "", "disp": "Rework", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "وقت إنتاج: 09/12/26 from 12.00 till 15.30", "source": "imported", "items": [{"line": 1, "product": "Daate bar cardamom", "lot": "", "expiry": "09/12/26 from 12.00 till 15.30", "location": "Hold area", "qty": 2932, "unit": "display", "desc": "Date bar cardamom with strawbery  taste and smell", "reason": "أخرى"}]}, {"id": "PR39", "date": "2026-12-10", "dept": "Production - Bakery", "by": "Ali Tolba", "site": "", "cat": "Work in Process", "status": "OPEN", "stageSince": "2026-12-10", "disp": "Dispose / Destroy", "tag": "Red", "qmBy": "", "qmDate": "", "signedDoc": "", "signedDocAt": "", "owner": "", "closedDate": "", "closedBy": "", "closedRem": "", "remQty": "", "remUnit": "", "remNote": "", "flag": "", "notes": "الكمية كانت نص (21,70) وحُوّلت إلى 21.7", "source": "imported", "items": [{"line": 1, "product": "Cake waste", "lot": "", "expiry": "", "location": "Bakery preparation", "qty": 21.7, "unit": "kg", "desc": "Cake waste", "reason": "أخرى"}]}]}</script>
+<script>
+const SEED = JSON.parse(document.getElementById('seed').textContent);
+const KEY='ncr_preview_v2', DKEY='ncr_draft_v2';
+let STORAGE_OK=true;
+function load(){ try{const s=localStorage.getItem(KEY); if(s) return JSON.parse(s);}catch(e){STORAGE_OK=false;} return JSON.parse(JSON.stringify(SEED)); }
+function save(){ try{localStorage.setItem(KEY, JSON.stringify(DB));}catch(e){STORAGE_OK=false;} }
+let DB=load();
+let lang=((DB.settings&&DB.settings.default_language&&DB.settings.default_language.value)||'en');
+const T={
+ ar:{home:'الرئيسية',cases:'الحالات',newc:'حالة جديدة',settings:'الإعدادات',search:'ابحث برقم الحالة أو الصنف أو التشغيلة',
+  openItems:'إجمالي البنود المفتوحة',total:'إجمالي الحالات',open:'مفتوحة',appr:'بانتظار موافقة مدير الجودة',evid:'بانتظار المستند الموقّع',late:'متأخرة',closed:'مغلقة',
+  dispo:'بانتظار الإعدام',dup:'تكرار محتمل',byDept:'حسب القسم',latest:'أحدث الحالات',
+  dept:'القسم',by:'المُبلّغ',date:'تاريخ التبليغ',site:'الموقع / المخزن',cat:'نوع المادة',disp:'القرار',tag:'الملصق',status:'الحالة',
+  items:'الأصناف',product:'الصنف / المادة',lot:'رقم التشغيلة',expiry:'الانتهاء',loc:'الموقع',qty:'الكمية',unit:'الوحدة',desc:'وصف العيب',reason:'السبب',
+  addItem:'إضافة صنف',remove:'حذف',notes:'ملاحظات',save:'حفظ الحالة',newTitle:'تسجيل حالة عدم مطابقة',
+  autoSaved:'تم الحفظ التلقائي',saving:'…',draft:'مسودة محفوظة',clearDraft:'مسح المسودة',
+  reqDept:'اختر القسم',reqItem:'أضف صنفاً واحداً على الأقل',reqProduct:'اكتب اسم الصنف في السطر رقم',badQty:'الكمية يجب أن تكون رقماً في السطر رقم',
+  saved:'تم حفظ الحالة',back:'رجوع',noResults:'لا توجد نتائج',all:'الكل',none:'—',
+  age:'العمر',days:'يوم',hours:'ساعة',view:'فتح',previewNote:'نسخة تجريبية — البيانات على هذا الجهاز فقط',qm:'موافقة مدير الجودة',doc:'المستند الموقّع',closedOn:'تاريخ الإغلاق',closedBy:'أُغلقت بواسطة',remQty:'الكمية المتبقية',
+  timeline:'مسار الحالة',activity:'سجل التغييرات',next:'ما التالي؟',asUser:'باسم',asUserHint:'اكتب اسمك',
+  sendApproval:'إرسال لموافقة مدير الجودة',recordApprovalNow:'تسجيل الموافقة الآن',
+  awaitApprovalNote:'الحالة بانتظار موافقة مدير الجودة. سجّل اسمه وتاريخ الموافقة.',
+  qmName:'اسم مدير الجودة',approvalDate:'تاريخ الموافقة',recordApproval:'تسجيل الموافقة',backToOpen:'إرجاع إلى مفتوحة',
+  awaitDocNote:'الحالة بانتظار المستند الموقّع. أرفق صورة المستند ثم أغلق الحالة.',
+  docAttached:'المستند مرفق',attachDoc:'إرفاق المستند الموقّع',docPreviewNote:'في النسخة التجريبية يُحفظ اسم الملف فقط على هذا الجهاز.',
+  closeWithRemaining:'إغلاق مع كمية متبقية',remNote:'ملاحظة الكمية المتبقية',closeCase:'إغلاق الحالة',backToApproval:'إرجاع إلى انتظار الموافقة',
+  closeRules:'قواعد الإغلاق من ورقة Settings: الموافقة والمستند مطلوبان.',closedNote:'الحالة مغلقة. إعادة الفتح تحتاج سبباً ويُسجّل في سجل التغييرات.',
+  reopenReason:'سبب إعادة الفتح',reopenHint:'مثال: تبيّن أن جزءاً من الكمية لم يُعدم',reopen:'إعادة فتح',
+  noActivity:'لا توجد تغييرات مسجلة بعد.',pending:'بانتظار',needName:'اكتب الاسم أولاً',blockQM:'لا يمكن الإغلاق قبل تسجيل موافقة مدير الجودة',
+  blockDoc:'لا يمكن الإغلاق قبل إرفاق المستند الموقّع',badRem:'أدخل كمية متبقية صحيحة',closedDone:'تم إغلاق الحالة',needReason:'اكتب سبب إعادة الفتح',settingsNote:'كل تغيير هنا يُطبَّق فوراً ويُحفظ على الجهاز. في النسخة الحقيقية يُكتب في ورقة Settings.',lists:'القوائم',addValue:'إضافة قيمة',missing:'بيانات ناقصة',missingTitle:'بيانات ناقصة',missingNote:'كل بند يحتاج إدخالاً منك. العدد ينقص عند التعبئة، والتطبيق لا يملأ شيئاً بدلاً منك.',goFix:'اذهب',edit:'تعديل',saveEdit:'حفظ التعديلات',edited:'تعديل بيانات الحالة',mNoDept:'حالات بلا قسم',mNoUnit:'أسطر بلا وحدة قياس',mTxtExpiry:'خانات انتهاء مكتوبة كنص',mNoCloseDate:'حالات مغلقة بلا تاريخ إغلاق',mNoDesc:'حالات بلا وصف عيب',mNoCat:'حالات بلا نوع مادة',print:'طباعة / PDF',photos:'الصور',photosNote:'الصور اختيارية. في النسخة التجريبية يُحفظ اسم الملف فقط على هذا الجهاز.',
+ ph_initial:'الصورة الأولية',ph_redlabel:'ملصق الرفض الأحمر',ph_evidence:'إثبات التنفيذ',noPhoto:'لا توجد صورة',addPhoto:'إضافة صورة',replace:'تغيير',photoAdded:'تم إضافة الصورة',mNoLoc:'خانة موقع فيها كود مادة (WR30)',mDup:'زوج التكرار WR21 / WR22'},
+ en:{home:'Home',cases:'Cases',newc:'New case',settings:'Settings',search:'Search by NCR, product or lot',
+  openItems:'Total open items',total:'Total cases',open:'Open',appr:'Awaiting QM approval',evid:'Awaiting signed document',late:'Overdue',closed:'Closed',
+  dispo:'Disposal pending',dup:'Possible duplicates',byDept:'By department',latest:'Latest cases',
+  dept:'Department',by:'Reported by',date:'Reported date',site:'Site / warehouse',cat:'Material category',disp:'Disposition',tag:'Tag',status:'Status',
+  items:'Items',product:'Product / material',lot:'Lot',expiry:'Expiry',loc:'Location',qty:'Qty',unit:'Unit',desc:'Defect description',reason:'Reason',
+  addItem:'Add item',remove:'Remove',notes:'Notes',save:'Save case',newTitle:'New non-conformance',
+  autoSaved:'Autosaved',saving:'…',draft:'Draft saved',clearDraft:'Clear draft',
+  reqDept:'Choose a department',reqItem:'Add at least one item',reqProduct:'Product is required on line',badQty:'Quantity must be a number on line',
+  saved:'Case saved',back:'Back',noResults:'No results',all:'All',none:'—',
+  age:'Age',days:'days',hours:'hours',view:'Open',previewNote:'Trial build — data stays on this device',qm:'QM approval',doc:'Signed document',closedOn:'Closed date',closedBy:'Closed by',remQty:'Remaining qty',
+  timeline:'Case timeline',activity:'Activity',next:'What next?',asUser:'As',asUserHint:'Your name',
+  sendApproval:'Send for QM approval',recordApprovalNow:'Record the approval now',
+  awaitApprovalNote:'Waiting on the Quality Manager. Record the name and the approval date.',
+  qmName:'Quality Manager',approvalDate:'Approval date',recordApproval:'Record approval',backToOpen:'Back to open',
+  awaitDocNote:'Waiting for the signed document. Attach a copy, then close the case.',
+  docAttached:'Document attached',attachDoc:'Attach the signed document',docPreviewNote:'In this trial build only the file name is kept on this device.',
+  closeWithRemaining:'Close with a remaining quantity',remNote:'Remaining quantity note',closeCase:'Close the case',backToApproval:'Back to awaiting approval',
+  closeRules:'Closing rules come from the Settings tab: approval and document required.',closedNote:'Case closed. Reopening needs a reason and is written to the activity trail.',
+  reopenReason:'Reason for reopening',reopenHint:'For example: part of the quantity was not disposed',reopen:'Reopen',
+  noActivity:'No changes recorded yet.',pending:'pending',needName:'Enter a name first',blockQM:'Cannot close before the QM approval is recorded',
+  blockDoc:'Cannot close before the signed document is attached',badRem:'Enter a valid remaining quantity',closedDone:'Case closed',needReason:'Enter the reason for reopening',settingsNote:'Every change applies immediately and is saved on the device. The live version writes it to the Settings tab.',lists:'Lists',addValue:'Add value',missing:'Missing data',missingTitle:'Missing data',missingNote:'Every item needs input from you. Counts drop as you fill them, and the app never fills anything for you.',goFix:'Go',edit:'Edit',saveEdit:'Save changes',edited:'Case data edited',mNoDept:'Cases with no department',mNoUnit:'Lines with no unit',mTxtExpiry:'Expiry cells stored as text',mNoCloseDate:'Closed cases with no close date',mNoDesc:'Cases with no defect description',mNoCat:'Cases with no material category',print:'Print / PDF',photos:'Photos',photosNote:'Optional. In this trial build only the file name is kept on this device.',
+ ph_initial:'Initial nonconformity',ph_redlabel:'Red rejected label',ph_evidence:'Execution evidence',noPhoto:'No photo yet',addPhoto:'Add photo',replace:'Replace',photoAdded:'Photo added',mNoLoc:'Location cell holding a material code (WR30)',mDup:'WR21 / WR22 duplicate pair'}
+};
+function t(k){return (T[lang]&&T[lang][k])||T.en[k]||k;}
+const ARLBL={
+ dept:{'Finished Goods Warehouse':'مخزن تام الصنع','Raw Material Warehouse':'مخزن المواد الخام','Production - Bakery':'إنتاج - مخبوزات',
+   'Production - Pasta / Noodles':'إنتاج - معكرونة','Packaging':'التعبئة','Laboratory':'المختبر','Procurement':'المشتريات','Quality':'الجودة',
+   'Maintenance':'الصيانة','Logistics':'اللوجستيات','Housekeeping':'النظافة','Other':'أخرى'},
+ cat:{'Raw Material':'مادة خام','Packaging Material':'مادة تعبئة','Work in Process':'تحت التشغيل','Finished Product':'منتج تام',
+   'Equipment / Facility':'معدات ومرافق','Hygiene / GMP':'نظافة','Other':'أخرى'},
+ status:{'OPEN':'مفتوحة','AWAITING_APPROVAL':'بانتظار موافقة','AWAITING_EVIDENCE':'بانتظار المستند','CLOSED':'مغلقة'},
+ disp:{'Dispose / Destroy':'إعدام','Return Supplier':'إرجاع للمورد','Rework':'إعادة تشغيل','Regrade / Relabel':'إعادة تصنيف / ملصق',
+   'Release after QA Check':'إفراج بعد فحص الجودة','Other':'أخرى'},
+ unit:{'kg':'كغم','cartons':'كرتون','pcs':'قطعة','bags':'كيس','t':'طن','display':'ستاند','pallets':'طبلية','L':'لتر','roll':'رول'},
+ loc:{'Bakery warehouse':'مخزن المخبوزات','Bakery preparation':'تحضير المخبوزات','Bakery silo':'سايلو المخبوزات',
+   'Pasta warehouse':'مخزن المعكرونة','Pasta preparation':'تحضير المعكرونة','Cake line':'خط الكيك','R&D lab':'مختبر البحث والتطوير',
+   'Hold area':'منطقة الحجز','Warehouse (general)':'مخزن عام'}
+};
+const LISTMAP={dept:'department',cat:'category',status:'status',disp:'disposition',unit:'unit',loc:'location'};
+function lbl(g,v){
+  if(v===''||v==null) return t('none');
+  const lk=LISTMAP[g];
+  if(lk){ const arr=DB.lists[lk]||[]; const f=arr.find(x=>x.code===v);
+    if(f) return lang==='ar'?(f.ar||f.code):(f.en||f.code); }
+  return (lang==='ar'&&ARLBL[g]&&ARLBL[g][v])?ARLBL[g][v]:v;
+}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function fmtDT(iso){
+  const d=new Date(iso); if(isNaN(d)) return iso;
+  const p=n=>String(n).padStart(2,'0');
+  return `${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function expText(v){
+  if(!v) return '';
+  return /^\d{4}-\d{2}-\d{2}$/.test(String(v)) ? fmtDate(v) : String(v);
+}
+function flagText(v){
+  if(!v) return '';
+  const map={'Some lines have no unit':'بعض الأسطر بلا وحدة قياس','Some lines have no location':'بعض الأسطر بلا موقع',
+   'No department in the original register':'بلا قسم في السجل الأصلي','No material category in the original register':'بلا نوع مادة في السجل الأصلي',
+   'No defect description in the original register':'بلا وصف عيب في السجل الأصلي','No item lines':'بلا أصناف'};
+  if(lang!=='ar') return v;
+  return String(v).split(' | ').map(x=>{
+    if(map[x]) return map[x];
+    const m=/^Possible duplicate of (\S+):/.exec(x);
+    if(m) return 'تكرار محتمل مع '+m[1];
+    return x;
+  }).join(' • ');
+}
+const fmtDate=v=>{if(!v)return '—';const p=String(v).slice(0,10).split('-');return p.length===3?`${p[2]}/${p[1]}/${p[0]}`:v;};
+const todayISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
+function hoursSince(iso){ if(!iso) return null; const d=new Date(iso+'T00:00:00'); if(isNaN(d)) return null; return Math.max(0,Math.round((Date.now()-d.getTime())/3600000)); }
+function toast(m,bad){const e=$('#toast');e.textContent=m;e.className='toast on'+(bad?' bad':'');clearTimeout(e._t);e._t=setTimeout(()=>e.className='toast',2200);}
+function go(h){location.hash=h;}
+function L_(k){ return (DB.lists[k]||[]).filter(x=>x.active!==false); }
+function setting(k,def){ const s=DB.settings[k]; return s?(s.value===''?def:s.value):def; }
+function overdueHours(){ const v=Number(setting('overdue_hours',72)); return isNaN(v)?72:v; }
+function isOpen(n){ return n.status!=='CLOSED'; }
+function isLate(n){ if(!isOpen(n)) return false; const h=hoursSince(n.date); return h!=null && h>overdueHours(); }
+function nextId(dept){
+  const map={}; (DB.lists.prefix||[]).forEach(p=>{ const m=/department=(.+)$/.exec(p.note||''); if(m) map[m[1].trim()]=p.code; });
+  const pre=map[dept]||'SP';
+  const pad=Number(setting('id_padding',2))||2;
+  const nums=DB.ncrs.filter(n=>n.id.startsWith(pre)).map(n=>parseInt(n.id.replace(/\D/g,''),10)||0);
+  return pre+String((Math.max(0,...nums)+1)).padStart(pad,'0');
+}
+function stats(){
+  const all=DB.ncrs;
+  return {total:all.length,
+    open:all.filter(isOpen).length,
+    appr:all.filter(n=>n.status==='AWAITING_APPROVAL').length,
+    evid:all.filter(n=>n.status==='AWAITING_EVIDENCE').length,
+    late:all.filter(isLate).length,
+    closed:all.filter(n=>n.status==='CLOSED').length,
+    dispo:all.filter(n=>isOpen(n)&&/Dispose/i.test(n.disp||'')).length,
+    dup:all.filter(n=>/duplicate/i.test(n.flag||'')).length};
+}
+function rowHTML(n){
+  const st=isLate(n)?'LATE':n.status;
+  const h=hoursSince(n.date);
+  return `<a class="row" href="#/case/${encodeURIComponent(n.id)}">
+   <div class="top"><span class="idchip">${esc(n.id)}</span>
+     <span class="pr">${esc((n.items[0]&&n.items[0].product)||'—')}</span>
+     <span class="pill ${st}">${isLate(n)?t('late'):lbl('status',n.status)}</span></div>
+   <div class="meta"><span>${fmtDate(n.date)}</span><span>${esc(lbl('dept',n.dept))}</span>
+     <span>${esc(lbl('disp',n.disp))}</span>${h!=null?`<span>${h>48?Math.round(h/24)+' '+t('days'):h+' '+t('hours')}</span>`:''}</div></a>`;
+}
+function cardDefs(){
+  const st=(DB.lists.status||[]).reduce((a,x)=>{a[x.code]={label:lang==='ar'?(x.ar||x.code):(x.en||x.code),color:x.color||'#0f1b2d'};return a;},{});
+  const defs={
+    TOTAL:{label:lang==='ar'?'إجمالي الحالات':'Total cases',cls:'total',link:'#/list',count:()=>DB.ncrs.length},
+    OVERDUE:{label:lang==='ar'?'متأخرة':'Overdue',cls:'late',link:'#/list?f=late',count:()=>DB.ncrs.filter(isLate).length},
+    DISPOSAL_PENDING:{label:lang==='ar'?'بانتظار الإعدام':'Disposal pending',cls:'dispo',link:'#/list?f=dispo',count:()=>DB.ncrs.filter(n=>isOpen(n)&&/Dispose/i.test(n.disp||'')).length},
+    DUPLICATES:{label:lang==='ar'?'تكرار محتمل':'Possible duplicates',cls:'dup',link:'#/list?f=dup',count:()=>DB.ncrs.filter(n=>/duplicate/i.test(n.flag||'')).length},
+    MISSING:{label:lang==='ar'?'بيانات ناقصة':'Missing data',cls:'dispo',link:'#/missing',count:()=>missingTotal()}
+  };
+  Object.keys(st).forEach(code=>{
+    defs[code]={label:st[code].label,color:st[code].color,cls:({OPEN:'open',AWAITING_APPROVAL:'appr',AWAITING_EVIDENCE:'evid',CLOSED:'closed'})[code]||'',link:'#/list?f=st&v='+encodeURIComponent(code),
+      count:()=>DB.ncrs.filter(n=>n.status===code).length};
+  });
+  return defs;
+}
+function viewDash(){
+  const defs=cardDefs();
+  const order=String(setting('dashboard_cards','TOTAL,OPEN,AWAITING_APPROVAL,AWAITING_EVIDENCE,OVERDUE,DISPOSAL_PENDING,DUPLICATES,CLOSED'))
+    .split(',').map(x=>x.trim()).filter(Boolean);
+  const cards=order.map(k=>({k,def:defs[k]})).filter(x=>x.def);
+  const depts={}; DB.ncrs.forEach(n=>{const k=n.dept||'—';depts[k]=(depts[k]||0)+1;});
+  const dmax=Math.max(1,...Object.values(depts));
+  const latest=[...DB.ncrs].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,6);
+  const HERO=['TOTAL','OPEN','OVERDUE'];
+  const hero=cards.find(c=>c.k==='TOTAL')||cards[0];
+  const rest=cards.filter(c=>c!==hero && !HERO.includes(c.k));
+  const hm=HERO.filter(k=>k!=='TOTAL').map(k=>{const d=defs[k];return d?`<a href="${d.link}"><b>${d.count()}</b>${esc(d.label)}</a>`:''}).join('');
+  return `<div class="search"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></span><input id="q" placeholder="${t('search')}"></div>
+  ${hero?`<div class="hero"><a href="${hero.def.link}"><div class="hn">${hero.def.count()}</div><div class="hl">${esc(hero.def.label)}</div></a>${hm?`<div class="hm">${hm}</div>`:''}</div>`:''}
+  <div class="grid">${rest.map(({k,def})=>{
+    const n=def.count(); const cls=def.cls||'';
+    return `<a class="card stat ${cls}" href="${def.link}" style="text-decoration:none">
+      <div class="n">${n}</div><div class="l">${esc(def.label)}</div></a>`;
+  }).join('')}</div>
+  <h2 class="sec">${t('byDept')}</h2><div class="grp">${Object.entries(depts).sort((a,b)=>b[1]-a[1]).map(([k,v])=>
+    `<a class="irow" href="#/list?d=${encodeURIComponent(k)}">
+      <span class="t">${esc(k==='—'?(lang==='ar'?'غير محدد':'Not set'):lbl('dept',k))}
+        <span class="mbar"><i style="width:${Math.round(v/dmax*100)}%"></i></span></span>
+      <b class="v">${v}</b><span class="ch">›</span></a>`).join('')}</div>
+  <h2 class="sec">${t('latest')}</h2>${latest.map(rowHTML).join('')}`;
+}
+function viewList(p){
+  const f=p.get('f')||'', d=p.get('d')||'', q=p.get('q')||'';
+  let list=[...DB.ncrs];
+  if(d) list=list.filter(n=>n.dept===d);
+  if(q){const s=q.toLowerCase();list=list.filter(n=>[n.id,n.dept,n.site,n.by,n.cat,n.disp,(n.items||[]).map(i=>[i.product,i.lot,i.desc].join(' ')).join(' ')].join(' ').toLowerCase().includes(s));}
+  if(f==='open') list=list.filter(isOpen);
+  if(f==='appr') list=list.filter(n=>n.status==='AWAITING_APPROVAL');
+  if(f==='evid') list=list.filter(n=>n.status==='AWAITING_EVIDENCE');
+  if(f==='late') list=list.filter(isLate);
+  if(f==='dispo') list=list.filter(n=>isOpen(n)&&/Dispose/i.test(n.disp||''));
+  if(f==='dup') list=list.filter(n=>/duplicate/i.test(n.flag||''));
+  if(f==='closed') list=list.filter(n=>n.status==='CLOSED');
+  if(f==='st'){ const v=p.get('v')||''; list=list.filter(n=>n.status===v); }
+  list.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const chips=[['','all'],['open','open'],['appr','appr'],['evid','evid'],['late','late'],['dispo','dispo'],['closed','closed']];
+  return `<a class="back" href="#/">‹ ${t('home')}</a>
+   <div class="search"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></span><input id="q2" value="${esc(q)}" placeholder="${t('search')}"></div>
+   <div class="chips">${chips.map(([v,k])=>`<button class="chip ${f===v?'on':''}" data-f="${v}">${t(k)}</button>`).join('')}</div>
+   <h2 class="sec">${d?esc(lbl('dept',d)):t('cases')} — ${list.length}</h2>
+   ${list.length?list.map(rowHTML).join(''):`<div class="empty">${t('noResults')}</div>`}`;
+}
+/* ---------- entry ---------- */
+function sel(id,list,opts={}){
+  return `<select class="f" id="${id}">${opts.blank?`<option value="">${t('none')}</option>`:''}${list.map(x=>
+    `<option value="${esc(x.code)}" ${opts.sel===x.code?'selected':''}>${esc(lang==='ar'?(x.ar||x.code):(x.en||x.code))}</option>`).join('')}</select>`;
+}
+function viewNew(){
+  const d=loadDraft();
+  const dep=L_('department'), cat=L_('category'), disp=L_('disposition'), tag=L_('tag'), unit=L_('unit'), loc=L_('location'), reason=L_('reason'), ppl=L_('person'), sites=L_('site');
+  const nid=nextId(d.dept||dep[0].code);
+  return `<h2 class="sec">${t('newTitle')} — <span id="idPrev">${esc(nid)}</span></h2>
+  <div class="card">
+    <label class="f">${t('dept')} <span class="req">*</span></label>${sel('fDept',dep,{sel:d.dept})}
+    <div class="two">
+      <div><label class="f">${t('by')}</label><input class="f" id="fBy" list="ppl" value="${esc(d.by||'')}"><datalist id="ppl">${ppl.map(p=>`<option value="${esc(p.code)}">`).join('')}</datalist></div>
+      <div><label class="f">${t('date')} <span class="req">*</span></label><input class="f" id="fDate" type="date" value="${esc(d.date||todayISO())}"></div>
+    </div>
+    <div class="two">
+      <div><label class="f">${t('site')}</label>${sel('fSite',sites,{blank:true,sel:d.site})}</div>
+      <div><label class="f">${t('cat')}</label>${sel('fCat',cat,{sel:d.cat})}</div>
+    </div>
+    <div class="two">
+      <div><label class="f">${t('disp')}</label>${sel('fDisp',disp,{sel:d.disp})}</div>
+      <div><label class="f">${t('tag')}</label>${sel('fTag',tag,{sel:d.tag||'Yellow'})}</div>
+    </div>
+    <h2 class="sec">${t('items')} <span class="req">*</span></h2>
+    <div id="lines">${(d.items&&d.items.length?d.items:[{}]).map((it,i)=>lineHTML(i,it,{unit,loc,reason})).join('')}</div>
+    <button class="btn sec" id="addLine">+ ${t('addItem')}</button>
+    <label class="f">${t('notes')}</label><textarea class="f" id="fNotes">${esc(d.notes||'')}</textarea>
+    <div class="savebar"><span class="dot ${STORAGE_OK?'on':'dirty'}" id="dot"></span><span id="saveTxt">${d.savedAt?t('autoSaved')+' '+d.savedAt:t('draft')}</span></div>
+    <button class="btn" id="saveCase">${t('save')}</button>
+    <button class="btn sec" id="clearDraft">${t('clearDraft')}</button>
+  </div>`;
+}
+function lineHTML(i,it,lists){
+  it=it||{};
+  return `<div class="itline" data-i="${i}">
+    <button class="del" data-del="1">×</button>
+    <div class="num">${t('items')} ${i+1}</div>
+    <label class="f">${t('product')} <span class="req">*</span></label><input class="f" data-k="product" value="${esc(it.product||'')}">
+    <div class="two">
+      <div><label class="f">${t('lot')}</label><input class="f" data-k="lot" value="${esc(it.lot||'')}"></div>
+      <div><label class="f">${t('expiry')}</label><input class="f" data-k="expiry" placeholder="dd/mm/yyyy" value="${esc(it.expiry||'')}"></div>
+    </div>
+    <div class="two">
+      <div><label class="f">${t('qty')}</label><input class="f" data-k="qty" type="number" step="0.01" value="${it.qty==null?'':esc(it.qty)}"></div>
+      <div><label class="f">${t('unit')}</label><select class="f" data-k="unit">${(lists.unit||[]).map(u=>`<option value="${esc(u.code)}" ${it.unit===u.code?'selected':''}>${esc(lang==='ar'?(u.ar||u.code):u.code)}</option>`).join('')}</select></div>
+    </div>
+    <label class="f">${t('loc')}</label><select class="f" data-k="location"><option value="">${t('none')}</option>${(lists.loc||[]).map(l=>`<option value="${esc(l.code)}" ${it.location===l.code?'selected':''}>${esc(lang==='ar'?(l.ar||l.code):l.code)}</option>`).join('')}</select>
+    <label class="f">${t('desc')}</label><input class="f" data-k="desc" value="${esc(it.desc||'')}">
+    <label class="f">${t('reason')}</label><select class="f" data-k="reason">${(lists.reason||[]).map(r=>`<option value="${esc(r.code)}" ${it.reason===r.code?'selected':''}>${esc(lang==='ar'?(r.ar||r.code):(r.en||r.code))}</option>`).join('')}</select>
+  </div>`;
+}
+function collectDraft(){
+  const items=[...document.querySelectorAll('#lines .itline')].map(el=>{
+    const o={}; el.querySelectorAll('[data-k]').forEach(f=>o[f.dataset.k]=f.value);
+    return o;
+  });
+  return {dept:$('#fDept').value, by:$('#fBy').value, date:$('#fDate').value, site:$('#fSite').value,
+    cat:$('#fCat').value, disp:$('#fDisp').value, tag:$('#fTag').value, notes:$('#fNotes').value,
+    items, savedAt:new Date().toLocaleTimeString(lang==='ar'?'ar-EG':'en-GB',{hour:'2-digit',minute:'2-digit'})};
+}
+function loadDraft(){ try{ return JSON.parse(localStorage.getItem(DKEY)||'{}'); }catch(e){ return {}; } }
+let draftTimer=null;
+function touchDraft(){
+  $('#dot').className='dot dirty';
+  clearTimeout(draftTimer);
+  draftTimer=setTimeout(()=>{
+    const d=collectDraft();
+    try{ localStorage.setItem(DKEY, JSON.stringify(d)); $('#saveTxt').textContent=t('autoSaved')+' '+d.savedAt; $('#dot').className='dot on'; }
+    catch(e){ $('#saveTxt').textContent=t('previewNote'); $('#dot').className='dot dirty'; }
+    const nid=nextId($('#fDept').value); const el=$('#idPrev'); if(el) el.textContent=nid;
+  },700);
+}
+function saveCase(){
+  const d=collectDraft();
+  if(!d.dept){ toast(t('reqDept'),true); return; }
+  const lines=d.items.filter(i=>i.product && i.product.trim());
+  if(!lines.length){ toast(t('reqItem'),true); return; }
+  for(let i=0;i<d.items.length;i++){
+    const it=d.items[i];
+    if(!it.product || !it.product.trim()){ toast(t('reqProduct')+' '+(i+1),true); return; }
+    if(it.qty!=='' && it.qty!=null && isNaN(Number(it.qty))){ toast(t('badQty')+' '+(i+1),true); return; }
+  }
+  const n={id:nextId(d.dept), date:d.date||todayISO(), dept:d.dept, by:d.by||'', site:d.site||'', cat:d.cat||'',
+    status:'OPEN', stageSince:d.date||todayISO(), disp:d.disp||'', tag:d.tag||'Yellow',
+    qmBy:'', qmDate:'', signedDoc:'', signedDocAt:'', owner:'', closedDate:'', closedBy:'', closedRem:'',
+    remQty:'', remUnit:'', remNote:'', flag:'', notes:d.notes||'', source:'app',
+    items:lines.map((it,i)=>({line:i+1,product:it.product.trim(),lot:it.lot||'',expiry:it.expiry||'',
+      location:it.location||'',qty:it.qty===''?null:Number(it.qty),unit:it.unit||'',desc:it.desc||'',reason:it.reason||''}))};
+  DB.ncrs.push(n); save();
+  try{ localStorage.removeItem(DKEY); }catch(e){}
+  toast(t('saved'));
+  go('#/case/'+encodeURIComponent(n.id));
+}
+/* ---------- case page and lifecycle ---------- */
+function currentUser(){ try{ return localStorage.getItem('ncr_user')||''; }catch(e){ return ''; } }
+function setUser(v){ try{ localStorage.setItem('ncr_user', v); }catch(e){} }
+function nowISO(){ return new Date().toISOString(); }
+function act(n, action, field, oldv, newv, note){
+  n.activity = n.activity || [];
+  const e = {ts:nowISO(), action, field:field||'', old:oldv==null?'':String(oldv), new:newv==null?'':String(newv), user:currentUser(), note:note||''};
+  n.activity.push(e);
+  DB.activity = DB.activity || [];
+  DB.activity.push(Object.assign({id:n.id}, e));
+  save();
+}
+const ACTLBL={ar:{created:'إنشاء الحالة',stage:'تغيير المرحلة',approve:'موافقة مدير الجودة',doc:'إرفاق المستند الموقّع',close:'إغلاق الحالة',reopen:'إعادة فتح',edit:'تعديل'},
+ en:{created:'Case created',stage:'Stage change',approve:'QM approval',doc:'Signed document attached',close:'Case closed',reopen:'Case reopened',edit:'Edit'}};
+function actText(e){
+  const l=ACTLBL[lang]||ACTLBL.en;
+  const base=(l[e.action]||e.action);
+  let extra='';
+  if(e.field==='status') extra=': '+lbl('status',e.old)+' → '+lbl('status',e.new);
+  else if(e.field==='signedDoc') extra=': '+e.new;
+  else if(e.action==='close'&&e.new) extra=' — '+e.new;
+  else if(e.note) extra=' — '+e.note;
+  return base+extra;
+}
+function stepState(n){
+  const order=['OPEN','AWAITING_APPROVAL','AWAITING_EVIDENCE','CLOSED'];
+  const cur=order.indexOf(n.status);
+  return order.map((s,i)=>{
+    let cls = (n.status==='CLOSED') ? 'done' : (i<cur?'done':(i===cur?'now':''));
+    return {s,i,cls};
+  });
+}
+function viewCase(id){
+  const n=DB.ncrs.find(x=>x.id===id);
+  if(!n) return `<div class="empty">${t('noResults')}</div>`;
+  const rows=n.items.map(i=>`<tr><td>${esc(i.product)}${i.desc?`<div style="color:#66748a;font-size:11px;margin-top:3px">${esc(i.desc)}</div>`:''}</td>
+    <td>${esc(i.lot||'—')}<div style="color:#66748a;font-size:11px">${esc(expText(i.expiry))}</div></td>
+    <td>${esc(lbl('loc',i.location))}</td><td style="text-align:end;white-space:nowrap"><b>${i.qty==null?'—':i.qty}</b> ${esc(lbl('unit',i.unit))}</td></tr>`).join('');
+  const st=stepState(n).map(x=>{
+    const d = x.s==='OPEN'?fmtDate(n.date) : x.s==='CLOSED'?(n.closedDate?fmtDate(n.closedDate):'') : '';
+    return `<li class="${x.cls}"><div class="h">${lbl('status',x.s)}</div><div class="s">${d||(x.cls==='now'?t('pending'):'')}</div></li>`;
+  }).join('');
+  const acts=(n.activity||[]).slice().reverse().slice(0,8).map(e=>
+    `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div style="font-size:13px;font-weight:700">${esc(actText(e))}</div>
+     <div style="font-size:11px;color:var(--muted);margin-top:2px">${esc(fmtDT(e.ts))}${e.user?' · '+esc(e.user):''}</div></div>`).join('');
+  return `<a class="back" href="#/">‹ ${t('home')}</a>
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:8px"><span class="idchip">${esc(n.id)}</span><span style="flex:1"></span>
+      <span class="pill ${isLate(n)?'LATE':n.status}">${isLate(n)?t('late'):lbl('status',n.status)}</span></div>
+    ${n.flag?`<div class="flag">${esc(flagText(n.flag))}</div>`:''}
+    <div class="meta-grid">
+      <div><div class="k">${t('date')}</div><div class="v">${fmtDate(n.date)}</div></div>
+      <div><div class="k">${t('dept')}</div><div class="v">${esc(lbl('dept',n.dept))}</div></div>
+      <div><div class="k">${t('by')}</div><div class="v">${esc(n.by||'—')}</div></div>
+      <div><div class="k">${t('site')}</div><div class="v">${esc(n.site||'—')}</div></div>
+      <div><div class="k">${t('cat')}</div><div class="v">${esc(lbl('cat',n.cat))}</div></div>
+      <div><div class="k">${t('disp')}</div><div class="v">${esc(lbl('disp',n.disp))}</div></div>
+      ${n.qmBy?`<div><div class="k">${t('qm')}</div><div class="v">${esc(n.qmBy)} · ${fmtDate(n.qmDate)}</div></div>`:''}
+      ${n.signedDoc?`<div><div class="k">${t('doc')}</div><div class="v">${esc(n.signedDoc)}</div></div>`:''}
+      ${n.closedDate?`<div><div class="k">${t('closedOn')}</div><div class="v">${fmtDate(n.closedDate)}</div></div>`:''}
+      ${n.closedBy?`<div><div class="k">${t('closedBy')}</div><div class="v">${esc(n.closedBy)}</div></div>`:''}
+      ${n.remQty?`<div><div class="k">${t('remQty')}</div><div class="v">${esc(n.remQty)} ${esc(lbl('unit',n.remUnit))}</div></div>`:''}
+    </div>
+    <h2 class="sec">${t('items')} (${n.items.length})</h2>
+    <table class="it"><thead><tr><th>${t('product')}</th><th>${t('lot')}</th><th>${t('loc')}</th><th style="text-align:end">${t('qty')}</th></tr></thead><tbody>${rows}</tbody></table>
+  </div>
+  <h2 class="sec">${t('photos')}</h2>
+  <div class="card">
+    <p class="note">${t('photosNote')}</p>
+    ${['initial','redlabel','evidence'].map(slot=>{
+      const ph=(n.photos||[]).find(x=>x.slot===slot);
+      return `<div style="display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)">
+        <div style="flex:1">
+          <div style="font-size:13px;font-weight:800">${t('ph_'+slot)}</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px">${ph?esc(ph.name)+' · '+esc(fmtDT(ph.at)):t('noPhoto')}</div>
+        </div>
+        <label class="btn sec sm" style="margin:0;padding:9px 13px;cursor:pointer">${ph?t('replace'):t('addPhoto')}
+          <input type="file" accept="image/*" data-photo="${slot}" style="display:none">
+        </label>
+      </div>`;}).join('')}
+    ${n.signedDoc?`<div style="display:flex;gap:10px;align-items:center;padding:10px 0">
+        <div style="flex:1"><div style="font-size:13px;font-weight:800">${t('doc')}</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px">${esc(n.signedDoc)} · ${fmtDT(n.signedDocAt)}</div></div></div>`:''}
+  </div>
+  <button class="btn sec" id="printBtn" style="margin-top:12px">${t('print')}</button>
+  <h2 class="sec">${t('timeline')}</h2>
+  <div class="card"><ul class="tl">${st}</ul></div>
+  ${actionCard(n)}
+  <h2 class="sec">${t('activity')}</h2>
+  <div class="card">${acts||`<div class="note">${t('noActivity')}</div>`}</div>`;
+}
+function actionCard(n){
+  const u=currentUser();
+  const needQM=String(setting('close_requires_qm_approval',true)).toLowerCase()!=='false';
+  const needDoc=String(setting('close_requires_signed_doc',true)).toLowerCase()!=='false';
+  const allowRem=String(setting('allow_close_with_remaining',true)).toLowerCase()!=='false';
+  if(n.status==='OPEN'){
+    return `<h2 class="sec">${t('next')}</h2><div class="card">
+      <label class="f">${t('asUser')}</label><input class="f" id="who" value="${esc(u)}" placeholder="${t('asUserHint')}">
+      <button class="btn" id="toApproval">${t('sendApproval')}</button>
+      <button class="btn sec" id="approveNow">${t('recordApprovalNow')}</button>
+    </div>`;
+  }
+  if(n.status==='AWAITING_APPROVAL'){
+    return `<h2 class="sec">${t('next')}</h2><div class="card">
+      <p class="note">${t('awaitApprovalNote')}</p>
+      <label class="f">${t('qmName')}</label><input class="f" id="qmName" value="${esc(n.qmBy||u)}">
+      <label class="f">${t('approvalDate')}</label><input class="f" id="qmDate" type="date" value="${todayISO()}">
+      <button class="btn" id="doApprove">${t('recordApproval')}</button>
+      <button class="btn sec" id="backOpen">${t('backToOpen')}</button>
+    </div>`;
+  }
+  if(n.status==='AWAITING_EVIDENCE'){
+    const doc=n.signedDoc?`<div class="flag" style="background:#e8f6ec;border-color:#bbf7d0;color:#166534">${t('docAttached')}: ${esc(n.signedDoc)} · ${fmtDate(n.signedDocAt)}</div>`:'';
+    return `<h2 class="sec">${t('next')}</h2><div class="card">
+      <p class="note">${t('awaitDocNote')}</p>
+      ${doc}
+      <label class="f">${t('attachDoc')}</label>
+      <input class="f" id="docFile" type="file" accept="image/*,application/pdf">
+      <p class="note">${t('docPreviewNote')}</p>
+      <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+      <label class="f">${t('closedBy')}</label><input class="f" id="closedBy" value="${esc(u)}">
+      <label class="f">${t('closedOn')}</label><input class="f" id="closedDate" type="date" value="${todayISO()}">
+      ${allowRem?`<label class="f" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="hasRem" ${n.remQty?'checked':''}> ${t('closeWithRemaining')}</label>
+      <div id="remBox" style="display:${n.remQty?'block':'none'}">
+        <div class="two"><div><label class="f">${t('remQty')}</label><input class="f" id="remQty" type="number" step="0.01" value="${esc(n.remQty||'')}"></div>
+        <div><label class="f">${t('unit')}</label>${sel('remUnit',L_('unit'),{sel:n.remUnit||(n.items[0]&&n.items[0].unit)||''})}</div></div>
+        <label class="f">${t('remNote')}</label><input class="f" id="remNote" value="${esc(n.remNote||'')}">
+      </div>`:''}
+      <button class="btn" id="doClose">${t('closeCase')}</button>
+      <button class="btn sec" id="backApproval">${t('backToApproval')}</button>
+      <p class="note">${needQM||needDoc?t('closeRules'):''}</p>
+    </div>`;
+  }
+  return `<h2 class="sec">${t('next')}</h2><div class="card">
+    <p class="note">${t('closedNote')}</p>
+    <label class="f">${t('reopenReason')}</label><input class="f" id="reopenWhy" placeholder="${t('reopenHint')}">
+    <button class="btn sec" id="doReopen">${t('reopen')}</button>
+  </div>`;
+}
+function wireCase(id){
+  const n=DB.ncrs.find(x=>x.id===id); if(!n) return;
+  const rerender=()=>render();
+  const grab=(s_)=>{const e=$(s_);return e?e.value.trim():'';};
+  if($('#who')) $('#who').addEventListener('change',e=>setUser(e.target.value.trim()));
+  if($('#toApproval')) $('#toApproval').addEventListener('click',()=>{
+    const u=grab('#who'); if(!u){toast(t('needName'),true);return;} setUser(u);
+    const old=n.status; n.status='AWAITING_APPROVAL'; act(n,'stage','status',old,n.status,''); save(); toast(t('saved')); rerender();
+  });
+  if($('#approveNow')) $('#approveNow').addEventListener('click',()=>{
+    const u=grab('#who'); if(!u){toast(t('needName'),true);return;} setUser(u);
+    n.qmBy=u; n.qmDate=todayISO(); act(n,'approve','qmBy','',u+' · '+n.qmDate,'');
+    const old=n.status; n.status='AWAITING_EVIDENCE'; act(n,'stage','status',old,n.status,''); save(); toast(t('saved')); rerender();
+  });
+  if($('#doApprove')) $('#doApprove').addEventListener('click',()=>{
+    const nm=grab('#qmName'); if(!nm){toast(t('needName'),true);return;} setUser(nm);
+    n.qmBy=nm; n.qmDate=grab('#qmDate')||todayISO(); act(n,'approve','qmBy','',nm+' · '+n.qmDate,'');
+    const old=n.status; n.status='AWAITING_EVIDENCE'; act(n,'stage','status',old,n.status,''); save(); toast(t('saved')); rerender();
+  });
+  if($('#backOpen')) $('#backOpen').addEventListener('click',()=>{
+    const old=n.status; n.status='OPEN'; act(n,'stage','status',old,n.status,''); save(); rerender();
+  });
+  if($('#backApproval')) $('#backApproval').addEventListener('click',()=>{
+    const old=n.status; n.status='AWAITING_APPROVAL'; act(n,'stage','status',old,n.status,''); save(); rerender();
+  });
+  if($('#docFile')) $('#docFile').addEventListener('change',e=>{
+    const f=e.target.files&&e.target.files[0]; if(!f) return;
+    n.signedDoc=f.name; n.signedDocAt=todayISO(); act(n,'doc','signedDoc','',f.name,(f.size?Math.round(f.size/1024)+' KB':''));
+    save(); toast(t('docAttached')); rerender();
+  });
+  if($('#hasRem')) $('#hasRem').addEventListener('change',e=>{ $('#remBox').style.display=e.target.checked?'block':'none'; });
+  if($('#doClose')) $('#doClose').addEventListener('click',()=>{
+    const needQM=String(setting('close_requires_qm_approval',true)).toLowerCase()!=='false';
+    const needDoc=String(setting('close_requires_signed_doc',true)).toLowerCase()!=='false';
+    if(needQM&&!n.qmBy){ toast(t('blockQM'),true); return; }
+    if(needDoc&&!n.signedDoc){ toast(t('blockDoc'),true); return; }
+    const cb=grab('#closedBy'); if(!cb){ toast(t('needName'),true); return; }
+    setUser(cb);
+    const hasRem=$('#hasRem')?$('#hasRem').checked:false;
+    const rq=hasRem?grab('#remQty'):'';
+    if(hasRem && (rq==='' || isNaN(Number(rq)) || Number(rq)<=0)){ toast(t('badRem'),true); return; }
+    n.closedBy=cb; n.closedDate=grab('#closedDate')||todayISO();
+    n.remQty=hasRem?Number(rq):''; n.remUnit=hasRem?grab('#remUnit'):''; n.remNote=hasRem?grab('#remNote'):'';
+    n.closedRem=hasRem?'Y':'';
+    const old=n.status; n.status='CLOSED'; act(n,'stage','status',old,n.status,'');
+    act(n,'close','',n.closedDate,hasRem?('remaining '+n.remQty+' '+(n.remUnit||'')):'','');
+    save(); toast(t('closedDone')); rerender();
+  });
+  document.querySelectorAll('[data-photo]').forEach(el=>{
+    el.addEventListener('change',e=>{
+      const f=e.target.files&&e.target.files[0]; if(!f) return;
+      const slot=e.target.dataset.photo;
+      n.photos=(n.photos||[]).filter(x=>x.slot!==slot);
+      n.photos.push({slot,name:f.name,size:f.size,at:new Date().toISOString()});
+      act(n,'photo','photos','',f.name,slot); save(); toast(t('photoAdded')); render();
+    });
+  });
+  if($('#printBtn')) $('#printBtn').addEventListener('click',()=>printCase(id));
+  if($('#doReopen')) $('#doReopen').addEventListener('click',()=>{
+    const why=grab('#reopenWhy'); if(!why){ toast(t('needReason'),true); return; }
+    const old=n.status; const cd=n.closedDate; n.status='OPEN'; n.closedDate=''; n.closedBy='';
+    act(n,'reopen','status',old,n.status,why); act(n,'reopen','closedDate',cd,'',why);
+    save(); toast(t('saved')); rerender();
+  });
+}
+/* ---------- settings, missing data, edit ---------- */
+function setSetting(k,v){ DB.settings[k]=DB.settings[k]||{}; DB.settings[k].value=v; save(); }
+function listValue(list,code,ar,en){ const arr=DB.lists[list]||[]; const i=arr.findIndex(x=>x.code===code);
+  if(i>=0){ arr[i].ar=ar; arr[i].en=en; } else arr.push({code,ar,en,active:true}); DB.lists[list]=arr; save(); }
+function toggleList(list,code){ const arr=DB.lists[list]||[]; const i=arr.findIndex(x=>x.code===code); if(i>=0){arr[i].active=arr[i].active===false; save();} }
+function settingRows(){
+  const keys=['default_language','overdue_hours','duplicate_window_hours','id_padding','close_requires_qm_approval','close_requires_signed_doc','allow_close_with_remaining','photos_required','duplicate_review'];
+  return keys.filter(k=>DB.settings[k]).map(k=>{
+    const s=DB.settings[k], v=String(s.value==null?'':s.value);
+    let inp='';
+    if(s.type==='boolean'){
+      inp=`<label style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" data-set="${k}" ${String(v).toLowerCase()!=='false'?'checked':''}> ${lang==='ar'?'مفعّل':'On'}</label>`;
+    } else if(s.type==='number'){
+      inp=`<input class="f" type="number" data-set="${k}" value="${esc(v)}">`;
+    } else if(k==='default_language'){
+      inp=`<select class="f" data-set="${k}"><option value="ar" ${v==='ar'?'selected':''}>العربية</option><option value="en" ${v==='en'?'selected':''}>English</option></select>`;
+    } else {
+      inp=`<input class="f" data-set="${k}" value="${esc(v)}">`;
+    }
+    return `<div style="padding:10px 0;border-bottom:1px solid var(--line)">
+      <div style="font-size:13px;font-weight:800">${esc(lang==='ar'?(s.ar||k):(s.en||k))}</div>
+      <div style="font-size:11px;color:var(--muted);margin:2px 0 6px">${esc(lang==='ar'?(s.note_ar||s.note||''):(s.note_en||s.note||''))}</div>${inp}</div>`;
+  }).join('');
+}
+const LISTLABEL={ar:{department:'الأقسام',category:'أنواع المواد',status:'الحالات',disposition:'القرارات',tag:'الملصقات',unit:'الوحدات',
+  location:'المواقع',person:'الأشخاص',site:'المخازن',reason:'الأسباب',prefix:'بادئات الأرقام'},
+ en:{department:'Departments',category:'Material categories',status:'Statuses',disposition:'Dispositions',tag:'Tags',unit:'Units',
+  location:'Locations',person:'People',site:'Warehouses',reason:'Reasons',prefix:'ID prefixes'}};
+function ll(k){ return (LISTLABEL[lang]||LISTLABEL.en)[k]||k; }
+function listRows(which){
+  const arr=DB.lists[which]||[];
+  return arr.map(x=>`<div style="display:grid;grid-template-columns:1fr 38px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)">
+    <input class="f" style="padding:8px;font-size:13px;grid-column:1;grid-row:1" data-lar="${which}|${esc(x.code)}" value="${esc(x.ar||x.code)}" placeholder="عربي">
+    <input class="f" style="padding:8px;font-size:13px;grid-column:1;grid-row:2" data-len="${which}|${esc(x.code)}" value="${esc(x.en||x.code)}" placeholder="EN">
+    <button class="btn sec sm" style="padding:8px;margin:0;grid-column:2;grid-row:1/span 2" data-ltog="${which}|${esc(x.code)}">${x.active===false?'✕':'✓'}</button>
+    <div style="grid-column:1/3;grid-row:3;font-size:10px;color:var(--muted)">${esc(x.code)}</div>
+  </div>`).join('');
+}
+function viewSettings(){
+  const which=window._listPick||'department';
+  return `<h2 class="sec">${t('settings')}</h2>
+  <div class="card">${settingRows()}</div>
+  <p class="note">${t('settingsNote')}</p>
+  <h2 class="sec">${t('lists')}</h2>
+  <div class="card">
+    <select class="f" id="listPick">${Object.keys(LISTLABEL.en).map(k=>`<option value="${k}" ${which===k?'selected':''}>${ll(k)}</option>`).join('')}</select>
+    <div style="margin-top:10px">${listRows(which)}</div>
+    <div class="two" style="margin-top:10px">
+      <input class="f" id="newAr" placeholder="قيمة جديدة بالعربي">
+      <input class="f" id="newEn" placeholder="new value in English">
+    </div>
+    <button class="btn sec" id="addVal">${t('addValue')}</button>
+  </div>
+  <h2 class="sec">${t('missing')}</h2>
+  <div class="card"><a href="#/missing" style="display:flex;justify-content:space-between;align-items:center">
+    <span style="font-weight:800">${t('missingTitle')}</span><b>${missingTotal()}</b></a>
+    <div class="note">${t('missingNote')}</div></div>`;
+}
+function missingGroups(){
+  const noDept=DB.ncrs.filter(n=>!n.dept);
+  const noUnit=[]; const txtExp=[]; const noLoc=[]; const noDesc=[];
+  DB.ncrs.forEach(n=>{
+    if(!n.items.some(i=>i.desc)) noDesc.push(n);
+    n.items.forEach((i,k)=>{
+      if(!i.unit) noUnit.push({n,k});
+      if(i.expiry && !/^\d{4}-\d{2}-\d{2}$/.test(String(i.expiry))) txtExp.push({n,k});
+      if(n.id==='WR30' && k===0 && !i.location) noLoc.push({n,k});
+    });
+  });
+  const closedNoDate=DB.ncrs.filter(n=>n.status==='CLOSED'&&!n.closedDate);
+  const noCat=DB.ncrs.filter(n=>!n.cat);
+  const dupReview=String(setting('duplicate_review','')||'');
+  const dupPair=(!dupReview && DB.ncrs.some(n=>n.id==='WR21') && DB.ncrs.some(n=>n.id==='WR22'))?[{n:DB.ncrs.find(n=>n.id==='WR21')}]:[];
+  return [
+    {k:'dept',label:t('mNoDept'),items:noDept.map(n=>({n}))},
+    {k:'unit',label:t('mNoUnit'),items:noUnit},
+    {k:'expiry',label:t('mTxtExpiry'),items:txtExp},
+    {k:'closed',label:t('mNoCloseDate'),items:closedNoDate.map(n=>({n}))},
+    {k:'desc',label:t('mNoDesc'),items:noDesc.map(n=>({n}))},
+    {k:'cat',label:t('mNoCat'),items:noCat.map(n=>({n}))},
+    {k:'loc',label:t('mNoLoc'),items:noLoc},
+    {k:'dup',label:t('mDup'),items:dupPair}
+  ];
+}
+function missingTotal(){ return missingGroups().reduce((a,g)=>a+g.items.length,0); }
+function viewMissing(){
+  const groups=missingGroups();
+  return `<a class="back" href="#/settings">‹ ${t('settings')}</a>
+  <h2 class="sec">${t('missingTitle')}</h2>
+  <div class="card">
+    <p class="note">${t('missingNote')}</p>
+    ${groups.map(g=>{
+      const first=g.items[0];
+      const focus = g.k==='dept'?'?focus=dept':g.k==='cat'?'?focus=cat':g.k==='closed'?'?focus=close':
+        (g.k==='unit'?'?focus=unit&line='+first?.k:g.k==='loc'?'?focus=loc&line='+first?.k:g.k==='expiry'?'?focus=expiry&line='+first?.k:g.k==='desc'?'?focus=desc&line='+first?.k:'');
+      const link=first?`#/case/${encodeURIComponent(first.n.id)}/edit${focus}`:'#/';
+      const zero=g.items.length===0;
+      return `<div style="padding:11px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center">
+        <span style="flex:1;font-size:14px;font-weight:700">${esc(g.label)}</span>
+        <span style="font-size:16px;font-weight:800;color:${zero?'#15803d':'#b45309'}">${g.items.length}</span>
+        ${zero?'':`<a class="btn sec sm" style="margin:0;padding:8px 12px" href="${link}">${t('goFix')}</a>`}
+      </div>`;}).join('')}
+    <div style="display:flex;justify-content:space-between;padding-top:12px;font-weight:800">
+      <span>${t('openItems')}</span><span>${missingTotal()}</span></div>
+  </div>`;
+}
+function viewEdit(id,focus,line){
+  const n=DB.ncrs.find(x=>x.id===id); if(!n) return `<div class="empty">${t('noResults')}</div>`;
+  const dep=L_('department'),cat=L_('category'),disp=L_('disposition'),tag=L_('tag'),unit=L_('unit'),loc=L_('location'),reason=L_('reason'),ppl=L_('person'),sites=L_('site');
+  return `<a class="back" href="#/case/${encodeURIComponent(id)}">‹ ${t('back')}</a>
+  <h2 class="sec">${t('edit')} ${esc(id)}</h2>
+  <div class="card">
+    <label class="f">${t('dept')}</label>${sel('eDept',dep,{blank:true,sel:n.dept})}
+    <div class="two">
+      <div><label class="f">${t('by')}</label><input class="f" id="eBy" list="ppl2" value="${esc(n.by||'')}"><datalist id="ppl2">${ppl.map(p=>`<option value="${esc(p.code)}">`).join('')}</datalist></div>
+      <div><label class="f">${t('date')}</label><input class="f" id="eDate" type="date" value="${esc(n.date||'')}"></div>
+    </div>
+    <div class="two">
+      <div><label class="f">${t('site')}</label>${sel('eSite',sites,{blank:true,sel:n.site})}</div>
+      <div><label class="f">${t('cat')}</label>${sel('eCat',cat,{blank:true,sel:n.cat})}</div>
+    </div>
+    <div class="two">
+      <div><label class="f">${t('disp')}</label>${sel('eDisp',disp,{sel:n.disp})}</div>
+      <div><label class="f">${t('tag')}</label>${sel('eTag',tag,{sel:n.tag})}</div>
+    </div>
+    <h2 class="sec">${t('items')}</h2>
+    <div id="elines">${n.items.map((it,i)=>`<div class="itline" data-i="${i}">
+      <div class="num">${t('items')} ${i+1}</div>
+      <label class="f">${t('product')}</label><input class="f" data-k="product" value="${esc(it.product||'')}">
+      <div class="two"><div><label class="f">${t('lot')}</label><input class="f" data-k="lot" value="${esc(it.lot||'')}"></div>
+      <div><label class="f">${t('expiry')}</label><input class="f" data-k="expiry" value="${esc(it.expiry||'')}" placeholder="dd/mm/yyyy"></div></div>
+      <div class="two"><div><label class="f">${t('qty')}</label><input class="f" data-k="qty" type="number" step="0.01" value="${it.qty==null?'':esc(it.qty)}"></div>
+      <div><label class="f">${t('unit')}</label><select class="f" data-k="unit"><option value="">${t('none')}</option>${unit.map(u=>`<option value="${esc(u.code)}" ${it.unit===u.code?'selected':''}>${esc(lang==='ar'?(u.ar||u.code):u.code)}</option>`).join('')}</select></div></div>
+      <label class="f">${t('loc')}</label><select class="f" data-k="location"><option value="">${t('none')}</option>${loc.map(l=>`<option value="${esc(l.code)}" ${it.location===l.code?'selected':''}>${esc(lang==='ar'?(l.ar||l.code):l.code)}</option>`).join('')}</select>
+      <label class="f">${t('desc')}</label><input class="f" data-k="desc" value="${esc(it.desc||'')}">
+      <label class="f">${t('reason')}</label><select class="f" data-k="reason"><option value="">${t('none')}</option>${reason.map(r=>`<option value="${esc(r.code)}" ${it.reason===r.code?'selected':''}>${esc(lang==='ar'?(r.ar||r.code):(r.en||r.code))}</option>`).join('')}</select>
+    </div>`).join('')}</div>
+    <button class="btn" id="saveEdit">${t('saveEdit')}</button>
+  </div>`;
+}
+function wireSettings(){
+  document.querySelectorAll('[data-set]').forEach(el=>{
+    el.addEventListener('change',e=>{
+      const k=e.target.dataset.set;
+      const v=e.target.type==='checkbox'?String(e.target.checked):e.target.value;
+      setSetting(k,v); toast(t('saved'));
+      if(k==='default_language'){ lang=v==='en'?'en':'ar'; render(); return; }
+      render();
+    });
+  });
+  if($('#listPick')) $('#listPick').addEventListener('change',e=>{ window._listPick=e.target.value; render(); });
+  document.querySelectorAll('[data-lar],[data-len]').forEach(el=>{
+    el.addEventListener('change',e=>{
+      const key=(e.target.dataset.lar||e.target.dataset.len); const parts=key.split('|');
+      const list=parts[0], code=parts.slice(1).join('|');
+      const arEl=document.querySelector(`[data-lar="${key}"]`), enEl=document.querySelector(`[data-len="${key}"]`);
+      listValue(list,code,arEl?arEl.value:code,enEl?enEl.value:code); toast(t('saved'));
+    });
+  });
+  document.querySelectorAll('[data-ltog]').forEach(el=>{
+    el.addEventListener('click',e=>{ e.preventDefault(); const parts=e.currentTarget.dataset.ltog.split('|');
+      toggleList(parts[0],parts.slice(1).join('|')); render(); });
+  });
+  if($('#addVal')) $('#addVal').addEventListener('click',()=>{
+    const ar=$('#newAr').value.trim(), en=$('#newEn').value.trim();
+    if(!ar&&!en){ toast(t('needName'),true); return; }
+    const code=(en||ar);
+    listValue(window._listPick||'department', code, ar||code, en||code); toast(t('saved')); render();
+  });
+}
+function wireEdit(id){
+  const n=DB.ncrs.find(x=>x.id===id); if(!n) return;
+  if($('#saveEdit')) $('#saveEdit').addEventListener('click',()=>{
+    const g=s=>{const e=$(s);return e?e.value.trim():'';};
+    const before=JSON.stringify({dept:n.dept,cat:n.cat,by:n.by,site:n.site,disp:n.disp,tag:n.tag,date:n.date,items:n.items});
+    n.dept=g('#eDept'); n.cat=g('#eCat'); n.by=g('#eBy'); n.site=g('#eSite'); n.disp=g('#eDisp'); n.tag=g('#eTag'); n.date=g('#eDate')||n.date;
+    n.items=[...document.querySelectorAll('#elines .itline')].map((el,i)=>{
+      const o={line:i+1}; el.querySelectorAll('[data-k]').forEach(f=>o[f.dataset.k]=f.value);
+      o.qty=o.qty===''?null:Number(o.qty); return o;
+    });
+    const after=JSON.stringify({dept:n.dept,cat:n.cat,by:n.by,site:n.site,disp:n.disp,tag:n.tag,date:n.date,items:n.items});
+    if(before!==after) act(n,'edit','','',t('edited'),'');
+    save(); toast(t('saved')); go('#/case/'+encodeURIComponent(n.id));
+  });
+}
+
+/* ---------- print / PDF ---------- */
+function fillPrint(n){
+  const rows=n.items.map((i,k)=>`<tr><td>${k+1}</td><td>${esc(i.product||'')}</td><td>${esc(i.lot||'')}</td>
+    <td>${esc(expText(i.expiry))}</td><td>${esc(i.location||'')}</td><td style="text-align:right">${i.qty==null?'':i.qty} ${esc(i.unit||'')}</td>
+    <td>${esc(i.desc||'')}</td></tr>`).join('');
+  document.getElementById('print').innerHTML=`
+   <div class="ph">
+     <div><h3>QUALITY NON-CONFORMANCE REPORT — QF-04-05</h3>
+       <div class="meta">United Arab Food Industries — Quality Department</div></div>
+     <div class="meta" style="text-align:right">NCR No: <b>${esc(n.id)}</b><br>Reported: ${fmtDate(n.date)}<br>Status: ${esc(n.status)}</div>
+   </div>
+   <table><tbody>
+     <tr><th style="width:18%">Department</th><td>${esc(n.dept||'')}</td><th style="width:18%">Reported by</th><td>${esc(n.by||'')}</td></tr>
+     <tr><th>Site / warehouse</th><td>${esc(n.site||'')}</td><th>Material category</th><td>${esc(n.cat||'')}</td></tr>
+     <tr><th>Disposition</th><td>${esc(n.disp||'')}</td><th>Physical tag</th><td>${esc(n.tag||'')}</td></tr>
+   </tbody></table>
+   <table><thead><tr><th>#</th><th>Product / material</th><th>Lot</th><th>Expiry</th><th>Location</th><th style="text-align:right">Qty</th><th>Nonconformity</th></tr></thead>
+     <tbody>${rows}</tbody></table>
+   <table><tbody>
+     <tr><th style="width:25%">QM approval</th><td>${esc(n.qmBy||'')} ${n.qmDate?('· '+fmtDate(n.qmDate)):''}</td>
+         <th style="width:25%">Signed document</th><td>${esc(n.signedDoc||'')}</td></tr>
+     <tr><th>Closed by</th><td>${esc(n.closedBy||'')} ${n.closedDate?('· '+fmtDate(n.closedDate)):''}</td>
+         <th>Remaining qty</th><td>${n.remQty?esc(n.remQty)+' '+esc(n.remUnit||''):'—'} ${n.remNote?('· '+esc(n.remNote)):''}</td></tr>
+   </tbody></table>
+   <div class="sig">
+     <div>Prepared by (Quality)${lang==='ar'?'<span class="ar">إعداد الجودة</span>':''}</div>
+     <div>Quality Manager${lang==='ar'?'<span class="ar">مدير الجودة</span>':''}</div>
+     <div>Safety${lang==='ar'?'<span class="ar">السلامة</span>':''}</div>
+     <div>Finance${lang==='ar'?'<span class="ar">المالية</span>':''}</div>
+   </div>
+   <div class="foot">Printed ${new Date().toLocaleDateString('en-GB')} · ${esc(n.id)} · Photos attached: ${(n.photos||[]).length} · trial build</div>`;
+}
+function printCase(id){ const n=DB.ncrs.find(x=>x.id===id); if(!n) return; fillPrint(n); window.print(); }
+/* ---------- router ---------- */
+function render(){
+  const h=location.hash.replace(/^#/,'')||'/';
+  const [path,qs]=h.split('?'); const p=new URLSearchParams(qs||'');
+  document.documentElement.dir=lang==='ar'?'rtl':'ltr'; document.documentElement.lang=lang;
+  document.title=(lang==='ar'?'سجل عدم المطابقة — QF-04-05':'NCR Register — QF-04-05');
+  const ttlEl=$('#ttl'); if(ttlEl) ttlEl.innerHTML=(lang==='ar'?'سجل عدم المطابقة':'NCR Register')+'<span class="sub">'+(lang==='ar'?'QF-04-05 — إدارة الجودة':'QF-04-05 — Quality Department')+'</span>';
+  $('#pvtxt').textContent=lang==='ar'
+    ?'نسخة تجريبية — البيانات تُحفظ على هذا الجهاز فقط.'
+    :'Trial build — data you add stays on this device.';
+  let html='';
+  if(/^\/case\/[^/]+\/edit/.test(path)) html=viewEdit(decodeURIComponent(path.split('/')[2]), p.get('focus'), p.get('line'));
+  else if(path.startsWith('/case/')) html=viewCase(decodeURIComponent(path.slice(6)));
+  else if(path.startsWith('/list')) html=viewList(p);
+  else if(path.startsWith('/new')) html=viewNew();
+  else if(path.startsWith('/settings')) html=viewSettings();
+  else if(path.startsWith('/missing')) html=viewMissing();
+  else html=viewDash();
+  $('#app').innerHTML=html;
+  const ICO={home:'<path d="M3 10.6 12 3.2l9 7.4"/><path d="M5.6 9.6V20.8h12.8V9.6"/>',
+    cases:'<rect x="4" y="4.5" width="16" height="15.5" rx="3.4"/><path d="M8 9.5h8M8 13.2h8M8 16.9h5"/>',
+    newc:'<circle cx="12" cy="12" r="8.6"/><path d="M12 8.3v7.4M8.3 12h7.4"/>',
+    settings:'<circle cx="12" cy="12" r="3.2"/><path d="M19.5 14.4a1.8 1.8 0 0 0 .36 1.98l.07.06a2.1 2.1 0 1 1-2.97 2.97l-.06-.07a1.8 1.8 0 0 0-1.98-.36 1.8 1.8 0 0 0-1.1 1.65v.17a2.1 2.1 0 1 1-4.2 0v-.09a1.8 1.8 0 0 0-1.18-1.65 1.8 1.8 0 0 0-1.98.36l-.06.07A2.1 2.1 0 1 1 3.4 16.5l.07-.06a1.8 1.8 0 0 0 .36-1.98 1.8 1.8 0 0 0-1.65-1.1H2.1a2.1 2.1 0 1 1 0-4.2h.09A1.8 1.8 0 0 0 3.84 8a1.8 1.8 0 0 0-.36-1.98L3.4 5.96A2.1 2.1 0 1 1 6.37 3l.06.07a1.8 1.8 0 0 0 1.98.36H8.5a1.8 1.8 0 0 0 1.1-1.65V1.6a2.1 2.1 0 1 1 4.2 0v.09a1.8 1.8 0 0 0 1.1 1.65 1.8 1.8 0 0 0 1.98-.36l.06-.07A2.1 2.1 0 1 1 19.9 5.9l-.07.06a1.8 1.8 0 0 0-.36 1.98v.09a1.8 1.8 0 0 0 1.65 1.1h.17a2.1 2.1 0 1 1 0 4.2h-.09a1.8 1.8 0 0 0-1.65 1.1z"/>'};
+  $('#nav').innerHTML=[['#/','home'],['#/list','cases'],['#/new','newc'],['#/settings','settings']]
+    .map(([href,k])=>`<a href="${href}" class="${h===href||(href!=='#/'&&h.startsWith(href))?'on':''}"><svg viewBox="0 0 24 24">${ICO[k]}</svg>${t(k)}</a>`).join('');
+  wire();
+  if(/^\/case\/[^/]+\/edit/.test(path)) wireEdit(decodeURIComponent(path.split('/')[2]));
+  else if(path.startsWith('/case/')) wireCase(decodeURIComponent(path.slice(6)));
+  if(path.startsWith('/settings')) wireSettings();
+}
+function wire(){
+  const q=$('#q'); if(q) q.addEventListener('input',e=>{const v=e.target.value.trim(); if(v.length>1) go('#/list?q='+encodeURIComponent(v));});
+  const q2=$('#q2'); if(q2) q2.addEventListener('input',e=>{const v=e.target.value.trim(); if(v.length>1) go('#/list?q='+encodeURIComponent(v));});
+  document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{const f=c.dataset.f;go('#/list'+(f?'?f='+f:''));}));
+  if($('#lines')){
+    $('#lines').addEventListener('input',touchDraft);
+    $('#lines').addEventListener('change',touchDraft);
+    ['fDept','fBy','fDate','fSite','fCat','fDisp','fTag','fNotes'].forEach(id=>{const el=$('#'+id); if(el){el.addEventListener('input',touchDraft);el.addEventListener('change',touchDraft);}});
+    $('#addLine').addEventListener('click',()=>{
+      const i=document.querySelectorAll('#lines .itline').length;
+      const lists={unit:L_('unit'),loc:L_('location'),reason:L_('reason')};
+      const w=document.createElement('div'); w.innerHTML=lineHTML(i,{},lists);
+      $('#lines').appendChild(w.firstElementChild); touchDraft();
+    });
+    $('#lines').addEventListener('click',e=>{
+      if(e.target.dataset.del){ const lines=document.querySelectorAll('#lines .itline'); if(lines.length>1){ e.target.closest('.itline').remove(); touchDraft(); } else toast(t('reqItem'),true); }
+    });
+    $('#saveCase').addEventListener('click',saveCase);
+    $('#clearDraft').addEventListener('click',()=>{ try{localStorage.removeItem(DKEY);}catch(e){} toast(t('clearDraft')); go('#/new'); render(); });
+  }
+}
+const lb=$('#langBtn'); if(lb) lb.addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';render();});
+window.addEventListener('hashchange',render);
+render();
+(function(){const m=(location.search.match(/[?&]print=([^&]+)/)||[])[1]; if(m){const n=DB.ncrs.find(x=>x.id===decodeURIComponent(m)); if(n) fillPrint(n);}})();
+</script>
+<div id="draftbadge" style="display:table;margin:22px auto 26px;background:#ff9f0a;color:#1d1d1f;font:800 10.5px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Tahoma,Arial,sans-serif;padding:5px 10px;border-radius:999px;opacity:.92;pointer-events:none">نسخة تجريبية — غير منشورة</div>
+<footer style="margin:18px auto 24px;text-align:center;font-size:11px;font-weight:600;color:#8e8e93;opacity:.85">Design by Khaled Eltony</footer>
+</body>
+</html>
