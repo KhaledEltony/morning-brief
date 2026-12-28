@@ -71,6 +71,9 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 
 .qh{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}
 .qgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}
 .qgrid label{display:block;font-size:12px;font-weight:800;color:var(--grey)}
+.qgrid1{display:grid;grid-template-columns:1fr}
+.qgrid1 label{display:block;font-size:12px;font-weight:800;color:var(--grey)}
+.qgrid1 input{margin-top:4px;font-size:17px;font-weight:800;text-align:center}
 .qgrid input{margin-top:4px;font-size:16px;font-weight:800;text-align:center}
 .qout{grid-column:1/-1;font-size:12.5px;font-weight:800;color:var(--grey)}
 .qout b{color:var(--blue)}
@@ -84,21 +87,12 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 
 .page{width:210mm;height:297mm;background:#fff;padding:6mm;display:grid;gap:3mm;box-shadow:0 2px 10px #0004;color:#000}
 .page.p4{grid-template-rows:repeat(4,1fr)}
 .page.p5{grid-template-rows:repeat(5,1fr)}
-.lbl{display:flex;gap:3mm;align-items:center;border:0.3mm dashed #999;padding:2.5mm;overflow:hidden;--s:1;background:#fff;color:#000;min-height:0}
-.p5 .lbl{--s:.86}
-.lmain{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7mm;text-align:center}
-.lhd{display:flex;justify-content:space-between;width:100%;font-size:calc(6.6pt*var(--s));font-weight:900;letter-spacing:.08em;color:#333;line-height:1}
-.len{font-size:calc(10pt*var(--s));font-weight:800;line-height:1.15;overflow-wrap:anywhere;max-width:100%}
-.lar{font-size:calc(10.5pt*var(--s));font-weight:700;line-height:1.2;overflow-wrap:anywhere;max-width:100%}
-.lrule{width:70%;border-top:0.25mm solid #bbb}
-.lbc{line-height:0;max-width:100%}
-.lbc svg{height:calc(9mm*var(--s));width:auto;max-width:100%}
-.lcode{font-size:calc(11pt*var(--s));font-weight:900;direction:ltr;letter-spacing:.4pt;line-height:1}
-.qbox{width:32mm;height:29mm;border:0.8mm solid #000;border-radius:2mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6mm;padding:1mm;overflow:hidden}
-.p5 .qbox{width:26mm;height:22mm}
-.qlab{font-size:calc(6pt*var(--s));font-weight:900;letter-spacing:.14em;line-height:1}
-.qv{font-size:calc(15pt*var(--s));font-weight:900;direction:ltr;line-height:1}
-.qu{font-size:calc(7pt*var(--s));font-weight:700;line-height:1;max-width:100%;overflow:hidden}
+.lbl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6mm;border:0.3mm dashed #999;padding:3mm;overflow:hidden;--s:1;background:#fff;color:#000;min-height:0;text-align:center}
+.lcode{font-size:calc(34pt*var(--s));font-weight:900;direction:ltr;letter-spacing:1.2pt;line-height:1}
+.lbc{line-height:0;max-width:96%}
+.lbc svg{height:calc(16mm*var(--s));width:auto;max-width:100%}
+.len{font-size:calc(15pt*var(--s));font-weight:800;line-height:1.2;overflow-wrap:anywhere;max-width:100%}
+.lar{font-size:calc(16pt*var(--s));font-weight:800;line-height:1.2;overflow-wrap:anywhere;max-width:100%}
 .note{font-size:12.5px;color:var(--grey);line-height:1.7;margin:8px 2px 0}
 .warn{color:#c93400;font-weight:800}
 @media (prefers-color-scheme:dark){ .warn{color:#ff9f0a} }
@@ -177,19 +171,14 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 
 
     <div id="stepQty" style="display:none">
       <div class="stephead">
-        <span class="ttl">الكميات والستاندرد</span>
+        <span class="ttl">عدد الليبلات</span>
         <button class="btn ghost" onclick="goStep('list')">رجوع</button>
       </div>
       <div class="quick">
-        <button class="btn ghost" onclick="fillAll('bal')">الكمية = رصيد المخزن</button>
         <button class="btn ghost" onclick="fillAll('one')">ليبل واحد لكل صنف</button>
       </div>
-      <div class="card" style="padding:10px">
-        <label class="t">عدد الليبلات في ورقة A4</label>
-        <div class="chips" id="sizeChips"></div>
-      </div>
       <div id="qtyList"></div>
-      <div class="note">عدد الليبلات لكل صنف = الكمية ÷ ستاندرد الباليت، والباقي في ليبل أخير.</div>
+      <div class="note">أربعة ليبلات في ورقة A4، والليبل فيه الكود والباركود والوصف.</div>
     </div>
 
     <div id="stepPrev" style="display:none">
@@ -348,7 +337,7 @@ function loadData(){
 }
 
 /* ================= حالة ================= */
-var ST={tab:'labels',step:'list',q:'',wh:'',ty:'',sel:{},qty:{},std:{},size:4};
+var ST={tab:'labels',step:'list',q:'',wh:'',ty:'',sel:{},cnt:{}};
 var SELN=0;
 
 function setTab(t){
@@ -445,66 +434,46 @@ function clearSel(){ ST.sel={}; SELN=0; renderList();
 
 function renderAll(){ chipsHTML(); renderList(); }
 
-/* ================= خطوة الكميات ================= */
-function goStep(s){
-  ST.step=s;
-  document.getElementById('stepList').style.display=(s==='list'?'':'none');
-  document.getElementById('stepQty').style.display=(s==='qty'?'':'none');
-  document.getElementById('stepPrev').style.display=(s==='prev'?'':'none');
-  document.getElementById('bar').style.display=(s==='list'&&SELN>0?'flex':'none');
-  document.getElementById('prevBar').style.display=(s==='prev'?'flex':'none');
-  if(s==='qty') renderQty();
-  if(s==='prev') buildPages();
-  if(s!=='qty'){ var qs=document.getElementById('qtySum'); if(qs) qs.style.display='none'; }
+/* ================= خطوة عدد الليبلات ================= */
+function goStep(st){
+  ST.step=st;
+  document.getElementById('stepList').style.display=(st==='list'?'':'none');
+  document.getElementById('stepQty').style.display=(st==='qty'?'':'none');
+  document.getElementById('stepPrev').style.display=(st==='prev'?'':'none');
+  document.getElementById('bar').style.display=(st==='list'&&SELN>0?'flex':'none');
+  document.getElementById('prevBar').style.display=(st==='prev'?'flex':'none');
+  if(st==='qty') renderQty();
+  if(st==='prev') buildPages();
+  if(st!=='qty'){ var qs=document.getElementById('qtySum'); if(qs) qs.style.display='none'; }
   window.scrollTo(0,0);
 }
-function setSize(n){ ST.size=n; if(ST.step==='qty') renderQty(); else if(ST.step==='prev') buildPages(); }
-function selectedItems(){
-  return ITEMS.filter(function(it){return ST.sel[it.code];});
-}
+function selectedItems(){ return ITEMS.filter(function(it){return ST.sel[it.code];}); }
+
 function renderQty(){
   var arr=selectedItems();
   if(!arr.length){ document.getElementById('qtyList').innerHTML='<div class="empty">لم تحدد أي صنف.</div>'; return; }
   var html='';
   arr.forEach(function(it){
-    var b=Math.round(balOf(it)*1000)/1000;
-    if(ST.qty[it.code]==null) ST.qty[it.code]=(b>0?b:'');
-    if(ST.std[it.code]==null) ST.std[it.code]=(b>0?b:'');
+    if(ST.cnt[it.code]==null) ST.cnt[it.code]=1;
     html+='<div class="qrow" data-code="'+esc(it.code)+'">'
       +'<div class="qh"><span class="icode">'+esc(it.code)+'</span>'
       +'<span class="idesc">'+esc(it.desc||'')+'</span>'
-      +(it.descAr?'<span class="idesc ar">'+esc(it.descAr)+'</span>':'')
-      +'<span class="ibal">رصيد '+(ST.wh||'الإجمالي')+': <b>'+fmt(b)+'</b> '+esc(it.uom||'')+'</span></div>'
-      +'<div class="qgrid">'
-      +'<label>الكمية<input type="number" inputmode="numeric" min="0" step="any" value="'+(ST.qty[it.code])+'" oninput="setQ(\''+esc(it.code)+'\',\'qty\',this.value)"></label>'
-      +'<label>ستاندرد الباليت<input type="number" inputmode="numeric" min="0" step="any" value="'+(ST.std[it.code])+'" oninput="setQ(\''+esc(it.code)+'\',\'std\',this.value)"></label>'
-      +'<div class="qout" id="o_'+esc(it.code)+'"></div>'
-      +'</div></div>';
+      +(it.descAr?'<span class="idesc ar">'+esc(it.descAr)+'</span>':'')+'</div>'
+      +'<div class="qgrid1"><label>عدد الليبلات<input type="number" inputmode="numeric" min="1" step="1" value="'+ST.cnt[it.code]+'" oninput="setN(\''+esc(it.code)+'\',this.value)"></label></div>'
+      +'</div>';
   });
   document.getElementById('qtyList').innerHTML=html;
-  arr.forEach(function(it){ updRow(it.code); });
-  var sc=document.getElementById('sizeChips');
-  if(sc) sc.innerHTML=[4,5].map(function(n){
-    return '<button class="chip'+(ST.size===n?' on':'')+'" onclick="setSize('+n+')">'+n+' ليبلات</button>';
-  }).join('');
   updBarQty();
 }
-function planOf(code){
-  var q=parseFloat(ST.qty[code]), s=parseFloat(ST.std[code]);
-  if(!(q>0)||!(s>0)) return null;
-  var full=Math.floor(q/s), rem=Math.round((q-full*s)*100)/100;
-  return {q:q,s:s,full:full,rem:rem,n:full+(rem>0?1:0)};
+function cntOf(code){
+  var n=parseInt(ST.cnt[code],10);
+  if(!(n>0)) return 0;
+  return Math.min(n,200);
 }
-function setQ(code,k,v){ ST[k][code]=v; updRow(code); updBarQty(); }
-function updRow(code){
-  var el=document.getElementById('o_'+code); if(!el) return;
-  var p=planOf(code);
-  if(!p){ el.innerHTML='<span class="warn">اكتب الكمية والستاندرد</span>'; return; }
-  el.innerHTML='عدد الليبلات: <b>'+p.n+'</b>'+(p.rem>0?(' ('+p.full+' × '+fmt(p.s)+' + أخير '+fmt(p.rem)+')'):'');
-}
+function setN(code,v){ ST.cnt[code]=v; updBarQty(); }
 function updBarQty(){
   var arr=selectedItems(),labels=0;
-  arr.forEach(function(it){ var p=planOf(it.code); if(p) labels+=p.n; });
+  arr.forEach(function(it){ labels+=cntOf(it.code); });
   var sum=document.getElementById('qtySum');
   if(!sum){
     sum=document.createElement('div'); sum.className='bar noprint'; sum.id='qtySum';
@@ -514,56 +483,46 @@ function updBarQty(){
   }
   sum.style.display=(ST.step==='qty'?'flex':'none');
   var t=document.getElementById('qtySumTxt');
-  if(t) t.innerHTML='الإجمالي: <span>'+labels+'</span> ليبل · '+Math.ceil(labels/ST.size)+' ورقة';
+  if(t) t.innerHTML='الإجمالي: <span>'+labels+'</span> ليبل · '+Math.ceil(labels/4)+' ورقة';
 }
 function fillAll(mode){
-  selectedItems().forEach(function(it){
-    var b=Math.round(balOf(it)*1000)/1000;
-    if(b>0){ ST.qty[it.code]=b; ST.std[it.code]=b; }
-    else if(mode==='one'){ ST.qty[it.code]=ST.qty[it.code]||''; ST.std[it.code]=ST.std[it.code]||''; }
-  });
+  selectedItems().forEach(function(it){ ST.cnt[it.code]=1; });
   renderQty();
 }
 
 /* ================= بناء الليبلات ================= */
-function labelHTML(it,qty){
+function labelHTML(it){
   var code=esc(it.code);
   var descEn=it.desc||'', descAr=it.descAr||'';
   if(!descAr && /[\u0600-\u06FF]/.test(descEn)){ descAr=descEn; descEn=''; }
-  var q=fmt(qty);
   return '<div class="lbl">'
-    +'<div class="lmain">'
-    +'<div class="lhd"><span>BIN CARD</span><span>كارت الصنف</span></div>'
-    +(descEn?'<div class="len">'+esc(descEn)+'</div><div class="lrule"></div>':'')
-    +'<div class="lar">'+(descAr?esc(descAr):'&nbsp;')+'</div>'
-    +'<div class="lbc" data-code="'+code+'"></div>'
     +'<div class="lcode">'+code+'</div>'
-    +'</div>'
-    +'<div class="qbox"><div class="qlab">QTY</div><div class="qv">'+q+'</div>'+(it.uom?'<div class="qu">'+esc(it.uom)+'</div>':'')+'</div>'
+    +'<div class="lbc" data-code="'+code+'"></div>'
+    +(descEn?'<div class="len">'+esc(descEn)+'</div>':'')
+    +'<div class="lar">'+(descAr?esc(descAr):'&nbsp;')+'</div>'
     +'</div>';
 }
 function buildPages(){
-  var arr=selectedItems(), labels=[],bad=[];
+  var arr=selectedItems(), labels=[], bad=0;
   arr.forEach(function(it){
-    var p=planOf(it.code);
-    if(!p){ bad.push(it.code); return; }
-    for(var i=0;i<p.full;i++) labels.push({it:it,q:p.s});
-    if(p.rem>0) labels.push({it:it,q:p.rem});
+    var n=cntOf(it.code);
+    if(!n){ bad++; return; }
+    for(var i=0;i<n;i++) labels.push(it);
   });
-  var per=ST.size, pages=Math.ceil(labels.length/per), html='',pg,k,j;
+  var per=4, pages=Math.ceil(labels.length/per), html='',pg,k,j;
   for(pg=0;pg<pages;pg++){
-    html+='<div class="page '+(per===5?'p5':'p4')+'">';
+    html+='<div class="page p4">';
     for(k=0;k<per;k++){
       j=pg*per+k;
-      if(j<labels.length) html+=labelHTML(labels[j].it,labels[j].q);
+      if(j<labels.length) html+=labelHTML(labels[j]);
       else html+='<div class="lbl" style="border-color:transparent"></div>';
     }
     html+='</div>';
   }
-  document.getElementById('pages').innerHTML=html||'<div class="empty">لا توجد ليبلات — راجع الكميات.</div>';
+  document.getElementById('pages').innerHTML=html||'<div class="empty">لا توجد ليبلات — راجع العدد.</div>';
   document.getElementById('pvInfo').textContent=labels.length+' ليبل · '+pages+' ورقة A4';
   var ps=document.getElementById('prevSum'); if(ps) ps.textContent=labels.length+' ليبل · '+pages+' ورقة';
-  if(bad.length) document.getElementById('pvInfo').textContent+=' · '+bad.length+' صنف بلا كمية';
+  if(bad) document.getElementById('pvInfo').textContent+=' · '+bad+' صنف بلا عدد';
   barcodes(); fitLabels(); scalePages();
 }
 function barcodes(){
