@@ -796,8 +796,9 @@
       page.id = 'signPageRule';
       page.textContent = `@page { size: ${size} ${orient}; margin: 8mm; }`;
       document.head.appendChild(page);
-      let one = `<div class="sign-print-page" style="grid-template-rows:repeat(${rep},1fr)">`;
-      for (let i = 0; i < rep; i++) one += `<div class="sign-item">${txt}</div>`;
+      const fs = (signPrintFontMm(txt, rep) * 0.96).toFixed(1);
+      let one = `<div class="sign-print-page" style="grid-template-rows:repeat(${rep},minmax(0,1fr))">`;
+      for (let i = 0; i < rep; i++) one += `<div class="sign-item" style="font-size:${fs}mm;line-height:1.15;word-break:normal;overflow-wrap:anywhere;overflow:hidden;min-height:0">${txt}</div>`;
       one += '</div>';
       area.innerHTML = one;
     } else {
@@ -819,10 +820,14 @@
     renderSignPreview();
   }
 
-  function fitFont(text, rep) {
-    const len = Math.max(6, text.length);
-    const base = Math.floor(560 / Math.sqrt(len) / (1 + (rep - 1) * 0.35));
-    return Math.max(18, Math.min(120, base));
+  const SIGN_MM = { A4: [210, 297], A5: [148, 210], A3: [297, 420] };
+
+  function signPageMm() {
+    const size = document.getElementById('signSize').value;
+    const orient = document.getElementById('signOrient').value;
+    let w = SIGN_MM[size][0], h = SIGN_MM[size][1];
+    if (orient === 'landscape') { const t = w; w = h; h = t; }
+    return { w: w - 16, h: h - 16 };
   }
 
   function renderSignPreview() {
@@ -831,9 +836,46 @@
     const size = document.getElementById('signSize').value;
     const orient = document.getElementById('signOrient').value;
     const box = document.getElementById('signPreview');
+    box.style.gridTemplateRows = `repeat(${rep}, 1fr)`;
     box.innerHTML = Array.from({ length: rep }, () =>
-      `<div class="sign-item" style="font-size:${fitFont(txt, rep)}px">${txt}</div>`).join('');
+      `<div class="sign-item"><span>${txt}</span></div>`).join('');
+    const mm = signPageMm();
+    const items = box.querySelectorAll('.sign-item');
+    items.forEach(item => {
+      const span = item.querySelector('span');
+      let lo = 8, hi = 200;
+      for (let i = 0; i < 12; i++) {
+        const mid = (lo + hi) / 2;
+        span.style.fontSize = mid + 'px';
+        const fits = item.scrollHeight <= item.clientHeight + 1 &&
+                     span.getBoundingClientRect().width <= item.clientWidth - 8;
+        if (fits) lo = mid; else hi = mid;
+      }
+      span.style.fontSize = Math.floor(lo) + 'px';
+    });
     document.getElementById('signMetaBadge').textContent = `${size} • ${orient === 'portrait' ? 'طولي' : 'عرضي'} • ${rep}×`;
+  }
+
+  const MM_PX = 3.7795;
+
+  function signPrintFontMm(txt, rep) {
+    const mm = signPageMm();
+    const boxWpx = mm.w * MM_PX;
+    const boxHpx = ((mm.h - (rep - 1) * 5) / rep) * MM_PX;
+    const probe = document.createElement('div');
+    probe.style.cssText = `position:absolute;left:-9999px;top:0;width:${boxWpx}px;height:${boxHpx}px;` +
+      'display:grid;place-items:center;text-align:center;font-weight:900;line-height:1.15;' +
+      'padding:18px;box-sizing:border-box;overflow:hidden;';
+    probe.textContent = txt;
+    document.body.appendChild(probe);
+    let lo = 8, hi = boxHpx;
+    for (let i = 0; i < 16; i++) {
+      const mid = (lo + hi) / 2;
+      probe.style.fontSize = mid + 'px';
+      if (probe.scrollHeight <= boxHpx + 1) lo = mid; else hi = mid;
+    }
+    document.body.removeChild(probe);
+    return Math.floor(lo) / MM_PX;
   }
 
   const SIGN_KEY = 'draft_ai_signs';
