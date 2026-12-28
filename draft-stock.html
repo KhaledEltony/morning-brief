@@ -318,6 +318,18 @@ body.lbprinting header{display:none!important}
 .card.low .rcov,.card.low .rcov span{color:#ff9f0a}
 .card.crit .rover{color:#ff5a5f}
 .card.low .rover{color:#ff9f0a}
+
+/* ===== الوضع الفاتح (نفس البنية) — المسودة ===== */
+@media (prefers-color-scheme: light){
+  :root{--bg:#f5f5f7;--card:#ffffff;--card2:#f0f1f4;--line:#e3e4e9;--txt:#1d1d1f;--dim:#6e6e73;
+        --gold:#8a6d1f;--red:#d70015;--orange:#b25000;--green:#1a7f4b}
+  header{background:rgba(245,245,247,.92)}
+  .back{color:#fff}
+  .iconbtn,.menu,.hamb{background:var(--card);color:var(--txt);border-color:var(--line)}
+  header .iconbtn{background:#fff;color:#1d1d1f}
+  .back:active{background:#e8e9ee}
+  .card.crit{background:linear-gradient(180deg,rgba(215,0,21,.06),var(--card))}
+}
 </style>
 <link rel="stylesheet" href="draft-theme.css?v=1">
 </head>

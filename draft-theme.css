@@ -43,3 +43,8 @@ a{color:inherit}
   body{background:#fff !important;color:#000 !important}
   .card,.panel,.box,.tile,.stat,.kpi,.sheet,.blk,.sec,.act,.head{box-shadow:none !important;border-color:#ddd !important}
 }
+
+/* منع أي حقل أو صف من توسيع الصفحة على الموبايل */
+input,select,textarea{min-width:0;max-width:100%}
+.search input,.sw input{min-width:0}
+body{overflow-x:hidden}
