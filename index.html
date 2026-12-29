@@ -1246,7 +1246,14 @@ body.ordering .card::after{content:"";position:absolute;inset:0;border-radius:in
 
     html += '<p class="sec">المتابعة</p>' + (follow.length
       ? follow.map(function (a) { return row(a, false); }).join('')
-      : '<div class="side-empty">لا توجد متابعة مفتوحة.</div>');
+      : '<div class="side-empty">لا توجد متابعة مفتوحة.<a class="card" href="print-unified.html">
+        <div class="crow">
+          <div class="ic b" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 14h12v7H6z"></path></svg></div>
+          <div><p class="tt">طباعة الليبلات واللافتات</p><p class="sub">ليبلات المخزن واللافتات في تطبيق واحد</p></div>
+        </div>
+        <div class="go"><span>افتح التطبيق</span><span class="arr" aria-hidden="true">‹</span></div>
+      </a>
+</div>');
 
     if (open.length) {
       html += '<p class="sec">مشاريع شغالة</p>' + open.map(function (p) {
@@ -1343,21 +1350,12 @@ body.ordering .card::after{content:"";position:absolute;inset:0;border-radius:in
   });
 })();
 </script>
-
-
     <h2 class="secttl">تجارب</h2>
     <div class="expgrid">
       <a class="card" href="https://khaledeltony.github.io/ncr-demo/" target="_blank" rel="noopener">
         <div class="crow">
           <div class="ic t" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9L12 3z"></path><path d="M12 12 3 7.5M12 12l9-4.5M12 12v9"></path></svg></div>
           <div><p class="tt">NCR — نموذج عدم مطابقة</p><p class="sub">تجربة · البيانات على الجهاز فقط</p></div>
-        </div>
-        <div class="go"><span>افتح التجربة</span><span class="arr" aria-hidden="true">‹</span></div>
-      </a>
-      <a class="card" href="draft-print-unified.html">
-        <div class="crow">
-          <div class="ic b" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 14h12v7H6z"></path></svg></div>
-          <div><p class="tt">طباعة موحّدة (تجربة)</p><p class="sub">تجربة · ليبلات ولافتات في صفحة واحدة</p></div>
         </div>
         <div class="go"><span>افتح التجربة</span><span class="arr" aria-hidden="true">‹</span></div>
       </a>
@@ -1502,7 +1500,7 @@ body.ordering .card::after{content:"";position:absolute;inset:0;border-radius:in
     "sap-codes.html": "APP-09",
     "https://khaledeltony.github.io/morning-brief/warehouse.html": "APP-10",
     "https://khaledeltony.github.io/ncr-demo/": "APP-11",
-    "draft-print-unified.html": "APP-12"
+    "print-unified.html": "APP-12"
   };
   function key(c){
     var h = c.getAttribute && c.getAttribute("href");
