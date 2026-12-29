@@ -542,6 +542,15 @@ html[data-theme="dark"] .kpi-label,html[data-theme="dark"] .kpi-sub{color:var(--
 <meta name="kpd-live" content="1">
 </head>
 <body>
+<style id="kpbar-inline">
+#kpTopBar{position:sticky;top:0;z-index:2147482900;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;margin:0;box-sizing:border-box;width:100%;background:color-mix(in srgb,var(--bg,#f5f5f7) 86%,transparent);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid rgba(16,24,40,.06)}
+#kpTopBar a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;min-width:38px;border-radius:12px;background:#0071e3;color:#fff;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 5px rgba(0,113,227,.28),0 8px 18px rgba(0,113,227,.20);flex:0 0 auto;line-height:1;font-size:0;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#kpTopBar a svg{width:19px;height:19px;display:block}
+#kpTopBar a:active{transform:translateY(1px)}
+@media print{#kpTopBar{display:none!important}}
+</style>
+<div id="kpTopBar"><a href="https://khaledeltony.github.io/morning-brief/index.html" title="رجوع إلى البورتال" aria-label="رجوع إلى البورتال"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></a></div>
+
 
 <header class="topbar">
   <div class="brand">
@@ -3507,6 +3516,6 @@ html[data-theme="dark"] .kpi-label,html[data-theme="dark"] .kpi-sub{color:var(--
 <script src="https://khaledeltony.github.io/morning-brief/portal-nav.js?v=2" defer></script>
 <script src="https://khaledeltony.github.io/morning-brief/sap-sql-panel.js?v=9" data-ref="STOCK-1,SALES-2,SALES-1" defer></script>
 <footer style="margin:18px auto 24px;text-align:center;font-size:11px;font-weight:600;color:#8e8e93;opacity:.85">Design by Khaled Eltony</footer>
-<script src="draft-design.js?v=1" defer></script>
+<script src="draft-design.js?v=3" defer></script>
 </body>
 </html>
