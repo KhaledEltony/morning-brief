@@ -36,6 +36,7 @@
       '<div class="crow">' +
         '<div class="ic" aria-hidden="true">' + ICON + '</div>' +
         '<div>' +
+          '<p class="lastup" data-upd="2026-12-25" data-repo="KhaledEltony/orders-form-x7k2m9" data-path="index.html">آخر تحديث: 25/12/2026</p>' +
           '<p class="tt">تطبيق الطلبيات</p>' +
           '<p class="sub">تسجيل الطلبيات وتأكيدها والشحن والجرد</p>' +
         '</div>' +
