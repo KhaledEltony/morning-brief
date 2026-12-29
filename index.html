@@ -1323,23 +1323,7 @@ body.ordering .card::after{content:"";position:absolute;inset:0;border-radius:in
 </script>
 
 <footer class="kpcredit">Design by Khaled Eltony</footer>
-<script>
-/* النسخة التجريبية: أي رابط للصفحات الحية يفضل جوه المسودة */
-(function(){
-  var M={"/morning-brief/":"/morning-brief/index.html",
-         "/morning-brief/index.html":"/morning-brief/index.html",
-         "/morning-brief/apps-map-v16.html":"/morning-brief/draft-map.html",
-         "/morning-brief/projects.html":"/morning-brief/draft-projects.html",
-         "/morning-brief/alerts.html":"/morning-brief/draft-alerts.html",
-         "/morning-brief/warehouse.html":"/morning-brief/draft-warehouse.html",
-         "/morning-brief/overtime.html":"/morning-brief/draft-overtime.html"};
-  document.addEventListener("click",function(e){
-    var a=e.target&&e.target.closest?e.target.closest("a"):null; if(!a) return;
-    var u; try{u=new URL(a.href,location.href);}catch(_){return;}
-    var k=M[u.pathname]; if(k){e.preventDefault(); e.stopPropagation(); location.href=k;}
-  },true);
-})();
-</script>
+
 <script>
 (function(){
   var KEY='kp-portal-order';

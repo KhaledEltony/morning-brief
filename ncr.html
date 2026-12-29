@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NCR Demo - نموذج عدم مطابقة (بيانات وهمية)</title>
+<title>نموذج عدم مطابقة NCR</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;background:#eef1f5;color:#1c2733}
@@ -152,15 +152,15 @@ var MAXN=4, N=1, photos=[[],[],[],[]];
 var $=function(id){return document.getElementById(id)};
 var LANG=localStorage.getItem("ncrLang")==="en"?"en":"ar";
 var TX={ar:{
-app_title:"نموذج عدم مطابقة NCR (نسخة تجريبية)",sub:"تعبئة النموذج ثم إنشاء PDF بتصميم QF-04-03",
-tab_form:"نموذج جديد",tab_rep:"التقارير",banner:"نسخة تجريبية ببيانات وهمية فقط. الصور والبيانات تبقى على جهازك ولا تُرفع لأي مكان.",
+app_title:"نموذج عدم مطابقة NCR",sub:"تعبئة النموذج ثم إنشاء PDF بتصميم QF-04-03",
+tab_form:"نموذج جديد",tab_rep:"التقارير",banner:"الصور والبيانات تبقى على جهازك ولا تُرفع لأي مكان.",
 general:"بيانات عامة",serial:"الرقم المسلسل (تلقائي)",entry:"وقت التسجيل (تلقائي)",cdate:"تاريخ رصد الحالة",wh:"كود الويرهاوس",choose:"اختر...",
 resp:"الجهة المسؤولة عن هذه المواد أو المستخدمة لها",resp_ph:"مثال: مسؤول المخازن",add:"+ إضافة صنف",sample:"تعبئة ببيانات وهمية للتجربة",gen:"إنشاء PDF",
 log_h:"السجلات (على هذا الجهاز)",log_none:"لا توجد سجلات بعد.",item:"صنف",code:"الصنف / الكود",unit:"الوحدة",qty:"الكمية",issue:"حالة عدم المطابقة والسبب",
 dec:"التعامل (القرار)",note:"ملاحظات",photos:"صور",cam:"📷 تصوير بالكاميرا",gal:"🖼 اختيار من الصور",
 d_destroy:"إعدام",d_scrap:"بيع كمخلفات",d_rework:"إعادة تشغيل",d_return:"رجوع للمورد",items_n:"أصناف",
 err_need:"اختر كود الويرهاوس وأدخل تاريخ رصد الحالة أولاً.",gen_busy:"جاري إنشاء PDF...",gen_done:"تم إنشاء ",gen_fail:"تعذر إنشاء PDF: ",
-rep_banner:"أرقام تجريبية: {n} حالة وهمية مضافة تلقائياً، بالإضافة لأي حالة تنشئها من النموذج على هذا الجهاز. اضغط أي رقم لفتح القائمة.",
+rep_banner:"أرقام مضافة: {n} حالة وهمية مضافة تلقائياً، بالإضافة لأي حالة تنشئها من النموذج على هذا الجهاز. اضغط أي رقم لفتح القائمة.",
 mgmt:"ملخص الإدارة",k_all:"إجمالي الحالات",k_wait:"بانتظار القرار",k_done:"تم القرار (مفتوحة)",k_closed:"مقفولة",items_total:"إجمالي الأصناف المسجلة: ",
 by_dec:"الأصناف حسب القرار",by_wh:"الحالات حسب الويرهاوس",latest:"آخر الحالات",th_no:"الرقم",th_wh:"الويرهاوس",th_cd:"تاريخ الرصد",th_st:"الحالة",
 f_all:"إجمالي الحالات",f_wait:"الحالات بانتظار القرار",f_done:"تم القرار (غير مقفولة)",f_closed:"الحالات المقفولة",f_dec:"حالات فيها قرار: ",f_wh:"حالات الويرهاوس ",
@@ -171,7 +171,7 @@ note_need:"لقفل الحالة لازم يكون لكل صنف قرار. اخ�
 conf_close:"قفل الحالة {s}؟ بعد القفل لا يمكن التعديل إلا بإعادة الفتح.",legacy:"(صنف من نسخة سابقة)"},
 en:{
 app_title:"NCR Non-Conformance Form (Demo)",sub:"Fill in the form, then create a PDF in the QF-04-03 layout",
-tab_form:"New form",tab_rep:"Reports",banner:"Demo with fake data only. Photos and data stay on your device and are not uploaded anywhere.",
+tab_form:"New form",tab_rep:"Reports",banner:"Photos and data stay on your device and are not uploaded anywhere.",
 general:"General data",serial:"Serial number (auto)",entry:"Entry time (auto)",cdate:"Case observed date",wh:"Warehouse code",choose:"Select...",
 resp:"Party responsible for or using these materials",resp_ph:"e.g. Warehouse officer",add:"+ Add item",sample:"Fill with fake sample data",gen:"Create PDF",
 log_h:"Records (on this device)",log_none:"No records yet.",item:"Item",code:"Item / code",unit:"Unit",qty:"Quantity",issue:"Non-conformity and reason",
@@ -268,15 +268,15 @@ function fakePhoto(label,color){
 function sample(){
   setN(MAXN);
   var en=LANG==="en";
-  $("wh").value="WH-03";$("cdate").value=today();$("resp").value=en?"Warehouse officer (demo)":"مسؤول المخازن (تجريبي)";
+  $("wh").value="WH-03";$("cdate").value=today();$("resp").value=en?"Warehouse officer":"مسؤول المخازن";
   var d=en?[["ITEM-A100 Sample material 1","kg","250","Packaging damaged in transit","رجوع للمورد","Fake sample"],
    ["ITEM-B200 Sample material 2","carton","40","Expired","إعدام","Fake"],
    ["ITEM-C300 Sample product 3","piece","120","Weight mismatch","إعادة تشغيل",""],
    ["ITEM-D400 Sample product 4","liter","75","Open packages","بيع كمخلفات","Fake data"]]:
-  [["ITEM-A100 مادة تجريبية 1","كجم","250","تلف العبوات أثناء النقل","رجوع للمورد","عينة وهمية"],
-   ["ITEM-B200 مادة تجريبية 2","كرتونة","40","انتهاء الصلاحية","إعدام","وهمي"],
-   ["ITEM-C300 منتج تجريبي 3","قطعة","120","اختلاف في الوزن","إعادة تشغيل",""],
-   ["ITEM-D400 منتج تجريبي 4","لتر","75","عبوات مفتوحة","بيع كمخلفات","بيانات وهمية"]];
+  [["ITEM-A100 مادة نموذجية 1","كجم","250","تلف العبوات أثناء النقل","رجوع للمورد","عينة وهمية"],
+   ["ITEM-B200 مادة نموذجية 2","كرتونة","40","انتهاء الصلاحية","إعدام","وهمي"],
+   ["ITEM-C300 منتج نموذجي 3","قطعة","120","اختلاف في الوزن","إعادة تشغيل",""],
+   ["ITEM-D400 منتج نموذجي 4","لتر","75","عبوات مفتوحة","بيع كمخلفات","بيانات وهمية"]];
   var cols=["#9db8d2","#d2b99d","#a9d2a5","#d2a5b9"];
   for(var i=0;i<N;i++){
     $("code"+i).value=d[i][0];$("unit"+i).value=d[i][1];$("qty"+i).value=d[i][2];
@@ -311,7 +311,7 @@ function sheetHtml(){
   '<div class="small">استلمت الأصناف الموضحة عاليه تحت مسؤوليتي وسيتم التصرف.<br>I received the items shown above under my responsibility and they will be disposed of in accordance.<br>'+
   'الاسم: ................................... الوظيفة: ................................... التوقيع/التاريخ: ...................................</div>'+
   '<div class="small">(أصل للوجيستيك - صورة للجودة - صورة للمخازن - صورة للمالية - صورة للأمن) - يمكن الإرسال بالبريد الإلكتروني بعد استيفاء التوقيعات. مسؤول السلامة والصحة المهنية يوقع في حالة الإعدامات.</div>'+
-  '<div class="small" style="color:#a00">نسخة تجريبية - بيانات وهمية</div></div>';
+  '<div class="small" style="color:#a00"></div></div>';
 }
 
 async function gen(){
@@ -353,7 +353,7 @@ function norm(k){
 }
 var SEED=(function(){
   var whs=["WH-01","WH-02","WH-03","WH-04"],d=["إعدام","بيع كمخلفات","إعادة تشغيل","رجوع للمورد",""];
-  var names=["مادة تجريبية","منتج تجريبي","عبوات تجريبية","خامة تجريبية"],namesEn=["Sample material","Sample product","Sample packaging","Sample raw material"];
+  var names=["مادة نموذجية","منتج نموذجي","عبوات نموذجية","خامة نموذجية"],namesEn=["Sample material","Sample product","Sample packaging","Sample raw material"];
   var issues=["تلف العبوات أثناء النقل","انتهاء الصلاحية","اختلاف في الوزن","عبوات مفتوحة","اختلاف في اللون"],issuesEn=["Packaging damaged in transit","Expired","Weight mismatch","Open packages","Color mismatch"];
   var units=["كجم","كرتونة","قطعة","لتر"],unitsEn=["kg","carton","piece","liter"];
   var out=[],seedD=[3,0,1,4,3,2,0,4,1,3,0,4,2,1,3,4,0,2,3,1,4,0,3,2,4,1,3,4];
@@ -365,7 +365,7 @@ var SEED=(function(){
     var items=decs.map(function(x,j){var a=(i+j)%4,b=(i+j)%5,code="ITEM-"+String.fromCharCode(65+a)+(100+i);
       return {code:code+" "+names[a],code_en:code+" "+namesEn[a],unit:units[a],unit_en:unitsEn[a],qty:String(20+((i*37+j*11)%200)),issue:issues[b],issue_en:issuesEn[b],dec:x,note:"بيانات وهمية",note_en:"Fake data"}});
     var cl=(seedD[i]!==4&&i<14);
-    out.push({serial:"NCR-DEMO-S"+("00"+(i+1)).slice(-2),wh:whs[i%4],caseDate:day,ts:day+" "+pad(8+i%9)+":"+pad((i*7)%60),resp:"مسؤول المخازن (تجريبي)",resp_en:"Warehouse officer (demo)",items:items,seed:true,closed:cl,closedAt:cl?day+" 15:30":""});
+    out.push({serial:"NCR-DEMO-S"+("00"+(i+1)).slice(-2),wh:whs[i%4],caseDate:day,ts:day+" "+pad(8+i%9)+":"+pad((i*7)%60),resp:"مسؤول المخازن",resp_en:"Warehouse officer",items:items,seed:true,closed:cl,closedAt:cl?day+" 15:30":""});
   }
   return out;
 })();
