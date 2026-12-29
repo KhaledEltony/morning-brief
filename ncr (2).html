@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نموذج عدم مطابقة NCR</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;background:#eef1f5;color:#1c2733}
+header{background:#1b5e8c;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#lang{background:#fff;color:#1b5e8c;border:0;border-radius:18px;padding:8px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;flex:none}
+header h1{margin:0;font-size:20px}
+header p{margin:4px 0 0;font-size:13px;opacity:.9}
+.wrap{max-width:760px;margin:0 auto;padding:12px}
+.banner{background:#fff3cd;border:1px solid #e6c85c;border-radius:8px;padding:8px 10px;font-size:13px;margin-bottom:10px}
+.card{background:#fff;border-radius:10px;padding:12px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card h2{margin:0 0 8px;font-size:16px;color:#1b5e8c}
+label{display:block;font-size:13px;margin:8px 0 3px;color:#41505e}
+input,select,textarea{width:100%;font:inherit;font-size:15px;padding:9px;border:1px solid #b8c3cd;border-radius:6px;background:#fff}
+textarea{min-height:60px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{display:block;width:100%;border:0;border-radius:8px;padding:13px;font:inherit;font-size:16px;color:#fff;background:#1b5e8c;cursor:pointer;margin-top:8px}
+.btn.alt{background:#5f7384}
+.thumbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:6px;border:1px solid #ccd}
+.log{font-size:13px}
+#status{font-size:13px;margin-top:6px;color:#2a6b2a}
+
+/* PDF sheet (A4 @ 794px wide) */
+#pdfHost{position:fixed;left:-10000px;top:0}
+.sheet{width:794px;background:#fff;color:#000;padding:28px 30px;font-size:12px;direction:rtl;font-family:"Noto Sans Arabic",Arial,Tahoma,sans-serif}
+.sheet table{border-collapse:collapse;width:100%}
+.sheet td,.sheet th{border:1px solid #000;padding:5px 6px;text-align:center;vertical-align:middle}
+.sheet .hd td{font-size:12px}
+.sheet .ttl{font-weight:bold;font-size:13px}
+.sheet .meta{display:flex;justify-content:space-between;margin:10px 0;font-size:13px}
+.sheet th{background:#e8e8e8;font-size:11px}
+.sheet .small{font-size:11px;margin-top:8px;line-height:1.6}
+.sheet .photos{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.sheet .photos figure{margin:0;width:170px;text-align:center;font-size:10px}
+.sheet .photos img{width:170px;height:120px;object-fit:cover;border:1px solid #000}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tab{flex:1;padding:10px;border:0;border-radius:8px;background:#d5dde5;font:inherit;font-size:15px;cursor:pointer;color:#1c2733}
+.tab.on{background:#1b5e8c;color:#fff}
+.kpis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.kpi{background:#f3f7fa;border-radius:8px;padding:10px;text-align:center}
+.kpi b{display:block;font-size:26px;color:#1b5e8c}
+.kpi.warn b{color:#c0392b}
+.bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}
+.bar span.l{width:110px;flex:none}
+.bar .t{flex:1;background:#e5ebf0;border-radius:4px;height:16px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:#1b5e8c}
+.bar .n{width:28px;text-align:end}
+table.rep{width:100%;border-collapse:collapse;font-size:13px}
+table.rep th,table.rep td{border-bottom:1px solid #dde4ea;padding:6px 4px;text-align:start}
+.pill{padding:2px 8px;border-radius:10px;font-size:12px;color:#fff}
+.pill.w{background:#c0392b}.pill.d{background:#2e8b57}
+label.pick{margin:6px 0 0;text-align:center;color:#fff;padding:11px 6px;font-size:14px}
+label.cam{background:#1b5e8c;font-size:19px;font-weight:700;padding:20px 10px;margin-top:8px;border-radius:12px;box-shadow:0 2px 6px rgba(27,94,140,.4)}
+label.gal{font-size:14px;padding:10px 6px;margin-top:8px}
+input[type=file]{display:none}
+.kpi{cursor:pointer;border:0;font:inherit;color:inherit}
+.rowlink{cursor:pointer}
+.case{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:#f3f7fa;border-radius:8px;padding:10px;margin:6px 0;font:inherit;font-size:14px;cursor:pointer;color:inherit;text-align:start}
+.back{background:#5f7384;color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer;margin-bottom:8px}
+.ro{background:#f0f3f6}
+.kv{display:flex;justify-content:space-between;border-bottom:1px solid #e3e9ee;padding:6px 0;font-size:14px}
+.pill.c{background:#5f7384}
+table.rep select{width:100%;min-width:118px;font-size:13px;padding:6px 2px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.acts .btn{margin-top:0;font-size:15px;padding:11px}
+.btn.ok{background:#2e8b57}.btn.red{background:#c0392b}
+.note{font-size:12px;color:#8a5a00;margin-top:6px}
+.kpis.k4{grid-template-columns:1fr 1fr}
+@media (max-width:480px){.row2{grid-template-columns:1fr}}
+
+/* ===== الوضع الداكن (نفس البنية) — المسودة ===== */
+@media (prefers-color-scheme: dark){
+  body{background:#000;color:#f5f5f7}
+  header{background:#0b1220;color:#f5f5f7;border-bottom:1px solid #2c2c2e}
+  header h1{color:#f5f5f7}
+  #lang{background:#1c1c1e;color:#f5f5f7;border:1px solid #2c2c2e}
+  .banner{background:#3a2f16;border-color:#6b551f;color:#ffd27a}
+  .card{background:#1c1c1e;box-shadow:0 1px 2px rgba(0,0,0,.6);border:1px solid #2c2c2e}
+  .card h2{color:#7fb8e6}
+  label{color:#a1a1a6}
+  input,select,textarea{background:#2c2c2e;color:#f5f5f7;border-color:#3a3a3c}
+  .btn{background:#0a84ff}
+  .btn.alt{background:#3a3a3c}
+  .back{background:#3a3a3c}
+  .tab{background:#2c2c2e;color:#f5f5f7}
+  .tab.on{background:#0a84ff}
+  .kpi b{color:#7fb8e6}
+  .bar .t i{background:#0a84ff}
+  .kv,.small{color:#a1a1a6}
+  .ro,input[readonly],input:disabled{background:#2c2c2e !important;color:#a1a1a6 !important;border-color:#3a3a3c !important}
+  #status{color:#30d158}
+  .sheet{background:#fff;color:#000}
+}
+</style><link rel="stylesheet" href="draft-theme.css?v=1">
+<link rel="stylesheet" href="draft-design.css?v=1">
+<meta name="kpd-live" content="1">
+</head>
+<body>
+<header>
+  <div><h1 data-i="app_title"></h1>
+  <p data-i="sub"></p></div>
+  <button id="lang" type="button"></button>
+</header>
+<div class="wrap">
+  <div class="tabs"><button class="tab on" id="tabForm" data-i="tab_form"></button><button class="tab" id="tabRep" data-i="tab_rep"></button></div>
+  <div id="viewForm">
+  <div class="banner" data-i="banner"></div>
+
+  <div class="card">
+    <h2 data-i="general"></h2>
+    <div class="row2">
+      <div><label data-i="serial"></label><input id="serial" class="ro" readonly tabindex="-1"></div>
+      <div><label data-i="entry"></label><input id="ts" class="ro" readonly tabindex="-1"></div>
+    </div>
+    <label data-i="cdate"></label><input id="cdate" type="date">
+    <label data-i="wh"></label>
+    <select id="wh">
+      <option value="" data-i="choose"></option>
+      <option>WH-01</option><option>WH-02</option><option>WH-03</option><option>WH-04</option>
+    </select>
+    <label data-i="resp"></label>
+    <input id="resp" data-ph="resp_ph">
+  </div>
+
+  <div id="items"></div>
+  <button class="btn alt" id="addItem" data-i="add"></button>
+  <button class="btn alt" id="sample" data-i="sample"></button>
+  <button class="btn" id="gen" data-i="gen"></button>
+  <div id="status"></div>
+
+  <div class="card" style="margin-top:12px">
+    <h2 data-i="log_h"></h2>
+    <div class="log" id="log"></div>
+  </div>
+  </div>
+  <div id="viewRep" style="display:none"></div>
+</div>
+
+<div id="pdfHost"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+var DECISIONS=["","إعدام","بيع كمخلفات","إعادة تشغيل","رجوع للمورد"];
+var MAXN=4, N=1, photos=[[],[],[],[]];
+var $=function(id){return document.getElementById(id)};
+var LANG=localStorage.getItem("ncrLang")==="en"?"en":"ar";
+var TX={ar:{
+app_title:"نموذج عدم مطابقة NCR",sub:"تعبئة النموذج ثم إنشاء PDF بتصميم QF-04-03",
+tab_form:"نموذج جديد",tab_rep:"التقارير",banner:"الصور والبيانات تبقى على جهازك ولا تُرفع لأي مكان.",
+general:"بيانات عامة",serial:"الرقم المسلسل (تلقائي)",entry:"وقت التسجيل (تلقائي)",cdate:"تاريخ رصد الحالة",wh:"كود الويرهاوس",choose:"اختر...",
+resp:"الجهة المسؤولة عن هذه المواد أو المستخدمة لها",resp_ph:"مثال: مسؤول المخازن",add:"+ إضافة صنف",sample:"تعبئة ببيانات وهمية للتجربة",gen:"إنشاء PDF",
+log_h:"السجلات (على هذا الجهاز)",log_none:"لا توجد سجلات بعد.",item:"صنف",code:"الصنف / الكود",unit:"الوحدة",qty:"الكمية",issue:"حالة عدم المطابقة والسبب",
+dec:"التعامل (القرار)",note:"ملاحظات",photos:"صور",cam:"📷 تصوير بالكاميرا",gal:"🖼 اختيار من الصور",
+d_destroy:"إعدام",d_scrap:"بيع كمخلفات",d_rework:"إعادة تشغيل",d_return:"رجوع للمورد",items_n:"أصناف",
+err_need:"اختر كود الويرهاوس وأدخل تاريخ رصد الحالة أولاً.",gen_busy:"جاري إنشاء PDF...",gen_done:"تم إنشاء ",gen_fail:"تعذر إنشاء PDF: ",
+rep_banner:"أرقام مضافة: {n} حالة وهمية مضافة تلقائياً، بالإضافة لأي حالة تنشئها من النموذج على هذا الجهاز. اضغط أي رقم لفتح القائمة.",
+mgmt:"ملخص الإدارة",k_all:"إجمالي الحالات",k_wait:"بانتظار القرار",k_done:"تم القرار (مفتوحة)",k_closed:"مقفولة",items_total:"إجمالي الأصناف المسجلة: ",
+by_dec:"الأصناف حسب القرار",by_wh:"الحالات حسب الويرهاوس",latest:"آخر الحالات",th_no:"الرقم",th_wh:"الويرهاوس",th_cd:"تاريخ الرصد",th_st:"الحالة",
+f_all:"إجمالي الحالات",f_wait:"الحالات بانتظار القرار",f_done:"تم القرار (غير مقفولة)",f_closed:"الحالات المقفولة",f_dec:"حالات فيها قرار: ",f_wh:"حالات الويرهاوس ",
+back_sum:"← رجوع للملخص",back_list:"← رجوع للقائمة",none:"لا توجد حالات.",st_closed:"مقفولة",st_wait:"بانتظار القرار",st_done:"تم القرار",no_dec:"— بدون قرار —",
+edit_h:"تعديل ",cancel_edit:"← إلغاء التعديل",save_edit:"حفظ التعديلات",resp_short:"الجهة المسؤولة",ts_short:"وقت التسجيل",lock_time:"وقت القفل",
+th_item:"الصنف",th_reason:"السبب",dec_short:"القرار",th_n:"م",btn_edit:"✏️ تعديل الحالة",btn_close:"🔒 قفل الحالة",btn_reopen:"إعادة فتح الحالة",
+note_need:"لقفل الحالة لازم يكون لكل صنف قرار. اختر القرار من القائمة، وبيتحفظ مباشرة.",al_need:"لازم تدخل قرار لكل صنف قبل قفل الحالة",
+conf_close:"قفل الحالة {s}؟ بعد القفل لا يمكن التعديل إلا بإعادة الفتح.",legacy:"(صنف من نسخة سابقة)"},
+en:{
+app_title:"NCR Non-Conformance Form (Demo)",sub:"Fill in the form, then create a PDF in the QF-04-03 layout",
+tab_form:"New form",tab_rep:"Reports",banner:"Photos and data stay on your device and are not uploaded anywhere.",
+general:"General data",serial:"Serial number (auto)",entry:"Entry time (auto)",cdate:"Case observed date",wh:"Warehouse code",choose:"Select...",
+resp:"Party responsible for or using these materials",resp_ph:"e.g. Warehouse officer",add:"+ Add item",sample:"Fill with fake sample data",gen:"Create PDF",
+log_h:"Records (on this device)",log_none:"No records yet.",item:"Item",code:"Item / code",unit:"Unit",qty:"Quantity",issue:"Non-conformity and reason",
+dec:"Decision",note:"Notes",photos:"Photos",cam:"📷 Take photo with camera",gal:"🖼 Choose from gallery",
+d_destroy:"Destroy",d_scrap:"Sell as scrap",d_rework:"Rework",d_return:"Return to supplier",items_n:"items",
+err_need:"Select the warehouse code and enter the case observed date first.",gen_busy:"Creating PDF...",gen_done:"Created ",gen_fail:"Could not create PDF: ",
+rep_banner:"Demo numbers: {n} fake cases are added automatically, plus any case you create from the form on this device. Tap any number to open its list.",
+mgmt:"Management summary",k_all:"Total cases",k_wait:"Waiting for decision",k_done:"Decided (open)",k_closed:"Closed",items_total:"Total items recorded: ",
+by_dec:"Items by decision",by_wh:"Cases by warehouse",latest:"Latest cases",th_no:"No.",th_wh:"Warehouse",th_cd:"Observed",th_st:"Status",
+f_all:"Total cases",f_wait:"Cases waiting for decision",f_done:"Decided (not closed)",f_closed:"Closed cases",f_dec:"Cases with decision: ",f_wh:"Cases in warehouse ",
+back_sum:"← Back to summary",back_list:"← Back to list",none:"No cases.",st_closed:"Closed",st_wait:"Waiting for decision",st_done:"Decided",no_dec:"— No decision —",
+edit_h:"Edit ",cancel_edit:"← Cancel edit",save_edit:"Save changes",resp_short:"Responsible party",ts_short:"Entry time",lock_time:"Closed at",
+th_item:"Item",th_reason:"Reason",dec_short:"Decision",th_n:"#",btn_edit:"✏️ Edit case",btn_close:"🔒 Close case",btn_reopen:"Reopen case",
+note_need:"To close the case every item needs a decision. Pick it from the list; it saves right away.",al_need:"Every item needs a decision before closing the case",
+conf_close:"Close case {s}? After closing it cannot be edited unless reopened.",legacy:"(item from an earlier version)"}};
+function t(k){return (TX[LANG]&&TX[LANG][k])||TX.ar[k]||k}
+var DKEY={"إعدام":"d_destroy","بيع كمخلفات":"d_scrap","إعادة تشغيل":"d_rework","رجوع للمورد":"d_return"};
+function dn(d){return d?t(DKEY[d]||d):""}
+function dnBoth(d){return d?d+" / "+TX.en[DKEY[d]]:""}
+function applyStatic(){
+  var h=document.documentElement;h.lang=LANG;h.dir=LANG==="en"?"ltr":"rtl";document.title="NCR Demo - "+t("app_title");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(e){
+    var k=e.getAttribute("data-i"),n=e.getAttribute("data-n");e.textContent=t(k)+(n?" "+n:"");
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ph]"),function(e){e.placeholder=t(e.getAttribute("data-ph"))});
+  Array.prototype.forEach.call(document.querySelectorAll("option[data-dec]"),function(e){e.textContent=dn(e.value)});
+  $("lang").textContent=LANG==="en"?"عربي":"English";
+}
+function setLang(l){
+  LANG=l;try{localStorage.setItem("ncrLang",l)}catch(e){}
+  applyStatic();renderLog();renderRep();
+  if($("status").getAttribute("data-k"))$("status").textContent=t($("status").getAttribute("data-k"))+($("status").getAttribute("data-x")||"");
+}
+
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function records(){try{return JSON.parse(localStorage.getItem("ncrDemo")||"[]")}catch(e){return[]}}
+function seqNum(){var m=0;records().forEach(function(k){var x=/NCR-DEMO-(\d+)$/.exec(k.serial||"");if(x)m=Math.max(m,+x[1])});return m}
+function nextSerial(){return "NCR-DEMO-"+("000"+(seqNum()+1)).slice(-3)}
+function pad(n){return ("0"+n).slice(-2)}
+function fmtTs(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+" "+pad(d.getHours())+":"+pad(d.getMinutes())}
+var stamp=null;
+function tick(){if(!stamp)$("ts").value=fmtTs(new Date())}
+function today(){var d=new Date();return d.toISOString().slice(0,10)}
+
+function itemCard(i){
+  return '<div class="card"><h2 data-i="item" data-n="'+(i+1)+'"></h2>'+
+    '<label data-i="code"></label><input id="code'+i+'">'+
+    '<div class="row2"><div><label data-i="unit"></label><input id="unit'+i+'"></div>'+
+    '<div><label data-i="qty"></label><input id="qty'+i+'" inputmode="decimal"></div></div>'+
+    '<label data-i="issue"></label><textarea id="issue'+i+'"></textarea>'+
+    '<label data-i="dec"></label><select id="dec'+i+'">'+DECISIONS.map(function(d){return '<option value="'+d+'" data-dec="1"></option>'}).join("")+'</select>'+
+    '<label data-i="note"></label><input id="note'+i+'">'+
+    '<label data-i="photos"></label>'+
+    '<label class="btn pick cam" for="cam'+i+'" data-i="cam"></label>'+
+    '<label class="btn alt pick gal" for="ph'+i+'" data-i="gal"></label>'+
+    '<input type="file" accept="image/*" capture="environment" id="cam'+i+'"><input type="file" accept="image/*" multiple id="ph'+i+'">'+
+    '<div class="thumbs" id="th'+i+'"></div></div>';
+}
+function addCard(i){
+  var d=document.createElement("div");d.id="card"+i;d.innerHTML=itemCard(i);
+  $("items").appendChild(d.firstChild);applyStatic();
+  ["ph","cam"].forEach(function(p){$(p+i).addEventListener("change",function(e){addFiles(i,e.target.files);e.target.value=""})});
+}
+function setN(n){
+  $("items").innerHTML="";N=0;photos=[[],[],[],[]];
+  while(N<n){addCard(N);N++}
+  updAdd();
+}
+function updAdd(){var b=$("addItem");b.style.display=N>=MAXN?"none":"block"}
+function build(){setN(1)}
+function addFiles(k,files){
+  Array.prototype.forEach.call(files,function(f){
+    var r=new FileReader();
+    r.onload=function(){photos[k].push(r.result);thumbs(k)};
+    r.readAsDataURL(f);
+  });
+}
+function thumbs(k){$("th"+k).innerHTML=photos[k].map(function(s){return '<img src="'+s+'">'}).join("")}
+function renderLog(){
+  var r=records();
+  $("log").innerHTML=r.length?r.slice().reverse().map(function(x){
+    return '<div>'+esc(x.serial)+' - '+esc(x.wh)+' - '+esc(x.caseDate||x.date)+' - '+norm(x).items.length+' '+t("items_n")+'</div>'}).join(""):t("log_none");
+}
+
+// simple generated sample photo (no real content)
+function fakePhoto(label,color){
+  var c=document.createElement("canvas");c.width=480;c.height=340;var x=c.getContext("2d");
+  x.fillStyle=color;x.fillRect(0,0,480,340);
+  x.fillStyle="rgba(255,255,255,.85)";x.fillRect(60,70,360,200);
+  x.fillStyle="#333";x.font="bold 30px Arial";x.textAlign="center";x.fillText("SAMPLE PHOTO",240,150);
+  x.font="24px Arial";x.fillText(label,240,200);
+  return c.toDataURL("image/jpeg",.8);
+}
+function sample(){
+  setN(MAXN);
+  var en=LANG==="en";
+  $("wh").value="WH-03";$("cdate").value=today();$("resp").value=en?"Warehouse officer":"مسؤول المخازن";
+  var d=en?[["ITEM-A100 Sample material 1","kg","250","Packaging damaged in transit","رجوع للمورد","Fake sample"],
+   ["ITEM-B200 Sample material 2","carton","40","Expired","إعدام","Fake"],
+   ["ITEM-C300 Sample product 3","piece","120","Weight mismatch","إعادة تشغيل",""],
+   ["ITEM-D400 Sample product 4","liter","75","Open packages","بيع كمخلفات","Fake data"]]:
+  [["ITEM-A100 مادة نموذجية 1","كجم","250","تلف العبوات أثناء النقل","رجوع للمورد","عينة وهمية"],
+   ["ITEM-B200 مادة نموذجية 2","كرتونة","40","انتهاء الصلاحية","إعدام","وهمي"],
+   ["ITEM-C300 منتج نموذجي 3","قطعة","120","اختلاف في الوزن","إعادة تشغيل",""],
+   ["ITEM-D400 منتج نموذجي 4","لتر","75","عبوات مفتوحة","بيع كمخلفات","بيانات وهمية"]];
+  var cols=["#9db8d2","#d2b99d","#a9d2a5","#d2a5b9"];
+  for(var i=0;i<N;i++){
+    $("code"+i).value=d[i][0];$("unit"+i).value=d[i][1];$("qty"+i).value=d[i][2];
+    $("issue"+i).value=d[i][3];$("dec"+i).value=d[i][4];$("note"+i).value=d[i][5];
+    photos[i]=[fakePhoto("Item "+(i+1)+" - photo 1",cols[i])];
+    if(i<2)photos[i].push(fakePhoto("Item "+(i+1)+" - photo 2",cols[(i+2)%4]));
+    thumbs(i);
+  }
+}
+
+function setSt(k,x){var e=$("status");e.setAttribute("data-k",k);e.setAttribute("data-x",x||"");e.textContent=t(k)+(x||"")}
+function sheetHtml(){
+  var rows="",ph="";
+  for(var i=0;i<N;i++){
+    rows+='<tr style="height:44px"><td>'+(i+1)+'</td><td>'+esc($("code"+i).value)+'</td><td>'+esc($("unit"+i).value)+
+    '</td><td>'+esc($("qty"+i).value)+'</td><td>'+esc($("issue"+i).value)+'</td><td>'+esc(dnBoth($("dec"+i).value))+
+    '</td><td>'+esc($("note"+i).value)+'</td></tr>';
+    photos[i].forEach(function(s,j){ph+='<figure><img src="'+s+'"><figcaption>صنف '+(i+1)+' - صورة '+(j+1)+'</figcaption></figure>'});
+  }
+  var roles=[["مسؤول الإنتاج","Production"],["مسؤول توكيد الجودة","QA"],["مسؤول المخازن","Warehouse"],["مسؤول السلامة","Safety"],["مسؤول المالية","Finance"],["المدير العام","GM"]];
+  var sig=roles.map(function(r){return '<tr style="height:34px"><td style="width:34%">التوقيع / التاريخ: ........................</td><td style="width:32%">الوظيفة: '+r[0]+' '+r[1]+'</td><td>الاسم: ...................................</td></tr>'}).join("");
+  var d=$("cdate").value.split("-").reverse().join("/");
+  return '<div class="sheet" id="sheet">'+
+  '<table class="hd"><tr><td style="width:28%">Document Number: QF-04-03<br>Issue date 25-12-2024<br>Issue Number: 01<br>Page 1 From 1</td>'+
+  '<td class="ttl">الشركة العربية المتحدة للصناعات الغذائية<br>United Arab Company for Food Industries<br><br>التعامل مع المواد الخام والمنتجات غير المطابقة<br>Handling non-conformity raw material and product</td>'+
+  '<td style="width:14%">شعار<br>(مثال)</td></tr></table>'+
+  '<div class="meta"><div>الرقم المسلسل / Number: <b>'+esc($("serial").value)+'</b></div><div>تاريخ رصد الحالة / Case date: <b>'+esc(d)+'</b></div><div>كود الويرهاوس / Warehouse code: <b>'+esc($("wh").value)+'</b></div></div><div style="font-size:11px;margin:-4px 0 8px">وقت التسجيل (تلقائي): <b>'+esc($("ts").value)+'</b></div>'+
+  '<div style="margin-bottom:8px">الجهة المسؤولة عن هذه المواد أو المستخدمة لها: <b>'+esc($("resp").value)+'</b></div>'+
+  '<table><tr><th style="width:4%">م</th><th style="width:19%">الصنف/الكود<br>Item-Code</th><th style="width:8%">الوحدة<br>Unit</th><th style="width:8%">الكمية<br>Quantity</th><th>حالة عدم المطابقة والسبب<br>NCRs</th><th style="width:14%">التعامل (إعدام - بيع كمخلفات - إعادة تشغيل - رجوع للمورد)<br>Decision</th><th style="width:13%">ملاحظات<br>Notes</th></tr>'+rows+'</table>'+
+  (ph?'<div style="margin-top:10px;font-weight:bold">صور المشكلة / Photos</div><div class="photos">'+ph+'</div>':'')+
+  '<div style="margin-top:12px;font-weight:bold">توقيعات الفريق Signature team</div><table>'+sig+'</table>'+
+  '<div class="small">استلمت الأصناف الموضحة عاليه تحت مسؤوليتي وسيتم التصرف.<br>I received the items shown above under my responsibility and they will be disposed of in accordance.<br>'+
+  'الاسم: ................................... الوظيفة: ................................... التوقيع/التاريخ: ...................................</div>'+
+  '<div class="small">(أصل للوجيستيك - صورة للجودة - صورة للمخازن - صورة للمالية - صورة للأمن) - يمكن الإرسال بالبريد الإلكتروني بعد استيفاء التوقيعات. مسؤول السلامة والصحة المهنية يوقع في حالة الإعدامات.</div>'+
+  '<div class="small" style="color:#a00"></div></div>';
+}
+
+async function gen(){
+  if(!$("wh").value||!$("cdate").value){$("status").style.color="#a00";setSt("err_need");return}
+  stamp=new Date();$("ts").value=fmtTs(stamp);
+  $("status").style.color="#2a6b2a";setSt("gen_busy");
+  var host=$("pdfHost");host.innerHTML=sheetHtml();
+  try{
+    var el=$("sheet");
+    var canvas=await html2canvas(el,{scale:2,backgroundColor:"#fff",useCORS:true});
+    var jsPDF=window.jspdf.jsPDF;var pdf=new jsPDF({unit:"mm",format:"a4"});
+    var pw=210,ph=297,iw=pw,ih=canvas.height*iw/canvas.width;
+    var pageH_px=Math.floor(canvas.width*ph/pw),y=0,first=true;
+    while(y<canvas.height){
+      var sl=Math.min(pageH_px,canvas.height-y);
+      var c2=document.createElement("canvas");c2.width=canvas.width;c2.height=sl;
+      c2.getContext("2d").drawImage(canvas,0,y,canvas.width,sl,0,0,canvas.width,sl);
+      if(!first)pdf.addPage();
+      pdf.addImage(c2.toDataURL("image/jpeg",.92),"JPEG",0,0,pw,sl*pw/canvas.width);
+      first=false;y+=sl;
+    }
+    pdf.save($("serial").value+".pdf");
+    var r=records();var its=[];for(var q=0;q<N;q++)its.push({code:$("code"+q).value,unit:$("unit"+q).value,qty:$("qty"+q).value,issue:$("issue"+q).value,dec:$("dec"+q).value,note:$("note"+q).value,photos:photos[q].length});r.push({serial:$("serial").value,wh:$("wh").value,caseDate:$("cdate").value,ts:fmtTs(stamp),resp:$("resp").value,items:its});
+    localStorage.setItem("ncrDemo",JSON.stringify(r));
+    setSt("gen_done",$("serial").value+".pdf");
+    stamp=null;$("serial").value=nextSerial();tick();renderLog();renderRep();
+    window.__lastCanvas=canvas;
+  }catch(e){stamp=null;$("status").style.color="#a00";setSt("gen_fail",e.message)}
+  host.innerHTML="";
+}
+/* ===== Dashboard (seeded with fake cases) ===== */
+function loc(x,f){
+  if(f==="code"&&x.code==="__legacy__")return t("legacy");
+  return (LANG==="en"&&x[f+"_en"])?x[f+"_en"]:(x[f]||"");
+}
+function norm(k){
+  var items=Array.isArray(k.items)?k.items:(Array.isArray(k.decs)&&k.decs.length?k.decs:[""]).map(function(d){return {code:"__legacy__",unit:"",qty:"",issue:"",dec:d,note:""}});
+  return {serial:k.serial,wh:k.wh,caseDate:k.caseDate||k.date||"",ts:k.ts||"",resp:k.resp||"",resp_en:k.resp_en||"",items:items,seed:!!k.seed,closed:!!k.closed,closedAt:k.closedAt||""};
+}
+var SEED=(function(){
+  var whs=["WH-01","WH-02","WH-03","WH-04"],d=["إعدام","بيع كمخلفات","إعادة تشغيل","رجوع للمورد",""];
+  var names=["مادة نموذجية","منتج نموذجي","عبوات نموذجية","خامة نموذجية"],namesEn=["Sample material","Sample product","Sample packaging","Sample raw material"];
+  var issues=["تلف العبوات أثناء النقل","انتهاء الصلاحية","اختلاف في الوزن","عبوات مفتوحة","اختلاف في اللون"],issuesEn=["Packaging damaged in transit","Expired","Weight mismatch","Open packages","Color mismatch"];
+  var units=["كجم","كرتونة","قطعة","لتر"],unitsEn=["kg","carton","piece","liter"];
+  var out=[],seedD=[3,0,1,4,3,2,0,4,1,3,0,4,2,1,3,4,0,2,3,1,4,0,3,2,4,1,3,4];
+  for(var i=0;i<seedD.length;i++){
+    var dt=new Date(2026,10,10+i);var day=dt.getFullYear()+"-"+pad(dt.getMonth()+1)+"-"+pad(dt.getDate());
+    var decs=[d[seedD[i]]];
+    if(i%3===0)decs.push(d[(seedD[i]+1)%4]);
+    if(seedD[i]===4)decs=[d[(i%4)],""];
+    var items=decs.map(function(x,j){var a=(i+j)%4,b=(i+j)%5,code="ITEM-"+String.fromCharCode(65+a)+(100+i);
+      return {code:code+" "+names[a],code_en:code+" "+namesEn[a],unit:units[a],unit_en:unitsEn[a],qty:String(20+((i*37+j*11)%200)),issue:issues[b],issue_en:issuesEn[b],dec:x,note:"بيانات وهمية",note_en:"Fake data"}});
+    var cl=(seedD[i]!==4&&i<14);
+    out.push({serial:"NCR-DEMO-S"+("00"+(i+1)).slice(-2),wh:whs[i%4],caseDate:day,ts:day+" "+pad(8+i%9)+":"+pad((i*7)%60),resp:"مسؤول المخازن",resp_en:"Warehouse officer",items:items,seed:true,closed:cl,closedAt:cl?day+" 15:30":""});
+  }
+  return out;
+})();
+function overrides(){try{return JSON.parse(localStorage.getItem("ncrOver")||"{}")}catch(e){return{}}}
+function allCases(){var ov=overrides();return SEED.map(function(k){return norm(ov[k.serial]||k)}).concat(records().map(norm))}
+function saveCase(k){
+  var o={serial:k.serial,wh:k.wh,caseDate:k.caseDate,ts:k.ts,resp:k.resp,resp_en:k.resp_en,items:k.items,closed:!!k.closed,closedAt:k.closedAt||"",seed:!!k.seed};
+  var r=records(),i=-1;r.forEach(function(x,j){if(x.serial===k.serial)i=j});
+  if(i>=0){r[i]=o;localStorage.setItem("ncrDemo",JSON.stringify(r))}
+  else{var ov=overrides();ov[k.serial]=o;localStorage.setItem("ncrOver",JSON.stringify(ov))}
+  renderLog();
+}
+function state(c){return c.closed?"closed":(c.items.some(function(x){return !x.dec})?"wait":"done")}
+function waiting(c){return state(c)==="wait"}
+var repF=null,repC=null,repE=false;
+function matchF(k,f){
+  if(f==="all")return true;
+  if(f==="wait"||f==="done"||f==="closed")return state(k)===f;
+  if(f.indexOf("dec:")===0)return k.items.some(function(x){return x.dec===f.slice(4)});
+  if(f.indexOf("wh:")===0)return k.wh===f.slice(3);
+  return false;
+}
+function fTitle(f){
+  if(f==="all"||f==="wait"||f==="done"||f==="closed")return t("f_"+f);
+  return f.indexOf("dec:")===0?t("f_dec")+dn(f.slice(4)):t("f_wh")+f.slice(3);
+}
+function pill(k){var s=state(k);return s==="closed"?'<span class="pill c">'+t("st_closed")+'</span>':s==="wait"?'<span class="pill w">'+t("st_wait")+'</span>':'<span class="pill d">'+t("st_done")+'</span>'}
+function decSel(id,val,dis){return '<select id="'+id+'"'+(dis?' disabled':'')+'>'+DECISIONS.map(function(d){return '<option value="'+d+'"'+(d===val?' selected':'')+'>'+(d?dn(d):t("no_dec"))+'</option>'}).join("")+'</select>'}
+function getCase(sn){return allCases().filter(function(x){return x.serial===sn})[0]}
+function byDate(a,b){return a.caseDate<b.caseDate?1:a.caseDate>b.caseDate?-1:0}
+function renderRep(){
+  var c=allCases(),v=$("viewRep");
+  if(repC){
+    var k=getCase(repC);
+    if(!k){repC=null}else if(repE&&!k.closed){
+      var f='<button class="back" data-act="canceledit">'+t("cancel_edit")+'</button><div class="card"><h2>'+t("edit_h")+esc(k.serial)+'</h2>'+
+       '<label>'+t("wh")+'</label><select id="e_wh">'+["WH-01","WH-02","WH-03","WH-04"].map(function(w){return '<option'+(w===k.wh?' selected':'')+'>'+w+'</option>'}).join("")+'</select>'+
+       '<label>'+t("cdate")+'</label><input id="e_cd" type="date" value="'+esc(k.caseDate)+'">'+
+       '<label>'+t("resp_short")+'</label><input id="e_resp" value="'+esc(loc(k,"resp"))+'">';
+      k.items.forEach(function(x,i){f+='<div class="card" style="background:#f7f9fb;margin:10px 0 0"><h2>'+t("item")+' '+(i+1)+'</h2>'+
+        '<label>'+t("code")+'</label><input id="e_code'+i+'" value="'+esc(loc(x,"code"))+'">'+
+        '<div class="row2"><div><label>'+t("unit")+'</label><input id="e_unit'+i+'" value="'+esc(loc(x,"unit"))+'"></div><div><label>'+t("qty")+'</label><input id="e_qty'+i+'" value="'+esc(x.qty)+'"></div></div>'+
+        '<label>'+t("issue")+'</label><textarea id="e_issue'+i+'">'+esc(loc(x,"issue"))+'</textarea>'+
+        '<label>'+t("dec_short")+'</label>'+decSel("e_dec"+i,x.dec,false)+
+        '<label>'+t("note")+'</label><input id="e_note'+i+'" value="'+esc(loc(x,"note"))+'"></div>'});
+      f+='<button class="btn ok" data-act="saveedit">'+t("save_edit")+'</button></div>';
+      v.innerHTML=f;return;
+    }else{
+      var locked=k.closed,miss=k.items.some(function(x){return !x.dec});
+      var rows=k.items.map(function(x,i){return '<tr><td>'+(i+1)+'</td><td>'+esc(loc(x,"code"))+'</td><td>'+esc(x.qty)+' '+esc(loc(x,"unit"))+'</td><td>'+esc(loc(x,"issue"))+'</td><td>'+decSel("d_"+i,x.dec,locked)+'</td></tr>'}).join("");
+      var acts=locked?'<div class="acts"><button class="btn alt" data-act="reopen" style="grid-column:1/3">'+t("btn_reopen")+'</button></div>'
+        :'<div class="acts"><button class="btn" data-act="edit">'+t("btn_edit")+'</button><button class="btn ok" data-act="close">'+t("btn_close")+'</button></div>'+(miss?'<div class="note">'+t("note_need")+'</div>':'');
+      v.innerHTML='<button class="back" data-act="back">'+t("back_list")+'</button><div class="card"><h2>'+esc(k.serial)+' '+pill(k)+'</h2>'+
+       '<div class="kv"><span>'+t("th_wh")+'</span><b>'+esc(k.wh)+'</b></div><div class="kv"><span>'+t("cdate")+'</span><b>'+esc(k.caseDate)+'</b></div>'+
+       '<div class="kv"><span>'+t("ts_short")+'</span><b>'+esc(k.ts||"-")+'</b></div><div class="kv"><span>'+t("resp_short")+'</span><b>'+esc(loc(k,"resp")||"-")+'</b></div>'+
+       (locked?'<div class="kv"><span>'+t("lock_time")+'</span><b>'+esc(k.closedAt||"-")+'</b></div>':'')+
+       '<table class="rep" style="margin-top:10px"><tr><th>'+t("th_n")+'</th><th>'+t("th_item")+'</th><th>'+t("qty")+'</th><th>'+t("th_reason")+'</th><th>'+t("dec_short")+'</th></tr>'+rows+'</table>'+acts+'</div>';
+      return;
+    }
+  }
+  if(repF){
+    var l=c.filter(function(x){return matchF(x,repF)}).sort(byDate);
+    v.innerHTML='<button class="back" data-act="home">'+t("back_sum")+'</button><div class="card"><h2>'+esc(fTitle(repF))+' ('+l.length+')</h2>'+
+     (l.length?l.map(function(x){return '<button class="case" data-act="case" data-s="'+esc(x.serial)+'"><span>'+esc(x.serial)+' · '+esc(x.wh)+' · '+esc(x.caseDate)+'</span>'+pill(x)+'</button>'}).join(""):t("none"))+'</div>';
+    return;
+  }
+  var tot=c.length,wt=0,dn_=0,cl=0,byDec={},byWh={},items=0;
+  DECISIONS.slice(1).forEach(function(x){byDec[x]=0});
+  c.forEach(function(k){var st=state(k);if(st==="wait")wt++;else if(st==="done")dn_++;else cl++;byWh[k.wh]=(byWh[k.wh]||0)+1;items+=k.items.length;k.items.forEach(function(x){if(x.dec)byDec[x.dec]++})});
+  function bars(o,mx,pre,lab){return Object.keys(o).sort().map(function(k){
+    return '<div class="bar rowlink" data-act="f" data-f="'+pre+esc(k)+'"><span class="l">'+esc(lab?lab(k):k)+'</span><span class="t"><i style="width:'+(mx?Math.round(o[k]*100/mx):0)+'%"></i></span><span class="n">'+o[k]+'</span></div>'}).join("")}
+  var mxD=Math.max.apply(null,Object.keys(byDec).map(function(k){return byDec[k]}));
+  var mxW=Math.max.apply(null,Object.keys(byWh).map(function(k){return byWh[k]}));
+  var last=c.slice().sort(byDate).slice(0,8).map(function(k){
+    return '<tr class="rowlink" data-act="case" data-s="'+esc(k.serial)+'"><td>'+esc(k.serial)+'</td><td>'+esc(k.wh)+'</td><td>'+esc(k.caseDate)+'</td><td>'+pill(k)+'</td></tr>'}).join("");
+  v.innerHTML=
+   '<div class="banner">'+t("rep_banner").replace("{n}",SEED.length)+'</div>'+
+   '<div class="card"><h2>'+t("mgmt")+'</h2><div class="kpis k4">'+
+   '<button class="kpi" data-act="f" data-f="all"><b>'+tot+'</b>'+t("k_all")+'</button>'+
+   '<button class="kpi warn" data-act="f" data-f="wait"><b>'+wt+'</b>'+t("k_wait")+'</button>'+
+   '<button class="kpi" data-act="f" data-f="done"><b>'+dn_+'</b>'+t("k_done")+'</button>'+
+   '<button class="kpi" data-act="f" data-f="closed"><b>'+cl+'</b>'+t("k_closed")+'</button></div>'+
+   '<div style="font-size:12px;color:#5f7384;margin-top:6px">'+t("items_total")+items+'</div></div>'+
+   '<div class="card"><h2>'+t("by_dec")+'</h2>'+bars(byDec,mxD,"dec:",dn)+'</div>'+
+   '<div class="card"><h2>'+t("by_wh")+'</h2>'+bars(byWh,mxW,"wh:")+'</div>'+
+   '<div class="card"><h2>'+t("latest")+'</h2><table class="rep"><tr><th>'+t("th_no")+'</th><th>'+t("th_wh")+'</th><th>'+t("th_cd")+'</th><th>'+t("th_st")+'</th></tr>'+last+'</table></div>';
+}
+function nowTs(){return fmtTs(new Date())}
+function mutate(fn){var k=getCase(repC);if(!k)return;fn(k);saveCase(k);renderRep()}
+$("viewRep").addEventListener("change",function(e){
+  var tg=e.target;if(!tg.id||tg.id.indexOf("d_")!==0)return;var i=+tg.id.slice(2);
+  mutate(function(k){k.items[i].dec=tg.value});
+});
+function setLoc(o,f,val){if(val!==loc(o,f)){o[f]=val;delete o[f+"_en"]}}
+$("viewRep").addEventListener("click",function(e){
+  var tg=e.target.closest("[data-act]");if(!tg)return;var a=tg.getAttribute("data-act");
+  if(a==="f"){repF=tg.getAttribute("data-f");repC=null}
+  else if(a==="case"){repC=tg.getAttribute("data-s");repE=false}
+  else if(a==="back"){repC=null;repE=false}
+  else if(a==="edit"){repE=true}
+  else if(a==="canceledit"){repE=false}
+  else if(a==="saveedit"){
+    var k=getCase(repC);
+    k.wh=$("e_wh").value;k.caseDate=$("e_cd").value;setLoc(k,"resp",$("e_resp").value);
+    k.items.forEach(function(x,i){setLoc(x,"code",$("e_code"+i).value);setLoc(x,"unit",$("e_unit"+i).value);x.qty=$("e_qty"+i).value;setLoc(x,"issue",$("e_issue"+i).value);x.dec=$("e_dec"+i).value;setLoc(x,"note",$("e_note"+i).value)});
+    saveCase(k);repE=false}
+  else if(a==="close"){
+    var k2=getCase(repC);
+    if(k2.items.some(function(x){return !x.dec})){alert(t("al_need"));return}
+    if(!confirm(t("conf_close").replace("{s}",k2.serial)))return;
+    k2.closed=true;k2.closedAt=nowTs();saveCase(k2)}
+  else if(a==="reopen"){var k3=getCase(repC);k3.closed=false;k3.closedAt="";saveCase(k3)}
+  else if(a==="home"){repF=null;repC=null;repE=false}
+  renderRep();window.scrollTo(0,0);
+});
+function show(v){
+  $("viewForm").style.display=v==="f"?"block":"none";$("viewRep").style.display=v==="r"?"block":"none";
+  $("tabForm").className="tab"+(v==="f"?" on":"");$("tabRep").className="tab"+(v==="r"?" on":"");
+  if(v==="r"){repF=null;repC=null;repE=false;renderRep()}
+}
+$("tabForm").onclick=function(){show("f")};$("tabRep").onclick=function(){show("r")};
+$("addItem").onclick=function(){if(N<MAXN){addCard(N);N++;updAdd()}};
+$("lang").onclick=function(){setLang(LANG==="en"?"ar":"en")};
+build();applyStatic();setInterval(tick,20000);tick();$("serial").value=nextSerial();renderLog();
+$("sample").onclick=sample;$("gen").onclick=gen;
+</script>
+<script src="https://khaledeltony.github.io/morning-brief/portal-nav.js?v=2" defer></script>
+<footer style="margin:18px auto 24px;text-align:center;font-size:11px;font-weight:600;color:#8e8e93;opacity:.85">Design by Khaled Eltony</footer>
+<script src="dd-topbar.js?v=1" defer></script>
+</body>
+</html>
