@@ -117,10 +117,11 @@ pre.tall{max-height:420px;overflow-y:auto;overflow-x:hidden}
 .toast.on span{opacity:1;transform:none}
 @media(max-width:820px){
   .layout{grid-template-columns:1fr;gap:12px}
-  .types{position:static;display:flex;gap:8px;overflow-x:auto;padding:8px;scrollbar-width:none}
+  .types{position:static;display:flex;flex-wrap:wrap;gap:8px;overflow:visible;padding:8px}
   .types::-webkit-scrollbar{display:none}
   .tcap,.treset{display:none}
-  .titem{white-space:nowrap;border:1px solid var(--line);background:var(--chip);width:auto;padding:7px 12px;font-size:12.5px}
+  .titem{white-space:nowrap;border:1px solid var(--line);background:var(--chip);width:auto;flex:0 0 auto;max-width:none;padding:7px 12px;font-size:12.5px}
+  .titem .tname{overflow:visible;text-overflow:clip}
   .titem.on{border-color:var(--blue)}
   h1{font-size:16px}
   .hdrow{padding:8px 10px;gap:6px}
