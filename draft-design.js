@@ -95,16 +95,9 @@
   }
 
   function mountBadge() {
-    if (document.querySelector('meta[name="kpd-live"]')) {
-      var olds = document.querySelectorAll('#draftbadge');
-      for (var i = 0; i < olds.length; i++) if (olds[i].parentNode) olds[i].parentNode.removeChild(olds[i]);
-      return;
-    }
-    if (document.getElementById('draftbadge')) return;
-    var d = document.createElement('div');
-    d.id = 'draftbadge';
-    d.textContent = 'نسخة تجريبية — غير منشورة';
-    document.body.appendChild(d);
+    /* الشارة اتشالت نهائيًا: النسخ الحية معتمدة ومفيش أي وسم تجريبي */
+    var olds = document.querySelectorAll('#draftbadge');
+    for (var i = 0; i < olds.length; i++) if (olds[i].parentNode) olds[i].parentNode.removeChild(olds[i]);
   }
 
   /* لا تختلط الأزرار العائمة بشريط سفلي ثابت أو زر رجوع ثابت */
