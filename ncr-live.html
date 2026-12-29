@@ -373,8 +373,7 @@ function viewList(p){
   if(f==='st'){ const v=p.get('v')||''; list=list.filter(n=>n.status===v); }
   list.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
   const chips=[['','all'],['open','open'],['appr','appr'],['evid','evid'],['late','late'],['dispo','dispo'],['closed','closed']];
-  return `<a class="back" href="#/">‹ ${t('home')}</a>
-   <div class="search"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></span><input id="q2" value="${esc(q)}" placeholder="${t('search')}"></div>
+  return `<div class="search"><span class="ic"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></span><input id="q2" value="${esc(q)}" placeholder="${t('search')}"></div>
    <div class="chips">${chips.map(([v,k])=>`<button class="chip ${f===v?'on':''}" data-f="${v}">${t(k)}</button>`).join('')}</div>
    <h2 class="sec">${d?esc(lbl('dept',d)):t('cases')} — ${list.length}</h2>
    ${list.length?list.map(rowHTML).join(''):`<div class="empty">${t('noResults')}</div>`}`;
@@ -518,8 +517,7 @@ function viewCase(id){
   const acts=(n.activity||[]).slice().reverse().slice(0,8).map(e=>
     `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div style="font-size:13px;font-weight:700">${esc(actText(e))}</div>
      <div style="font-size:11px;color:var(--muted);margin-top:2px">${esc(fmtDT(e.ts))}${e.user?' · '+esc(e.user):''}</div></div>`).join('');
-  return `<a class="back" href="#/">‹ ${t('home')}</a>
-  <div class="card">
+  return `<div class="card">
     <div style="display:flex;align-items:center;gap:8px"><span class="idchip">${esc(n.id)}</span><span style="flex:1"></span>
       <span class="pill ${isLate(n)?'LATE':n.status}">${isLate(n)?t('late'):lbl('status',n.status)}</span></div>
     ${n.flag?`<div class="flag">${esc(flagText(n.flag))}</div>`:''}
@@ -765,8 +763,7 @@ function missingGroups(){
 function missingTotal(){ return missingGroups().reduce((a,g)=>a+g.items.length,0); }
 function viewMissing(){
   const groups=missingGroups();
-  return `<a class="back" href="#/settings">‹ ${t('settings')}</a>
-  <h2 class="sec">${t('missingTitle')}</h2>
+  return `<h2 class="sec">${t('missingTitle')}</h2>
   <div class="card">
     <p class="note">${t('missingNote')}</p>
     ${groups.map(g=>{
@@ -787,8 +784,7 @@ function viewMissing(){
 function viewEdit(id,focus,line){
   const n=DB.ncrs.find(x=>x.id===id); if(!n) return `<div class="empty">${t('noResults')}</div>`;
   const dep=L_('department'),cat=L_('category'),disp=L_('disposition'),tag=L_('tag'),unit=L_('unit'),loc=L_('location'),reason=L_('reason'),ppl=L_('person'),sites=L_('site');
-  return `<a class="back" href="#/case/${encodeURIComponent(id)}">‹ ${t('back')}</a>
-  <h2 class="sec">${t('edit')} ${esc(id)}</h2>
+  return `<h2 class="sec">${t('edit')} ${esc(id)}</h2>
   <div class="card">
     <label class="f">${t('dept')}</label>${sel('eDept',dep,{blank:true,sel:n.dept})}
     <div class="two">
@@ -954,6 +950,6 @@ render();
 (function(){const m=(location.search.match(/[?&]print=([^&]+)/)||[])[1]; if(m){const n=DB.ncrs.find(x=>x.id===decodeURIComponent(m)); if(n) fillPrint(n);}})();
 </script>
 <footer style="margin:18px auto 24px;text-align:center;font-size:11px;font-weight:600;color:#8e8e93;opacity:.85">Design by Khaled Eltony</footer>
-<script src="draft-design.js?v=1" defer></script>
+<script src="draft-design.js?v=3" defer></script>
 </body>
 </html>

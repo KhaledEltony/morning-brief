@@ -165,11 +165,14 @@ pre,code{font-family:var(--code-font)}
 </style>
 <link rel="stylesheet" href="draft-design.css?v=1">
 <meta name="kpd-live" content="1">
+<style id="kp-chips-fix">
+.pchip{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important;text-align:center}
+[class*="chips"],[class*="filters"],[class*="cats"]{flex-wrap:wrap!important;height:auto!important}
+</style>
 </head>
 <body>
 <header class="hd">
   <div class="hdrow wrap">
-    <a class="back" href="https://khaledeltony.github.io/morning-brief/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>Khaled Portal</span></a>
     <div class="brand">
       <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2"/><path d="M9 9h6M9 13h6M9 17h3"/></svg></span>
       <div>
@@ -815,6 +818,6 @@ fetch("sap-codes.json?t="+Date.now(),{cache:"no-store"})
 })();
 </script>
 <footer style="margin:30px auto 20px;text-align:center;font-size:11px;font-weight:600;color:#8e8e93;opacity:.85">Design by Khaled Eltony</footer>
-<script src="dd-topbar.js?v=1" defer></script>
+<script src="draft-design.js?v=3" defer></script>
 </body>
 </html>
