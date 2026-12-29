@@ -1721,5 +1721,35 @@ body.ordering .card::after{content:"";position:absolute;inset:0;border-radius:in
   else boot();
 })();
 </script>
+<script id="kp-fresh">
+/* فتح روابط التطبيقات دايماً بنسخة جديدة — كسر الكاش */
+(function(){
+  function bust(href){
+    try {
+      var u = new URL(href, location.href);
+      if (u.protocol !== "http:" && u.protocol !== "https:") return null;
+      u.searchParams.set("v", String(Date.now()));
+      return u.href;
+    } catch(e) { return null; }
+  }
+  document.addEventListener("click", function(ev){
+    if (ev.defaultPrevented) return;
+    var t = ev.target;
+    var a = (t && t.closest) ? t.closest("a.card, #kpUpdates a[href], .side a[href]") : null;
+    if (!a) return;
+    var href = a.getAttribute("href");
+    if (!href || href.charAt(0) === "#" || /^(mailto:|tel:|javascript:)/i.test(href)) return;
+    if (t.closest(".appno")) return;
+    var nu = bust(href);
+    if (!nu) return;
+    ev.preventDefault();
+    if (a.target === "_blank" || ev.metaKey || ev.ctrlKey || ev.shiftKey) {
+      window.open(nu, "_blank", "noopener");
+    } else {
+      location.href = nu;
+    }
+  }, false);
+})();
+</script>
 </body>
 </html>
