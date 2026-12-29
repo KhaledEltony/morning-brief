@@ -552,7 +552,7 @@ html[data-theme="dark"] .kpi-label,html[data-theme="dark"] .kpi-sub{color:var(--
     </span>
     <div class="brand-text">
       <h1>تحليل حركة المخازن</h1>
-      <p id="sourceLine">بيانات تجريبية</p>
+      <p id="sourceLine">بيانات نموذجية</p>
     </div>
   </div>
   <div class="top-actions">
@@ -589,7 +589,7 @@ html[data-theme="dark"] .kpi-label,html[data-theme="dark"] .kpi-sub{color:var(--
         <p class="tiny">الملف يُقرأ داخل متصفحك فقط، ولا يُرفع إلى أي مكان ولا يُحفظ على أي سيرفر.</p>
       </div>
       <div class="or"><span>أو</span></div>
-      <button class="btn ghost wide" id="btnDemo">شاهد الداشبورد ببيانات تجريبية</button>
+      <button class="btn ghost wide" id="btnDemo">شاهد الداشبورد ببيانات نموذجية</button>
       <p class="err" id="uploadError" hidden></p>
     </div>
   </section>
@@ -1955,7 +1955,7 @@ html[data-theme="dark"] .kpi-label,html[data-theme="dark"] .kpi-sub{color:var(--
       if (state.filter) { state.filter.channel = ''; state.filter.type = state.section ? '' : state.filter.type; }
     }
     if (state.isDemo && $('sourceLine')) {
-      $('sourceLine').textContent = 'بيانات تجريبية · ' + num(state.rows.length) + ' صف' + (state.section ? ' · ' + secShort() : '');
+      $('sourceLine').textContent = 'بيانات نموذجية · ' + num(state.rows.length) + ' صف' + (state.section ? ' · ' + secShort() : '');
     }
     if (!document.body.classList.contains('deck-single')) document.title = docTitle();
     document.body.classList.toggle('sec-sales', state.section === TYPE_SALES);
@@ -2718,7 +2718,7 @@ html[data-theme="dark"] .kpi-label,html[data-theme="dark"] .kpi-sub{color:var(--
 
     var summary = [
       [docTitle(), ''],
-      ['المصدر', state.isDemo ? 'بيانات تجريبية' : state.fileName],
+      ['المصدر', state.isDemo ? 'بيانات نموذجية' : state.fileName],
       ['الفترة', ($('fFrom').value || 'البداية') + ' إلى ' + ($('fTo').value || 'النهاية')],
       ['العملة', isVal ? state.currency : 'كمية'],
       ['', ''],
@@ -3015,7 +3015,7 @@ html[data-theme="dark"] .kpi-label,html[data-theme="dark"] .kpi-sub{color:var(--
     var mLabel = measureLabel();
     var p = period();
     var monthly = monthlyArr(a.monthly);
-    var srcLabel = state.isDemo ? 'بيانات تجريبية' : state.fileName;
+    var srcLabel = state.isDemo ? 'بيانات نموذجية' : state.fileName;
     var rangeTxt = p ? ('من ' + dmy(p.from) + ' إلى ' + dmy(p.to)) : '';
     var tOpt = {
       border: { type: 'solid', color: D.LINE, pt: 0.5 },
@@ -3282,7 +3282,7 @@ html[data-theme="dark"] .kpi-label,html[data-theme="dark"] .kpi-sub{color:var(--
   function startDemo() {
     var dr = demoRows();
     showDashboard(dr, {
-      label: 'بيانات تجريبية · ' + num(dr.length) + ' صف · ٣ أقسام (مبيعات / تحويل داخلي / استلامات)',
+      label: 'بيانات نموذجية · ' + num(dr.length) + ' صف · ٣ أقسام (مبيعات / تحويل داخلي / استلامات)',
       demo: true, measure: 'value'
     });
   }
