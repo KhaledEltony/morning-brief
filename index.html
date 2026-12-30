@@ -66,6 +66,8 @@ html[data-theme="light"] .top{background:linear-gradient(150deg,#fff,rgba(255,25
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
 
 .status{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+.clockrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ctrlrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .chip{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:14px;
   background:var(--card2);border:1px solid var(--border);font-size:12px;font-weight:700;color:var(--ink)}
 .chip svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
@@ -197,7 +199,13 @@ footer b{color:var(--muted);font-weight:700}
   .wrap{padding:12px 12px 26px}
   .top{padding:14px;border-radius:18px}
   .brand h1{font-size:17px}
-  .status{justify-content:flex-start;width:100%}
+  .top{flex-direction:column;align-items:stretch;gap:12px}
+  .status{flex-direction:column;align-items:stretch;justify-content:flex-start;width:100%;gap:10px}
+  .searchbtn{min-width:0;width:100%}
+  .clockrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+  .clockrow .chip{justify-content:center}
+  .ctrlrow{justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .ctrlrow .chip.alert{flex:1 1 auto;justify-content:center}
   .g4,.g3,.g2,.focus{grid-template-columns:1fr}
   .card{min-height:0;padding:14px}
   footer{flex-direction:column;align-items:flex-start;gap:8px}
@@ -377,11 +385,13 @@ html[data-theme="light"] .ideas{background:#fff}
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"></circle><path d="M16 16l4 4"></path></svg>
         <span data-ar="بحث فوري في كل الأدوات" data-en="Search every tool">بحث فوري في كل الأدوات</span><kbd>Ctrl K</kbd>
       </button>
+      <div class="clockrow">
       <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"></circle><path d="M12 7.6V12l3 1.8"></path></svg>
         <span class="lb" data-ar="بغداد" data-en="Baghdad">بغداد</span><b id="clkB">—</b></span>
       <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"></circle><path d="M12 7.6V12l3 1.8"></path></svg>
         <span class="lb" data-ar="القاهرة" data-en="Cairo">القاهرة</span><b id="clkC">—</b></span>
-      <span class="chip rate"><span class="lb" data-ar="سعر الشركة" data-en="Company rate">سعر الشركة</span><b id="rateVal">—</b><span class="up">د.ع/$</span></span>
+      </div>
+      <div class="ctrlrow">
       <button class="chip alert" id="openPanel" aria-label="التنبيهات">
         <svg viewBox="0 0 24 24"><path d="M12 4.5a5.5 5.5 0 0 0-5.5 5.5v3.2L5 17h14l-1.5-3.8V10A5.5 5.5 0 0 0 12 4.5Z"></path><path d="M9.7 19.4a2.4 2.4 0 0 0 4.6 0"></path></svg>
         <span data-ar="التنبيهات" data-en="Alerts">التنبيهات</span><span class="cnt" id="alertCount">0</span></button>
@@ -393,6 +403,7 @@ html[data-theme="light"] .ideas{background:#fff}
         <svg viewBox="0 0 24 24"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2Z"></path></svg>
       </button>
       <button class="iconbtn" id="langBtn" aria-label="AR / EN"><span id="langTxt" style="font-size:11px;font-weight:800">EN</span></button>
+      </div>
     </div>
   </header>
 
@@ -736,7 +747,7 @@ html[data-theme="light"] .ideas{background:#fff}
     $("mkGoldNote").textContent = okG ? (fmtHM(r.goldUpd)||"") : t("آخر تحقق ","Last verified ")+verified;
     ["mkIq","mkEg","mkGold"].forEach(function(id,ix){ $(id).classList.toggle("na",[okIq,okEg,okG][ix]===false); });
     var sal = d.sal || {};
-    $("rateVal").textContent = sal.base ? num(sal.base,0) : NA();
+    var _rv=$("rateVal"); if(_rv) _rv.textContent = sal.base ? num(sal.base,0) : NA();
     $("verified").textContent = (state.live ? t("آخر تحقق ","Last verified ") : t("بيانات محفوظة · آخر تحقق ","Cached data · last verified "))
       + (fmtDateTime(d.checkedAt) || NA());
     var s = $("sysCount"); if(s && state.manifest) s.textContent = state.manifest.systems.length;
