@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-30",
   "codes": [
     {
       "id": "sales-lines",
@@ -345,10 +345,18 @@
     {
       "id": "split-by-region",
       "ref": "VBA-1",
-      "name": "Split by Region (VBA)",
+      "name": "توزيع المنتجات بالمناطق (SplitByRegion)",
       "type": "VBA",
-      "note": "Macro, not a query. Splits the daily distribution sheet into one workbook per region and exports a combined print PDF.",
+      "note": "Macro, not a query. Runs inside the daily distribution workbook (توزيع منتجات اليوم): one A4 page per region + a summary sheet, exported as one print PDF. Stops at the totals columns and steps over empty region columns (v47).",
       "versions": [
+        {
+          "id": "sb-v47",
+          "label": "v47",
+          "date": "2026-12-30",
+          "status": "working",
+          "file": "sap-vba-splitbyregion-v47.txt",
+          "note": "التغيير الوحيد عن v46: طريقة إيجاد أعمدة المناطق — بيمشي على سطر الهيدر خلية خلية، بيعدّي الأعمدة الفاضية، وبيقف عند أعمدة المجاميع. الشكل والطباعة والمجاميع زي v46 بالحرف."
+        },
         {
           "id": "sb-v1",
           "label": "v1",
@@ -364,7 +372,7 @@
           "file": "sap-vba-splitbyregion-v2.txt"
         }
       ],
-      "why": "طلبته عشان يقسّم شيت التوزيع اليومي لملف لكل منطقة ويطلّع PDF واحد للطباعة."
+      "why": "بيشتغل جوّه ملف توزيع منتجات اليوم، بيطلع صفحة A4 لكل منطقة + ملخص + PDF، وبيقف عند أعمدة المجاميع، وبيعدّي الأعمدة الفاضية. خالد جرّبه على ملف ٣٠/١٢/٢٠٢٦ وقال «اشتغل تمام»."
     }
   ]
 }
