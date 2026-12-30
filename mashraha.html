@@ -52,8 +52,7 @@ a{color:inherit}
 .sw input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--ink);font:inherit;font-size:14px;padding:10px 0}
 .sw input::placeholder{color:var(--dim)}
 #qc{border:0;background:none;color:var(--dim);font-size:15px;cursor:pointer;padding:6px;display:none}
-.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
-.chips::-webkit-scrollbar{display:none}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:1px}
 .chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:12px;font-weight:700;
   padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--dim);cursor:pointer;min-height:36px}
 .chip i{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
@@ -136,6 +135,9 @@ main{position:relative;flex:1 1 auto;min-height:0;overflow:hidden}
 .scrim.on{display:block}
 /* ---------- mobile ---------- */
 @media (max-width:640px){
+  .chip{font-size:11.5px;padding:7px 10px;gap:5px;min-height:34px}
+  .chip i{width:7px;height:7px}
+  .bar{padding:8px 10px}
   .selwrap{flex:1 1 auto;order:0;min-width:0}
   #appSel{min-height:38px;padding:7px 30px 7px 10px;font-size:13px;border-radius:11px}
   .ttl{flex:0 0 auto}
