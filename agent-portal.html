@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منيفست الوكلاء — خالد بورتال</title>
+<meta name="theme-color" content="#0B0F19">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0F19;--card:#121826;--card2:#161E2E;--border:rgba(255,255,255,.09);--border2:rgba(255,255,255,.18);
+ --ink:#E9EEF7;--muted:#9AA6BC;--dim:#6B7891;--cyan:#00D2FF;--green:#10B981;--amber:#F59E0B;--indigo:#7C8CF8}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 80% at 90% -10%,rgba(0,210,255,.10),transparent 60%),var(--bg);
+ color:var(--ink);font-family:Tajawal,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 18px 40px}
+a{color:var(--cyan);text-decoration:none}
+h1{margin:0 0 4px;font-size:20px;font-weight:800}
+p.sub{margin:0 0 18px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.box{border:1px solid var(--border);border-radius:18px;background:linear-gradient(160deg,var(--card),rgba(18,24,38,.6));padding:14px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:start;padding:8px 9px;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-size:10.5px;font-weight:800;color:var(--dim);text-transform:uppercase;letter-spacing:.04em}
+td.id{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--cyan)}
+.tag{font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:7px;white-space:nowrap}
+.active{color:var(--green);background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.26)}
+.draft{color:var(--amber);background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.26)}
+.waiting{color:var(--cyan);background:rgba(0,210,255,.10);border:1px solid rgba(0,210,255,.24)}
+.archived{color:var(--muted);background:rgba(255,255,255,.06);border:1px solid var(--border)}
+.est{font-size:9px;font-weight:800;color:var(--dim);border:1px solid var(--border);border-radius:6px;padding:0 5px;white-space:nowrap}
+.note{font-size:11.5px;font-weight:600;color:var(--amber);border:1px solid rgba(245,158,11,.26);background:rgba(245,158,11,.08);border-radius:12px;padding:10px 12px;margin:16px 0 0}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:var(--dim)}
+.crumb{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;font-weight:700;margin-bottom:16px}
+h2{font-size:13px;font-weight:800;margin:22px 0 8px;color:var(--ink)}
+ul{margin:0;padding-inline-start:18px;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="index.html">← البورتال</a><a href="brief.html">نبض الصباح</a><a href="portal-data.json">portal-data.json</a></div>
+  <h1>منيفست الوكلاء</h1>
+  <p class="sub">جدول مجرد لكل نظام: ID ثابت، التصنيف، الحالة، آخر تحديث، لينك الدخول، والعلاقات. المصدر: portal-data.json</p>
+  <div class="box">
+    <table>
+      <thead><tr><th>ID</th><th>الاسم</th><th>التصنيف</th><th>الحالة</th><th>آخر تعديل ملف (تقديري)</th><th>الدخول</th><th>يرتبط بـ</th><th>الدمج</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="8" class="mono">جارٍ تحميل المنيفست…</td></tr></tbody>
+    </table>
+  </div>
+  <p class="note">تنبيه: عمود «آخر تعديل ملف» جاي من هيدر Last-Modified للصفحة وقت بناء المنيفست (٣١/١٢/٢٠٢٦) — ده وقت آخر تعديل على الملف، مش تاريخ تحديث الأداة نفسها. لو محتاج تاريخ تحديث حقيقي، لازم ييجي من مصدر الأداة.</p>
+  <h2>قواعد الدمج</h2>
+  <ul id="merges"></ul>
+  <h2>قواعد قراءة المنيفست</h2>
+  <ul>
+    <li>الحالة واحدة من: active / draft / waiting / archived — متقراهاش من شكل الكارت، اقراها من <span class="mono">status</span>.</li>
+    <li><span class="mono">entry_url = null</span> معناها الأداة مش قابلة للفتح (مسودة) — مفيش لينك بديل تتخيله.</li>
+    <li>أي رقم مش موجود في المنيفست أو في مصادر البيانات: «غير متاح» + تاريخ آخر تحقق. ممنوع أرقام تقديرية.</li>
+    <li><span class="mono">last_updated</span> جاي من هيدر Last-Modified للصفحة وقت بناء المنيفست (٣١/١٢/٢٠٢٦).</li>
+    <li>الأسعار والتنبيهات والمشاريع بتتقرا لايف من morning-brief، مش من المنيفست.</li>
+  </ul>
+</div>
+<script>
+fetch("portal-data.json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(m){
+  var cat={}, sysById={};
+  m.categories.forEach(function(c){ cat[c.id]=c; });
+  m.systems.forEach(function(s){ sysById[s.id]=s; });
+  function esc(v){ return String(v==null?"":v).replace(/[&<>"]/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c];}); }
+  function dt(iso){ if(!iso) return '<span class="mono">غير متاح</span>';
+    var d=new Date(iso); if(isNaN(d)) return '<span class="mono">غير متاح</span>';
+    return new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Baghdad",day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}).format(d); }
+  document.getElementById("rows").innerHTML = m.systems.map(function(s){
+    var c = cat[s.category] || {name_ar:s.category};
+    var links = (s.links_to||[]).map(function(id){ return '<span class="mono">'+esc(id)+'</span>'; }).join(", ") || '<span class="mono">—</span>';
+    var entry = s.entry_url ? '<a href="'+esc(s.entry_url)+'" target="_blank" rel="noopener">فتح</a>' : '<span class="mono">غير متاح</span>';
+    return '<tr><td class="id">'+esc(s.id)+'</td><td>'+esc(s.name_ar)+'</td><td>'+esc(c.name_ar)+'</td>'+
+      '<td><span class="tag '+esc(s.status)+'">'+esc(s.status)+'</span></td><td>'+dt(s.last_updated)+(s.last_updated?' <span class="est">تقديري</span>':'')+'</td>'+
+      '<td>'+entry+'</td><td>'+links+'</td><td class="mono">'+esc(s.merge_group||"—")+'</td></tr>';
+  }).join("");
+  document.getElementById("merges").innerHTML = (m.merge_groups||[]).map(function(g){
+    return '<li><b>'+esc(g.id)+'</b> — '+esc(g.reason_ar||"")+' ('+esc(g.members.join(" + "))+')</li>';
+  }).join("") || '<li>مفيش دمج</li>';
+}).catch(function(){
+  document.getElementById("rows").innerHTML = '<tr><td colspan="8" class="mono">المنيفست غير متاح — تعذّر تحميل portal-data.json</td></tr>';
+});
+</script>
+</body>
+</html>

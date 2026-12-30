@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نبض الصباح — خالد بورتال</title>
+<meta name="theme-color" content="#0B0F19">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0F19;--card:#121826;--card2:#161E2E;--border:rgba(255,255,255,.09);--ink:#E9EEF7;--muted:#9AA6BC;
+ --dim:#6B7891;--cyan:#00D2FF;--green:#10B981;--amber:#F59E0B}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 80% at 90% -10%,rgba(0,210,255,.10),transparent 60%),var(--bg);
+ color:var(--ink);font-family:Tajawal,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+.wrap{max-width:900px;margin:0 auto;padding:26px 18px 40px}
+a{color:var(--cyan);text-decoration:none}
+h1{margin:0 0 4px;font-size:20px;font-weight:800}
+p.sub{margin:0 0 18px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.crumb{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;font-weight:700;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{padding:13px 14px;border:1px solid var(--border);border-radius:16px;background:linear-gradient(160deg,var(--card),rgba(18,24,38,.6))}
+.tile .l{font-size:10.5px;font-weight:700;color:var(--muted)}
+.tile .v{font-size:19px;font-weight:800;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.tile .t{font-size:9.5px;font-weight:600;color:var(--dim)}
+.sec{margin-top:20px}
+.sec h2{font-size:13px;font-weight:800;margin:0 0 8px}
+.it{padding:11px 13px;border:1px solid var(--border);border-radius:14px;background:var(--card2);margin-bottom:8px}
+.it b{font-size:12.5px;font-weight:800;display:block}
+.it span{font-size:11px;font-weight:600;color:var(--muted)}
+.meta{font-size:10px;font-weight:600;color:var(--dim);margin-top:18px;border-top:1px solid var(--border);padding-top:12px}
+@media(max-width:720px){.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumb"><a href="index.html">← البورتال</a><a href="agent-portal.html">منيفست الوكلاء</a></div>
+  <h1>نبض الصباح</h1>
+  <p class="sub">الأسعار، التنبيهات، وتغييرات آخر ٤٨ ساعة — منفصل عن الأدوات الدائمة.</p>
+
+  <div class="grid" id="tiles"></div>
+
+  <div class="sec"><h2>التنبيهات المفتوحة</h2><div id="alerts"></div></div>
+  <div class="sec"><h2>ملفات الأدوات اللي اتلمست في آخر ٤٨ ساعة (تقديري)</h2><div id="changes"></div></div>
+  <p class="meta" id="foot">جارٍ التحقق…</p>
+</div>
+<script>
+var BASE="https://khaledeltony.github.io/morning-brief/";
+function $(id){return document.getElementById(id);}
+function esc(v){return String(v==null?"":v).replace(/[&<>"]/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c];});}
+function num(v,d){return v==null?null:Number(v).toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
+function fmtD(iso){if(!iso)return null;var d=new Date(iso);if(isNaN(d))return null;
+ return new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Baghdad",day:"2-digit",month:"2-digit",year:"numeric"}).format(d);}
+function fmtT(iso){if(!iso)return null;var d=new Date(iso);if(isNaN(d))return null;
+ return new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Baghdad",hour:"2-digit",minute:"2-digit",hour12:false}).format(d);}
+function get(url){return fetch(url,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();});}
+var NA="غير متاح";
+var FALLBACK={rates:{iqUsd:1686.5,cbiUsd:1510,egUsd:53.82,gold:5366,iqUpd:"2026-12-30T14:22:20+03:00",egUpd:"2026-12-30T03:02:32+03:00",goldUpd:"2026-12-30T14:22:19+03:00"},sal:{base:1650},checkedAt:"2026-12-30T14:25:43+03:00"};
+Promise.all([get(BASE+"data.json").catch(function(){return null;}), get(BASE+"sidebar.json").catch(function(){return null;}), get("portal-data.json").catch(function(){return null;})])
+.then(function(res){
+  var live=!!res[0], d=res[0]||FALLBACK, m=res[2];
+  var r=d.rates||{};
+  $("tiles").innerHTML=[
+    ["دولار العراق · سوق", r.iqUsd!=null?num(r.iqUsd,1):NA, r.iqUsd!=null?("رسمي "+num(r.cbiUsd,0)+" · "+(fmtT(r.iqUpd)||"")):("آخر تحقق "+(fmtD(d.checkedAt)||NA))],
+    ["دولار مصر", r.egUsd!=null?num(r.egUsd,2):NA, r.egUsd!=null?(fmtT(r.egUpd)||""):("آخر تحقق "+(fmtD(d.checkedAt)||NA))],
+    ["الذهب عيار ٢١ · جرام", r.gold!=null?num(r.gold,0):NA, r.gold!=null?(fmtT(r.goldUpd)||""):("آخر تحقق "+(fmtD(d.checkedAt)||NA))],
+    ["سعر الشركة", (d.sal&&d.sal.base)?num(d.sal.base,0):NA, "د.ع/دولار"],
+    ["راتب مرجعي", (d.sal&&d.sal.usd)?num(d.sal.usd,0):NA, "دولار"],
+    ["التنبيهات", String(((res[1]&&res[1].alerts)||[]).filter(function(a){return a&&a.status!=="cancelled";}).length), "مفتوح"]
+  ].map(function(x){return '<div class="tile"><div class="l">'+esc(x[0])+'</div><div class="v">'+esc(x[1])+'</div><div class="t">'+esc(x[2])+'</div></div>';}).join("");
+  var al=((res[1]&&res[1].alerts)||[]).filter(function(a){return a&&a.status!=="cancelled";});
+  $("alerts").innerHTML=al.length?al.map(function(a){return '<div class="it"><b>'+esc(a.name||a.title||"")+'</b><span>'+esc(a.wait||a.note||"")+'</span></div>';}).join(""):'<div class="it"><b>مفيش تنبيهات</b><span>كل حاجة ماشية</span></div>';
+  var now=Date.now(), cut=now-48*3600*1000;
+  var ch=(m&&m.systems?m.systems:[]).filter(function(s){return s.last_updated && new Date(s.last_updated).getTime()>=cut;});
+  $("changes").innerHTML=ch.length?ch.map(function(s){
+    return '<div class="it"><b>'+esc(s.name_ar)+'</b><span>الملف اتلمس '+(fmtD(s.last_updated)||NA)+' '+(fmtT(s.last_updated)||"")+' — ده تاريخ الملف، مش تاريخ تحديث الأداة</span></div>';}).join(""):'<div class="it"><b>مفيش ملفات اتلمست في آخر ٤٨ ساعة</b><span>الأدوات زي ما هي</span></div>';
+  $("foot").textContent=(live?"آخر تحقق ":"بيانات محفوظة · آخر تحقق ")+((fmtD(d.checkedAt)||NA)+" "+(fmtT(d.checkedAt)||""));
+});
+</script>
+</body>
+</html>
