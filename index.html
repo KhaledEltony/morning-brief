@@ -342,6 +342,8 @@ html[data-theme="light"] .mini{background:rgba(16,24,40,.03)}
 .idea h4{margin:0 0 2px;font-size:12.5px;font-weight:800;color:var(--fg)}
 .idea p{margin:0;font-size:11px;line-height:1.6;color:var(--muted)}
 .idea a.lnk{display:inline-block;margin-top:5px;font-size:10.5px;font-weight:800;color:var(--cyan);text-decoration:none}
+.idea h4 .tag{display:inline-block;margin-inline-start:6px;padding:1px 6px;border-radius:99px;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.34);color:var(--amber);font-size:9.5px;font-weight:800;vertical-align:middle}
+.idea .soon{display:inline-block;margin-top:5px;padding:2px 8px;border-radius:99px;border:1px dashed var(--border);color:var(--dim);font-size:10px;font-weight:800}
 .ideas .if{padding:10px 14px 14px;border-top:1px solid var(--border);font-size:10.5px;color:var(--dim)}
 .ideas .if a{color:var(--muted);text-decoration:none;font-weight:700}
 html[data-theme="light"] .ideas{background:#fff}
@@ -1043,13 +1045,16 @@ html[data-theme="light"] .ideas{background:#fff}
     {t:"Ollama", d:"تشغّل موديلات ذكاء اصطناعى على جهازك من غير إنترنت ولا اشتراك.", u:"https://ollama.com"},
     {t:"Public APIs", d:"قائمة واجهات برمجية مجانية تلاقى منها حاجة لمشروعك الجاى.", u:"https://github.com/public-apis/public-apis"},
     {t:"اتعلم بالبناء", d:"اتعلم البرمجة ببناء نسخة بسيطة من أداة انت بتستخدمها كل يوم."},
-    {t:"كتب عربية + SQL", d:"كتب برمجة بالعربى وكورس «اتعلم SQL من الصفر» — اللينك فى بايو صاحب الفيديو."}
+    {t:"كتب عربية + SQL", d:"كتب برمجة بالعربى وكورس «اتعلم SQL من الصفر» — اللينك فى بايو صاحب الفيديو."},
+    {t:"المشرحة", tag:"فكرتك", soon:true, d:"شبكة بصرية لمكونات أى تطبيق تختاره: كل شاشة وكل زرار وكل لينك وعلاقته بالتانى، تعرف منها البرنامج من غير ما تفتحه."}
   ];
   function renderIdeas(){
     var box = document.getElementById("ideasList"); if(!box) return;
     box.innerHTML = IDEAS.map(function(it,i){
-      return '<div class="idea"><div class="n">'+(i+1)+'</div><div><h4>'+esc(it.t)+'</h4><p>'+esc(it.d)+'</p>'+
+      return '<div class="idea"><div class="n">'+(i+1)+'</div><div><h4>'+esc(it.t)+
+        (it.tag ? '<span class="tag">'+esc(it.tag)+'</span>' : '')+'</h4><p>'+esc(it.d)+'</p>'+
         (it.u ? '<a class="lnk" href="'+esc(it.u)+'" target="_blank" rel="noopener noreferrer">افتح الرابط ‹</a>' : '')+
+        (it.soon ? '<span class="soon">قريبًا</span>' : '')+
         '</div></div>';
     }).join("");
   }
