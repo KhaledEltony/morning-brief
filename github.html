@@ -64,6 +64,8 @@ main.rep{display:block;align-items:stretch;padding:0}
 .clean .sub2{margin:0 0 12px;font-size:11.5px;color:var(--grey);font-weight:700}
 .clean ul{margin:0;padding-inline-start:18px;display:grid;gap:9px}
 .clean li{font-size:12.8px;line-height:1.7}
+.nm{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.nm span{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;font-weight:700;direction:ltr;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:2px 7px}
 .warn{margin-top:14px;border-radius:14px;background:var(--tint-orange);color:var(--orange);padding:11px 13px;font-size:12px;font-weight:800;line-height:1.65}
 .foot{margin:18px 4px 0;font-size:10.5px;color:var(--grey);font-weight:700;line-height:1.7;text-align:center}
 </style>
@@ -198,7 +200,7 @@ main.rep{display:block;align-items:stretch;padding:0}
 
       <article class="rcard">
         <div class="rhead"><span class="rname">ncr</span><span class="pill trial">تجربة</span></div>
-        <p class="rdesc">نسخة تانية من سجل عدم المطابقة (معاينة) — غير ncr-demo ومش مربوطة بالبورتال.</p>
+        <p class="rdesc">نسخة تانية من سجل عدم المطابقة (معاينة) — غير <bdi>ncr-demo</bdi> ومش مربوطة بالبورتال.</p>
         <div class="rmeta"><span>آخر تحديث 24/12/2026</span><span>HTML</span><span>2 ملفات</span></div>
         <div class="rlinks">
           <a class="btn pri" href="https://khaledeltony.github.io/ncr/" target="_blank" rel="noopener">افتح الموقع</a>
@@ -291,11 +293,16 @@ main.rep{display:block;align-items:stretch;padding:0}
     <h2>حاجات ممكن تتنضف</h2>
     <p class="sub2">دي ملاحظات مني — مش قرار، ومش هيتحذف أي حاجة غير لما تقول.</p>
     <ul>
-      <li><b>3 مستودعات فيها نفس الصفحات اللي جوه البورتال:</b> overtime-lookup، overtime، sales-dash-q7m2x9k4v1. لو البورتال هو المرجع، دي مش محتاجة تفضل.</li>
-      <li><b>3 مستودعات تجربة ببيانات وهمية:</b> label-print-test، stock-balances-test، overtime-test. مفيدة وقت التجربة، وبتفضل مفتوحة بعدها.</li>
-      <li><b>مشترياتي (7w5pi2n0m45v) واقفة</b> من 25/12 — لو مش هترجع، وجودها ملوش لازمة.</li>
-      <li><b>جوه البورتال نفسه فيه نسخ قديمة كتير:</b> apps-map من v2 لحد v16، وovertime من v2 لحد v6، وكذا نسخة index-backup وdraft. مش بتأثر على الشغل، بس بتخلي الفولدر تقيل وملخبط.</li>
-      <li><b>اسمين من المستودعات عشوائيين</b> (orders-form-x7k2m9 وsales-dash-q7m2x9k4v1) — الاسم العشوائي كان مقصود إن اللينك يبقى مخفي، بس صعب تفتكره بعدين.</li>
+      <li><b>3 مستودعات فيها نفس الصفحات اللي جوه البورتال.</b> لو البورتال هو المرجع، دي مش محتاجة تفضل.
+        <div class="nm"><span>overtime-lookup</span><span>overtime</span><span>sales-dash-q7m2x9k4v1</span></div></li>
+      <li><b>3 مستودعات تجربة ببيانات وهمية.</b> مفيدة وقت التجربة، وبتفضل مفتوحة بعدها.
+        <div class="nm"><span>label-print-test</span><span>stock-balances-test</span><span>overtime-test</span></div></li>
+      <li><b>صفحة المشتريات واقفة من 25/12</b> — لو مش هترجع، وجودها ملوش لازمة.
+        <div class="nm"><span>7w5pi2n0m45v</span></div></li>
+      <li><b>جوه البورتال نفسه فيه نسخ قديمة كتير</b> — مش بتأثر على الشغل، بس بتخلي الفولدر تقيل وملخبط.
+        <div class="nm"><span>apps-map v2→v16</span><span>overtime v2→v6</span><span>index-backup</span><span>draft-*</span></div></li>
+      <li><b>اسمين من المستودعات عشوائيين</b> — الاسم العشوائي كان مقصود إن اللينك يبقى مخفي، بس صعب تفتكره بعدين.
+        <div class="nm"><span>orders-form-x7k2m9</span><span>sales-dash-q7m2x9k4v1</span></div></li>
     </ul>
     <div class="warn">أي حذف في جيت هاب بيشيل اللينك نهائي ومش بيرجع بالزرار. لو حابب ننضف، قولي وأنا أوريك قايمة قبل أي حاجة.</div>
   </section>
