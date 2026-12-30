@@ -1,0 +1,963 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المشرحة · خالد بورتال</title>
+<meta name="description" content="شبكة بصرية لمكونات كل تطبيق: الشاشات والأزرار والبيانات والروابط وعلاقاتها.">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="المشرحة">
+<style>
+:root{
+  --bg:#000;--card:#1c1c1e;--card2:#2c2c2e;--line:#2c2c2e;--ink:#f5f5f7;--dim:#98989d;--soft:#161618;
+  --blue:#0a84ff;--green:#30d158;--orange:#ff9f0a;--purple:#bf8bff;--teal:#40c8e0;
+  --t-blue:rgba(10,132,255,.16);--t-green:rgba(48,209,88,.16);--t-orange:rgba(255,159,10,.16);--t-purple:rgba(191,139,255,.16);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;
+  display:flex;flex-direction:column;overflow:hidden;
+}
+a{color:inherit}
+/* ---------- header ---------- */
+.top{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));
+  background:rgba(0,0,0,.86);backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid var(--line);z-index:20;flex:0 0 auto;
+}
+.back{width:34px;height:34px;flex:0 0 auto;border-radius:50%;border:1px solid var(--line);background:var(--card);
+  display:grid;place-items:center;text-decoration:none;color:var(--ink)}
+.back svg{width:16px;height:16px;transform:scaleX(-1)}
+.ttl{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1 1 auto}
+.ttl h1{margin:0;font-size:16px;font-weight:800;letter-spacing:-.2px;white-space:nowrap}
+.ttl .sub{font-size:10.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.selwrap{position:relative;flex:1 1 100%;order:5}
+#appSel{
+  width:100%;appearance:none;-webkit-appearance:none;font:inherit;font-size:14px;font-weight:700;
+  background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;
+  padding:11px 34px 11px 12px;min-height:44px;cursor:pointer;
+}
+.selwrap::after{content:"";position:absolute;left:13px;top:50%;width:7px;height:7px;border-left:2px solid var(--dim);border-bottom:2px solid var(--dim);
+  transform:translateY(-70%) rotate(-45deg);pointer-events:none}
+/* ---------- bar ---------- */
+.bar{display:flex;flex-direction:column;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--bg);z-index:15;flex:0 0 auto}
+.sw{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 11px;min-height:42px}
+.sw svg{width:16px;height:16px;flex:0 0 auto;color:var(--dim)}
+.sw input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--ink);font:inherit;font-size:14px;padding:10px 0}
+.sw input::placeholder{color:var(--dim)}
+#qc{border:0;background:none;color:var(--dim);font-size:15px;cursor:pointer;padding:6px;display:none}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:12px;font-weight:700;
+  padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--dim);cursor:pointer;min-height:36px}
+.chip i{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
+.chip.on{background:var(--card2);color:var(--ink);border-color:#3a3a3c}
+.chip.c-screen{color:var(--blue)}.chip.c-button{color:var(--green)}.chip.c-data{color:var(--orange)}.chip.c-link{color:var(--purple)}
+.chip.on.c-screen{background:var(--t-blue)}.chip.on.c-button{background:var(--t-green)}
+.chip.on.c-data{background:var(--t-orange)}.chip.on.c-link{background:var(--t-purple)}
+.chip.on.c-all{color:var(--ink)}
+/* ---------- stage ---------- */
+main{position:relative;flex:1 1 auto;min-height:0;overflow:hidden}
+#svg{width:100%;height:100%;display:block;touch-action:none;cursor:grab;background:
+  radial-gradient(60% 50% at 50% 0%,rgba(10,132,255,.07),transparent 70%),
+  radial-gradient(50% 40% at 90% 100%,rgba(191,139,255,.06),transparent 70%)}
+#svg.grabbing{cursor:grabbing}
+.edge{stroke-linecap:round;fill:none}
+.e-nav{stroke:rgba(10,132,255,.42);stroke-width:1.5}
+.e-data{stroke:rgba(255,159,10,.55);stroke-width:1.6;stroke-dasharray:5 4}
+.e-dep{stroke:rgba(64,200,224,.45);stroke-width:1.4;stroke-dasharray:2 4}
+.edge.fade{opacity:.12}
+.node{cursor:pointer}
+.node circle{stroke-width:2;transition:opacity .15s}
+.n-screen circle{fill:rgba(10,132,255,.22);stroke:var(--blue)}
+.n-button circle{fill:rgba(48,209,88,.2);stroke:var(--green)}
+.n-data circle{fill:rgba(255,159,10,.2);stroke:var(--orange)}
+.n-link circle{fill:rgba(191,139,255,.2);stroke:var(--purple)}
+.node text{font-size:11px;font-weight:600;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:3.2px;stroke-linejoin:round;pointer-events:none}
+.node.est circle{stroke-dasharray:3 3}
+.node.sel circle{stroke-width:3.4}
+.node.sel text{font-weight:800}
+.node.fade{opacity:.2}
+.node.hit circle{filter:drop-shadow(0 0 6px rgba(255,255,255,.55))}
+.node:active circle{opacity:.85}
+/* ---------- controls ---------- */
+#zoomctl{position:absolute;left:12px;bottom:14px;display:flex;flex-direction:column;gap:6px;z-index:8}
+#zoomctl button{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:rgba(28,28,30,.92);
+  color:var(--ink);font-size:17px;line-height:1;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(10px)}
+#zoomctl button:active{background:var(--card2)}
+#zoomctl svg{width:16px;height:16px}
+#legend{position:absolute;right:12px;bottom:14px;display:none;flex-direction:column;gap:5px;font-size:10.5px;color:var(--dim);
+  background:rgba(28,28,30,.88);border:1px solid var(--line);border-radius:12px;padding:9px 11px;backdrop-filter:blur(10px);z-index:8;max-width:56vw}
+#legend.on{display:flex}
+#legend span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+#legend i{width:9px;height:9px;border-radius:50%;display:inline-block;flex:0 0 auto}
+#legend i.l-screen{background:var(--blue)}#legend i.l-button{background:var(--green)}
+#legend i.l-data{background:var(--orange)}#legend i.l-link{background:var(--purple)}
+#legend i.l-nav{height:2px;width:14px;border-radius:2px;background:rgba(10,132,255,.8)}
+#legend i.l-dep{height:2px;width:14px;border-radius:2px;background:rgba(255,159,10,.85)}
+#hint{position:absolute;top:10px;right:12px;left:12px;text-align:center;font-size:10.5px;color:var(--dim);pointer-events:none;z-index:7;text-shadow:0 1px 4px #000}
+#empty{position:absolute;inset:0;display:none;place-items:center;text-align:center;color:var(--dim);font-size:13px;padding:30px}
+/* ---------- sheet ---------- */
+#sheet{
+  position:absolute;z-index:30;right:0;top:0;bottom:0;width:min(360px,88vw);
+  background:rgba(28,28,30,.97);border-left:1px solid var(--line);backdrop-filter:blur(20px);
+  transform:translateX(105%);transition:transform .26s cubic-bezier(.32,.72,0,1);
+  display:flex;flex-direction:column;box-shadow:-16px 0 40px rgba(0,0,0,.5);
+}
+#sheet.on{transform:translateX(0)}
+#sheet .sh{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+#sheet .sh .kind{font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--card2)}
+#sheet .sh .kind.screen{color:var(--blue)}#sheet .sh .kind.button{color:var(--green)}
+#sheet .sh .kind.data{color:var(--orange)}#sheet .sh .kind.link{color:var(--purple)}
+#sheet .sh .x{margin-inline-start:auto;width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:none;color:var(--dim);font-size:15px;cursor:pointer}
+#sheet .body{overflow:auto;padding:14px 15px 26px;flex:1}
+#shName{margin:0 0 6px;font-size:18px;font-weight:800;letter-spacing:-.3px;line-height:1.35}
+#shDesc{margin:0 0 14px;font-size:13px;line-height:1.75;color:#c7c7cc}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.meta span{font-size:10.5px;padding:4px 9px;border-radius:999px;background:var(--card2);color:var(--dim);border:1px solid var(--line)}
+.meta span.est{color:var(--orange);border-color:rgba(255,159,10,.4)}
+#sheet h3{font-size:11px;font-weight:800;color:var(--dim);margin:16px 0 8px;letter-spacing:.2px}
+.conn{display:flex;flex-direction:column;gap:5px}
+.conn button{display:flex;align-items:center;gap:8px;width:100%;text-align:right;font:inherit;font-size:12.5px;
+  background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 10px;color:var(--ink);cursor:pointer}
+.conn button i{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.conn button small{margin-inline-start:auto;color:var(--dim);font-size:10px}
+.openapp{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:13.5px;padding:13px;border-radius:13px;
+  background:linear-gradient(180deg,#4c8dff,#0a5bff);color:#fff;margin-top:16px}
+.openapp[hidden]{display:none}
+.appnote{font-size:11px;color:var(--dim);line-height:1.7;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:25;display:none}
+.scrim.on{display:block}
+/* ---------- mobile ---------- */
+@media (max-width:640px){
+  .selwrap{flex:1 1 auto;order:0;min-width:0}
+  #appSel{min-height:38px;padding:7px 30px 7px 10px;font-size:13px;border-radius:11px}
+  .ttl{flex:0 0 auto}
+  .ttl .sub{display:none}
+  #sheet{top:auto;right:0;left:0;width:auto;height:min(58vh,440px);border-left:0;border-top:1px solid var(--line);
+    border-radius:20px 20px 0 0;transform:translateY(105%)}
+  #sheet.on{transform:translateY(0)}
+  #sheet .sh{padding-top:10px}
+  #sheet .sh::before{content:"";position:absolute;top:5px;left:50%;transform:translateX(-50%);width:38px;height:4px;border-radius:2px;background:#3a3a3c}
+  #legend{bottom:auto;top:10px;right:10px;font-size:9.5px;padding:7px 9px;gap:4px}
+  #hint{display:none}
+  #zoomctl{bottom:12px;left:10px;flex-direction:row}
+  #zoomctl button{width:40px;height:40px}
+  .ttl h1{font-size:15px}
+}
+@media (min-width:641px){
+  #hint{font-size:11.5px;top:12px}
+  .selwrap{flex:0 0 280px;order:0}
+  .top{gap:12px;padding:12px 22px}
+  .ttl h1{font-size:18px}
+  .bar{flex-direction:row;align-items:center;gap:10px;padding:10px 22px}
+  .sw{flex:1 1 auto;max-width:520px}
+  .chips{flex:0 0 auto}
+  #sheet{width:min(380px,40vw)}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="index.html" aria-label="رجوع إلى البورتال">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+  </a>
+  <div class="ttl"><h1>المشرحة</h1><span class="sub" id="sub">شبكة مكونات كل تطبيق</span></div>
+  <div class="selwrap"><select id="appSel" aria-label="اختار التطبيق"></select></div>
+</header>
+
+<div class="bar">
+  <div class="sw">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+    <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="ابحث فى العقد بالاسم…" aria-label="بحث فى العقد">
+    <button id="qc" type="button" aria-label="مسح البحث">✕</button>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="فلتر النوع"></div>
+</div>
+
+<main>
+  <svg id="svg" aria-label="شبكة مكونات التطبيق">
+    <g id="stage"><g id="edges"></g><g id="nodes"></g></g>
+  </svg>
+  <div id="hint">اسحب للتحريك · اعصر بإصبعين للزووم · دوس على أى عقدة تشوف تفاصيلها</div>
+  <div id="empty">مفيش عقد مطابقة للفلتر</div>
+  <div id="zoomctl">
+    <button id="legBtn" type="button" aria-label="الألوان" title="الألوان">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="2.4" fill="#0a84ff" stroke="none"/><circle cx="16" cy="8" r="2.4" fill="#30d158" stroke="none"/><circle cx="8" cy="16" r="2.4" fill="#ff9f0a" stroke="none"/><circle cx="16" cy="16" r="2.4" fill="#bf8bff" stroke="none"/></svg>
+    </button>
+    <button id="zin" type="button" aria-label="تكبير">+</button>
+    <button id="zout" type="button" aria-label="تصغير">−</button>
+    <button id="zfit" type="button" aria-label="ملاءمة الشاشة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M15 20h5v-5M9 20H4v-5"/></svg>
+    </button>
+  </div>
+  <div id="legend">
+    <span><i class="l-screen"></i> شاشة</span>
+    <span><i class="l-button"></i> زرار / إجراء</span>
+    <span><i class="l-data"></i> بيانات</span>
+    <span><i class="l-link"></i> رابط خارجى</span>
+    <span><i class="l-nav"></i> تنقل / تبعية</span>
+    <span><i class="l-dep"></i> مصدر بيانات</span>
+  </div>
+  <div class="scrim" id="scrim"></div>
+  <aside id="sheet" aria-live="polite" aria-label="تفاصيل العقدة">
+    <div class="sh"><span class="kind" id="shKind">—</span><button class="x" id="shClose" type="button" aria-label="إغلاق">✕</button></div>
+    <div class="body">
+      <h2 id="shName">—</h2>
+      <p id="shDesc"></p>
+      <div class="meta" id="shMeta"></div>
+      <h3>متصل بـ</h3>
+      <div class="conn" id="shConn"></div>
+      <a class="openapp" id="shOpen" href="#" target="_blank" rel="noopener" hidden>افتح التطبيق ‹</a>
+      <div class="appnote" id="shNote"></div>
+    </div>
+  </aside>
+</main>
+<script>
+/* ================= DATA =================
+   المصدر: قراءة كود كل تطبيق نفسه (HTML/JS) — مش تخمين.
+   est:1 = العقدة/الوصلة تقديرية ومحتاجة تأكيد.
+*/
+const APPS = [
+/* ---------- 1 ---------- */
+{
+ id:'stock-balances', code:'APP-07', name:'أرصدة المخازن', status:'شغال',
+ url:'https://khaledeltony.github.io/stock-balances/', full:1,
+ note:'صفحة واحدة مستقلة (ريبو stock-balances). كل الواجهة بتتبنى من JS جوه index.html، والبيانات بتتقرا من Google Sheet مباشرة بصيغة CSV.',
+ nodes:[
+  {i:'home',t:'screen',l:'الرئيسية — 3 أقسام',d:'أول شاشة: تختار تام الصنع (FG) أو مواد خام (FLV/ING) أو تعبئة (PKG). كل قسم بيوريك عدد الأصناف وعدد اللى تحت حد الطلب.'},
+  {i:'search',t:'screen',l:'نتائج البحث',d:'تبحث بكود كامل أو أى كلمة من الوصف عربى أو إنجليزى. البحث بيوسّع الكلمة من قاموس الشيت (سكر ← سكر، sugar).'},
+  {i:'list',t:'screen',l:'قائمة القسم',d:'أصناف القسم بالرصيد لكل مخزن (RM1, RM2…) والإجمالى تحته، مع وسم أحمر لو تحت حد الطلب.'},
+  {i:'rop',t:'screen',l:'أصناف حد الطلب',d:'صفحة خاصة بالأصناف اللى وصلت حد الطلب، فيها تحديد متعدد ونسخ النص للواتساب.'},
+  {i:'label',t:'screen',l:'طباعة الليبلات',d:'3 خطوات: تختار الوضع (متقدم/مبسط) ← عدد الليبلات فى الورقة (4 أو 5) وعدد النسخ ← معاينة وطباعة/PDF. كل ليبل فيه الكود والباركود والوصف عربى وإنجليزى.'},
+  {i:'menu',t:'screen',l:'القائمة',d:'فلتر المخزن، تحديث الصفحة، تحديثات النسخة، التثبيت كتطبيق، عن التطبيق، مسح الاختيار.'},
+  {i:'about',t:'screen',l:'عن التطبيق',d:'بطاقة التعريف بالصفحة (UAC) والتصميم.'},
+  {i:'updates',t:'screen',l:'تحديثات النسخة',d:'صفحة «جديد» اللى بتظهر لما ينزل إصدار، وزر البحث عن تحديثات بيمسح الكاش.'},
+  {i:'b-search',t:'button',l:'زر البحث',d:'بيحوّل من أى شاشة لصفحة النتائج بالكلمة المكتوبة.'},
+  {i:'b-wa',t:'button',l:'نسخ للواتساب',d:'بينسخ الأصناف المحددة كنص جاهز للصق فى واتساب.'},
+  {i:'b-pdf',t:'button',l:'اطبع أو احفظ PDF',d:'بيطبع شبكة الليبلات من المتصفح على A4.'},
+  {i:'b-refresh',t:'button',l:'تحديث الصفحة الآن',d:'بيعيد قراءة الشيت من غير ما يقفل الصفحة.'},
+  {i:'b-wh',t:'button',l:'فلتر المخزن',d:'يخلى الأرقام لمخزن واحد بس (RM1, RM2…)، وبيتحفظ فى المتصفح.'},
+  {i:'b-install',t:'button',l:'تثبيت كتطبيق',d:'بيستخدم manifest + service worker عشان تتحط أيقونة على الشاشة.'},
+  {i:'d-sheet',t:'data',l:'Google Sheet الأرصدة',d:'الشيت اللى بيلصق فيه الأرصدة. الصفحة بتقراه كـ CSV من gviz بلا تسجيل دخول، والعمود J1 فيه وقت آخر تحديث.'},
+  {i:'d-dict',t:'data',l:'تاب «القاموس»',d:'كلمات بحث عربية يضيفها بنفسه، بتتقرا من نفس الشيت وبتتخزن فى المتصفح.'},
+  {i:'d-desc',t:'data',l:'desc-ar.json',d:'ملف الوصف العربى للأصناف المرفوع جنب الصفحة.'},
+  {i:'d-cache',t:'data',l:'كاش المتصفح',d:'آخر نسخة من الأرصدة + الاختيار + المخزن المختار، عشان تفتح بسرعة أوفلاين.'},
+  {i:'x-portal',t:'link',l:'البورتال',d:'زر الرجوع لصفحة البورتال الرئيسية.',url:'https://khaledeltony.github.io/morning-brief/index.html'}
+ ],
+ edges:[
+  ['home','search','nav'],['home','list','nav'],['home','rop','nav'],['menu','home','nav'],
+  ['b-search','search','nav'],['b-wh','list','dep'],['b-wh','rop','dep'],
+  ['rop','b-wa','nav'],['b-wa','d-cache','data'],['list','label','nav'],['label','b-pdf','nav'],
+  ['b-refresh','d-sheet','data'],['menu','about','nav'],['menu','updates','nav'],
+  ['menu','b-install','nav'],['menu','b-refresh','nav'],['menu','x-portal','nav'],
+  ['d-sheet','list','data'],['d-sheet','rop','data'],['d-dict','search','dep'],
+  ['d-desc','list','dep'],['d-cache','home','data'],['d-sheet','b-refresh','data']
+ ]
+},
+/* ---------- 2 ---------- */
+{
+ id:'overtime-app', code:'APP-05', name:'تطبيق الإضافي', status:'شغال',
+ url:'https://khaledeltony.github.io/overtime-lookup/', full:1,
+ note:'ريبو overtime-lookup. تطبيق موبايل كامل (PWA) بيقرا من Google Sheet ويحسب بنفس قواعد الإضافي، وكل تعديل بيستنى موافقة.',
+ nodes:[
+  {i:'home',t:'screen',l:'الرئيسية',d:'5 مداخل كبيرة (إضافة وردية، استعلام، التقرير، الموافقات، الإرسال) + مؤشرات الشهر: ساعات، إضافى، مستحق.'},
+  {i:'add',t:'screen',l:'تسجيل وردية',d:'فردى أو جماعى: تختار موظف أو أكتر، وقت دخول وخروج، نوع الوردية (صباحى/مسائى/ليلى)، ومعاينة الحساب قبل الحفظ.'},
+  {i:'query',t:'screen',l:'استعلام',d:'بحث بالاسم أو الكود، إجمالى وتفاصيل يوم بيوم مع الوردية والدخول والخروج.'},
+  {i:'report',t:'screen',l:'التقرير',d:'فلترة بالفترة (26 ← 25) وتصدير إكسل للـ HR أو PDF.'},
+  {i:'approvals',t:'screen',l:'الموافقات',d:'كل اللى بيتسجل من التطبيق بيقف فى الطابور لحد ما يوافق عليه.'},
+  {i:'send',t:'screen',l:'إرسال',d:'تفاصيل الموظف تتبعت صورة أو نص، ومشاركة مجموعة موظفين مرة واحدة.'},
+  {i:'settings',t:'screen',l:'الإعدادات',d:'قواعد الحساب، السجل، والنسخة الاحتياطية.'},
+  {i:'log',t:'screen',l:'السجل',d:'كل العمليات اللى حصلت على البيانات، مين عملها وامتى.'},
+  {i:'b-add',t:'button',l:'+ إضافة وردية',d:'بيفتح شاشة التسجيل على طول.'},
+  {i:'b-hr',t:'button',l:'تصدير إكسل للـ HR',d:'ملف إكسل بشكل تقرير HR للفترة المختارة.'},
+  {i:'b-pdf',t:'button',l:'تصدير PDF',d:'تقرير PDF للموظف أو للفترة.'},
+  {i:'b-share',t:'button',l:'مشاركة صور',d:'بيعمل صورة للتقرير ويشاركها (واتساب نص أو صورة).'},
+  {i:'b-edit',t:'button',l:'تعديل بيانات الموظف',d:'تعديل الجنسية/الأساس/المسؤول من داخل الاستعلام.'},
+  {i:'d-sheet',t:'data',l:'Google Sheet الإضافي',d:'تابات الشيت: الموظفون، الورديات، القواعد. الصفحة بتقراها CSV (gviz) وبتكاش آخر نسخة.'},
+  {i:'d-rules',t:'data',l:'قواعد الحساب',d:'عراقى 8.5 ساعة · مصرى 10 ساعات · الجمعة كلها إضافى · الفترة من 26 لـ 25 · أجر الساعة = الراتب ÷ 30 ÷ ساعات الوردية.'},
+  {i:'d-cache',t:'data',l:'كاش المتصفح',d:'آخر نسخة محفوظة + الطابور المحلى للعمليات اللى لسه ما اترفعتش.'}
+ ],
+ edges:[
+  ['home','add','nav'],['home','query','nav'],['home','report','nav'],['home','approvals','nav'],
+  ['home','send','nav'],['home','settings','nav'],['b-add','add','nav'],
+  ['report','b-hr','nav'],['report','b-pdf','nav'],['send','b-share','nav'],['query','b-edit','nav'],
+  ['add','approvals','dep'],['settings','log','nav'],['settings','d-rules','dep'],
+  ['d-sheet','home','data'],['d-sheet','query','data'],['d-sheet','report','data'],
+  ['d-cache','home','data'],['d-rules','add','dep']
+ ]
+},
+/* ---------- 3 ---------- */
+{
+ id:'shipments-report', code:'APP-01', name:'تقرير الشحن', status:'شغال',
+ url:'https://khaledeltony.github.io/sales-dashboard/', full:1,
+ note:'ريبو sales-dashboard (English UI مع زر عربى). مفيش سيرفر: الملف اللى بترفعه بيتقرا فى المتصفح وبيتخزن فى localStorage.',
+ nodes:[
+  {i:'day',t:'screen',l:'Day report',d:'تقرير اليوم: عدد الشيبمنتات، الكميات، والقيمة بالدينار، مقسوم بعائلة المنتج.'},
+  {i:'cmp',t:'screen',l:'Comparison',d:'مقارنة الفترة الحالية بفترة سابقة على نفس المقاييس.'},
+  {i:'year',t:'screen',l:'Year',d:'إجمالى السنة بالشهور.'},
+  {i:'yoy',t:'screen',l:'Year over Year',d:'مقارنة سنة بسنة (زر منفصل جوه التقرير).'},
+  {i:'sql',t:'screen',l:'SQL جاهز لـ SAP',d:'نافذة فيها كويرى جاهز تجيبه من SAP B1 وتصدّره إكسل بعد كده.'},
+  {i:'upload',t:'screen',l:'رفع ملف',d:'شاشة اختيار ملف الإكسل (Choose file) — مصدر البيانات الوحيد.'},
+  {i:'b-refresh',t:'button',l:'تحديث',d:'بيعيد قراءة الملف المحفوظ ويحدّث الأرقام.'},
+  {i:'b-dl',t:'button',l:'Download',d:'تنزيل التقرير كملف.'},
+  {i:'b-share',t:'button',l:'Share',d:'مشاركة التقرير.'},
+  {i:'b-compact',t:'button',l:'Compact view',d:'عرض مضغوط للجداول.'},
+  {i:'b-lang',t:'button',l:'ع / EN',d:'تبديل لغة الواجهة (الإنجليزى هو الأصل).'},
+  {i:'b-reset',t:'button',l:'Reset data',d:'مسح البيانات المرفوعة والرجوع لصفر.'},
+  {i:'d-file',t:'data',l:'ملف إكسل مرفوع',d:'بيتقرا بالمكتبة xlsx.full.min.js جوه المتصفح — مفيش رفع لأى سيرفر.'},
+  {i:'d-ls',t:'data',l:'localStorage: sd_data',d:'البيانات + اللغة + الثيم محفوظين فى المتصفح بس.'},
+  {i:'x-portal',t:'link',l:'البورتال',d:'زر الرجوع للبورتال.',url:'https://khaledeltony.github.io/morning-brief/index.html'}
+ ],
+ edges:[
+  ['day','cmp','nav'],['day','year','nav'],['year','yoy','nav'],
+  ['upload','day','dep'],['b-refresh','day','nav'],['b-reset','d-file','data'],
+  ['day','b-dl','nav'],['day','b-share','nav'],['day','b-compact','nav'],
+  ['d-file','day','data'],['d-file','cmp','data'],['d-file','year','data'],
+  ['d-ls','d-file','data'],['sql','b-dl','dep'],['b-lang','day','nav'],['x-portal','day','nav']
+ ]
+},
+/* ---------- 4 ---------- */
+{
+ id:'stock-movement-live', code:'APP-08', name:'تحليل حركة المخازن', status:'شغال',
+ url:'https://khaledeltony.github.io/morning-brief/warehouse-dash.html', full:1,
+ note:'صفحة واحدة جوه ريبو morning-brief. بتاخد ملف إكسل/CSV من جهازه، تتعرف على الأعمدة لوحدها، وتطلع 8 تابات تحليل.',
+ nodes:[
+  {i:'up',t:'screen',l:'شاشة الرفع',d:'«اسحب ملف Excel أو CSV هنا» أو اختيار ملف، مع معاينة أول صفوف الملف قبل التحليل.'},
+  {i:'map',t:'screen',l:'ربط الأعمدة',d:'الصفحة بتتعرف على الأعمدة تلقائى (تاريخ، كمية، صنف، مخزن، عميل…) وتقدر تعدّل الربط بإيدك.'},
+  {i:'ov',t:'screen',l:'نظرة عامة',d:'أهم 3 أرقام + أعلى 8 أصناف + مقارنة بالفترة السابقة.'},
+  {i:'monthly',t:'screen',l:'الحركة الشهرية',d:'ترند شهرى للكمية والقيمة + مقارنة السنوات.'},
+  {i:'type',t:'screen',l:'نوع الحركة',d:'مبيعات / تحويل داخلى / استلامات، ونسبة كل نوع من الإجمالى.'},
+  {i:'wh',t:'screen',l:'المخازن',d:'الكمية لكل مخزن + مسارات التحويل من مخزن لمخزن.'},
+  {i:'cat',t:'screen',l:'الفئات',d:'كيك / بسكويت / غير مصنف — بالكمية والقيمة.'},
+  {i:'items',t:'screen',l:'الأصناف',d:'أعلى 10 أصناف وكل الأصناف، مع بحث بالاسم أو الكود.'},
+  {i:'cust',t:'screen',l:'العملاء',d:'أعلى عملاء مبيعات العبور والبيع المباشر وقنوات البيع.'},
+  {i:'det',t:'screen',l:'التفاصيل',d:'جدول الصفوف اللى اتقرت من الملف، للتدقيق.'},
+  {i:'b-sample',t:'button',l:'بيانات نموذجية',d:'«شاهد الداشبورد ببيانات نموذجية» — يفتح التحليل من غير ملف.'},
+  {i:'b-sql',t:'button',l:'SQL جاهز لـ SAP',d:'كويرى بيجيب حركة المخازن من SAP B1.'},
+  {i:'b-export',t:'button',l:'تصدير',d:'صورة / إكسل / PDF / طباعة / PowerPoint من نفس الشاشة.'},
+  {i:'b-measure',t:'button',l:'بالقيمة / بالكمية',d:'مفتاح بيغيّر كل الرسوم بين القيمة والكمية.'},
+  {i:'b-section',t:'button',l:'قسم الحركة',d:'كل الأقسام / المبيعات / التحويل الداخلى / الاستلامات.'},
+  {i:'d-file',t:'data',l:'ملف Excel/CSV',d:'بيتقرا بالمتصفح (xlsx + SheetJS) — مفيش رفع ولا تخزين.'},
+  {i:'d-lib',t:'data',l:'xlsx + chart.min.js',d:'مكتبات محلية جنب الصفحة، عشان تشتغل من غير إنترنت.'},
+  {i:'x-portal',t:'link',l:'البورتال',d:'زر الرجوع للبورتال.',url:'https://khaledeltony.github.io/morning-brief/index.html'}
+ ],
+ edges:[
+  ['up','map','nav'],['map','ov','nav'],['ov','monthly','nav'],['monthly','type','nav'],
+  ['type','wh','nav'],['wh','cat','nav'],['cat','items','nav'],['items','cust','nav'],['cust','det','nav'],
+  ['b-sample','ov','nav'],['b-section','ov','dep'],['b-measure','monthly','dep'],
+  ['ov','b-export','nav'],['b-sql','b-export','dep'],
+  ['d-file','up','data'],['d-file','map','data'],['d-file','ov','data'],['d-lib','ov','data'],['x-portal','up','nav']
+ ]
+},
+/* ---------- 5 ---------- */
+{
+ id:'projects-map', code:'APP-03', name:'خريطة المشاريع', status:'شغال',
+ url:'https://khaledeltony.github.io/morning-brief/apps-map-v16.html', full:1,
+ note:'الصفحة اللى كل التطبيقات بتتفرع منها. بتقرا ملف JSON واحد فيه الفروع والعقد والروابط وبتعرضه كخريطة متحركة.',
+ nodes:[
+  {i:'canvas',t:'screen',l:'الخريطة',d:'عقد المشاريع موزّعة على 8 فروع، بأنيميشن انفجار أول ما تفتح، وروابط بين المشاريع.'},
+  {i:'chips',t:'screen',l:'فروع الخريطة',d:'شريط فوق: البورتال، تطبيقات المخازن، التقارير، الإكسل، SAP، الوظيفة، الفريق، الشخصى، أفكار مفتوحة.'},
+  {i:'sheet',t:'screen',l:'لوحة التفاصيل',d:'لما تدوس على عقدة: اسمها، وصفها، آخر تحديث، البروميت الأصلى، والمرتبط بيها + السابق/التالى.'},
+  {i:'search',t:'screen',l:'البحث',d:'بحث باسم مشروع أو تطبيق، بيوصّلك للعقدة على طول.'},
+  {i:'b-zoom',t:'button',l:'زووم / ملاءمة',d:'تكبير وتصغير وملاءمة الخريطة للشاشة.'},
+  {i:'b-links',t:'button',l:'إظهار الروابط',d:'مفتاح بيخبى/يظهر خطوط الروابط بين المشاريع.'},
+  {i:'b-collapse',t:'button',l:'طوي الكل',d:'يقفل كل الفروع فى عقدة واحدة.'},
+  {i:'b-replay',t:'button',l:'إعادة الحركة',d:'بيعيد أنيميشن الانفجار.'},
+  {i:'b-refresh',t:'button',l:'تحديث البيانات',d:'بيعيد قراءة ملف الخريطة من غير ما تقفل الصفحة.'},
+  {i:'d-map',t:'data',l:'apps-map-v16.json',d:'ملف الخريطة: الفروع والعقد والوصلات وألوانها.'},
+  {i:'d-registry',t:'data',l:'projects-registry.json',d:'سجل المشاريع اللى بيتبنى منه ملف الخريطة (build-registry.mjs + validate-maps.mjs).'},
+  {i:'x-portal',t:'link',l:'البورتال',d:'زر الرجوع للبورتال.',url:'https://khaledeltony.github.io/morning-brief/'}
+ ],
+ edges:[
+  ['canvas','chips','nav'],['canvas','sheet','nav'],['search','canvas','dep'],
+  ['canvas','b-zoom','nav'],['canvas','b-links','nav'],['canvas','b-collapse','nav'],
+  ['canvas','b-replay','nav'],['b-refresh','d-map','data'],['canvas','x-portal','nav'],
+  ['d-map','canvas','data'],['d-registry','d-map','data'],['sheet','d-registry','data']
+ ]
+},
+/* ---------- 6 ---------- */
+{
+ id:'sap-codes', code:'APP-09', name:'أكواد ساب SAP Codes', status:'شغال',
+ url:'https://khaledeltony.github.io/morning-brief/sap-codes.html', full:0,
+ note:'مكتبة أكواد SAP جوه ريبو morning-brief. واجهة إنجليزى، والبيانات ملف JSON جنبها.',
+ nodes:[
+  {i:'lib',t:'screen',l:'المكتبة',d:'كل الأكواد مقسومة أنواع (Types) بأسماء يعدّلها هو، مع بحث.'},
+  {i:'code',t:'screen',l:'الكود',d:'«Show code» بيفتح الكود الكامل للنسخ، و«Copy ref» بينسخ المرجع.'},
+  {i:'export',t:'screen',l:'التصدير',d:'تصدير Word/إكسل من نفس الصفحة (buildDocx).'},
+  {i:'test',t:'screen',l:'الاختبار',d:'«Mark as tested» بيعلّم الكود إنه متجرّب ويحفظ التاريخ.'},
+  {i:'b-copy',t:'button',l:'Copy / Copy macro',d:'نسخ الكود أو الماكرو الكامل بزر واحد.'},
+  {i:'b-used',t:'button',l:'Most used',d:'ترتيب حسب الأكثر استخدامًا (كل نسخة بتتعد).'},
+  {i:'d-json',t:'data',l:'sap-codes.json',d:'ملف الأكواد والأنواع والماكرو.'},
+  {i:'d-ls',t:'data',l:'localStorage',d:'النجوم، عدد الاستخدامات، اللى اتجرّب، الخطوط، وأسماء الأنواع.'},
+  {i:'x-portal',t:'link',l:'البورتال',d:'زر الرجوع.',url:'https://khaledeltony.github.io/morning-brief/index.html'}
+ ],
+ edges:[['lib','code','nav'],['lib','export','nav'],['code','b-copy','nav'],['lib','b-used','dep'],
+  ['lib','test','nav'],['d-json','lib','data'],['d-ls','lib','data'],['lib','x-portal','nav']]
+},
+/* ---------- 7 ---------- */
+{
+ id:'warehouse-dashboard-excel', code:'APP-10', name:'داشبورد المخازن (إكسل)', status:'شغال',
+ url:'https://khaledeltony.github.io/morning-brief/warehouse.html', full:0,
+ note:'داشبورد إدارية بتقرا من تابات Google Sheet. مهم: معرّف الشيت (sheetId) لسه فاضى فى الكود، فالتشغيل الحقيقى محتاج يتظبط — ده تقديرى ومحتاج تأكيد.',
+ nodes:[
+  {i:'summary',t:'screen',l:'الملخص',d:'أرقام الفترة: استلام، تحويل، مبيعات.'},
+  {i:'prod',t:'screen',l:'الإنتاج',d:'التغليف مقابل المنتج النهائى بعائلة المنتج.'},
+  {i:'chan',t:'screen',l:'قنوات البيع',d:'البيع المباشر ومبيعات العبور ونسبهم.'},
+  {i:'cust',t:'screen',l:'أعلى العملاء',d:'ترتيب العملاء بالقيمة والكمية.'},
+  {i:'alerts',t:'screen',l:'تنبيهات المخزون',d:'أصناف رصيدها صفر.'},
+  {i:'staff',t:'screen',l:'الموظفين والساعات',d:'إنتاجية الفريق وساعات الذروة.'},
+  {i:'b-pdf',t:'button',l:'تصدير PDF',d:'تقرير PDF بالرسوم.'},
+  {i:'b-refresh',t:'button',l:'تحديث',d:'إعادة قراءة التابات.'},
+  {i:'b-sql',t:'button',l:'SQL جاهز لـ SAP',d:'كويرى مصدر البيانات.'},
+  {i:'d-sheet',t:'data',l:'Google Sheet (10 تابات)',d:'الإعدادات، الملخص، الإنتاج، القنوات، أعلى العملاء، أعلى أصناف التغليف، التنبيهات، الموظفين، الساعات، الملاحظات + معرّف اللقطة لمنع الكاش.',est:1},
+  {i:'x-portal',t:'link',l:'البورتال',d:'زر الرجوع.',url:'https://khaledeltony.github.io/morning-brief/index.html'}
+ ],
+ edges:[['summary','prod','nav'],['prod','chan','nav'],['chan','cust','nav'],['cust','alerts','nav'],
+  ['alerts','staff','nav'],['summary','b-pdf','nav'],['b-refresh','d-sheet','data'],
+  ['d-sheet','summary','data'],['d-sheet','prod','data'],['b-sql','d-sheet','dep'],['summary','x-portal','nav']]
+},
+/* ---------- 8 ---------- */
+{
+ id:'overtime-excel', code:'APP-06', name:'الإضافي من ملف إكسل', status:'شغال',
+ url:'https://khaledeltony.github.io/morning-brief/overtime.html', full:0,
+ note:'نسخة الإضافي اللى بترفع ملف إكسل بدل الشيت. نفس القواعد بالحرف: عراقى 8.5، مصرى 10، الجمعة إضافى، الفترة 26 ← 25.',
+ nodes:[
+  {i:'query',t:'screen',l:'الاستعلام',d:'بحث عن موظف بالاسم أو الكود + إجمالى وتفاصيل.'},
+  {i:'records',t:'screen',l:'السجلات',d:'كل الورديات المسجلة بالفترة، مع تعديل ونقل مسؤول.'},
+  {i:'emps',t:'screen',l:'الموظفون',d:'قائمة الموظفين بالجنسية والأساس والمسؤول.'},
+  {i:'hr',t:'screen',l:'HR',d:'تقرير HR للفترة + تصدير إكسل و PDF.'},
+  {i:'settings',t:'screen',l:'الإعدادات',d:'قواعد الحساب، الثيم، وإعادة ضبط الملف.'},
+  {i:'b-upload',t:'button',l:'رفع الملف',d:'اختيار ملف الإكسل (xlsx) — بيتقرا فى المتصفح.'},
+  {i:'b-emp',t:'button',l:'تنزيل شيت الموظفين',d:'بيطلع ملف الموظفين اللى الصفحة بتقراه.'},
+  {i:'b-share',t:'button',l:'مشاركة',d:'واتساب نص / صورة التقرير / حفظ الصورة / مشاركة مجموعة.'},
+  {i:'d-file',t:'data',l:'ملف الإكسل',d:'الورديات والموظفين والقواعد جوه الملف.'},
+  {i:'d-cache',t:'data',l:'كاش + إعدادات',d:'آخر ملف اتقرا والقواعد محفوظين فى المتصفح.'},
+  {i:'x-portal',t:'link',l:'البورتال',d:'زر الرجوع.',url:'https://khaledeltony.github.io/morning-brief/index.html'}
+ ],
+ edges:[['query','records','nav'],['records','emps','nav'],['emps','hr','nav'],['hr','settings','nav'],
+  ['b-upload','d-file','data'],['d-file','query','data'],['d-file','records','data'],
+  ['b-emp','d-file','dep'],['hr','b-share','nav'],['settings','d-cache','data'],
+  ['query','x-portal','nav'],['settings','b-upload','nav']]
+},
+/* ---------- 9 ---------- */
+{
+ id:'salary-calculator', code:'APP-04', name:'حاسبة الراتب (البورتال القديم)', status:'شغال',
+ url:'https://khaledeltony.github.io/morning-brief/index-classic.html', full:0,
+ note:'الحاسبة نفسها جوه الصفحة القديمة index-classic.html، ومعاها التنبيهات وترتيب التطبيقات. البورتال الجديد بيفتحها من كارت الحاسبة.',
+ nodes:[
+  {i:'calc',t:'screen',l:'حاسبة الراتب',d:'3 خانات بس: الراتب بالدولار، سعر الشركة بالدينار (1,650)، وسعر الدولار بالجنيه. النتيجة بالدينار والجنيه.'},
+  {i:'alerts',t:'screen',l:'التنبيهات',d:'تذكيرات ومتابعة، مع نسخ رسالة الشات.'},
+  {i:'apps',t:'screen',l:'التطبيقات',d:'كروت التطبيقات اللى بتودّى لكل صفحة.'},
+  {i:'order',t:'screen',l:'ترتيب التطبيقات',d:'سحب وترتيب الكروت، والترتيب بيتحفظ.'},
+  {i:'b-cur',t:'button',l:'دولار / دينار / جنيه',d:'مفتاح العملة اللى بتكتب بيها.'},
+  {i:'b-today',t:'button',l:'سعر اليوم',d:'«استخدم سعر اليوم بدل اليدوى» — بياخد سعر مصر من rates.json.'},
+  {i:'b-lock',t:'button',l:'قفل البورتال',d:'شاشة كلمة مرور قبل ما تفتح.'},
+  {i:'b-google',t:'button',l:'ربط جوجل',d:'مزامنة الإعدادات والتنبيهات مع حساب جوجل.'},
+  {i:'d-rates',t:'data',l:'rates.json',d:'أسعار الدولار والدهب.'},
+  {i:'d-projects',t:'data',l:'projects.json + sidebar.json',d:'بيانات المشاريع والشريط الجانبى.'},
+  {i:'d-updates',t:'data',l:'updates.json',d:'آخر تحديثات النسخة.'},
+  {i:'x-taqweem',t:'link',l:'التقويم ومواقيت الصلاة',d:'khaledeltony.github.io/taqweem/',url:'https://khaledeltony.github.io/taqweem/'},
+  {i:'x-ship',t:'link',l:'تقرير الشحن',d:'sales-dashboard',url:'https://khaledeltony.github.io/sales-dashboard/'},
+  {i:'x-ot',t:'link',l:'الإضافي (إكسل)',d:'overtime.html',url:'https://khaledeltony.github.io/morning-brief/overtime.html'},
+  {i:'x-bal',t:'link',l:'أرصدة المخازن',d:'stock-balances',url:'https://khaledeltony.github.io/stock-balances/'},
+  {i:'x-dash',t:'link',l:'داشبورد المخازن',d:'warehouse.html',url:'https://khaledeltony.github.io/morning-brief/warehouse.html'},
+  {i:'x-recv',t:'link',l:'أرشيف الاستلامات',d:'receiving-archive',url:'https://khaledeltony.github.io/receiving-archive/'},
+  {i:'x-ncr',t:'link',l:'نموذج NCR',d:'ncr-demo',url:'https://khaledeltony.github.io/ncr-demo/'}
+ ],
+ edges:[['calc','b-cur','nav'],['calc','b-today','dep'],['d-rates','b-today','data'],
+  ['apps','calc','nav'],['apps','alerts','nav'],['apps','order','nav'],['b-lock','apps','dep'],
+  ['b-google','alerts','dep'],['d-projects','apps','data'],['d-updates','apps','data'],
+  ['apps','x-taqweem','nav'],['apps','x-ship','nav'],['apps','x-ot','nav'],['apps','x-bal','nav'],
+  ['apps','x-dash','nav'],['apps','x-recv','nav'],['apps','x-ncr','nav']]
+},
+/* ---------- 10 ---------- */
+{
+ id:'github-report', code:'APP-14', name:'تقرير مستودعات GitHub', status:'شغال',
+ url:'https://khaledeltony.github.io/morning-brief/github.html', full:0,
+ note:'صفحة HTML ثابتة (مفيش قراءة لايف من GitHub): الأرقام والحالة مكتوبين فيها وقت ما بتتبنى.',
+ nodes:[
+  {i:'live',t:'screen',l:'مواقع شغالة',d:'الريبوهات اللى عليها صفحات لايف شغالة.'},
+  {i:'tests',t:'screen',l:'تجارب',d:'ريبوهات تجارب واختبارات.'},
+  {i:'unused',t:'screen',l:'مش مستخدمة أو مكررة',d:'ريبوهات مكررة أو متهجورة.'},
+  {i:'clean',t:'screen',l:'حاجات ممكن تتنضف',d:'توصيات التنضيف.'},
+  {i:'howto',t:'screen',l:'إزاى تقرا التقرير',d:'شرح سريع فى أول الصفحة.'},
+  {i:'d-static',t:'data',l:'بيانات مكتوبة فى الصفحة',d:'مفيش fetch — الحالة والأرقام مكتوبة HTML وقت الإنشاء.',est:1},
+  {i:'x-repos',t:'link',l:'ريبوهات GitHub',d:'روابط لكل ريبو (morning-brief, taqweem, stock-balances, sales-dashboard, ncr-demo…).',url:'https://github.com/KhaledEltony?tab=repositories'},
+  {i:'x-portal',t:'link',l:'البورتال',d:'زر الرجوع.',url:'https://khaledeltony.github.io/morning-brief/'}
+ ],
+ edges:[['howto','live','nav'],['live','tests','nav'],['tests','unused','nav'],['unused','clean','nav'],
+  ['d-static','live','data'],['d-static','unused','data'],['live','x-repos','nav'],['live','x-portal','nav']]
+},
+/* ---------- 11 ---------- */
+{
+ id:'calendar-prayer', code:'calendar-prayer', name:'التقويم ومواقيت الصلاة', status:'شغال',
+ url:'https://khaledeltony.github.io/taqweem/', full:0,
+ note:'ريبو taqweem مستقل. الحساب كله محلى فى app.js (فلكى) — مفيش API خارجى.',
+ nodes:[
+  {i:'today',t:'screen',l:'اليوم',d:'التاريخ الهجرى والميلادى + مواقيت الصلاة الخمسة والقبلة.'},
+  {i:'cal',t:'screen',l:'الشهر',d:'شبكة الشهر هجرى/ميلادى بالتنقل.'},
+  {i:'convert',t:'screen',l:'التحويل',d:'تحويل تاريخ من هجرى لميلادى وبالعكس.'},
+  {i:'qibla',t:'screen',l:'القبلة',d:'بوصلة القبلة («تشغيل البوصلة»).'},
+  {i:'azkar',t:'screen',l:'الأذكار',d:'أذكار الصباح والمساء.'},
+  {i:'b-browse',t:'button',l:'‹ › الشهر السابق/التالى',d:'تنقل بين الشهور + زر اليوم.'},
+  {i:'d-azkar',t:'data',l:'azkar.json',d:'نصوص الأذكار.'},
+  {i:'d-calc',t:'data',l:'حساب فلكى محلى',d:'مواقيت الصلاة والقبلة بتتحسب فى المتصفح (app.js).'},
+  {i:'d-pwa',t:'data',l:'manifest + service worker',d:'تثبيت كتطبيق وعمل أوفلاين.'}
+ ],
+ edges:[['today','cal','nav'],['today','convert','nav'],['today','qibla','nav'],['today','azkar','nav'],
+  ['b-browse','cal','nav'],['d-azkar','azkar','data'],['d-calc','today','data'],['d-pwa','today','data']]
+},
+/* ---------- 12 ---------- */
+{
+ id:'ncr-form', code:'APP-11', name:'نموذج عدم المطابقة NCR', status:'مسودة',
+ url:'https://khaledeltony.github.io/ncr-demo/', full:0,
+ note:'مسودة على ريبو ncr-demo ببيانات وهمية. السجلات بتتحفظ على الجهاز بس (localStorage).',
+ nodes:[
+  {i:'form',t:'screen',l:'نموذج جديد',d:'بيانات عامة (رقم مسلسل، تاريخ، ويرهاوس، الجهة المسؤولة) + أصناف.'},
+  {i:'logs',t:'screen',l:'السجلات',d:'الحالات المحفوظة على الجهاز، مع تعديل وقفل وإعادة تشغيل.'},
+  {i:'reports',t:'screen',l:'التقارير',d:'ملخص الإدارة: إجمالى الحالات، بانتظار القرار، تم القرار، مقفولة.'},
+  {i:'b-item',t:'button',l:'+ إضافة صنف',d:'بيضيف صنف للنموذج (كود، وحدة، كمية، سبب، قرار، صور).'},
+  {i:'b-pdf',t:'button',l:'إنشاء PDF',d:'بيطلع النموذج PDF بتصميم QF-04-03.'},
+  {i:'b-photo',t:'button',l:'تصوير / اختيار صور',d:'صور من الكاميرا أو من الجهاز.'},
+  {i:'d-ls',t:'data',l:'localStorage',d:'السجلات والصور محفوظة فى المتصفح — مفيش سيرفر.'},
+  {i:'x-portal',t:'link',l:'البورتال',d:'زر الرجوع.',url:'https://khaledeltony.github.io/morning-brief/index.html'}
+ ],
+ edges:[['form','b-item','nav'],['form','b-photo','nav'],['form','b-pdf','nav'],['b-pdf','d-ls','data'],
+  ['d-ls','logs','data'],['logs','reports','nav'],['reports','form','nav'],['form','x-portal','nav']]
+},
+/* ---------- 13 ---------- */
+{
+ id:'receipts-archive', code:'APP-13', name:'أرشيف الاستلامات', status:'مسودة',
+ url:'https://khaledeltony.github.io/ncr-demo/receiving/', full:0,
+ note:'نسخة تجريبية على ncr-demo/receiving. مفيش لينك ليها من البورتال (entry_url فاضى فى المنيفست).',
+ nodes:[
+  {i:'new',t:'screen',l:'استلام جديد',d:'تاريخ، نوع (خام/تعبئة)، مورد بالبحث، وهل الشحنة اتقفلت على السيستم؟ لو لا يكتب السبب.'},
+  {i:'track',t:'screen',l:'المتابعة',d:'استلامات اليوم: اتقفلت / لسه مفتوحة، مع ملاحظة لكل حالة.'},
+  {i:'summary',t:'screen',l:'ملخص اليوم',d:'عدد الشيبمنتات، المقفولة، والمفتوحة.'},
+  {i:'all',t:'screen',l:'كل الاستلامات',d:'سجل كامل بكل الحالات.'},
+  {i:'open',t:'screen',l:'الحالات المفتوحة وأسبابها',d:'أسباب عدم القفل مجمّعة.'},
+  {i:'b-save',t:'button',l:'حفظ الاستلام',d:'حفظ الحالة (بيتحقق من الحقول الناقصة).'},
+  {i:'b-close',t:'button',l:'تم القفل على السيستم',d:'يقفل الحالة المفتوحة بعد ما تتقفل فى SAP.'},
+  {i:'d-ls',t:'data',l:'localStorage',d:'الاستلامات محفوظة على الجهاز.'},
+  {i:'d-sup',t:'data',l:'قائمة الموردين',d:'~305 مورد بكود SAP واسم عربى وإنجليزى، مدمجين فى الصفحة.'}
+ ],
+ edges:[['new','b-save','nav'],['b-save','d-ls','data'],['d-sup','new','dep'],
+  ['d-ls','track','data'],['track','summary','nav'],['track','all','nav'],['all','open','nav'],
+  ['track','b-close','nav'],['b-close','d-ls','data']]
+},
+/* ---------- 14 (bonus) ---------- */
+{
+ id:'overtime-local-preview', code:'جديد', name:'الإضافي المحلي (نسخة قراءة)', status:'لسه متسلّمة',
+ url:'https://khaledeltony.github.io/overtime-local-preview/', full:0,
+ note:'النسخة اللى اتبنت النهاردة ٣١/١٢: بترفع إكسل وتحسب بنفس القواعد، ومفيش أى تخزين ولا رفع للنت. مش موجودة فى منيفست البورتال لسه.',
+ nodes:[
+  {i:'up',t:'screen',l:'رفع الملف',d:'«ارفع ملف الإضافي» أو «جرّب ببيانات تجريبية».'},
+  {i:'sum',t:'screen',l:'الملخص',d:'إجمالى الساعات والإضافى والمستحق للفترة.'},
+  {i:'rep',t:'screen',l:'تقرير الفترة',d:'تقرير HR + ملخص، وتصدير إكسل بشيتين وطباعة/PDF.'},
+  {i:'set',t:'screen',l:'القواعد',d:'نفس قواعد الإضافي (عراقى 8.5، مصرى 10، الجمعة إضافى، 26 ← 25).'},
+  {i:'b-clear',t:'button',l:'مسح البيانات',d:'بيمسح كل حاجة من الذاكرة على طول.'},
+  {i:'b-demo',t:'button',l:'جرّب ببيانات تجريبية',d:'ملف تجريبى 154 صف.'},
+  {i:'d-mem',t:'data',l:'ذاكرة الصفحة فقط',d:'مفيش localStorage ولا رفع: كل حاجة بتتمسح أول ما تقفل الصفحة.'}
+ ],
+ edges:[['up','sum','nav'],['sum','rep','nav'],['rep','set','nav'],['b-demo','sum','nav'],
+  ['b-clear','d-mem','data'],['d-mem','sum','data'],['up','d-mem','data']]
+}
+];
+/* ================= ENGINE ================= */
+const TYPES = {screen:'شاشة', button:'زرار', data:'بيانات', link:'رابط خارجى'};
+const EKIND = {nav:'تنقل / تبعية', data:'مصدر بيانات', dep:'تبعية'};
+const R = {screen:14, button:9.5, data:11, link:10};
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+let app = APPS[0];
+let on = {screen:1, button:1, data:1, link:1};
+let q = '';
+let sel = null;
+let view = {x:0, y:0, k:1};
+let W = 0, H = 0;
+
+/* ---- layout: force sim ---- */
+function layout(a){
+  const N = a.nodes.length;
+  const narrow = W > 0 && W < 560;
+  let seed = 7;
+  const rnd = () => { seed = (seed*16807) % 2147483647; return seed/2147483647; };
+  const ring = {screen:0.55, button:1.0, data:1.35, link:1.2};
+  a.nodes.forEach((n,i) => {
+    const ang = (i/N)*Math.PI*2 + (n.t==='screen' ? 0.4 : 0);
+    const r = (ring[n.t]||1) * 210;
+    n.x = Math.cos(ang)*r + (rnd()-.5)*50;
+    n.y = Math.sin(ang)*r + (rnd()-.5)*50;
+    n.vx = 0; n.vy = 0;
+  });
+  const ix = new Map(a.nodes.map((n,i)=>[n.i,i]));
+  const E = a.edges.map(e => [ix.get(e[0]), ix.get(e[1])]).filter(e => e[0]!=null && e[1]!=null);
+  for(let it=0; it<520; it++){
+    const k = 1 - it/420;
+    for(let i=0;i<N;i++) for(let j=i+1;j<N;j++){
+      const A = a.nodes[i], B = a.nodes[j];
+      let dx = A.x-B.x, dy = A.y-B.y;
+      let d2 = dx*dx+dy*dy; if(d2 < 1) d2 = 1;
+      const d = Math.sqrt(d2), f = (narrow?9000:13500)/d2*k, ux = dx/d, uy = dy/d;
+      A.vx += ux*f; A.vy += uy*f; B.vx -= ux*f; B.vy -= uy*f;
+    }
+    for(const [i,j] of E){
+      const A = a.nodes[i], B = a.nodes[j];
+      let dx = B.x-A.x, dy = B.y-A.y, d = Math.hypot(dx,dy)||1;
+      const f = (d-(narrow?180:235))*0.015*k, ux = dx/d, uy = dy/d;
+      A.vx += ux*f; A.vy += uy*f; B.vx -= ux*f; B.vy -= uy*f;
+    }
+    for(const n of a.nodes){
+      n.vx += -n.x*0.0022*k; n.vy += -n.y*0.0022*k;
+      n.vx *= .84; n.vy *= .84;
+      n.x += Math.max(-16, Math.min(16, n.vx));
+      n.y += Math.max(-16, Math.min(16, n.vy));
+    }
+  }
+}
+
+/* ---- build ---- */
+function buildSelect(){
+  const s = $('#appSel');
+  const groups = {};
+  APPS.forEach(a => { (groups[a.status] = groups[a.status] || []).push(a); });
+  s.innerHTML = Object.keys(groups).map(g =>
+    '<optgroup label="'+esc(g)+'">' + groups[g].map(a =>
+      '<option value="'+a.id+'">'+esc(a.name)+' · '+esc(a.code)+'</option>').join('') + '</optgroup>'
+  ).join('');
+  s.value = app.id;
+}
+
+function buildChips(){
+  const box = $('#chips');
+  const defs = [['all','الكل','c-all'],['screen','شاشة','c-screen'],['button','زرار','c-button'],['data','بيانات','c-data'],['link','رابط خارجى','c-link']];
+  box.innerHTML = defs.map(([k,l,c]) =>
+    '<button class="chip '+c+(k==='all'?' on':' on')+'" type="button" data-t="'+k+'">'+
+    (k==='all'?'':'<i></i>')+esc(l)+'</button>').join('');
+  box.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.t;
+    if(k === 'all'){ const all = Object.keys(on).every(t => on[t]); Object.keys(on).forEach(t => on[t] = all?0:1); }
+    else on[k] = on[k] ? 0 : 1;
+    syncChips(); paint();
+  }));
+  syncChips();
+}
+function syncChips(){
+  const all = Object.keys(on).every(t => on[t]);
+  document.querySelectorAll('.chip').forEach(b => {
+    const k = b.dataset.t;
+    const active = k==='all' ? all : on[k];
+    b.classList.toggle('on', !!active);
+  });
+}
+
+/* ---- draw ---- */
+function svgEl(n, attrs){ const e = document.createElementNS('http://www.w3.org/2000/svg', n);
+  for(const k in attrs) e.setAttribute(k, attrs[k]); return e; }
+
+function paint(){
+  const gE = $('#edges'), gN = $('#nodes');
+  gE.textContent = ''; gN.textContent = '';
+  const ix = new Map(app.nodes.map(n => [n.i, n]));
+  const visible = n => on[n.t] !== 0;
+  const hits = new Set();
+  if(q.length >= 1){
+    const t = q.trim().toLowerCase();
+    app.nodes.forEach(n => {
+      if((n.l||'').toLowerCase().includes(t) || (n.d||'').toLowerCase().includes(t) || (n.i||'').includes(t)) hits.add(n.i);
+    });
+  }
+  const neigh = new Set();
+  if(sel){
+    neigh.add(sel);
+    app.edges.forEach(([a,b]) => { if(a===sel) neigh.add(b); if(b===sel) neigh.add(a); });
+  }
+  app.edges.forEach(([a,b,k]) => {
+    const A = ix.get(a), B = ix.get(b);
+    if(!A || !B) return;
+    if(!visible(A) || !visible(B)) return;
+    const line = svgEl('line', {x1:A.x, y1:A.y, x2:B.x, y2:B.y, class:'edge e-'+k});
+    if(sel && !(neigh.has(a) && neigh.has(b))) line.classList.add('fade');
+    if(q && !(hits.has(a) || hits.has(b))) line.classList.add('fade');
+    gE.appendChild(line);
+  });
+  const labelQ = [];
+  app.nodes.forEach(n => {
+    if(!visible(n)) return;
+    const g = svgEl('g', {class:'node n-'+n.t+(n.est?' est':'')+(n.i===sel?' sel':'')});
+    g.dataset.i = n.i;
+    const r = (R[n.t] || 10)/view.k;
+    const kv = view.k;
+    g.appendChild(svgEl('circle', {cx:n.x, cy:n.y, r:r, 'stroke-width':(2/kv).toFixed(2)}));
+    const fs = 11/kv;
+    const t = svgEl('text', {x:n.x, y:n.y + r + 13/kv, 'font-size':fs.toFixed(1), 'stroke-width':(3.4/kv).toFixed(1)});
+    let label = n.l || n.i;
+    if(label.length > 24) label = label.slice(0,23) + '…';
+    t.textContent = label;
+    const showLabel = !(view.k < .52 && n.t !== 'screen' && n.i !== sel);
+    if(!showLabel) t.style.display = 'none';
+    else labelQ.push({el:t, n:n, r:r, fs:fs, label:label});
+    g.appendChild(t);
+    if(q){
+      if(hits.has(n.i)) g.classList.add('hit'); else g.classList.add('fade');
+    }
+    if(sel && !neigh.has(n.i)) g.classList.add('fade');
+    gN.appendChild(g);
+  });
+  /* label de-collision: screens first, then the rest */
+  const order = {screen:0, data:1, button:2, link:3};
+  labelQ.sort((a,b) => (order[a.n.t]||9) - (order[b.n.t]||9));
+  const boxes = [];
+  labelQ.forEach(it => {
+    const w = Math.min(it.label.length, 24) * it.fs * 0.52, h = it.fs * 1.3;
+    const base = it.n.y + it.r + 13/view.k;
+    const cands = [base, base + h*1.05, base - (it.r*2 + h*1.6), base + h*2.1];
+    let placed = false;
+    for(const cy of cands){
+      const box = {x:it.n.x - w/2, y:cy - h/2, w:w, h:h};
+      const hit = boxes.some(b => Math.abs(b.x-box.x)*2 < (b.w+box.w) && Math.abs(b.y-box.y)*2 < (b.h+box.h));
+      void 0;
+      if(!hit){ boxes.push(box); it.el.setAttribute('y', cy.toFixed(1)); placed = true; break; }
+    }
+    if(!placed){ it.el.style.display = 'none'; }
+  });
+  const any = app.nodes.some(visible);
+  $('#empty').style.display = (any && !(q && hits.size===0 && q.length>0)) ? 'none' : 'grid';
+  $('#empty').textContent = q && hits.size===0 ? 'مفيش عقدة بالاسم ده' : 'مفيش عقد مطابقة للفلتر';
+  applyView();
+  $('#sub').textContent = app.name + ' · ' + app.nodes.length + ' عقدة · ' + app.edges.length + ' وصلة';
+}
+
+function applyView(){
+  $('#stage').setAttribute('transform', 'translate('+view.x+','+view.y+') scale('+view.k+')');
+}
+
+function fit(){
+  if(!app.nodes.length) return;
+  let minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9;
+  app.nodes.forEach(n => { minX=Math.min(minX,n.x); maxX=Math.max(maxX,n.x); minY=Math.min(minY,n.y); maxY=Math.max(maxY,n.y); });
+  const padX = W < 520 ? 130 : 190, padY = W < 520 ? 115 : 150;
+  const bw = Math.max(120, maxX-minX) + padX, bh = Math.max(120, maxY-minY) + padY;
+  const k = Math.min(W/bw, H/bh, 1.9);
+  view.k = Math.max(.25, k);
+  view.x = W/2 - ((minX+maxX)/2)*view.k;
+  view.y = H/2 - ((minY+maxY)/2)*view.k;
+  applyView();
+}
+
+/* ---- panel ---- */
+function openNode(id){
+  const n = app.nodes.find(x => x.i === id); if(!n) return;
+  sel = id;
+  $('#shKind').className = 'kind ' + n.t;
+  $('#shKind').textContent = TYPES[n.t] || n.t;
+  $('#shName').textContent = n.l || n.i;
+  $('#shDesc').textContent = n.d || 'مفيش وصف مسجل للعقدة دى.';
+  const meta = [];
+  meta.push('<span>'+esc(app.name)+' · '+esc(app.code)+'</span>');
+  if(n.est) meta.push('<span class="est">تقديرى — محتاج تأكيد</span>');
+  const deg = app.edges.filter(e => e[0]===n.i || e[1]===n.i).length;
+  meta.push('<span>'+deg+' وصلة</span>');
+  $('#shMeta').innerHTML = meta.join('');
+  const conns = [];
+  app.edges.forEach(([a,b,k]) => {
+    let other = null;
+    if(a===n.i) other = b; else if(b===n.i) other = a;
+    if(!other) return;
+    const o = app.nodes.find(x => x.i===other); if(!o) return;
+    conns.push({o, k, dir: a===n.i ? '→' : '←'});
+  });
+  const colorOf = {screen:'var(--blue)', button:'var(--green)', data:'var(--orange)', link:'var(--purple)'};
+  $('#shConn').innerHTML = conns.length ? conns.map(c =>
+    '<button type="button" data-go="'+esc(c.o.i)+'"><i style="background:'+(colorOf[c.o.t]||'#888')+'"></i>'+
+    esc(c.o.l||c.o.i)+'<small>'+esc(EKIND[c.k]||c.k)+' '+c.dir+'</small></button>').join('')
+    : '<div style="font-size:12px;color:var(--dim)">مفيش وصلات مسجلة.</div>';
+  $('#shConn').querySelectorAll('[data-go]').forEach(b =>
+    b.addEventListener('click', () => openNode(b.dataset.go)));
+  const op = $('#shOpen');
+  const target = n.url || (n.t === 'link' ? null : null);
+  if(target){ op.href = target; op.hidden = false; op.textContent = 'افتح الرابط ‹'; }
+  else if(n.t !== 'link' && app.url){ op.href = app.url; op.hidden = false; op.textContent = 'افتح التطبيق ‹'; }
+  else op.hidden = true;
+  $('#shNote').innerHTML = '<b style="color:var(--ink)">ملاحظة على '+esc(app.name)+':</b><br>' + esc(app.note||'');
+  $('#sheet').classList.add('on'); $('#scrim').classList.add('on');
+  paint();
+}
+function closeSheet(){
+  sel = null;
+  $('#sheet').classList.remove('on'); $('#scrim').classList.remove('on');
+  paint();
+}
+
+/* ---- app switch ---- */
+function setApp(id, keepView){
+  const a = APPS.find(x => x.id === id); if(!a) return;
+  app = a; sel = null;
+  $('#sheet').classList.remove('on'); $('#scrim').classList.remove('on');
+  if(!keepView){ layout(app); }
+  fit();
+  paint();
+  history.replaceState(null,'','#'+id);
+}
+
+/* ---- interactions ---- */
+function init(){
+  const svg = $('#svg');
+  const rect = () => svg.getBoundingClientRect();
+
+  function resize(){
+    const r = rect(); W = r.width; H = r.height;
+    svg.setAttribute('viewBox', '0 0 '+W+' '+H);
+  }
+  resize();
+  if(!W || !H){ W = 360; H = 620; svg.setAttribute('viewBox', '0 0 '+W+' '+H); }
+  let roT = null;
+  function reframe(){
+    const oW = W, oH = H;
+    resize();
+    if(Math.abs(oW-W) > 2 || Math.abs(oH-H) > 2){ fit(); paint(); }
+  }
+  if(window.ResizeObserver){
+    const ro = new ResizeObserver(() => { clearTimeout(roT); roT = setTimeout(reframe, 60); });
+    ro.observe(svg);
+  }
+  window.addEventListener('resize', () => { clearTimeout(roT); roT = setTimeout(reframe, 60); });
+
+  const pts = new Map();
+  let dragging = null, moved = 0, panning = null, pinch = null;
+
+  const toWorld = (cx, cy) => {
+    const r = rect();
+    return {x:(cx - r.left - view.x)/view.k, y:(cy - r.top - view.y)/view.k};
+  };
+
+  svg.addEventListener('pointerdown', ev => {
+    svg.setPointerCapture(ev.pointerId);
+    pts.set(ev.pointerId, {x:ev.clientX, y:ev.clientY});
+    if(pts.size === 2){
+      const [a,b] = [...pts.values()];
+      pinch = {d: Math.hypot(a.x-b.x, a.y-b.y), k: view.k};
+      dragging = null; panning = null;
+      return;
+    }
+    const nodeEl = ev.target.closest('.node');
+    if(nodeEl){
+      const n = app.nodes.find(x => x.i === nodeEl.dataset.i);
+      dragging = {n, sx:ev.clientX, sy:ev.clientY, ox:n.x, oy:n.y};
+      moved = 0;
+    } else {
+      panning = {sx:ev.clientX, sy:ev.clientY, vx:view.x, vy:view.y};
+      svg.classList.add('grabbing');
+    }
+  });
+
+  svg.addEventListener('pointermove', ev => {
+    if(!pts.has(ev.pointerId)) return;
+    pts.set(ev.pointerId, {x:ev.clientX, y:ev.clientY});
+    if(pinch && pts.size >= 2){
+      const [a,b] = [...pts.values()];
+      const d = Math.hypot(a.x-b.x, a.y-b.y) || 1;
+      const r = rect();
+      const cx = (a.x+b.x)/2 - r.left, cy = (a.y+b.y)/2 - r.top;
+      const nk = Math.max(.25, Math.min(3.2, pinch.k * (d/pinch.d)));
+      const wx = (cx - view.x)/view.k, wy = (cy - view.y)/view.k;
+      view.k = nk; view.x = cx - wx*nk; view.y = cy - wy*nk;
+      applyView(); return;
+    }
+    if(dragging){
+      const dx = ev.clientX - dragging.sx, dy = ev.clientY - dragging.sy;
+      moved = Math.max(moved, Math.hypot(dx,dy));
+      dragging.n.x = dragging.ox + dx/view.k;
+      dragging.n.y = dragging.oy + dy/view.k;
+      const g = document.querySelector('.node[data-i="'+CSS.escape(dragging.n.i)+'"]');
+      if(g){
+        g.querySelector('circle').setAttribute('cx', dragging.n.x);
+        g.querySelector('circle').setAttribute('cy', dragging.n.y);
+        const t = g.querySelector('text');
+        t.setAttribute('x', dragging.n.x);
+        t.setAttribute('y', dragging.n.y + (R[dragging.n.t]||10) + 13);
+      }
+      return;
+    }
+    if(panning){
+      view.x = panning.vx + (ev.clientX - panning.sx);
+      view.y = panning.vy + (ev.clientY - panning.sy);
+      applyView();
+    }
+  });
+
+  function end(ev){
+    pts.delete(ev.pointerId);
+    if(pts.size < 2) pinch = null;
+    if(dragging){
+      if(moved < 5) openNode(dragging.n.i);
+      dragging = null;
+      // repaint lines after drag
+      const lines = document.querySelectorAll('#edges line');
+      if(lines.length){ paint(); }
+    }
+    panning = null;
+    svg.classList.remove('grabbing');
+  }
+  svg.addEventListener('pointerup', end);
+  svg.addEventListener('pointercancel', end);
+
+  svg.addEventListener('wheel', ev => {
+    ev.preventDefault();
+    const r = rect();
+    const cx = ev.clientX - r.left, cy = ev.clientY - r.top;
+    const f = Math.exp(-ev.deltaY * 0.0016);
+    const nk = Math.max(.25, Math.min(3.2, view.k * f));
+    const wx = (cx - view.x)/view.k, wy = (cy - view.y)/view.k;
+    view.k = nk; view.x = cx - wx*nk; view.y = cy - wy*nk;
+    applyView();
+  }, {passive:false});
+
+  $('#legBtn').addEventListener('click', () => $('#legend').classList.toggle('on'));
+  $('#zin').addEventListener('click', () => zoomBy(1.25));
+  $('#zout').addEventListener('click', () => zoomBy(0.8));
+  $('#zfit').addEventListener('click', fit);
+  function zoomBy(f){
+    const cx = W/2, cy = H/2;
+    const nk = Math.max(.25, Math.min(3.2, view.k*f));
+    const wx = (cx - view.x)/view.k, wy = (cy - view.y)/view.k;
+    view.k = nk; view.x = cx - wx*nk; view.y = cy - wy*nk;
+    applyView();
+  }
+
+  $('#shClose').addEventListener('click', closeSheet);
+  $('#scrim').addEventListener('click', closeSheet);
+  document.addEventListener('keydown', ev => { if(ev.key === 'Escape') closeSheet(); });
+
+  const qi = $('#q'), qc = $('#qc');
+  qi.addEventListener('input', () => {
+    q = qi.value.trim();
+    qc.style.display = q ? 'block' : 'none';
+    paint();
+  });
+  qc.addEventListener('click', () => { qi.value=''; q=''; qc.style.display='none'; paint(); });
+
+  $('#appSel').addEventListener('change', e => setApp(e.target.value));
+
+  buildSelect();
+  buildChips();
+  const fromHash = (location.hash||'').replace('#','');
+  const start = APPS.find(a => a.id === fromHash) || APPS[0];
+  app = start;
+  $('#appSel').value = app.id;
+  layout(app);
+  fit();
+  paint();
+}
+init();
+</script>
+</body>
+</html>
