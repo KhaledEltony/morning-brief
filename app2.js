@@ -3,7 +3,6 @@ const SECTIONS=[
  {k:'home',   t:'الرئيسية',  r:renderHome},
  {k:'news',   t:'الأخبار',   r:renderNews},
  {k:'purch',  t:'المشتريات', r:renderPurch},
- {k:'cinema', t:'السينما',   r:renderCinema},
  {k:'flights',t:'الطيران',   r:renderFlights},
  {k:'jobs',   t:'الوظايف',   r:renderJobs},
  {k:'salary', t:'المرتب',    r:renderSalary}
@@ -40,7 +39,6 @@ function renderNews(){
   bar.onchange=e=>{if(e.target.id=='so'){so=e.target.value;paint();}};paint();},0);
  return '<h1>الأخبار</h1><div class="bar" id="newsbar"></div><div id="news"></div>';}
 function renderPurch(){return `<h1>المشتريات</h1><div class="note">من ملف الأسبوع · ${D.weekdate}</div><div class="pu">${D.pu.map(p=>`<div class="pc"><div class="g">${p.g}</div><a class="nm" href="${p.u}" target="_blank" rel="noopener">${p.n}</a><div class="pr">${p.p}<span> دينار</span></div><div class="src">${p.s}</div></div>`).join('')}</div>`;}
-function renderCinema(){return `<h1>السينما</h1><div class="note">من ملف الأسبوع · ${D.weekdate}</div><div class="note">القسم بيتغذى من ملف الأربع، وهيتضاف هنا في التحديث الجاي.</div>`;}
 function renderFlights(){return `<h1>تذاكر الطيران</h1><div class="fl">${D.fl.map(f=>`<div class="fc"><div class="d">${f.d}</div><div class="p">${f.p}<span> دولار</span></div><div class="l">${f.l}<br><span class="${f.k}">${f.c}</span> عن إمبارك (${f.prev})</div></div>`).join('')}</div>`;}
 function renderJobs(){return `<h1>الوظايف</h1>${D.jobs.map(j=>`<div class="jc" style="margin-bottom:10px"><div class="t">${j.t}</div><div class="c">${j.c} · ${j.m}</div><div class="f">الملاءمة: ${j.f}</div><a href="${j.u}" target="_blank" rel="noopener">قدّم</a></div>`).join('')}`;}
 function renderSalary(){

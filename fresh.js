@@ -90,10 +90,6 @@
       var g = (D && D.gnews) || {}, rd = (D && D.reddit) || {}, n = sec.news || {};
       return { upd: pick(n.upd, g.upd, rd.upd), what: 'الأخبار' };
     }
-    if (h === 'cinema') {
-      var c = (D && D.sections && D.sections.cinema) || {}, cc = window.__cinema || {};
-      return { upd: pick(c.upd, cc.upd), what: 'السينما' };
-    }
     if (h === 'jobs') {
       var j = sec.jobs || {}, jp = (D && D.jobs) || {};
       return { upd: pick(j.upd, jp.upd), what: 'الوظايف' };

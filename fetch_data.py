@@ -323,78 +323,6 @@ def news():
             "items": items}
 
 
-# ---------------------------------------------------------------- السينما
-def _cinemas(code, limit=8):
-    out = []
-    try:
-        h = get("https://elcinema.com/en/theater/%s/" % code, timeout=25)
-    except Exception as e:
-        print("cinemas %s fail:" % code, e, file=sys.stderr)
-        return out
-    ids, seen = re.findall(r'href="/en/theater/(\d+)/"[^>]*>([^<]{2,60})</a>', h), set()
-    for cid, name in ids:
-        if cid in seen:
-            continue
-        seen.add(cid)
-        if len(out) >= limit:
-            break
-        try:
-            page = get("https://elcinema.com/en/theater/%s/" % cid, timeout=25)
-        except Exception as e:
-            print("cinema %s fail:" % cid, e, file=sys.stderr)
-            continue
-        city = ""
-        m = re.search(r"<title>([^<]*)</title>", page)
-        if m:
-            parts = [x.strip() for x in m.group(1).split("-")]
-            if len(parts) >= 2:
-                city = parts[1]
-        films = []
-        for seg in re.split(r'(?=<a href="/en/work/\d+/)', page)[1:]:
-            t = re.search(r'<a href="/en/work/(\d+)/"[^>]*>([^<]{2,70})</a>', seg)
-            if not t:
-                continue
-            times = re.findall(r'<strong>(\d{1,2}:\d{2}\s?(?:am|pm))</strong>', seg, re.I)
-            pr = re.search(r'class="price">\s*([\d,\.]+)\s*([A-Z]{3})?', seg)
-            bk = re.search(r'href="(/en/booking/\d+/)"', seg)
-            films.append({"t": t.group(2).strip(),
-                          "b": ("https://elcinema.com" + bk.group(1)) if bk else None,
-                          "u": "https://elcinema.com/en/work/%s/" % t.group(1),
-                          "times": times[:8],
-                          "p": pr.group(1).replace(",", "") if pr else None,
-                          "cur": pr.group(2) if pr and pr.group(2) else None})
-            if len(films) >= 6:
-                break
-        out.append({"n": name.strip(), "city": city,
-                    "u": "https://elcinema.com/en/theater/%s/" % cid, "films": films})
-    return out
-
-
-def cinema():
-    items, seen = [], set()
-    try:
-        h = get("https://elcinema.com/en/theater/")
-    except Exception as e:
-        print("cinema fail:", e, file=sys.stderr)
-        h = ""
-    for wid, poster in re.findall(r'<a href="/en/work/(\d+)/"><img[^>]*data-src="([^"]+)"', h):
-        if wid in seen:
-            continue
-        m = re.search(r'href="/en/work/%s/">([^<]{2,70})</a>' % wid, h)
-        if not m:
-            continue
-        seen.add(wid)
-        items.append({"t": m.group(1).strip(), "u": "https://elcinema.com/en/work/%s/" % wid,
-                      "img": poster})
-        if len(items) >= 12:
-            break
-    iq = _cinemas("IQ", 8)
-    eg = _cinemas("EG", 8)
-    return {"upd": iso(datetime.now(timezone.utc)),
-            "src": "elcinema · السينمات ومواعيد العرض في العراق ومصر",
-            "items": items, "cinemas": {"iq": iq, "eg": eg}}
-
-
 # ---------------------------------------------------------------- المشتريات
 SHOP = [
     ("Biotherm غسول أكواباور ١٢٥ مل", "https://miswag.com/en/products/1756390706"),
@@ -404,64 +332,6 @@ SHOP = [
     ("PACINOS غسول للوجه واللحية", "https://miswag.com/en/products/1599558051"),
     ("Aveo شامبو فريش آند سبورت", "https://miswag.com/en/products/1756564852"),
 ]
-
-
-def cinema_tabs():
-    """أقسام السينما زي جزء الـPDF: مسلسلات، أفلام معروضة، أفلام جاية، بوكس أوفيس."""
-    def grab(path, cap=12):
-        try:
-            h = get("https://elcinema.com/en/" + path, timeout=25, ua="Mozilla/5.0")
-        except Exception:
-            return []
-        out, seen = [], set()
-        for m in re.finditer(r'href="(/en/work/\d+/)"[^>]*>\s*([^<]{2,80})', h):
-            u, t = m.group(1), m.group(2)
-            t = t.replace("&#39;", "'").replace("&amp;", "&").strip()
-            if not t or u in seen:
-                continue
-            seen.add(u)
-            out.append({"t": t, "u": "https://elcinema.com" + u})
-            if len(out) >= cap:
-                break
-        imgs = [x for x in re.findall(r'data-src="([^"]+)"', h) if "uploads" in x]
-        for i, it in enumerate(out):
-            if i < len(imgs):
-                it["img"] = imgs[i]
-        return out
-    return {"series": grab("tvguide/"), "now": grab("now/"), "soon": grab("soon/"), "box": grab("boxoffice/")}
-
-
-def work_details(urls):
-    """تفاصيل العمل من صفحته على elcinema: التقييم وأول ٣ ممثلين. مفيش ملخص قصة منشور، فمش هنخترعه."""
-    out = {}
-    for u in urls:
-        try:
-            h = get(u, timeout=18, ua="Mozilla/5.0")
-        except Exception:
-            continue
-        r = None
-        m = re.search(r'title="التقييم\s*:\s*([0-9.]+)"', h)
-        if m:
-            r = m.group(1)
-        cast = []
-        seg = h
-        ci = h.find('Cast:')
-        if ci > 0:
-            seg = h[ci:ci + 4000]
-        for mm in re.finditer(r'href="/en/person/\d+/"[^>]*>\s*([^<]{2,40})', seg):
-            n = mm.group(1).strip()
-            if n and n not in cast:
-                cast.append(n)
-            if len(cast) >= 3:
-                break
-        d = {}
-        if r:
-            d["r"] = r
-        if cast:
-            d["cast"] = cast
-        if d:
-            out[u] = d
-    return out
 
 
 def shop(prev):
@@ -599,28 +469,6 @@ def main():
         if r.get(k):
             arr.append({"t": stamp, "v": r[k]})
         hist[k] = arr
-    cin = cinema()
-    _urls = []
-    try:
-        for _k in ("iq", "eg"):
-            for _c in ((cin.get("cinemas") or {}).get(_k) or []):
-                for _f in (_c.get("films") or []):
-                    if _f.get("u") and _f["u"] not in _urls:
-                        _urls.append(_f["u"])
-    except Exception:
-        pass
-    cin["tabs"] = cinema_tabs()
-    cin["works"] = work_details(_urls[:40])
-    # السينما بقت بتتبني في cinema_update.py (تحديث كل 3 ساعات + cinema.json).
-    # البناء ده مبيلمسهاش: بناخد قسم السينما اللي في الملف الحالي زي ما هو بدل ما نعيد بناءه ناقص.
-    try:
-        _prev = json.load(open(OUT, encoding="utf-8"))
-        _pc = ((_prev.get("sections") or {}).get("cinema"))
-        if _pc and (_pc.get("cinemas")):
-            cin = _pc
-            print("cinema: carried over from existing file")
-    except Exception as _e:
-        print("cinema carry-over skipped:", _e, file=sys.stderr)
     D = {
         "hist": hist,
         "hist7": hist7(),
@@ -632,7 +480,6 @@ def main():
         "sal": sal,
         "sections": {
             "news": news(),
-            "cinema": cin,
             "shop": shop(prev),
             "flights": fl,
             "jobs": jobs(),
@@ -652,7 +499,6 @@ def main():
     except Exception as e:
         print("rates.json write fail:", e, file=sys.stderr)
     print("ok:", OUT, "news", len(D["sections"]["news"]["items"]),
-          "cinema", len(D["sections"]["cinema"]["items"]),
           "shop", len(D["sections"]["shop"]["items"]),
           "jobs", len(D["sections"]["jobs"]["items"]),
           "eg", D["rates"].get("eg"), "gold", D["rates"].get("gold"), "iq", D["rates"].get("iq"))
