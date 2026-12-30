@@ -1,0 +1,473 @@
+{
+  "schema": "khaled-portal/1.0",
+  "generated_at": "2026-12-31T00:35:00+03:00",
+  "owner": "Khaled Eltony",
+  "title_ar": "خالد بورتال — مركز القيادة",
+  "title_en": "Khaled Portal — Command Center",
+  "footer": "Design by Khaled Eltony",
+  "status_values": {
+    "active": {
+      "ar": "نشط",
+      "en": "Active"
+    },
+    "draft": {
+      "ar": "مسودة DRAFT",
+      "en": "DRAFT"
+    },
+    "waiting": {
+      "ar": "بانتظار",
+      "en": "Waiting"
+    },
+    "archived": {
+      "ar": "مؤرشف",
+      "en": "Archived"
+    }
+  },
+  "data_sources": {
+    "rates": {
+      "url": "https://khaledeltony.github.io/morning-brief/data.json",
+      "checked_at": "2026-12-30T14:25:43+03:00",
+      "fields": [
+        "iqUsd",
+        "cbiUsd",
+        "egUsd",
+        "gold",
+        "sal.usd",
+        "sal.base"
+      ]
+    },
+    "alerts": {
+      "url": "https://khaledeltony.github.io/morning-brief/sidebar.json",
+      "note_ar": "التنبيهات الملغية مستبعدة"
+    },
+    "projects": {
+      "url": "https://khaledeltony.github.io/morning-brief/projects.json"
+    },
+    "prayer": {
+      "url_template": "https://api.aladhan.com/v1/timingsByCity/{DD-MM-YYYY}?city=Baghdad&country=Iraq&method=3",
+      "city": "Baghdad",
+      "method": 3
+    }
+  },
+  "categories": [
+    {
+      "id": "warehouse",
+      "name_ar": "المستودعات و SAP B1",
+      "name_en": "Warehouse & SAP B1"
+    },
+    {
+      "id": "hr",
+      "name_ar": "الموارد البشرية والرواتب",
+      "name_en": "HR, Payroll & Overtime"
+    },
+    {
+      "id": "engineering",
+      "name_ar": "الهندسة والمزامنة",
+      "name_en": "Engineering & Sync"
+    }
+  ],
+  "merge_groups": [
+    {
+      "id": "movement",
+      "card_id": "card-movement",
+      "members": [
+        "stock-movement-live",
+        "warehouse-dashboard-excel"
+      ],
+      "reason_ar": "تحليل حركة المخازن (مباشر) + داشبورد المخازن (إكسل) بيقروا نفس الحركة، فبقوا كارت واحد بتابات."
+    },
+    {
+      "id": "salary",
+      "card_id": "card-salary",
+      "members": [
+        "salary-calculator",
+        "overtime-app",
+        "overtime-excel"
+      ],
+      "reason_ar": "حاسبة الراتب + تطبيق الإضافي + الإضافي من ملف إكسل كلهم حساب مستحقات، فبقوا كارت واحد بتابات."
+    }
+  ],
+  "systems": [
+    {
+      "id": "stock-balances",
+      "name_ar": "أرصدة المخازن",
+      "name_en": "Inventory Balances",
+      "category": "warehouse",
+      "status": "active",
+      "last_updated": "2026-12-29T13:42:33+03:00",
+      "last_updated_source": "HTTP Last-Modified · stock-balances/",
+      "entry_url": "https://khaledeltony.github.io/stock-balances/",
+      "action_label_ar": "افتح",
+      "action_label_en": "Open",
+      "desc_ar": "البحث عن رصيد أي صنف — SAP B1",
+      "desc_en": "Look up any item balance — SAP B1",
+      "links_to": [
+        "stock-movement-live",
+        "sap-codes"
+      ],
+      "merge_group": null,
+      "icon": "box",
+      "tone": "cy",
+      "last_updated_kind": "file-mtime",
+      "code": "APP-07"
+    },
+    {
+      "id": "sap-codes",
+      "name_ar": "أكواد ساب SAP Codes",
+      "name_en": "SAP Codes",
+      "category": "warehouse",
+      "status": "active",
+      "last_updated": "2026-12-31T00:15:49+03:00",
+      "last_updated_source": "HTTP Last-Modified · morning-brief/sap-codes.html",
+      "entry_url": "https://khaledeltony.github.io/morning-brief/sap-codes.html",
+      "action_label_ar": "افتح",
+      "action_label_en": "Open",
+      "desc_ar": "كل الأكواد في مكان واحد — نسخ بزر واحد",
+      "desc_en": "Every code in one place — one-click copy",
+      "links_to": [
+        "stock-balances"
+      ],
+      "merge_group": null,
+      "icon": "code",
+      "tone": "in",
+      "last_updated_kind": "file-mtime",
+      "code": "APP-09"
+    },
+    {
+      "id": "stock-movement-live",
+      "name_ar": "تحليل حركة المخازن",
+      "name_en": "Live Stock Movement",
+      "category": "warehouse",
+      "status": "active",
+      "last_updated": "2026-12-31T00:15:49+03:00",
+      "last_updated_source": "HTTP Last-Modified · morning-brief/warehouse-dash.html",
+      "entry_url": "https://khaledeltony.github.io/morning-brief/warehouse-dash.html",
+      "action_label_ar": "افتح التحليل",
+      "action_label_en": "Open analysis",
+      "desc_ar": "حركة الأصناف بين المخازن والمبيعات",
+      "desc_en": "Item movement between warehouses and sales",
+      "links_to": [
+        "stock-balances",
+        "warehouse-dashboard-excel"
+      ],
+      "merge_group": "movement",
+      "icon": "chart",
+      "tone": "cy",
+      "last_updated_kind": "file-mtime",
+      "code": "APP-08"
+    },
+    {
+      "id": "warehouse-dashboard-excel",
+      "name_ar": "داشبورد المخازن (إكسل)",
+      "name_en": "Warehouse Dashboard (Excel)",
+      "category": "warehouse",
+      "status": "active",
+      "last_updated": "2026-12-31T00:15:49+03:00",
+      "last_updated_source": "HTTP Last-Modified · morning-brief/warehouse.html",
+      "entry_url": "https://khaledeltony.github.io/morning-brief/warehouse.html",
+      "action_label_ar": "افتح الداشبورد",
+      "action_label_en": "Open dashboard",
+      "desc_ar": "مؤشرات وتنبيهات من ملف الإكسل",
+      "desc_en": "KPIs and alerts from the Excel file",
+      "links_to": [
+        "stock-movement-live"
+      ],
+      "merge_group": "movement",
+      "icon": "sheet",
+      "tone": "gr",
+      "last_updated_kind": "file-mtime",
+      "code": "APP-10"
+    },
+    {
+      "id": "shipments-report",
+      "name_ar": "تقرير الشحن",
+      "name_en": "Shipment Report",
+      "category": "warehouse",
+      "status": "active",
+      "last_updated": "2026-12-29T10:10:39+03:00",
+      "last_updated_source": "HTTP Last-Modified · sales-dashboard/",
+      "entry_url": "https://khaledeltony.github.io/sales-dashboard/",
+      "action_label_ar": "افتح",
+      "action_label_en": "Open",
+      "desc_ar": "عدد الشيبمنتات، الكميات، والقيمة بالدينار",
+      "desc_en": "Shipment count, quantities and value in IQD",
+      "links_to": [
+        "stock-movement-live"
+      ],
+      "merge_group": null,
+      "icon": "truck",
+      "tone": "cy",
+      "last_updated_kind": "file-mtime",
+      "code": "APP-01"
+    },
+    {
+      "id": "salary-calculator",
+      "name_ar": "حاسبة الراتب",
+      "name_en": "Salary Calculator",
+      "category": "hr",
+      "status": "active",
+      "last_updated": "2026-12-31T00:15:49+03:00",
+      "last_updated_source": "HTTP Last-Modified · morning-brief/",
+      "entry_url": "https://khaledeltony.github.io/morning-brief/index-classic.html",
+      "action_label_ar": "افتح الحاسبة",
+      "action_label_en": "Open calculator",
+      "desc_ar": "دولار · دينار · جنيه بسعر الشركة",
+      "desc_en": "USD · IQD · EGP at the company rate",
+      "links_to": [
+        "overtime-app"
+      ],
+      "merge_group": "salary",
+      "icon": "calc",
+      "tone": "cy",
+      "last_updated_kind": "file-mtime",
+      "code": "APP-04"
+    },
+    {
+      "id": "overtime-app",
+      "name_ar": "تطبيق الإضافي",
+      "name_en": "Overtime App",
+      "category": "hr",
+      "status": "active",
+      "last_updated": "2026-12-25T13:58:18+03:00",
+      "last_updated_source": "HTTP Last-Modified · overtime-lookup/",
+      "entry_url": "https://khaledeltony.github.io/overtime-lookup/",
+      "action_label_ar": "افتح التطبيق",
+      "action_label_en": "Open app",
+      "desc_ar": "ساعات الإضافي والمستحق لكل موظف",
+      "desc_en": "Overtime hours and dues per employee",
+      "links_to": [
+        "overtime-excel"
+      ],
+      "merge_group": "salary",
+      "icon": "clock",
+      "tone": "gr",
+      "last_updated_kind": "file-mtime",
+      "code": "APP-05"
+    },
+    {
+      "id": "overtime-excel",
+      "name_ar": "الإضافي من ملف إكسل",
+      "name_en": "Overtime from Excel",
+      "category": "hr",
+      "status": "active",
+      "last_updated": "2026-12-31T00:15:47+03:00",
+      "last_updated_source": "HTTP Last-Modified · morning-brief/overtime.html",
+      "entry_url": "https://khaledeltony.github.io/morning-brief/overtime.html",
+      "action_label_ar": "ارفع الملف",
+      "action_label_en": "Upload file",
+      "desc_ar": "لوحة وسجلات وتقرير HR من ملف الإكسل",
+      "desc_en": "HR board, records and report from Excel",
+      "links_to": [
+        "salary-calculator"
+      ],
+      "merge_group": "salary",
+      "icon": "upload",
+      "tone": "in",
+      "last_updated_kind": "file-mtime",
+      "code": "APP-06"
+    },
+    {
+      "id": "projects-map",
+      "name_ar": "خريطة المشاريع التفاعلية",
+      "name_en": "Interactive Project Map",
+      "category": "engineering",
+      "status": "active",
+      "last_updated": "2026-12-31T00:15:47+03:00",
+      "last_updated_source": "HTTP Last-Modified · morning-brief/map.html",
+      "entry_url": "https://khaledeltony.github.io/morning-brief/map.html",
+      "action_label_ar": "افتح الخريطة",
+      "action_label_en": "Open map",
+      "desc_ar": "ربط العلاقات بين المستودعات والأدوات",
+      "desc_en": "How repositories and tools connect",
+      "links_to": [
+        "github-report"
+      ],
+      "merge_group": null,
+      "icon": "nodes",
+      "tone": "in",
+      "last_updated_kind": "file-mtime",
+      "code": "APP-03"
+    },
+    {
+      "id": "github-report",
+      "name_ar": "تقرير مستودعات GitHub",
+      "name_en": "GitHub Repositories Report",
+      "category": "engineering",
+      "status": "active",
+      "last_updated": "2026-12-31T00:15:49+03:00",
+      "last_updated_source": "HTTP Last-Modified · morning-brief/github.html",
+      "entry_url": "https://khaledeltony.github.io/morning-brief/github.html",
+      "action_label_ar": "افتح",
+      "action_label_en": "Open",
+      "desc_ar": "كل المستودعات والروابط وحالتها في صفحة واحدة",
+      "desc_en": "All repositories, links and state in one page",
+      "links_to": [
+        "projects-map"
+      ],
+      "merge_group": null,
+      "icon": "github",
+      "tone": "cy",
+      "last_updated_kind": "file-mtime",
+      "code": "APP-14"
+    },
+    {
+      "id": "calendar-prayer",
+      "name_ar": "التقويم ومواقيت الصلاة",
+      "name_en": "Calendar & Prayer Times",
+      "category": "engineering",
+      "status": "active",
+      "last_updated": "2026-12-30T12:44:27+03:00",
+      "last_updated_source": "HTTP Last-Modified · taqweem/",
+      "entry_url": "https://khaledeltony.github.io/taqweem/",
+      "action_label_ar": "افتح",
+      "action_label_en": "Open",
+      "desc_ar": "التقويم الهجري ومواقيت بغداد والقبلة",
+      "desc_en": "Hijri calendar, Baghdad timings and qibla",
+      "links_to": [],
+      "merge_group": null,
+      "icon": "calendar",
+      "tone": "cy",
+      "last_updated_kind": "file-mtime",
+      "code": "calendar-prayer"
+    },
+    {
+      "id": "receipts-archive",
+      "name_ar": "أرشيف الاستلامات",
+      "name_en": "Receipts Archive",
+      "category": "lab",
+      "status": "draft",
+      "last_updated": null,
+      "last_updated_source": null,
+      "entry_url": null,
+      "action_label_ar": "غير متاح للفتح",
+      "action_label_en": "Not openable yet",
+      "desc_ar": "سجل استلامات المخزن من واتساب",
+      "desc_en": "Warehouse receipts log from WhatsApp",
+      "links_to": [
+        "stock-balances"
+      ],
+      "merge_group": null,
+      "icon": "inbox",
+      "tone": "am",
+      "last_updated_kind": null,
+      "code": "APP-13"
+    },
+    {
+      "id": "ncr-form",
+      "name_ar": "نموذج عدم المطابقة NCR",
+      "name_en": "Non-Conformance Form (NCR)",
+      "category": "lab",
+      "status": "draft",
+      "last_updated": null,
+      "last_updated_source": null,
+      "entry_url": null,
+      "action_label_ar": "غير متاح للفتح",
+      "action_label_en": "Not openable yet",
+      "desc_ar": "نموذج الجودة والمعاينة",
+      "desc_en": "Quality and inspection form",
+      "links_to": [
+        "stock-balances",
+        "receipts-archive"
+      ],
+      "merge_group": null,
+      "icon": "alert",
+      "tone": "am",
+      "last_updated_kind": null,
+      "code": "APP-11"
+    }
+  ],
+  "cards": [
+    {
+      "id": "card-balances",
+      "kind": "single",
+      "system": "stock-balances",
+      "category": "warehouse"
+    },
+    {
+      "id": "card-sap",
+      "kind": "single",
+      "system": "sap-codes",
+      "category": "warehouse"
+    },
+    {
+      "id": "card-movement",
+      "kind": "tabs",
+      "systems": [
+        "stock-movement-live",
+        "warehouse-dashboard-excel"
+      ],
+      "category": "warehouse",
+      "title_ar": "حركة المخازن والتحليلات",
+      "title_en": "Stock Movement & Analytics"
+    },
+    {
+      "id": "card-shipments",
+      "kind": "single",
+      "system": "shipments-report",
+      "category": "warehouse"
+    },
+    {
+      "id": "card-salary",
+      "kind": "tabs",
+      "systems": [
+        "salary-calculator",
+        "overtime-app",
+        "overtime-excel"
+      ],
+      "category": "hr",
+      "title_ar": "حاسبة الراتب وسجلات الإضافي",
+      "title_en": "Salary & Overtime Records"
+    },
+    {
+      "id": "card-map",
+      "kind": "single",
+      "system": "projects-map",
+      "category": "engineering"
+    },
+    {
+      "id": "card-github",
+      "kind": "single",
+      "system": "github-report",
+      "category": "engineering"
+    },
+    {
+      "id": "card-calendar",
+      "kind": "single",
+      "system": "calendar-prayer",
+      "category": "engineering"
+    },
+    {
+      "id": "card-receipts",
+      "kind": "draft",
+      "system": "receipts-archive",
+      "category": "lab"
+    },
+    {
+      "id": "card-ncr",
+      "kind": "draft",
+      "system": "ncr-form",
+      "category": "lab"
+    }
+  ],
+  "archive": [],
+  "companion_pages": [
+    {
+      "file": "agent-portal.html",
+      "purpose_ar": "جدول مجرد للأدوات والحالات والروابط — للوكلاء"
+    },
+    {
+      "file": "brief.html",
+      "purpose_ar": "نبض الصباح: الأسعار والتنبيهات وتغييرات ٤٨ ساعة"
+    },
+    {
+      "file": "portal-data.json",
+      "purpose_ar": "المنيفست الكامل — المصدر الوحيد للحقيقة"
+    },
+    {
+      "file": "AGENT_GUIDE.md",
+      "purpose_ar": "شرح قصير لأي وكيل يقرا المنيفست"
+    }
+  ],
+  "last_updated_note_ar": "last_updated = وقت آخر تعديل على ملف الصفحة (HTTP Last-Modified) وقت بناء المنيفست 2026-12-31، مش تاريخ تحديث الأداة نفسها. الواجهة بتعرض «آخر تحديث غير معروف»، والمنيفست بس هو اللي فيه القيمة مع وسم تقديري.",
+  "last_updated_note_en": "last_updated is the page file's HTTP Last-Modified captured at build time (2026-12-31), not the tool's own update time. The UI shows 'Last update unknown'; only the manifest carries the estimate."
+}
