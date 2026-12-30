@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تقرير حساب GitHub · خالد بورتال</title>
+<meta name="description" content="تقرير كامل عن حساب GitHub بتاع خالد: كل المستودعات، كل واحد بيعمل إيه، اللينك المباشر، وآخر تحديث.">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="portal.css?v=3">
+<style>
+main.rep{display:block;align-items:stretch;padding:0}
+.rep{width:100%;max-width:920px;margin:0 auto;padding:16px 16px 40px}
+
+.hero{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px 18px;box-shadow:var(--shadow)}
+.kick{font-size:11.5px;font-weight:800;color:var(--grey);letter-spacing:.3px;margin:0}
+.hero h1{margin:4px 0 2px;font-size:25px;font-weight:800;letter-spacing:-.6px;direction:ltr;text-align:right}
+.hero .when{margin:0 0 14px;font-size:12px;color:var(--grey);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.st{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center}
+.st b{display:block;font-size:20px;font-weight:800;letter-spacing:-.4px;line-height:1.2}
+.st span{display:block;margin-top:3px;font-size:10px;font-weight:800;color:var(--grey);line-height:1.3}
+@media(max-width:620px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+.explain{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 18px;box-shadow:var(--shadow);margin-top:12px}
+.explain h2{font-size:14.5px;margin:0 0 10px;letter-spacing:-.2px}
+.explain ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.explain li{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;line-height:1.7}
+.explain .n{flex:0 0 auto;width:20px;height:20px;border-radius:7px;background:var(--tint-blue);color:var(--blue);font-size:11px;font-weight:800;display:grid;place-items:center;margin-top:3px}
+.explain b{color:var(--blue)}
+
+.sec{margin-top:22px}
+.sechead{display:flex;align-items:center;gap:8px;margin:0 4px 10px}
+.sechead h2{font-size:16px;margin:0;letter-spacing:-.3px}
+.cnt{font-size:11px;font-weight:800;color:var(--grey);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.sechint{margin:0 4px 10px;font-size:11.5px;color:var(--grey);font-weight:700;line-height:1.6}
+
+.cards{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:780px){.cards{grid-template-columns:1fr 1fr}}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 15px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px}
+.rhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rname{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;font-weight:700;direction:ltr;text-align:right;overflow-wrap:anywhere;letter-spacing:-.2px}
+.rdesc{margin:0;font-size:12.8px;line-height:1.7}
+.rmeta{display:flex;flex-wrap:wrap;gap:5px}
+.rmeta span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 8px;font-size:10.5px;font-weight:800;color:var(--grey)}
+.rlinks{display:flex;gap:7px;margin-top:auto;padding-top:2px}
+.btn{flex:1;text-align:center;text-decoration:none;font-size:12px;font-weight:800;padding:9px 8px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+.btn.pri{background:var(--blue);border-color:transparent;color:#fff}
+.btn.only{flex:1}
+.btn:active{transform:scale(.99)}
+
+.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font-size:10.5px;font-weight:800;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.live{color:var(--green);background:var(--tint-green)}
+.pill.trial{color:var(--orange);background:var(--tint-orange)}
+.pill.dup{color:var(--purple);background:var(--tint-purple)}
+.pill.off{color:var(--grey);background:color-mix(in srgb,var(--grey) 14%,transparent)}
+
+.clean{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow);margin-top:24px}
+.clean h2{font-size:15px;margin:0 0 4px;letter-spacing:-.2px}
+.clean .sub2{margin:0 0 12px;font-size:11.5px;color:var(--grey);font-weight:700}
+.clean ul{margin:0;padding-inline-start:18px;display:grid;gap:9px}
+.clean li{font-size:12.8px;line-height:1.7}
+.nm{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.nm span{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;font-weight:700;direction:ltr;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:2px 7px}
+.warn{margin-top:14px;border-radius:14px;background:var(--tint-orange);color:var(--orange);padding:11px 13px;font-size:12px;font-weight:800;line-height:1.65}
+.foot{margin:18px 4px 0;font-size:10.5px;color:var(--grey);font-weight:700;line-height:1.7;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="index.html" aria-label="رجوع إلى البورتال">
+    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:scaleX(-1)">
+      <path d="M15 5l-7 7 7 7"></path>
+    </svg>
+    تقرير GitHub
+  </a>
+  <button class="tog" id="themeBtn" type="button" aria-label="تبديل الوضع الفاتح والداكن"></button>
+</header>
+
+<main class="rep">
+
+  <section class="hero">
+    <p class="kick">تقرير حساب جيت هاب</p>
+    <h1>KhaledEltony</h1>
+    <p class="when">تاريخ التقرير: 30/12/2026 · الحساب مفتوح من 3 مارس 2024</p>
+    <div class="stats">
+      <div class="st"><b>16</b><span>مستودع عام</span></div>
+      <div class="st"><b>2</b><span>مستودع خاص</span></div>
+      <div class="st"><b>339</b><span>ملف فيهم</span></div>
+      <div class="st"><b>16</b><span>لينك شغال</span></div>
+    </div>
+  </section>
+
+  <section class="explain">
+    <h2>إزاي تقرا التقرير في دقيقة</h2>
+    <ul>
+      <li><span class="n">1</span><span><b>المستودع (repo)</b> = فولدر على جيت هاب، جواه ملفات المشروع. الاسم اللي جنبه باللاتيني هو اسم الفولدر.</span></li>
+      <li><span class="n">2</span><span><b>Pages</b> = اللينك اللي بيفتح المشروع شغال زي أي موقع على الموبايل. ده اللي انت بتبعته للناس.</span></li>
+      <li><span class="n">3</span><span><b>آخر تحديث</b> = تاريخ آخر مرة اترفع فيها ملف في المستودع ده. لو قديم يبقى المشروع واقف من التاريخ ده.</span></li>
+    </ul>
+  </section>
+
+  <section class="sec">
+    <div class="sechead"><h2>مواقع شغالة</h2><span class="cnt">7</span></div>
+    <p class="sechint">دي اللي بتستخدمها فعلاً أو انت بتبعتها للناس.</p>
+    <div class="cards">
+
+      <article class="rcard">
+        <div class="rhead"><span class="rname">morning-brief</span><span class="pill live">شغال</span></div>
+        <p class="rdesc">البورتال نفسه — الأخبار والعملات والسينما والأذكار والتقويم وحاسبة الراتب والمهام. أي صفحة جديدة بتتحط هنا.</p>
+        <div class="rmeta"><span>آخر تحديث 30/12/2026</span><span>HTML</span><span>188 ملف</span></div>
+        <div class="rlinks">
+          <a class="btn pri" href="https://khaledeltony.github.io/morning-brief/" target="_blank" rel="noopener">افتح الموقع</a>
+          <a class="btn" href="https://github.com/KhaledEltony/morning-brief" target="_blank" rel="noopener">الملفات</a>
+        </div>
+      </article>
+
+      <article class="rcard">
+        <div class="rhead"><span class="rname">taqweem</span><span class="pill live">شغال</span></div>
+        <p class="rdesc">تقويم — التقويم الهجري ومواقيت الصلاة ببغداد والقبلة والأذكار.</p>
+        <div class="rmeta"><span>آخر تحديث 30/12/2026</span><span>JavaScript</span><span>12 ملف</span></div>
+        <div class="rlinks">
+          <a class="btn pri" href="https://khaledeltony.github.io/taqweem/" target="_blank" rel="noopener">افتح الموقع</a>
+          <a class="btn" href="https://github.com/KhaledEltony/taqweem" target="_blank" rel="noopener">الملفات</a>
+        </div>
+      </article>
+
+      <article class="rcard">
+        <div class="rhead"><span class="rname">stock-balances</span><span class="pill live">شغال</span></div>
+        <p class="rdesc">أرصدة المخازن — الشباب يكتبوا كود الصنف أو أي كلمة من اسمه ويشوفوا الرصيد في كل مخزن ويطبعوا ليبلات.</p>
+        <div class="rmeta"><span>آخر تحديث 29/12/2026</span><span>HTML</span><span>12 ملف</span></div>
+        <div class="rlinks">
+          <a class="btn pri" href="https://khaledeltony.github.io/stock-balances/" target="_blank" rel="noopener">افتح الموقع</a>
+          <a class="btn" href="https://github.com/KhaledEltony/stock-balances" target="_blank" rel="noopener">الملفات</a>
+        </div>
+      </article>
+
+      <article class="rcard">
+        <div class="rhead"><span class="rname">warehouse-signs</span><span class="pill live">شغال</span></div>
+        <p class="rdesc">لافتات المخزن — تكتب جملة وتختار المقاس وتطبعها من الموبايل.</p>
+        <div class="rmeta"><span>آخر تحديث 29/12/2026</span><span>HTML</span><span>3 ملفات</span></div>
+        <div class="rlinks">
+          <a class="btn pri" href="https://khaledeltony.github.io/warehouse-signs/" target="_blank" rel="noopener">افتح الموقع</a>
+          <a class="btn" href="https://github.com/KhaledEltony/warehouse-signs" target="_blank" rel="noopener">الملفات</a>
+        </div>
+      </article>
+
+      <article class="rcard">
+        <div class="rhead"><span class="rname">sales-dashboard</span><span class="pill live">شغال</span></div>
+        <p class="rdesc">تقرير الشيبمنتات — العدد والكمية والقيمة بالدينار، من تصدير SAP.</p>
+        <div class="rmeta"><span>آخر تحديث 29/12/2026</span><span>JavaScript</span><span>4 ملفات</span></div>
+        <div class="rlinks">
+          <a class="btn pri" href="https://khaledeltony.github.io/sales-dashboard/" target="_blank" rel="noopener">افتح الموقع</a>
+          <a class="btn" href="https://github.com/KhaledEltony/sales-dashboard" target="_blank" rel="noopener">الملفات</a>
+        </div>
+      </article>
+
+      <article class="rcard">
+        <div class="rhead"><span class="rname">receiving-archive</span><span class="pill live">شغال</span></div>
+        <p class="rdesc">أرشيف الاستلامات — سجل استلامات المخزن في صفحة واحدة بدون سيرفر.</p>
+        <div class="rmeta"><span>آخر تحديث 29/12/2026</span><span>HTML</span><span>2 ملفات</span></div>
+        <div class="rlinks">
+          <a class="btn pri" href="https://khaledeltony.github.io/receiving-archive/" target="_blank" rel="noopener">افتح الموقع</a>
+          <a class="btn" href="https://github.com/KhaledEltony/receiving-archive" target="_blank" rel="noopener">الملفات</a>
+        </div>
+      </article>
+
+      <article class="rcard">
+        <div class="rhead"><span class="rname">orders-form-x7k2m9</span><span class="pill live">شغال</span></div>
+        <p class="rdesc">طلبيات المناطق (مشروع العبور) — إدخال الطلبية من ملف الأرصدة لورقة الطلب.</p>
+        <div class="rmeta"><span>آخر تحديث 25/12/2026</span><span>HTML</span><span>59 ملف</span></div>
+        <div class="rlinks">
+          <a class="btn pri" href="https://khaledeltony.github.io/orders-form-x7k2m9/" target="_blank" rel="noopener">افتح الموقع</a>
+          <a class="btn" href="https://github.com/KhaledEltony/orders-form-x7k2m9" target="_blank" rel="noopener">الملفات</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sechead"><h2>تجارب</h2><span class="cnt">5</span></div>
+    <p class="sechint">نماذج ببيانات وهمية أو نسخ للتجربة — بتتفتح عادي، بس مش الشغل الرسمي.</p>
+    <div class="cards">
+
+      <article class="rcard">
+        <div class="rhead"><span class="rname">ncr-demo</span><span class="pill trial">تجربة</span></div>
+        <p class="rdesc">نموذج عدم مطابقة + نموذج استلام، ببيانات وهمية — عشان المدير يشوف الفكرة.</p>
+        <div class="rmeta"><span>آخر تحديث 29/12/2026</span><span>HTML</span><span>5 ملفات</span></div>
+        <div class="rlinks">
+          <a class="btn pri" href="https://khaledeltony.github.io/ncr-demo/" target="_blank" rel="noopener">افتح الموقع</a>
+          <a class="btn" href="https://github.com/KhaledEltony/ncr-demo" target="_blank" rel="noopener">الملفات</a>
+        </div>
+      </article>
+
+      <article class="rcard">
+        <div class="rhead"><span class="rname">ncr</span><span class="pill trial">تجربة</span></div>
+        <p class="rdesc">نسخة تانية من سجل عدم المطابقة (معاينة) — غير <bdi>ncr-demo</bdi> ومش مربوطة بالبورتال.</p>
+        <div class="rmeta"><span>آخر تحديث 24/12/2026</span><span>HTML</span><span>2 ملفات</span></div>
+        <div class="rlinks">
+          <a class="btn pri" href="https://khaledeltony.github.io/ncr/" target="_blank" rel="noopener">افتح الموقع</a>
+          <a class="btn" href="https://github.com/KhaledEltony/ncr" target="_blank" rel="noopener">الملفات</a>
+        </div>
+      </article>
+
+      <article class="rcard">
+        <div class="rhead"><span class="rname">label-print-test</span><span class="pill trial">تجربة</span></div>
+        <p class="rdesc">طباعة ليبلات المخازن ببيانات وهمية — تجربة قبل ما الطباعة تدخل صفحة الأرصدة.</p>
+        <div class="rmeta"><span>آخر تحديث 25/12/2026</span><span>HTML</span><span>ملف واحد</span></div>
+        <div class="rlinks">
+          <a class="btn pri" href="https://khaledeltony.github.io/label-print-test/" target="_blank" rel="noopener">افتح الموقع</a>
+          <a class="btn" href="https://github.com/KhaledEltony/label-print-test" target="_blank" rel="noopener">الملفات</a>
+        </div>
+      </article>
+
+      <article class="rcard">
+        <div class="rhead"><span class="rname">stock-balances-test</span><span class="pill trial">تجربة</span></div>
+        <p class="rdesc">نسخة تجربة من صفحة الأرصدة — أي تغيير بيتجرب هنا الأول قبل ما يطلع للناس.</p>
+        <div class="rmeta"><span>آخر تحديث 25/12/2026</span><span>HTML</span><span>23 ملف</span></div>
+        <div class="rlinks">
+          <a class="btn pri" href="https://khaledeltony.github.io/stock-balances-test/" target="_blank" rel="noopener">افتح الموقع</a>
+          <a class="btn" href="https://github.com/KhaledEltony/stock-balances-test" target="_blank" rel="noopener">الملفات</a>
+        </div>
+      </article>
+
+      <article class="rcard">
+        <div class="rhead"><span class="rname">overtime-test</span><span class="pill trial">تجربة</span></div>
+        <p class="rdesc">أول تجربة لتسجيل الدوام الإضافي — قبل ما يبقى تطبيق الإضافي.</p>
+        <div class="rmeta"><span>آخر تحديث 18/12/2026</span><span>HTML</span><span>2 ملفات</span></div>
+        <div class="rlinks">
+          <a class="btn pri" href="https://khaledeltony.github.io/overtime-test/" target="_blank" rel="noopener">افتح الموقع</a>
+          <a class="btn" href="https://github.com/KhaledEltony/overtime-test" target="_blank" rel="noopener">الملفات</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sechead"><h2>مش مستخدمة أو مكررة</h2><span class="cnt">4</span></div>
+    <p class="sechint">لينكاتها بتفتح، بس الصفحة نفسها موجودة في مكان تاني أو المشروع واقف.</p>
+    <div class="cards">
+
+      <article class="rcard">
+        <div class="rhead"><span class="rname">overtime-lookup</span><span class="pill dup">مكرر</span></div>
+        <p class="rdesc">نفس صفحة استعلام الإضافي اللي جوه البورتال بالظبط (v8.2) — نسخة قديمة بره البورتال.</p>
+        <div class="rmeta"><span>آخر تحديث 25/12/2026</span><span>HTML</span><span>8 ملفات</span></div>
+        <div class="rlinks">
+          <a class="btn pri" href="https://khaledeltony.github.io/overtime-lookup/" target="_blank" rel="noopener">افتح الموقع</a>
+          <a class="btn" href="https://github.com/KhaledEltony/overtime-lookup" target="_blank" rel="noopener">الملفات</a>
+        </div>
+      </article>
+
+      <article class="rcard">
+        <div class="rhead"><span class="rname">overtime</span><span class="pill off">متوقف</span></div>
+        <p class="rdesc">نسخة قديمة من تطبيق الإضافي ببيانات تجريبية — الشغل كله انتقل لصفحة الإضافي في البورتال.</p>
+        <div class="rmeta"><span>آخر تحديث 19/12/2026</span><span>HTML</span><span>6 ملفات</span></div>
+        <div class="rlinks">
+          <a class="btn pri" href="https://khaledeltony.github.io/overtime/" target="_blank" rel="noopener">افتح الموقع</a>
+          <a class="btn" href="https://github.com/KhaledEltony/overtime" target="_blank" rel="noopener">الملفات</a>
+        </div>
+      </article>
+
+      <article class="rcard">
+        <div class="rhead"><span class="rname">sales-dash-q7m2x9k4v1</span><span class="pill dup">مكرر</span></div>
+        <p class="rdesc">نسخة مستقلة قديمة من تحليل حركة المخازن — اللي في البورتال (داشبورد حركة المخازن) أحدث منها.</p>
+        <div class="rmeta"><span>آخر تحديث 25/12/2026</span><span>JavaScript</span><span>11 ملف</span></div>
+        <div class="rlinks">
+          <a class="btn pri" href="https://khaledeltony.github.io/sales-dash-q7m2x9k4v1/" target="_blank" rel="noopener">افتح الموقع</a>
+          <a class="btn" href="https://github.com/KhaledEltony/sales-dash-q7m2x9k4v1" target="_blank" rel="noopener">الملفات</a>
+        </div>
+      </article>
+
+      <article class="rcard">
+        <div class="rhead"><span class="rname">7w5pi2n0m45v</span><span class="pill off">متوقف</span></div>
+        <p class="rdesc">مشترياتي — قائمة مشتريات وميزانية، محمية بكلمة سر، وانت وقفتها.</p>
+        <div class="rmeta"><span>آخر تحديث 25/12/2026</span><span>HTML</span><span>ملف واحد</span></div>
+        <div class="rlinks">
+          <a class="btn pri" href="https://khaledeltony.github.io/7w5pi2n0m45v/" target="_blank" rel="noopener">افتح الموقع</a>
+          <a class="btn" href="https://github.com/KhaledEltony/7w5pi2n0m45v" target="_blank" rel="noopener">الملفات</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="clean">
+    <h2>حاجات ممكن تتنضف</h2>
+    <p class="sub2">دي ملاحظات مني — مش قرار، ومش هيتحذف أي حاجة غير لما تقول.</p>
+    <ul>
+      <li><b>3 مستودعات فيها نفس الصفحات اللي جوه البورتال.</b> لو البورتال هو المرجع، دي مش محتاجة تفضل.
+        <div class="nm"><span>overtime-lookup</span><span>overtime</span><span>sales-dash-q7m2x9k4v1</span></div></li>
+      <li><b>3 مستودعات تجربة ببيانات وهمية.</b> مفيدة وقت التجربة، وبتفضل مفتوحة بعدها.
+        <div class="nm"><span>label-print-test</span><span>stock-balances-test</span><span>overtime-test</span></div></li>
+      <li><b>صفحة المشتريات واقفة من 25/12</b> — لو مش هترجع، وجودها ملوش لازمة.
+        <div class="nm"><span>7w5pi2n0m45v</span></div></li>
+      <li><b>جوه البورتال نفسه فيه نسخ قديمة كتير</b> — مش بتأثر على الشغل، بس بتخلي الفولدر تقيل وملخبط.
+        <div class="nm"><span>apps-map v2→v16</span><span>overtime v2→v6</span><span>index-backup</span><span>draft-*</span></div></li>
+      <li><b>اسمين من المستودعات عشوائيين</b> — الاسم العشوائي كان مقصود إن اللينك يبقى مخفي، بس صعب تفتكره بعدين.
+        <div class="nm"><span>orders-form-x7k2m9</span><span>sales-dash-q7m2x9k4v1</span></div></li>
+    </ul>
+    <div class="warn">أي حذف في جيت هاب بيشيل اللينك نهائي ومش بيرجع بالزرار. لو حابب ننضف، قولي وأنا أوريك قايمة قبل أي حاجة.</div>
+  </section>
+
+  <p class="foot">
+    كل الأرقام والتواريخ مقروءة من جيت هاب نفسه يوم 30/12/2026.<br>
+    المستودعين الخاصين (2) مش باينين هنا — محتاجين صلاحية على الحساب.
+  </p>
+
+</main>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('themeBtn');
+  var SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>';
+  var MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path></svg>';
+  function apply(t){ root.setAttribute('data-theme',t); btn.innerHTML = (t==='dark') ? SUN : MOON; }
+  var s=null; try { s=localStorage.getItem('kp-theme'); } catch(e){}
+  var dark = s ? s==='dark' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  apply(dark?'dark':'light');
+  btn.addEventListener('click', function(){
+    var n = root.getAttribute('data-theme')==='dark' ? 'light' : 'dark';
+    apply(n); try { localStorage.setItem('kp-theme', n); } catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
