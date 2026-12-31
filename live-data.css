@@ -1,0 +1,53 @@
+/* live-data.css — كروت البيانات الحيّة (صفحة البيانات + الرئيسية) */
+.ld-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:1100px){.ld-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:720px){.ld-grid{grid-template-columns:1fr}}
+
+.ld-card{display:flex;flex-direction:column;gap:8px;background:var(--card,#121826);border:1px solid var(--border,rgba(255,255,255,.08));
+  border-radius:18px;padding:14px 15px;min-width:0}
+.ld-card .ld-h{display:flex;align-items:center;gap:8px}
+.ld-card .ld-ic{font-size:16px;line-height:1}
+.ld-card h3{margin:0;font-size:13.5px;font-weight:800;color:var(--ink,#E9EEF9)}
+.ld-card .ld-pin{margin-inline-start:auto;border:1px solid rgba(0,210,255,.35);background:rgba(0,210,255,.10);
+  color:var(--cyan,#00D2FF);font:800 10.5px/1 Tajawal,system-ui,sans-serif;padding:6px 9px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.ld-card .ld-pin.on{background:rgba(16,185,129,.16);border-color:rgba(16,185,129,.5);color:var(--green,#10B981)}
+.ld-card .ld-pin:hover{filter:brightness(1.12)}
+.ld-card .ld-x{margin-inline-start:auto;width:24px;height:24px;border-radius:8px;border:1px solid var(--border,rgba(255,255,255,.1));
+  background:var(--card2,#161E2E);color:var(--muted,#8B96AC);cursor:pointer;font-size:12px;line-height:1;padding:0}
+.ld-card .ld-b{display:flex;flex-direction:column;gap:6px;min-height:34px}
+.ld-card .ld-row{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.ld-card .ld-k{font-size:11.5px;font-weight:800;color:var(--muted,#8B96AC);min-width:56px}
+.ld-card .ld-v{font-size:17px;font-weight:800;letter-spacing:-.4px;color:var(--ink,#E9EEF9);font-variant-numeric:tabular-nums}
+.ld-card .ld-s{font-size:10.5px;font-weight:600;color:var(--dim,#5E6A80)}
+.ld-card .ld-sub{font-size:10.5px;line-height:1.6;color:var(--muted,#8B96AC)}
+.ld-card .ld-news{display:flex;flex-direction:column;gap:2px;padding:5px 0;border-top:1px solid rgba(255,255,255,.05)}
+.ld-card .ld-news:first-child{border-top:0}
+.ld-card .ld-news a{font-size:11.5px;font-weight:700;color:var(--ink,#E9EEF9);text-decoration:none;line-height:1.5}
+.ld-card .ld-news a:hover{color:var(--cyan,#00D2FF)}
+.ld-card .ld-f{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:7px;border-top:1px solid rgba(255,255,255,.06);
+  font-size:9.5px;color:var(--dim,#5E6A80)}
+.ld-card .ld-f a{color:var(--muted,#8B96AC);text-decoration:none;font-weight:700}
+.ld-card .ld-f .ld-at{margin-inline-start:auto;font-variant-numeric:tabular-nums}
+.ld-card .ld-loading{font-size:11px;color:var(--dim,#5E6A80)}
+.ld-card .ld-fail{font-size:11px;font-weight:700;color:var(--amber,#F59E0B);line-height:1.6}
+
+/* مجموعات صفحة البيانات */
+.ld-group{margin:18px 0 0}
+.ld-group > h2{font-size:13px;font-weight:800;color:var(--ink,#E9EEF9);margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.ld-group > h2 .n{font-size:10px;font-weight:800;color:var(--dim,#5E6A80)}
+.ld-group > h2 .ln{flex:1;height:1px;background:var(--border,rgba(255,255,255,.08))}
+
+/* كروت الرئيسية المثبتة */
+#pinsWrap{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0 4px}
+@media(min-width:1100px){#pinsWrap{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:720px){#pinsWrap{grid-template-columns:1fr}}
+#pinsWrap:empty{display:none}
+html[data-ts] #pinsWrap .ld-card h3{font-size:calc(13.5px * var(--ts))}
+html[data-ts] #pinsWrap .ld-card .ld-v{font-size:calc(17px * var(--ts))}
+html[data-ts] #pinsWrap .ld-card .ld-sub,
+html[data-ts] #pinsWrap .ld-card .ld-s,
+html[data-ts] #pinsWrap .ld-card .ld-news a{font-size:calc(10.5px * var(--ts))}
+html[data-theme="light"] .ld-card{background:#fff;border-color:rgba(16,24,40,.10)}
+html[data-theme="light"] .ld-card h3,
+html[data-theme="light"] .ld-card .ld-v,
+html[data-theme="light"] .ld-card .ld-news a{color:#101828}
