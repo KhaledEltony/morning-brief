@@ -433,6 +433,8 @@ html[data-theme="light"] .lrow .del{background:rgba(16,24,40,.03)}
 html[data-theme="light"] .segb{background:rgba(16,24,40,.04)}
 html[data-theme="light"] .segb b{background:rgba(16,24,40,.08)}
 html[data-theme="light"] .plrow{border-bottom-color:rgba(16,24,40,.07)}
+.plrow .pt a{color:var(--fg);text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.38)}
+html[data-theme="light"] .plrow .pt a{border-bottom-color:rgba(16,24,40,.30)}
 html[data-theme="light"] .ideas{background:#fff}
 @media(min-width:1000px){
   html.ideas-open body{padding-right:340px}
@@ -1327,7 +1329,10 @@ html[data-ts] .livelink{font-size:calc(12px * var(--ts))}
       '</div><button type="button" class="del" data-lid="' + esc(it.id) + '" aria-label="حذف ' + esc(it.t) + '" title="حذف">✕</button></div>';
   }
   function pendingRow(it, i){
-    return '<div class="plrow"><div class="num">' + (i + 1) + '</div><div class="pt">' + esc(it.title) +
+    var ttl = it.u
+      ? '<a href="' + esc(it.u) + '" target="_blank" rel="noopener noreferrer">' + esc(it.title) + '</a>'
+      : esc(it.title);
+    return '<div class="plrow"><div class="num">' + (i + 1) + '</div><div class="pt">' + ttl +
       (it.since ? '<small>' + esc(it.since) + '</small>' : '') +
       (it.note ? '<small>' + esc(it.note) + '</small>' : '') + '</div></div>';
   }
