@@ -408,6 +408,11 @@ html[data-theme="light"] .ideas{background:#fff}
 .ordreset{width:24px;height:24px;border-radius:8px;border:1px solid var(--border);background:var(--card2);
   color:var(--muted);font-size:13px;line-height:1;cursor:pointer;padding:0;margin-inline-start:6px}
 .ordreset:hover{color:var(--cyan);border-color:rgba(0,210,255,.32)}
+.livelink{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;margin-inline-start:8px;
+  border:1px solid rgba(0,210,255,.35);background:rgba(0,210,255,.12);color:var(--cyan);
+  font:800 10.5px/1 Tajawal,system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.livelink:hover{background:rgba(0,210,255,.2)}
+html[data-ts] .livelink{font-size:calc(10.5px * var(--ts))}
 @media(max-width:430px){
   .appsgrid{gap:8px}
   .appsgrid .card{padding:26px 10px 10px}
@@ -444,6 +449,7 @@ html[data-theme="light"] .ideas{background:#fff}
 .idc .st.no{background:rgba(255,255,255,.06);color:var(--dim)}
 </style>
   <link rel="stylesheet" href="tajawal.css">
+  <link rel="stylesheet" href="live-data.css">
 </head>
 <body>
 <div class="wrap">
@@ -498,6 +504,8 @@ html[data-theme="light"] .ideas{background:#fff}
     </div>
   </section>
 
+  <div id="pinsWrap"></div>
+
   <div id="appsDirectWrap"></div>
   <div id="sections"></div>
   <div id="archiveWrap"></div>
@@ -539,6 +547,7 @@ html[data-theme="light"] .ideas{background:#fff}
   <div class="hint2">Enter يفتح · Esc يقفل · Ctrl+K في أي وقت</div>
 </div>
 
+<script src="live-data.js"></script>
 <script>
 (function(){
   "use strict";
@@ -769,7 +778,7 @@ html[data-theme="light"] .ideas{background:#fff}
     }).join("");
     wrap.innerHTML = '<section class="sec" id="appsDirect"><div class="sechead"><h2>'+
       esc(t("التطبيقات الشغالة","Working apps"))+'</h2><span class="n">'+list.length+'</span><span class="ln"></span>'+
-      '<button type="button" class="ordreset" id="appsReset" title="رجّع الترتيب الأصلي" aria-label="رجّع الترتيب الأصلي">↺</button></div>'+
+      '<a class="livelink" href="live.html" title="بيانات حيّة من مصادر مجانية">بيانات حيّة</a><button type="button" class="ordreset" id="appsReset" title="رجّع الترتيب الأصلي" aria-label="رجّع الترتيب الأصلي">↺</button></div>'+
       '<div class="appsgrid" id="appsGrid">'+cards+'</div></section>';
     bindAppsDrag();
     var rs = $("appsReset");
@@ -1217,6 +1226,7 @@ html[data-theme="light"] .ideas{background:#fff}
   function renderAll(){
     renderAppsDirect(); renderSections(); renderAlerts(); renderArchive(); renderFocus();
     renderMeta(); renderRates();
+    if(window.LiveData) LiveData.mountPins(document.getElementById("pinsWrap"));
   }
 
 
