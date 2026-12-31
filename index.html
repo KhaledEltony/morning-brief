@@ -1237,14 +1237,14 @@ html[data-ts] .livelink{font-size:calc(10.5px * var(--ts))}
     {t:"Public APIs", d:"قائمة واجهات برمجية مجانية تلاقى منها حاجة لمشروعك الجاى.", u:"https://github.com/public-apis/public-apis"},
     {t:"اتعلم بالبناء", d:"اتعلم البرمجة ببناء نسخة بسيطة من أداة انت بتستخدمها كل يوم."},
     {t:"كتب عربية + SQL", d:"كتب برمجة بالعربى وكورس «اتعلم SQL من الصفر» — اللينك فى بايو صاحب الفيديو."},
-    {t:"المشرحة", tag:"فكرتك", soon:true, d:"شبكة بصرية لمكونات أى تطبيق تختاره: كل شاشة وكل زرار وكل لينك وعلاقته بالتانى، تعرف منها البرنامج من غير ما تفتحه."}
+    {t:"المشرحة", tag:"فكرتك", u:"mashraha.html", same:true, d:"شبكة بصرية لمكونات أى تطبيق تختاره: كل شاشة وكل زرار وكل لينك وعلاقته بالتانى، تعرف منها البرنامج من غير ما تفتحه."}
   ];
   function renderIdeas(){
     var box = document.getElementById("ideasList"); if(!box) return;
     box.innerHTML = IDEAS.map(function(it,i){
       return '<div class="idea"><div class="n">'+(i+1)+'</div><div><h4>'+esc(it.t)+
         (it.tag ? '<span class="tag">'+esc(it.tag)+'</span>' : '')+'</h4><p>'+esc(it.d)+'</p>'+
-        (it.u ? '<a class="lnk" href="'+esc(it.u)+'" target="_blank" rel="noopener noreferrer">افتح الرابط ‹</a>' : '')+
+        (it.u ? '<a class="lnk" href="'+esc(it.u)+'"'+(it.same ? '' : ' target="_blank" rel="noopener noreferrer"')+'>'+(it.same ? 'افتح الصفحة ‹' : 'افتح الرابط ‹')+'</a>' : '')+
         (it.soon ? '<span class="soon">قريبًا</span>' : '')+
         '</div></div>';
     }).join("");
