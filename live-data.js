@@ -312,10 +312,10 @@
           var d = distKm(BAGHDAD.lat, BAGHDAD.lon, j.latitude, j.longitude);
           var st = d < OVER_KM ? {t:"فوقك", c:"#10B981", bg:"rgba(16,185,129,.14)", br:"rgba(16,185,129,.45)"}
                  : d < NEAR_KM ? {t:"قريبة منك", c:"#F59E0B", bg:"rgba(245,158,11,.14)", br:"rgba(245,158,11,.45)"}
-                 : {t:"بعيدة عنك", c:"#8B96AC", bg:"rgba(139,150,172,.12)", br:"rgba(139,150,172,.35)"};
+                 : {t:"بعيدة عنك", c:"var(--muted,#8B96AC)", bg:"rgba(139,150,172,.16)", br:"rgba(139,150,172,.5)"};
           var head =
-            '<div class="ld-row"><span class="ld-k">خط العرض</span><span class="ld-v">'+num(j.latitude,2)+'</span><span class="ld-s">درجة</span></div>'+
-            '<div class="ld-row"><span class="ld-k">خط الطول</span><span class="ld-v">'+num(j.longitude,2)+'</span><span class="ld-s">درجة</span></div>'+
+            '<div class="ld-row"><span class="ld-k">خط العرض</span><span class="ld-v" dir="ltr">'+num(j.latitude,2)+'</span><span class="ld-s">درجة</span></div>'+
+            '<div class="ld-row"><span class="ld-k">خط الطول</span><span class="ld-v" dir="ltr">'+num(j.longitude,2)+'</span><span class="ld-s">درجة</span></div>'+
             '<div class="ld-row"><span class="ld-k">بعدها عنك</span><span class="ld-v">'+num(d,0)+'</span><span class="ld-s">كم من بغداد</span>'+
               '<span style="font-size:10.5px;font-weight:800;color:'+st.c+';background:'+st.bg+';border:1px solid '+st.br+';border-radius:999px;padding:4px 9px;white-space:nowrap">'+st.t+'</span></div>'+
             '<div class="ld-sub">«فوقك» = أقل من '+num(OVER_KM,0)+' كم · «قريبة منك» = أقل من '+num(NEAR_KM,0)+' كم</div>';
