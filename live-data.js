@@ -23,6 +23,10 @@
       return r.json();
     }).then(function(j){ clearTimeout(t); return j; }, function(e){ clearTimeout(t); throw e; });
   }
+  function west(s){
+    return String(s==null?"":s).replace(/[\u0660-\u0669]/g, function(c){ return String(c.charCodeAt(0)-0x0660); })
+      .replace(/[\u06F0-\u06F9]/g, function(c){ return String(c.charCodeAt(0)-0x06F0); });
+  }
   function fail(msg){ return '<div class="ld-fail">تعذّر الجلب دلوقتي · ' + esc(msg || "المصدر مش راد") + '</div>'; }
 
   /* ---------- التثبيت على الجهاز ---------- */
@@ -116,8 +120,8 @@
           if(!oz) throw new Error("مفيش سعر أونصة");
           var g21 = (oz/31.1034768)*(21/24);
           return '<div class="ld-row"><span class="ld-k">أونصة</span><span class="ld-v">$'+num(oz,0)+'</span><span class="ld-s">دولار</span></div>'+
-            '<div class="ld-row"><span class="ld-k">جرام ٢١</span><span class="ld-v">'+num(g21*(r.EGP||0),0)+'</span><span class="ld-s">جنيه مصري</span></div>'+
-            '<div class="ld-row"><span class="ld-k">جرام ٢١</span><span class="ld-v">'+num(g21*(r.IQD||0),0)+'</span><span class="ld-s">دينار عراقي</span></div>'+
+            '<div class="ld-row"><span class="ld-k">جرام 21</span><span class="ld-v">'+num(g21*(r.EGP||0),0)+'</span><span class="ld-s">جنيه مصري</span></div>'+
+            '<div class="ld-row"><span class="ld-k">جرام 21</span><span class="ld-v">'+num(g21*(r.IQD||0),0)+'</span><span class="ld-s">دينار عراقي</span></div>'+
             '<div class="ld-sub">محسوب من سعر الأونصة العالمي وسعر الدولار — مش سعر الصاغة.</div>';
         });
       }},
@@ -132,7 +136,7 @@
             return '<div class="ld-row"><span class="ld-k">'+esc(label)+'</span><span class="ld-v">$'+num(c.usd,0)+'</span>'+
               '<span class="ld-s" style="color:'+(ch>=0?"var(--green,#10B981)":"#F87171")+'">'+esc(arrow)+'</span></div>';
           }
-          return row("bitcoin","بيتكوين") + row("ethereum","إيثريوم") + '<div class="ld-sub">تغيّر آخر ٢٤ ساعة.</div>';
+          return row("bitcoin","بيتكوين") + row("ethereum","إيثريوم") + '<div class="ld-sub">تغيّر آخر 24 ساعة.</div>';
         });
       }},
 
@@ -165,7 +169,7 @@
           function rows(list, label){
             if(!list.length) return "";
             return '<div class="ld-sub" style="margin-top:3px">'+esc(label)+'</div>' + list.map(function(h){
-              return '<div class="ld-row"><span class="ld-k" style="min-width:0">'+esc(holAr(h.localName || h.name))+'</span>'+
+              return '<div class="ld-row"><span class="ld-k" style="min-width:0">'+esc(west(holAr(h.localName || h.name)))+'</span>'+
                 '<span class="ld-s">'+esc(dayAr(h.date+"T12:00:00"))+'</span></div>';
             }).join("");
           }
@@ -182,7 +186,7 @@
           if(!sel.length) throw new Error("مفيش أحداث لليوم");
           return sel.map(function(e){
             return '<div class="ld-news"><a href="'+esc(e.pages && e.pages[0] ? e.pages[0].content_urls.desktop.page : "https://ar.wikipedia.org/")+'" target="_blank" rel="noopener">'+
-              esc(String(e.text||"").slice(0,160))+'</a><span class="ld-s">'+esc(e.year||"")+'</span></div>';
+              esc(west(String(e.text||"").slice(0,160)))+'</a><span class="ld-s">'+esc(e.year||"")+'</span></div>';
           }).join("");
         });
       }},
@@ -215,16 +219,16 @@
       }},
 
     /* ---------- الأرض والفضاء ---------- */
-    { id:"quakes", group:"الأرض والفضاء", title:"زلازل آخر ٢٤ ساعة", icon:"🌍", src:"USGS", srcUrl:"https://earthquake.usgs.gov/",
+    { id:"quakes", group:"الأرض والفضاء", title:"زلازل آخر 24 ساعة", icon:"🌍", src:"USGS", srcUrl:"https://earthquake.usgs.gov/",
       load:function(){
         return getJSON("https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson").then(function(j){
           var f = (j.features || []).slice().sort(function(a,b){ return (b.properties.mag||0)-(a.properties.mag||0); }).slice(0,3);
-          if(!f.length) return '<div class="ld-sub">مفيش زلازل فوق ٢.٥ في آخر ٢٤ ساعة.</div>';
+          if(!f.length) return '<div class="ld-sub">مفيش زلازل فوق 2.5 في آخر 24 ساعة.</div>';
           return f.map(function(e){
             var p = e.properties || {};
             return '<div class="ld-row"><span class="ld-k">'+num(p.mag,1)+'</span>'+
               '<span class="ld-s">'+esc(p.place||"")+'</span></div>';
-          }).join("") + '<div class="ld-sub">أقوى ٣ زلازل · قوة ٢.٥ أو أكثر.</div>';
+          }).join("") + '<div class="ld-sub">أقوى 3 زلازل · قوة 2.5 أو أكثر.</div>';
         });
       }},
 
