@@ -73,7 +73,8 @@
         '<circle cx="50" cy="50" r="3.2" fill="var(--ink,#E9EEF9)"/>'+
       '</svg>'+
       '<div class="ld-cmp-t">'+esc(name)+'</div>'+
-      '<div class="ld-cmp-d">سمت '+num(a,0)+'° · ارتفاع '+num(el,0)+'°</div>'+
+      '<div class="ld-cmp-d">سمت '+num(a,0)+'°</div>'+
+      '<div class="ld-cmp-d">ارتفاع '+num(el,0)+'°</div>'+
     '</div>';
   }
 

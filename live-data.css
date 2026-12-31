@@ -40,11 +40,13 @@
 .ld-card .ld-cmp-t{font-size:10.5px;font-weight:800;color:var(--ink,#E9EEF9);white-space:nowrap}
 .ld-card .ld-cmp-d{font-size:9px;font-weight:700;color:var(--dim,#5E6A80);text-align:center;
   line-height:1.35;font-variant-numeric:tabular-nums}
+.ld-card .ld-cmp-d + .ld-cmp-d{margin-top:-1px}
 @media(max-width:430px){
   .ld-iss{gap:8px}
-  .ld-card .ld-cmp{width:74px}
-  .ld-card .ld-cmp svg{width:74px;height:74px}
-  .ld-card .ld-cmp-t{font-size:10px}
+  .ld-card .ld-cmp{width:68px}
+  .ld-card .ld-cmp svg{width:68px;height:68px}
+  .ld-card .ld-cmp-t{font-size:9.5px}
+  .ld-card .ld-cmp-d{font-size:8.5px}
 }
 
 /* مجموعات صفحة البيانات */
