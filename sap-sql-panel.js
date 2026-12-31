@@ -17,7 +17,7 @@
   var CSS =
     "#sapsql-ov{position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;padding:0}" +
     "@media(min-width:720px){#sapsql-ov{align-items:center;padding:24px}}" +
-    "#sapsql-box{background:#fff;width:100%;max-width:960px;max-height:92vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.28);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans Arabic',Tahoma,Arial,sans-serif;direction:rtl}" +
+    "#sapsql-box{background:#fff;width:100%;max-width:960px;max-height:92vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.28);font-family:'Tajawal',-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans Arabic',Tahoma,Arial,sans-serif;direction:rtl}" +
     "@media(min-width:720px){#sapsql-box{border-radius:18px}}" +
     ".sapsql-hd{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #E6EAEF;background:#F7F9FB}" +
     ".sapsql-hd b{font-size:15px;color:#111}" +
