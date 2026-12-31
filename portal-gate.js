@@ -16,7 +16,7 @@
   var CSS =
     '#kpgate{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;' +
     'padding:18px;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);' +
-    'font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif}' +
+    'font-family:'Tajawal',-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif}' +
     '#kpgate[hidden]{display:none}' +
     '#kpgate .kpg-card{width:100%;max-width:330px;background:#fff;color:#1d1d1f;border-radius:18px;' +
     'padding:22px 20px 18px;box-shadow:0 24px 70px rgba(0,0,0,.32);text-align:center;direction:rtl}' +
