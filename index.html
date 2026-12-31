@@ -425,6 +425,36 @@ html[data-theme="light"] .lrow .del{background:rgba(16,24,40,.03)}
 .segb.on{background:rgba(0,210,255,.14);border-color:rgba(0,210,255,.4);color:var(--cyan)}
 .segb b{font-size:10.5px;padding:1px 5px;border-radius:99px;background:rgba(255,255,255,.10);color:inherit}
 .segb.on b{background:var(--cyan);color:#04121b}
+/* ---- مصادر مفيدة ---- */
+.srchead{margin:0 0 12px;padding:10px 11px;border-radius:12px;border:1px solid rgba(0,210,255,.24);background:rgba(0,210,255,.06)}
+.srchead b{display:block;font-size:11.5px;font-weight:800;color:var(--fg)}
+.srchead span{display:block;margin-top:4px;font-size:10.5px;line-height:1.65;color:var(--muted)}
+.srclens{margin:16px 0 8px;font-size:10.5px;font-weight:800;color:var(--cyan)}
+.srclens:first-child{margin-top:0}
+.srclens em{font-style:normal;color:var(--dim);font-weight:700}
+.srcc{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.srcc:last-child{border-bottom:0}
+.srch{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.srch h4{margin:0;min-width:0;font-size:12.5px;font-weight:800;color:var(--fg);direction:ltr;text-align:right;unicode-bidi:isolate;overflow-wrap:anywhere}
+.srch h4.rtl{direction:rtl;text-align:right}
+.srch .bd{flex:0 0 auto;padding:1px 6px;border-radius:99px;font-size:9.5px;font-weight:800;border:1px solid}
+.srch .bd.free{background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.35);color:#2fd39b}
+.srch .bd.key{background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.34);color:#f0a825}
+.srch .bd.none{background:rgba(148,163,184,.14);border-color:rgba(148,163,184,.32);color:#9aa8bd}
+.srcc p{margin:3px 0 0;font-size:11px;line-height:1.65;color:var(--muted)}
+.srcc p.use{color:var(--fg);opacity:.88}
+.srcc p.use b{color:var(--cyan);font-weight:800}
+.srcc a.lnk{display:inline-block;margin-top:4px;font-size:10px;font-weight:800;color:var(--cyan);text-decoration:none;direction:ltr;unicode-bidi:isolate}
+.srcc a.lnk:hover{text-decoration:underline}
+.srcnote{margin:7px 0 0;padding:8px 10px;border-radius:10px;border:1px dashed var(--border);font-size:10.5px;line-height:1.7;color:var(--dim)}
+html[data-theme="light"] .srcc{border-bottom-color:rgba(16,24,40,.07)}
+html[data-theme="light"] .srchead{background:rgba(0,140,190,.07)}
+html[data-theme="light"] .srch .bd.free{color:#0f9d63}
+html[data-theme="light"] .srch .bd.key{color:#a8690a}
+html[data-theme="light"] .srch .bd.none{color:#5b6b82}
+.seg{gap:5px}
+.segb{font-size:10.5px;padding:7px 4px;gap:4px}
+.segb b{font-size:9.5px;padding:1px 4px}
 .plrow{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)}
 .plrow:last-child{border-bottom:0}
 .plrow .num{flex:0 0 20px;height:20px;border-radius:6px;background:rgba(0,210,255,.12);color:var(--cyan);font:800 10px/20px 'Tajawal',system-ui,sans-serif;text-align:center}
@@ -589,6 +619,7 @@ html[data-ts] .livelink{font-size:calc(12px * var(--ts))}
   <div class="seg" role="tablist">
     <button type="button" class="segb on" id="tabLinks" data-tab="links" role="tab" aria-selected="true">لينكات <b id="cntLinks">0</b></button>
     <button type="button" class="segb" id="tabPending" data-tab="pending" role="tab" aria-selected="false">مستنية قرارك <b id="cntPending">0</b></button>
+    <button type="button" class="segb" id="tabSources" data-tab="sources" role="tab" aria-selected="false">مصادر <b id="cntSources">0</b></button>
   </div>
   <div class="ib" id="ideasList"></div>
   <div class="if">✕ بيشيل اللينك من عندك. عايزه يتمسح نهائي؟ قولّي وأنا أمسحه.</div>
@@ -1316,8 +1347,8 @@ html[data-ts] .livelink{font-size:calc(12px * var(--ts))}
   }
   function setNum(id, n){ var e = document.getElementById(id); if(e) e.textContent = n; }
   function linksCount(){
-    var nl = linksVisible().length, np = PENDING.length, total = nl + np;
-    setNum("ideasCnt", total); setNum("cntLinks", nl); setNum("cntPending", np);
+    var nl = linksVisible().length, np = PENDING.length, ns = SRC.kept, total = nl + np + ns;
+    setNum("ideasCnt", total); setNum("cntLinks", nl); setNum("cntPending", np); setNum("cntSources", ns);
     var h = document.getElementById("ideasHeadCnt"); if(h) h.textContent = "(" + total + ")";
     var btn = document.getElementById("ideasBtn"); if(btn) btn.setAttribute("aria-label", "متعلقات (" + total + ")");
   }
@@ -1356,15 +1387,139 @@ html[data-ts] .livelink{font-size:calc(12px * var(--ts))}
     if(!PENDING.length){ box.innerHTML = '<p class="l-empty">مفيش حاجة مستنية قرارك.</p>'; return; }
     box.innerHTML = '<div class="lgrp"><h5>مستنية قرارك — ' + PENDING.length + '</h5>' + PENDING.map(pendingRow).join('') + '</div>';
   }
+  /* ---------- مصادر مفيدة: تقرير المصادر المجرّبة ---------- */
+  var SRC = {
+    verified: "31/12/2026 · 9:38 م",
+    tested: 27, kept: 14, dropped: 13,
+    groups: [
+      {name:"مخازن وشحن", items:[
+        {n:"Strait of Hormuz Ship Monitor", free:true,
+         w:"مرور السفن في مضيق هرمز لحظة بلحظة: السفن جوه المضيق، الداخل والخارج، وبراميل البترول اللي عدّت في 24 ساعة.",
+         u:"داشبورد حركة المخازن: مؤشر مخاطر الشحن في المنطقة قبل ما تتحرك حاوية.",
+         l:"https://hormuz.data-tracking.net/"},
+        {n:"ProductGuru", free:true,
+         w:"تبعت الباركود (EAN أو UPC) يرجّع اسم الصنف والماركة والفئة.",
+         u:"تطبيق الأرصدة وسجل NCR: تتأكد من اسم الصنف بدل ما تكتبه بإيدك.",
+         l:"https://myproduct.guru/lookup/"}
+      ]},
+      {name:"عملات وذهب", items:[
+        {n:"Daleelak", free:true,
+         w:"الدولار من بنوك مصر بأفضل سعر بيع، والدهب 24 و21 و18 والفضة بالجرام، ومع كل سعر علامة ثقة.",
+         u:"كارت الدهب والدولار: مصدر تاني جنب سوق الصاغة للمقارنة.",
+         l:"https://getdaleelak.com/en/api"},
+        {n:"Zahab Today", free:true,
+         w:"الدهب بالجرام في الخليج ومصر بكل العيارات، مع سعر الأونصة العالمي.",
+         u:"كارت الدهب: العيارات اللي سوق الصاغة مش بيعلنها.",
+         l:"https://www.zahabtoday.com/api-docs"},
+        {n:"goldprice.dev", free:true,
+         w:"سعر الأونصة العالمي XAU بالدولار، متأخر 15 دقيقة.",
+         u:"حساب تعادل الدهب: منه بنطلع السعر العالمي ونقارنه بالمحلي.",
+         l:"https://goldprice.dev/docs"}
+      ]},
+      {name:"بيانات SAP", note:"مفيش API عام لـSAP نفسه في القائمة. اللي بيفيد شغلنا هو اللي يغذّي بياناته: عطلات، أسعار تحويل، باركود.", items:[
+        {n:"caldays", free:true,
+         w:"العطلات الرسمية 195 دولة بأسماء عربية، للعراق ومصر.",
+         u:"تقويم SAP وتطبيق الإضافي: أيام العمل الحقيقية بدل العدّ اليدوي.",
+         l:"https://caldays.com/api"},
+        {n:"k7labs Date Maths", free:true,
+         w:"رقم الأسبوع ISO وأيام العمل مع تخطي العطلات.",
+         u:"تطبيق الإضافي وحركة المخازن: أسابيع الشهر وأيام العمل.",
+         l:"https://k7labs.dev/dates/"}
+      ]},
+      {name:"طقس وجودة هواء", items:[
+        {n:"Open-Meteo", free:true,
+         w:"توقعات الطقس لأي إحداثيات، بدون مفتاح.",
+         u:"كارت الطقس في التقرير، ويوم التحميل والتفريغ في المخزن.",
+         l:"https://open-meteo.com/"},
+        {n:"Open-Meteo Air Quality", free:true,
+         w:"PM2.5 وPM10 ومؤشر الهوا الأوروبي.",
+         u:"كارت الطقس: سطر جودة الهوا في بغداد.",
+         l:"https://open-meteo.com/en/docs/air-quality-api"}
+      ]},
+      {name:"أخبار", note:"مفيش مصدر أخبار مجاني بدون مفتاح في القائمة بيغطي العراق ومصر. الأخبار بنجيبها من RSS مباشرة (بي بي سي عربي، الجزيرة، سكاي) ومن ريديت، وده شغال في البورتال. لو عايز API أخبار: NewsData أو GNews، الطبقة المجانية بمفتاح.", items:[]},
+      {name:"باركود وQR", items:[
+        {n:"GeraCode", free:true,
+         w:"باركود EAN-13 وUPC-A وCode 128 وITF-14 وQR كصورة PNG أو SVG.",
+         u:"طباعة ليبل الأرفف وأكواد الأصناف من غير أي برنامج.",
+         l:"https://www.geracodigo.com.br/api-codigo-de-barras"},
+        {n:"Orca Scan", free:true,
+         w:"نفس الفكرة بصيغة SVG نضيفة للطباعة، وفيها Data Matrix.",
+         u:"لاصق المخزن لما تطبعه بمقاس كبير.",
+         l:"https://orcascan.com/guides/free-barcode-image-api-0e4a4fa6"}
+      ]},
+      {name:"أدوات مساعدة", items:[
+        {n:"World Time & Weather", free:true,
+         w:"وقت المدينة والمنطقة الزمنية والتوقيت الصيفي وطقسها في JSON واحد.",
+         u:"البورتال: ساعة بغداد والقاهرة في الهيدر.",
+         l:"https://worldtimeweather.com/api.html"},
+        {n:"Nager.Date", free:true,
+         w:"عطلات 90+ دولة بالإنجليزي.",
+         u:"مصدر تاني للعطلات جنب caldays للمقارنة.",
+         l:"https://date.nager.at"},
+        {n:"RouteAnyDay", free:true,
+         w:"أسعار رحلات حية بين أي مطارين، وكل عرض معاه لينك حجز.",
+         u:"قسم الرحلات في التقرير: أول مصدر مجاني بدون مفتاح للرحلات.",
+         l:"https://routeanyday.com/"}
+      ]}
+    ],
+    sections: [
+      {name:"العملات والدهب", ok:true,
+       d:"Daleelak وZahab Today وgoldprice.dev، ومعاهم اللي شغالين بيه دلوقتي: open.er-api وfawazahmed0 وسوق الصاغة."},
+      {name:"الأخبار", ok:false,
+       d:"مفيش مصدر مجاني بدون مفتاح. الأخبار من RSS وريديت مباشرة."},
+      {name:"الوظايف", ok:false,
+       d:"مفيش. اللي في القائمة وظايف تقنية أو أوروبية (Arbeitnow، freehire، DealMahal) مش مجالك. الطريقة الحالية: لينكدإن ووظف."},
+      {name:"الرحلات", ok:true,
+       d:"RouteAnyDay بدون مفتاح. Duffel اللي بنستخدمه دلوقتي بمفتاح."},
+      {name:"الطقس", ok:true,
+       d:"Open-Meteo للطقس وOpen-Meteo Air Quality لجودة الهوا."},
+      {name:"الأسهم", ok:false,
+       d:"مفيش مصدر أسعار أسهم مجاني بدون مفتاح في القائمة، اللي موجود كريبتو أو مؤشرات مزاج. الطريقة الحالية زي ما هي."},
+      {name:"السينما", ok:false,
+       d:"مفيش. TMDB بمفتاح، وإحنا بنجيب الأفلام من elcinema."},
+      {name:"حركة المخازن", ok:true,
+       d:"Hormuz وcaldays وk7labs وGeraCode أو Orca للليبل وProductGuru للباركود."}
+    ]
+  };
+  function srcRow(it){
+    return '<div class="srcc"><div class="srch"><h4>' + esc(it.n) + '</h4>' +
+      (it.free ? '<span class="bd free">مجاني</span>' : '<span class="bd key">بمفتاح</span>') + '</div>' +
+      '<p>' + esc(it.w) + '</p>' +
+      '<p class="use"><b>فين:</b> ' + esc(it.u) + '</p>' +
+      (it.l ? '<a class="lnk" href="' + esc(it.l) + '" target="_blank" rel="noopener noreferrer">' + esc(it.l.replace(/^https?:\/\//,'').replace(/\/$/,'')) + ' ‹</a>' : '') +
+      '</div>';
+  }
+  function renderSourcesTab(){
+    var box = document.getElementById("ideasList"); if(!box) return;
+    var h = '<div class="srchead"><b>' + SRC.kept + ' مصدر شغال من ' + SRC.tested + ' اتجرّبوا النهاردة</b>' +
+      '<span>الـ' + SRC.dropped + ' اللي اتشالوا مش شغالين فعلًا: واحد بقى بمفتاح، واحد متوقف، واحد محجوب، والباقي مفيش له endpoint أو مفيش بيانات للعراق. كل مصدر تحت اتجرّب بطلب حقيقي ' + esc(SRC.verified) + '.</span></div>';
+    h += '<div class="srclens">١ · حسب شغلنا <em>(' + SRC.kept + ')</em></div>';
+    h += SRC.groups.map(function(g){
+      var body = g.items.length ? g.items.map(srcRow).join('') : '';
+      var note = g.note ? '<p class="srcnote">' + esc(g.note) + '</p>' : '';
+      return '<div class="lgrp"><h5>' + esc(g.name) + '</h5>' + body + note + '</div>';
+    }).join('');
+    h += '<div class="srclens">٢ · حسب أقسام التقرير الصباحي <em>(8)</em></div>';
+    h += SRC.sections.map(function(x){
+      return '<div class="srcc"><div class="srch"><h4 class="rtl">' + esc(x.name) + '</h4>' +
+        (x.ok ? '<span class="bd free">متغطي</span>' : '<span class="bd none">مفيش مجاني</span>') + '</div>' +
+        '<p>' + esc(x.d) + '</p></div>';
+    }).join('');
+    box.innerHTML = h;
+  }
+
   function renderPanel(){
-    if(linksTab === "pending") renderPendingTab(); else renderLinksTab();
+    if(linksTab === "pending") renderPendingTab();
+    else if(linksTab === "sources") renderSourcesTab();
+    else renderLinksTab();
     linksCount();
   }
   function setTab(name, save){
-    linksTab = name === "pending" ? "pending" : "links";
-    var a = document.getElementById("tabLinks"), b = document.getElementById("tabPending");
+    linksTab = (name === "pending" || name === "sources") ? name : "links";
+    var a = document.getElementById("tabLinks"), b = document.getElementById("tabPending"), c = document.getElementById("tabSources");
     if(a){ a.classList.toggle("on", linksTab === "links"); a.setAttribute("aria-selected", linksTab === "links" ? "true" : "false"); }
     if(b){ b.classList.toggle("on", linksTab === "pending"); b.setAttribute("aria-selected", linksTab === "pending" ? "true" : "false"); }
+    if(c){ c.classList.toggle("on", linksTab === "sources"); c.setAttribute("aria-selected", linksTab === "sources" ? "true" : "false"); }
     if(save){ try{ localStorage.setItem(LINKS_TAB, linksTab); }catch(e){} }
     renderPanel();
   }
@@ -1389,7 +1544,7 @@ html[data-ts] .livelink{font-size:calc(12px * var(--ts))}
     if(save){ try{ localStorage.setItem("kp-ideas", open ? "1" : "0"); }catch(e){} }
   }
   function ideasBoot(){
-    try{ var st0 = localStorage.getItem(LINKS_TAB); if(st0 === "pending" || st0 === "links") linksTab = st0; }catch(e){}
+    try{ var st0 = localStorage.getItem(LINKS_TAB); if(st0 === "pending" || st0 === "links" || st0 === "sources") linksTab = st0; }catch(e){}
     setTab(linksTab, false);
     /* links.json + pending.json are the sources: editing them updates the page without touching it */
     getJSON("links.json?v=2", 6000).then(function(x){
@@ -1410,9 +1565,10 @@ html[data-ts] .livelink{font-size:calc(12px * var(--ts))}
     var b = document.getElementById("ideasBtn"), c = document.getElementById("ideasClose");
     if(b) b.addEventListener("click", function(){ ideasSet(!document.getElementById("ideas").classList.contains("on"), true); });
     if(c) c.addEventListener("click", function(){ ideasSet(false, true); });
-    var tl = document.getElementById("tabLinks"), tp = document.getElementById("tabPending");
+    var tl = document.getElementById("tabLinks"), tp = document.getElementById("tabPending"), ts = document.getElementById("tabSources");
     if(tl) tl.addEventListener("click", function(){ setTab("links", true); });
     if(tp) tp.addEventListener("click", function(){ setTab("pending", true); });
+    if(ts) ts.addEventListener("click", function(){ setTab("sources", true); });
     var list = document.getElementById("ideasList");
     if(list) list.addEventListener("click", function(ev){
       var t = ev.target;
