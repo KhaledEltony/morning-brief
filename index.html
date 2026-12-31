@@ -6,9 +6,6 @@
 <title>خالد بورتال — مركز القيادة</title>
 <meta name="description" content="مركز قيادة شخصي: أدوات المخازن والرواتب والمشاريع في مكان واحد، ببيانات حقيقية من البورتال اللايف.">
 <meta name="theme-color" content="#0B0F19">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 
 :root{
@@ -370,7 +367,7 @@ html[data-theme="light"] .mini{background:rgba(16,24,40,.03)}
 /* ---- ideas drawer ---- */
 .ideasBtn{position:fixed;left:14px;right:auto;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:6px;
   padding:9px 13px;border-radius:999px;border:1px solid rgba(0,210,255,.35);background:rgba(0,210,255,.12);
-  color:var(--cyan);font:800 12px/1 Cairo,Tajawal,system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(8px)}
+  color:var(--cyan);font:800 12px/1 'Tajawal',system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(8px)}
 .ideasBtn:hover{background:rgba(0,210,255,.2)}
 .ideas{position:fixed;top:0;bottom:0;right:0;left:auto;width:min(340px,86vw);z-index:70;display:flex;flex-direction:column;
   background:var(--card,#121826);border-left:1px solid var(--border);transform:translateX(105%);
@@ -383,7 +380,7 @@ html[data-theme="light"] .mini{background:rgba(16,24,40,.03)}
 .idea{display:flex;gap:9px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05)}
 .idea:last-child{border-bottom:0}
 .idea .n{flex:0 0 22px;height:22px;border-radius:7px;background:rgba(0,210,255,.12);color:var(--cyan);
-  font:800 11px/22px Cairo,Tajawal,system-ui,sans-serif;text-align:center}
+  font:800 11px/22px 'Tajawal',system-ui,sans-serif;text-align:center}
 .idea h4{margin:0 0 2px;font-size:12.5px;font-weight:800;color:var(--fg)}
 .idea p{margin:0;font-size:11px;line-height:1.6;color:var(--muted)}
 .idea a.lnk{display:inline-block;margin-top:5px;font-size:10.5px;font-weight:800;color:var(--cyan);text-decoration:none}
@@ -446,6 +443,7 @@ html[data-theme="light"] .ideas{background:#fff}
 .idc .st.do{background:rgba(16,185,129,.14);color:var(--green)}
 .idc .st.no{background:rgba(255,255,255,.06);color:var(--dim)}
 </style>
+  <link rel="stylesheet" href="tajawal.css">
 </head>
 <body>
 <div class="wrap">
