@@ -419,6 +419,20 @@ html[data-theme="light"] .ideas .if{color:#6b7280}
 .l-empty{margin:0;font-size:11.5px;line-height:1.7;color:var(--muted)}
 html[data-theme="light"] .lrow{border-bottom-color:rgba(16,24,40,.07)}
 html[data-theme="light"] .lrow .del{background:rgba(16,24,40,.03)}
+.seg{display:flex;gap:6px;padding:10px 12px 2px}
+.segb{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 6px;border-radius:11px;
+  border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--muted);font:800 11.5px/1 'Tajawal',system-ui,sans-serif;cursor:pointer}
+.segb.on{background:rgba(0,210,255,.14);border-color:rgba(0,210,255,.4);color:var(--cyan)}
+.segb b{font-size:10.5px;padding:1px 5px;border-radius:99px;background:rgba(255,255,255,.10);color:inherit}
+.segb.on b{background:var(--cyan);color:#04121b}
+.plrow{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.plrow:last-child{border-bottom:0}
+.plrow .num{flex:0 0 20px;height:20px;border-radius:6px;background:rgba(0,210,255,.12);color:var(--cyan);font:800 10px/20px 'Tajawal',system-ui,sans-serif;text-align:center}
+.plrow .pt{flex:1 1 auto;min-width:0;font-size:12px;font-weight:700;color:var(--fg);line-height:1.55;overflow-wrap:anywhere}
+.plrow .pt small{display:block;margin-top:2px;font-size:10.5px;font-weight:500;color:var(--dim)}
+html[data-theme="light"] .segb{background:rgba(16,24,40,.04)}
+html[data-theme="light"] .segb b{background:rgba(16,24,40,.08)}
+html[data-theme="light"] .plrow{border-bottom-color:rgba(16,24,40,.07)}
 html[data-theme="light"] .ideas{background:#fff}
 @media(min-width:1000px){
   html.ideas-open body{padding-right:340px}
@@ -570,6 +584,10 @@ html[data-ts] .livelink{font-size:calc(12px * var(--ts))}
   <span>متعلقات</span><b class="cnt" id="ideasCnt">0</b></button>
 <aside class="ideas" id="ideas" aria-hidden="true" aria-label="متعلقات">
   <div class="ih"><h3>متعلقات<span class="cnt" id="ideasHeadCnt">(0)</span></h3><button type="button" id="ideasClose" aria-label="إغلاق">✕</button></div>
+  <div class="seg" role="tablist">
+    <button type="button" class="segb on" id="tabLinks" data-tab="links" role="tab" aria-selected="true">لينكات <b id="cntLinks">0</b></button>
+    <button type="button" class="segb" id="tabPending" data-tab="pending" role="tab" aria-selected="false">مستنية قرارك <b id="cntPending">0</b></button>
+  </div>
   <div class="ib" id="ideasList"></div>
   <div class="if">✕ بيشيل اللينك من عندك. عايزه يتمسح نهائي؟ قولّي وأنا أمسحه.</div>
 </aside>
@@ -1269,7 +1287,7 @@ html[data-ts] .livelink{font-size:calc(12px * var(--ts))}
   }
 
 
-  /* ---------- متعلقات (saved links drawer) ---------- */
+  /* ---------- متعلقات: لينكات + مستنية قرارك ---------- */
   var LINKS_CATS = [
     {id:"tools", name:"أدوات"},
     {id:"learn", name:"تعلّم"},
@@ -1283,7 +1301,8 @@ html[data-ts] .livelink{font-size:calc(12px * var(--ts))}
     {id:"learn-books", cat:"learn", t:"كتب عربية + SQL", d:"كتب برمجة بالعربى وكورس «اتعلم SQL من الصفر» — اللينك فى بايو صاحب الفيديو."},
     {id:"mashraha", cat:"portal", t:"المشرحة", d:"شبكة بصرية لمكونات أى تطبيق تختاره: كل شاشة وكل زرار وكل لينك وعلاقته بالتانى.", u:"mashraha.html", same:true}
   ];
-  var LINKS_DEL = "kp-links-del";
+  var PENDING = [];
+  var LINKS_DEL = "kp-links-del", LINKS_TAB = "kp-links-tab", linksTab = "links";
   function linksHidden(){
     try{ var a = JSON.parse(localStorage.getItem(LINKS_DEL) || "[]"); return Object.prototype.toString.call(a) === "[object Array]" ? a : []; }
     catch(e){ return []; }
@@ -1293,11 +1312,12 @@ html[data-ts] .livelink{font-size:calc(12px * var(--ts))}
     var h = linksHidden();
     return LINKS.filter(function(x){ return h.indexOf(x.id) < 0; });
   }
+  function setNum(id, n){ var e = document.getElementById(id); if(e) e.textContent = n; }
   function linksCount(){
-    var n = linksVisible().length;
-    var b = document.getElementById("ideasCnt"); if(b) b.textContent = n;
-    var h = document.getElementById("ideasHeadCnt"); if(h) h.textContent = "(" + n + ")";
-    var btn = document.getElementById("ideasBtn"); if(btn) btn.setAttribute("aria-label", "متعلقات (" + n + ")");
+    var nl = linksVisible().length, np = PENDING.length, total = nl + np;
+    setNum("ideasCnt", total); setNum("cntLinks", nl); setNum("cntPending", np);
+    var h = document.getElementById("ideasHeadCnt"); if(h) h.textContent = "(" + total + ")";
+    var btn = document.getElementById("ideasBtn"); if(btn) btn.setAttribute("aria-label", "متعلقات (" + total + ")");
   }
   function linkRow(it){
     return '<div class="lrow"><div class="lt"><h4>' + esc(it.t) + '</h4>' +
@@ -1306,13 +1326,15 @@ html[data-ts] .livelink{font-size:calc(12px * var(--ts))}
         '>' + (it.same ? 'افتح الصفحة ‹' : 'افتح الرابط ‹') + '</a>' : '') +
       '</div><button type="button" class="del" data-lid="' + esc(it.id) + '" aria-label="حذف ' + esc(it.t) + '" title="حذف">✕</button></div>';
   }
-  function renderLinks(){
+  function pendingRow(it, i){
+    return '<div class="plrow"><div class="num">' + (i + 1) + '</div><div class="pt">' + esc(it.title) +
+      (it.since ? '<small>' + esc(it.since) + '</small>' : '') +
+      (it.note ? '<small>' + esc(it.note) + '</small>' : '') + '</div></div>';
+  }
+  function renderLinksTab(){
     var box = document.getElementById("ideasList"); if(!box) return;
     var vis = linksVisible();
-    if(!vis.length){
-      box.innerHTML = '<p class="l-empty">مفيش حاجة محفوظة. ابعتلي لينك وأنا أحطه هنا.</p>';
-      linksCount(); return;
-    }
+    if(!vis.length){ box.innerHTML = '<p class="l-empty">مفيش لينكات محفوظة. ابعتلي لينك وأنا أحطه هنا.</p>'; return; }
     var known = {};
     var html = LINKS_CATS.map(function(c){
       known[c.id] = 1;
@@ -1323,18 +1345,34 @@ html[data-ts] .livelink{font-size:calc(12px * var(--ts))}
     var rest = vis.filter(function(x){ return !known[x.cat]; });
     if(rest.length) html += '<div class="lgrp"><h5>غير مصنّف</h5>' + rest.map(linkRow).join('') + '</div>';
     box.innerHTML = html;
+  }
+  function renderPendingTab(){
+    var box = document.getElementById("ideasList"); if(!box) return;
+    if(!PENDING.length){ box.innerHTML = '<p class="l-empty">مفيش حاجة مستنية قرارك.</p>'; return; }
+    box.innerHTML = '<div class="lgrp"><h5>مستنية قرارك — ' + PENDING.length + '</h5>' + PENDING.map(pendingRow).join('') + '</div>';
+  }
+  function renderPanel(){
+    if(linksTab === "pending") renderPendingTab(); else renderLinksTab();
     linksCount();
+  }
+  function setTab(name, save){
+    linksTab = name === "pending" ? "pending" : "links";
+    var a = document.getElementById("tabLinks"), b = document.getElementById("tabPending");
+    if(a){ a.classList.toggle("on", linksTab === "links"); a.setAttribute("aria-selected", linksTab === "links" ? "true" : "false"); }
+    if(b){ b.classList.toggle("on", linksTab === "pending"); b.setAttribute("aria-selected", linksTab === "pending" ? "true" : "false"); }
+    if(save){ try{ localStorage.setItem(LINKS_TAB, linksTab); }catch(e){} }
+    renderPanel();
   }
   function linksDelete(id){
     var a = linksHidden();
     if(a.indexOf(id) < 0){ a.push(id); linksSaveHidden(a); }
-    renderLinks();
+    renderPanel();
     if(typeof toast === "function") toast("اتشال من متعلقات", function(){ linksRestore(id); });
   }
   function linksRestore(id){
     var a = linksHidden(); var i = a.indexOf(id);
     if(i >= 0){ a.splice(i,1); linksSaveHidden(a); }
-    renderLinks();
+    renderPanel();
   }
   function ideasSet(open, save){
     var el = document.getElementById("ideas"), btn = document.getElementById("ideasBtn");
@@ -1346,13 +1384,20 @@ html[data-ts] .livelink{font-size:calc(12px * var(--ts))}
     if(save){ try{ localStorage.setItem("kp-ideas", open ? "1" : "0"); }catch(e){} }
   }
   function ideasBoot(){
-    renderLinks();
-    /* links.json is the source: editing it adds a link without touching this page */
-    getJSON("links.json?v=1", 6000).then(function(x){
+    try{ var st0 = localStorage.getItem(LINKS_TAB); if(st0 === "pending" || st0 === "links") linksTab = st0; }catch(e){}
+    setTab(linksTab, false);
+    /* links.json + pending.json are the sources: editing them updates the page without touching it */
+    getJSON("links.json?v=2", 6000).then(function(x){
       if(x && x.items && x.items.length){
         if(x.categories && x.categories.length) LINKS_CATS = x.categories;
         LINKS = x.items;
-        renderLinks();
+        renderPanel();
+      }
+    }).catch(function(){});
+    getJSON("pending.json?v=1", 6000).then(function(x){
+      if(Object.prototype.toString.call(x) === "[object Array]"){
+        PENDING = x.filter(function(it){ return it && it.title; });
+        renderPanel();
       }
     }).catch(function(){});
     var st = null; try{ st = localStorage.getItem("kp-ideas"); }catch(e){}
@@ -1360,11 +1405,14 @@ html[data-ts] .livelink{font-size:calc(12px * var(--ts))}
     var b = document.getElementById("ideasBtn"), c = document.getElementById("ideasClose");
     if(b) b.addEventListener("click", function(){ ideasSet(!document.getElementById("ideas").classList.contains("on"), true); });
     if(c) c.addEventListener("click", function(){ ideasSet(false, true); });
+    var tl = document.getElementById("tabLinks"), tp = document.getElementById("tabPending");
+    if(tl) tl.addEventListener("click", function(){ setTab("links", true); });
+    if(tp) tp.addEventListener("click", function(){ setTab("pending", true); });
     var list = document.getElementById("ideasList");
     if(list) list.addEventListener("click", function(ev){
       var t = ev.target;
       while(t && t !== list && !(t.getAttribute && t.getAttribute("data-lid"))) t = t.parentNode;
-      if(t && t !== list && t.getAttribute){ linksDelete(t.getAttribute("data-lid")); }
+      if(t && t !== list && t.getAttribute) linksDelete(t.getAttribute("data-lid"));
     });
     document.addEventListener("keydown", function(ev){
       if(ev.key === "Escape" && document.getElementById("ideas").classList.contains("on")) ideasSet(false, true);
