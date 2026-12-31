@@ -387,6 +387,25 @@ html[data-theme="light"] .ideas{background:#fff}
 
 /* ---- ideas of the day ---- */
 .ideaGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.appsgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:760px){.appsgrid{grid-template-columns:repeat(3,1fr)}}
+.appsgrid .card{position:relative;padding-top:30px}
+.appsgrid .card .dragh{position:absolute;top:6px;left:8px;width:22px;height:22px;border-radius:7px;
+  display:grid;place-items:center;font-size:15px;line-height:1;color:var(--dim);
+  border:1px solid var(--border);background:var(--card2);cursor:grab;touch-action:none;user-select:none}
+.appsgrid .card .dragh:active{cursor:grabbing;color:var(--cyan);border-color:rgba(0,210,255,.35)}
+.appsgrid .card.dragging{opacity:.92;transform:scale(1.02);z-index:9;pointer-events:none;
+  box-shadow:0 16px 34px rgba(0,0,0,.28)}
+.ordreset{width:24px;height:24px;border-radius:8px;border:1px solid var(--border);background:var(--card2);
+  color:var(--muted);font-size:13px;line-height:1;cursor:pointer;padding:0;margin-inline-start:6px}
+.ordreset:hover{color:var(--cyan);border-color:rgba(0,210,255,.32)}
+@media(max-width:430px){
+  .appsgrid{gap:8px}
+  .appsgrid .card{padding:26px 10px 10px}
+  .appsgrid .card h3{font-size:12.5px;line-height:1.35}
+  .appsgrid .card p{font-size:10.5px;line-height:1.45}
+  .appsgrid .card .foot{font-size:9.5px}
+}
 @media(max-width:760px){.ideaGrid{grid-template-columns:1fr}}
 .idc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:11px 12px;display:flex;flex-direction:column;gap:5px}
 .idc .top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -708,9 +727,19 @@ html[data-theme="light"] .ideas{background:#fff}
       var ia=APPPRIO.indexOf(a.id), ib=APPPRIO.indexOf(b.id);
       if(ia<0) ia=99; if(ib<0) ib=99; return ia-ib;
     });
+    var saved = appOrder();
+    if(saved && saved.length){
+      var pos = {}; saved.forEach(function(id,i){ pos[id]=i; });
+      list.sort(function(a,b){
+        var pa = (a.id in pos) ? pos[a.id] : 999, pb = (b.id in pos) ? pos[b.id] : 999;
+        if(pa!==pb) return pa-pb;
+        return 0;
+      });
+    }
     if(!list.length){ wrap.innerHTML=""; return; }
     var cards = list.map(function(s){
       return '<a class="card appdirect" href="'+esc(s.entry_url)+'" target="_blank" rel="noopener" data-app="'+esc(s.id)+'">'+
+        '<span class="dragh" aria-label="اسحب لتغيير المكان" title="اسحب لتغيير المكان">⠿</span>'+
         '<div class="ch">'+icon(s.icon,s.tone)+'<div class="rt">'+statusTag(s.status)+'</div></div>'+
         '<h3>'+esc(t(s.name_ar,s.name_en))+'</h3>'+
         '<p>'+esc(t(s.desc_ar,s.desc_en))+'</p>'+
@@ -718,12 +747,67 @@ html[data-theme="light"] .ideas{background:#fff}
         '<span class="go">'+esc(t(s.action_label_ar||"افتح",s.action_label_en||"Open"))+' ‹</span></div></a>';
     }).join("");
     wrap.innerHTML = '<section class="sec" id="appsDirect"><div class="sechead"><h2>'+
-      esc(t("التطبيقات الشغالة","Working apps"))+'</h2><span class="n">'+list.length+'</span><span class="ln"></span></div>'+
-      '<div class="g3">'+cards+'</div></section>';
-    wrap.onclick = function(ev){
-      var a = ev.target && ev.target.closest ? ev.target.closest("a.appdirect") : null;
-      if(a && a.getAttribute("data-app")) appUse(a.getAttribute("data-app"));
-    };
+      esc(t("التطبيقات الشغالة","Working apps"))+'</h2><span class="n">'+list.length+'</span><span class="ln"></span>'+
+      '<button type="button" class="ordreset" id="appsReset" title="رجّع الترتيب الأصلي" aria-label="رجّع الترتيب الأصلي">↺</button></div>'+
+      '<div class="appsgrid" id="appsGrid">'+cards+'</div></section>';
+    bindAppsDrag();
+    var rs = $("appsReset");
+    if(rs) rs.addEventListener("click", function(ev){
+      ev.preventDefault(); ev.stopPropagation();
+      try{ localStorage.removeItem(APPORD_KEY); }catch(e){}
+      renderAppsDirect();
+    });
+  }
+  function appOrder(){ try{ var v=JSON.parse(localStorage.getItem(APPORD_KEY)||"null"); return Array.isArray(v)?v:null; }catch(e){ return null; } }
+  function saveAppOrder(){
+    var g = $("appsGrid"); if(!g) return;
+    var ids = [].map.call(g.children, function(c){ return c.getAttribute("data-app"); }).filter(Boolean);
+    try{ localStorage.setItem(APPORD_KEY, JSON.stringify(ids)); }catch(e){}
+  }
+  var APPORD_KEY = "kp-app-order";
+  function bindAppsDrag(){
+    var grid = $("appsGrid"); if(!grid || grid._dragBound) return;
+    grid._dragBound = true;
+    var dragEl = null, movedFar = false, sx = 0, sy = 0;
+    grid.addEventListener("pointerdown", function(e){
+      var card = e.target.closest ? e.target.closest("a.appdirect") : null;
+      if(!card) return;
+      var onHandle = e.target.closest(".dragh");
+      if(e.pointerType !== "mouse" && !onHandle) return;
+      if(e.button !== undefined && e.button !== 0) return;
+      dragEl = card; movedFar = false; sx = e.clientX; sy = e.clientY;
+      if(onHandle) e.preventDefault();
+      document.addEventListener("pointermove", onMove, {passive:false});
+      document.addEventListener("pointerup", onUp);
+      document.addEventListener("pointercancel", onUp);
+    });
+    function onMove(e){
+      if(!dragEl) return;
+      if(!movedFar && (Math.abs(e.clientX-sx) + Math.abs(e.clientY-sy)) > 8) movedFar = true;
+      if(!movedFar) return;
+      e.preventDefault();
+      dragEl.classList.add("dragging");
+      var el = document.elementFromPoint(e.clientX, e.clientY);
+      var t = el && el.closest ? el.closest("#appsGrid > a.appdirect") : null;
+      if(!t || t === dragEl) return;
+      var r = t.getBoundingClientRect();
+      var after = (e.clientY > r.top + r.height/2);
+      grid.insertBefore(dragEl, after ? t.nextSibling : t);
+    }
+    function onUp(){
+      document.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerup", onUp);
+      document.removeEventListener("pointercancel", onUp);
+      if(dragEl){
+        dragEl.classList.remove("dragging");
+        if(movedFar) saveAppOrder();
+      }
+      dragEl = null;
+      setTimeout(function(){ movedFar = false; }, 60);
+    }
+    grid.addEventListener("click", function(e){
+      if(movedFar){ e.preventDefault(); e.stopPropagation(); }
+    }, true);
   }
 
   function renderSections(){
