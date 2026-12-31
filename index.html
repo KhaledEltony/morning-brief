@@ -72,6 +72,11 @@ html[data-theme="light"] .top{background:linear-gradient(150deg,#fff,rgba(255,25
 .chip b{font-variant-numeric:tabular-nums;font-weight:800;letter-spacing:-.2px}
 .chip.rate .up{color:var(--green);font-size:11px;font-weight:800;display:inline-flex;align-items:center;gap:2px}
 .chip.alert{border-color:rgba(245,158,11,.34);background:rgba(245,158,11,.10);color:var(--amber)}
+.chip.livebtn{background:#0071e3;border-color:#0071e3;color:#fff;font-weight:800;text-decoration:none;
+  box-shadow:0 2px 10px rgba(0,113,227,.28)}
+.chip.livebtn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round}
+.chip.livebtn:hover{background:#0a7cf0;border-color:#0a7cf0}
+.chip.livebtn:active{transform:scale(.98)}
 .chip.alert .cnt{background:var(--amber);color:#1B1300;border-radius:99px;padding:0 6px;font-size:10.5px;font-weight:800}
 .tgl{display:inline-flex;background:var(--card2);border:1px solid var(--border);border-radius:12px;overflow:hidden}
 .tgl button{padding:8px 10px;font-size:11.5px;font-weight:800;color:var(--muted);min-width:34px}
@@ -236,9 +241,13 @@ footer b{color:var(--muted);font-weight:700}
   .clockrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
   .clockrow .chip{justify-content:center}
   .ctrlrow{justify-content:space-between;gap:8px;flex-wrap:wrap}
-  .ctrlrow .chip.alert{flex:1 1 auto;justify-content:center}
+  .ctrlrow .chip.alert{flex:0 0 auto;justify-content:center}
+  .ctrlrow .chip.livebtn{flex:1 1 auto;justify-content:center;padding:7px 10px;font-size:11.5px}
+  .ctrlrow .chip.livebtn svg{width:14px;height:14px}
   .ctrlrow{gap:6px}
-  .ctrlrow .chip.alert{padding:7px 9px;font-size:11px}
+  .ctrlrow .chip.alert{padding:7px 8px;font-size:11px}
+  .ctrlrow .chip.alert span[data-ar]{display:none}
+  .ctrlrow .chip.alert{min-width:38px}
   .tgl button{min-width:26px;padding:7px 6px}
   .tgl.ts button{min-width:22px;padding:7px 3px;font-size:10.5px}
   .ctrlrow .iconbtn{width:28px;height:28px;border-radius:10px}
@@ -408,11 +417,14 @@ html[data-theme="light"] .ideas{background:#fff}
 .ordreset{width:24px;height:24px;border-radius:8px;border:1px solid var(--border);background:var(--card2);
   color:var(--muted);font-size:13px;line-height:1;cursor:pointer;padding:0;margin-inline-start:6px}
 .ordreset:hover{color:var(--cyan);border-color:rgba(0,210,255,.32)}
-.livelink{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;margin-inline-start:8px;
-  border:1px solid rgba(0,210,255,.35);background:rgba(0,210,255,.12);color:var(--cyan);
-  font:800 10.5px/1 Tajawal,system-ui,sans-serif;text-decoration:none;white-space:nowrap}
-.livelink:hover{background:rgba(0,210,255,.2)}
-html[data-ts] .livelink{font-size:calc(10.5px * var(--ts))}
+.livelink{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;margin-inline-start:8px;
+  border:1px solid #0071e3;background:#0071e3;color:#fff;
+  font:800 12px/1 Tajawal,system-ui,sans-serif;text-decoration:none;white-space:nowrap;
+  box-shadow:0 2px 10px rgba(0,113,227,.28)}
+.livelink svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round}
+.livelink:hover{background:#0a7cf0;border-color:#0a7cf0}
+.livelink:active{transform:scale(.98)}
+html[data-ts] .livelink{font-size:calc(12px * var(--ts))}
 @media(max-width:430px){
   .appsgrid{gap:8px}
   .appsgrid .card{padding:26px 10px 10px}
@@ -467,6 +479,9 @@ html[data-ts] .livelink{font-size:calc(10.5px * var(--ts))}
         <span data-ar="بحث فوري في كل الأدوات" data-en="Search every tool">بحث فوري في كل الأدوات</span><kbd>Ctrl K</kbd>
       </button>
       <div class="ctrlrow">
+      <a class="chip livebtn" id="openLive" href="live.html" aria-label="بيانات حيّة">
+        <svg viewBox="0 0 24 24"><path d="M4 19V5"></path><path d="M4 19h16"></path><path d="M8 16v-5"></path><path d="M12.5 16V8"></path><path d="M17 16v-3"></path></svg>
+        <span data-ar="بيانات حيّة" data-en="Live data">بيانات حيّة</span></a>
       <button class="chip alert" id="openPanel" aria-label="التنبيهات">
         <svg viewBox="0 0 24 24"><path d="M12 4.5a5.5 5.5 0 0 0-5.5 5.5v3.2L5 17h14l-1.5-3.8V10A5.5 5.5 0 0 0 12 4.5Z"></path><path d="M9.7 19.4a2.4 2.4 0 0 0 4.6 0"></path></svg>
         <span data-ar="التنبيهات" data-en="Alerts">التنبيهات</span><span class="cnt" id="alertCount">0</span></button>
@@ -778,7 +793,7 @@ html[data-ts] .livelink{font-size:calc(10.5px * var(--ts))}
     }).join("");
     wrap.innerHTML = '<section class="sec" id="appsDirect"><div class="sechead"><h2>'+
       esc(t("التطبيقات الشغالة","Working apps"))+'</h2><span class="n">'+list.length+'</span><span class="ln"></span>'+
-      '<a class="livelink" href="live.html" title="بيانات حيّة من مصادر مجانية">بيانات حيّة</a><button type="button" class="ordreset" id="appsReset" title="رجّع الترتيب الأصلي" aria-label="رجّع الترتيب الأصلي">↺</button></div>'+
+      '<a class="livelink" href="live.html" title="بيانات حيّة من مصادر مجانية"><svg viewBox="0 0 24 24"><path d="M4 19V5"></path><path d="M4 19h16"></path><path d="M8 16v-5"></path><path d="M12.5 16V8"></path><path d="M17 16v-3"></path></svg>بيانات حيّة</a><button type="button" class="ordreset" id="appsReset" title="رجّع الترتيب الأصلي" aria-label="رجّع الترتيب الأصلي">↺</button></div>'+
       '<div class="appsgrid" id="appsGrid">'+cards+'</div></section>';
     bindAppsDrag();
     var rs = $("appsReset");
