@@ -421,10 +421,11 @@ html[data-theme="light"] .ideas{background:#fff}
   </section>
 
   <div class="focus" id="focusRow" hidden></div>
-  <div id="ideasDayWrap"></div>
+  <div id="appsDirectWrap"></div>
   <div id="sections"></div>
   <div id="archiveWrap"></div>
   <div id="hiddenWrap"></div>
+  <div id="ideasDayWrap"></div>
 
   <footer>
     <span>Design by Khaled Eltony · <span data-ar="مدعوم بوكيل الذكاء الاصطناعي ٢٠٢٦" data-en="Powered by the AI agent 2026">مدعوم بوكيل الذكاء الاصطناعي ٢٠٢٦</span></span>
@@ -647,6 +648,45 @@ html[data-theme="light"] .ideas{background:#fff}
       '<div class="foot"><span id="upd-'+esc(card.id)+'">'+esc(lastUpd(first))+'</span>'+
       '<a class="go" id="act-'+esc(card.id)+'" href="'+esc(first.entry_url)+'" target="_blank" rel="noopener">'+
       esc(t(first.action_label_ar,first.action_label_en))+' ‹</a></div></div></div>';
+  }
+
+  /* ---------- كل التطبيقات الشغالة — كارت لكل تطبيق ولينك مباشر ---------- */
+  var APPPRIO = ["stock-movement-live","shipments-report","stock-balances","sap-codes","overtime-app",
+                 "salary-calculator","warehouse-dashboard-excel","overtime-excel","calendar-prayer",
+                 "projects-map","github-report"];
+  function appUses(){ try{ return JSON.parse(localStorage.getItem("kp-app-uses")||"{}"); }catch(e){ return {}; } }
+  function appUse(id){ var u=appUses(); u[id]=(u[id]||0)+1; try{ localStorage.setItem("kp-app-uses", JSON.stringify(u)); }catch(e){} }
+  function renderAppsDirect(){
+    var wrap = $("appsDirectWrap"); if(!wrap) return;
+    var m = state.manifest;
+    if(!m || !m.systems){ wrap.innerHTML=""; return; }
+    var uses = appUses(), seen = {}, list = [];
+    m.systems.forEach(function(s){
+      if(!s || !s.entry_url || seen[s.id]) return;
+      if(s.status === "draft" || isHidden(s.id)) return;
+      seen[s.id]=1; list.push(s);
+    });
+    list.sort(function(a,b){
+      var ua=uses[a.id]||0, ub=uses[b.id]||0; if(ua!==ub) return ub-ua;
+      var ia=APPPRIO.indexOf(a.id), ib=APPPRIO.indexOf(b.id);
+      if(ia<0) ia=99; if(ib<0) ib=99; return ia-ib;
+    });
+    if(!list.length){ wrap.innerHTML=""; return; }
+    var cards = list.map(function(s){
+      return '<a class="card appdirect" href="'+esc(s.entry_url)+'" target="_blank" rel="noopener" data-app="'+esc(s.id)+'">'+
+        '<div class="ch">'+icon(s.icon,s.tone)+'<div class="rt">'+statusTag(s.status)+'</div></div>'+
+        '<h3>'+esc(t(s.name_ar,s.name_en))+'</h3>'+
+        '<p>'+esc(t(s.desc_ar,s.desc_en))+'</p>'+
+        '<div class="foot"><span class="meta">'+esc(s.code||s.id)+'</span>'+
+        '<span class="go">'+esc(t(s.action_label_ar||"افتح",s.action_label_en||"Open"))+' ‹</span></div></a>';
+    }).join("");
+    wrap.innerHTML = '<section class="sec" id="appsDirect"><div class="sechead"><h2>'+
+      esc(t("التطبيقات الشغالة","Working apps"))+'</h2><span class="n">'+list.length+'</span><span class="ln"></span></div>'+
+      '<div class="g3">'+cards+'</div></section>';
+    wrap.onclick = function(ev){
+      var a = ev.target && ev.target.closest ? ev.target.closest("a.appdirect") : null;
+      if(a && a.getAttribute("data-app")) appUse(a.getAttribute("data-app"));
+    };
   }
 
   function renderSections(){
@@ -1034,7 +1074,7 @@ html[data-theme="light"] .ideas{background:#fff}
   }
 
   function renderAll(){
-    renderSections(); renderAlerts(); renderArchive(); renderFocus();
+    renderAppsDirect(); renderSections(); renderAlerts(); renderArchive(); renderFocus();
     renderMeta(); renderRates();
   }
 
@@ -1046,7 +1086,7 @@ html[data-theme="light"] .ideas{background:#fff}
     {t:"Public APIs", d:"قائمة واجهات برمجية مجانية تلاقى منها حاجة لمشروعك الجاى.", u:"https://github.com/public-apis/public-apis"},
     {t:"اتعلم بالبناء", d:"اتعلم البرمجة ببناء نسخة بسيطة من أداة انت بتستخدمها كل يوم."},
     {t:"كتب عربية + SQL", d:"كتب برمجة بالعربى وكورس «اتعلم SQL من الصفر» — اللينك فى بايو صاحب الفيديو."},
-    {t:"المشرحة", tag:"فكرتك", u:"mashraha.html", d:"شبكة بصرية لمكونات أى تطبيق تختاره: كل شاشة وكل زرار وكل لينك وعلاقته بالتانى، تعرف منها البرنامج من غير ما تفتحه."}
+    {t:"المشرحة", tag:"فكرتك", soon:true, d:"شبكة بصرية لمكونات أى تطبيق تختاره: كل شاشة وكل زرار وكل لينك وعلاقته بالتانى، تعرف منها البرنامج من غير ما تفتحه."}
   ];
   function renderIdeas(){
     var box = document.getElementById("ideasList"); if(!box) return;
