@@ -10,8 +10,8 @@
 var d=s?s==='dark':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
 document.documentElement.setAttribute('data-theme',d?'dark':'light')})();</script>
 <style>
-:root{--bg:#F2F2F7;--card:#fff;--label:#1d1d1f;--muted:#6e6e73;--sep:rgba(60,60,67,.14);--fill:rgba(120,120,128,.12);--blue:#0071e3;--green:#1a7f37;--orange:#a25b00;--purple:#8944ab}
-html[data-theme="dark"]{--bg:#000;--card:#1C1C1E;--label:#fff;--muted:#98989d;--sep:rgba(120,120,128,.32);--fill:rgba(120,120,128,.24);--blue:#0A84FF;--green:#30d158;--orange:#ff9f0a;--purple:#bf5af2}
+:root{--bg:#F2F2F7;--card:#fff;--label:#1d1d1f;--muted:#6e6e73;--sep:rgba(60,60,67,.14);--fill:rgba(120,120,128,.12);--blue:#0071e3;--green:#1a7f37;--orange:#a25b00;--purple:#8944ab;--amber:#b25000;--amberFill:rgba(255,149,0,.14);--amberLine:rgba(255,149,0,.5)}
+html[data-theme="dark"]{--bg:#000;--card:#1C1C1E;--label:#fff;--muted:#98989d;--sep:rgba(120,120,128,.32);--fill:rgba(120,120,128,.24);--blue:#0A84FF;--green:#30d158;--orange:#ff9f0a;--purple:#bf5af2;--amber:#ffb340;--amberFill:rgba(255,159,10,.18);--amberLine:rgba(255,159,10,.55)}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--label);font-family:'Tajawal',-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1240px;margin:0 auto;padding:16px 14px 40px}
@@ -38,24 +38,30 @@ summary{cursor:pointer;font-weight:800;font-size:14px;padding:12px 0}
 .seg{display:flex;background:var(--fill);border-radius:12px;padding:3px;gap:2px}
 .seg button{background:transparent;border-radius:9px;padding:8px 12px;font-size:13px;font-weight:800;white-space:nowrap}
 .seg button[aria-pressed="true"]{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.2);color:var(--blue)}
+#kind button[data-v="pinned"]{color:var(--muted)}
+#kind button[data-v="pinned"][aria-pressed="true"]{background:var(--amberFill);color:var(--amber);box-shadow:inset 0 0 0 1px var(--amberLine)}
 #q,#cat{height:42px;border-radius:12px;border:1px solid var(--sep);background:var(--card);padding:0 12px;font-size:16px;min-width:0}
 #q{flex:1 1 260px}
 #cat{flex:0 1 280px}
 #count{font-size:12.5px;color:var(--muted);font-weight:800;margin:0 2px 8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
 .api{background:var(--card);border:1px solid var(--sep);border-radius:16px;padding:12px 13px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.api.pinned{border-color:var(--amberLine);background:linear-gradient(180deg,var(--amberFill),transparent 46%),var(--card)}
 .api a.n{direction:ltr;text-align:right;unicode-bidi:plaintext;font-weight:800;font-size:15px;color:var(--blue);text-decoration:none;overflow-wrap:anywhere}
-.api p{margin:0;direction:ltr;text-align:left;font-size:13px;line-height:1.55;overflow-wrap:anywhere;flex:1}
+.api p{margin:0;font-size:13.5px;line-height:1.7;overflow-wrap:anywhere;flex:1;direction:rtl;text-align:right}
+.api p.en{direction:ltr;text-align:left;font-size:12.5px;line-height:1.55;color:var(--muted)}
 .tags{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
 .tag{font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;background:var(--fill);color:var(--muted)}
 .tag.no{color:var(--green)}.tag.key{color:var(--orange)}.tag.oauth{color:var(--purple)}
-.tr{margin-inline-start:auto;font-size:11.5px;font-weight:800;color:var(--blue);text-decoration:none;padding:3px 0}
+.pin{font-size:11px;font-weight:800;border-radius:999px;padding:4px 10px;background:var(--fill);color:var(--muted)}
+.pin.on{background:var(--amberFill);color:var(--amber);box-shadow:inset 0 0 0 1px var(--amberLine)}
+.en{font-size:11px;font-weight:800;color:var(--blue);background:transparent;padding:4px 4px;text-decoration:underline}
 #more{display:block;margin:16px auto 0;background:var(--blue);color:#fff;border-radius:999px;padding:12px 28px;font-size:14px;font-weight:800}
 #more[hidden]{display:none}
-.empty{text-align:center;color:var(--muted);padding:24px;font-weight:700}
+.empty{text-align:center;color:var(--muted);padding:24px;font-weight:700;line-height:1.9}
 footer{margin-top:24px;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.9}
 footer a{color:var(--blue)}
-@media(max-width:600px){.wrap{padding:12px 10px 32px}h1{font-size:17px}.stats{grid-template-columns:repeat(2,1fr)}.seg{width:100%}.seg button{flex:1;padding:8px 4px}#cat{flex:1 1 100%}#q{flex:1 1 100%}.bar{position:static}.grid{grid-template-columns:1fr}}
+@media(max-width:600px){.wrap{padding:12px 10px 32px}h1{font-size:17px}.stats{grid-template-columns:repeat(2,1fr)}.seg{width:100%}.seg button{flex:1;padding:8px 3px;font-size:12px}#cat{flex:1 1 100%}#q{flex:1 1 100%}.bar{position:static}.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -67,10 +73,11 @@ footer a{color:var(--blue)}
     <button id="themeBtn" aria-label="تبديل الوضع">◐</button>
   </div>
   <div class="stats" id="stats"></div>
-  <p class="note"><b>المصدر مايذكرش الأسعار.</b> «من غير مفتاح» معناها إنك تستخدمها من غير مفتاح ولا تسجيل دخول، و«محتاجة مفتاح» مش معناها إنها بفلوس. السعر وحدود الاستخدام تتأكد منهم من موقع كل API. الوصف مكتوب بالإنجليزي زي المصدر، وتحت كل كارت زرار «ترجمة».</p>
+  <p class="note"><b>الترجمة عربي آلية</b> (Google Translate) ومسجّلة جوّه الملف، فالوصف بيظهر عربي على طول. زرار <b>EN</b> على كل كارت بيرجّع الوصف الإنجليزي الأصلي.
+  <b>المصدر مايذكرش الأسعار.</b> «من غير مفتاح» معناها إنك تستخدمها من غير مفتاح ولا تسجيل دخول، و«محتاجة مفتاح» مش معناها إنها بفلوس. السعر وحدود الاستخدام تتأكد منهم من موقع كل API.</p>
   <details id="catBox"><summary>الإجمالي لكل قسم</summary><div class="cats" id="cats"></div></details>
   <div class="bar">
-    <div class="seg" id="kind"><button data-v="apis" aria-pressed="true">واجهات APIs</button><button data-v="mcp" aria-pressed="false">خوادم MCP</button></div>
+    <div class="seg" id="kind"><button data-v="apis" aria-pressed="true">واجهات APIs</button><button data-v="mcp" aria-pressed="false">خوادم MCP</button><button data-v="pinned" aria-pressed="false" id="kindPinned">★ مثبت بالفعل</button></div>
     <input id="q" type="search" placeholder="ابحث بالاسم أو الوصف… (مثلاً weather أو صحة)" aria-label="بحث">
     <select id="cat" aria-label="القسم"></select>
     <div class="seg" id="auth"><button data-v="" aria-pressed="true">الكل</button><button data-v="no" aria-pressed="false">من غير مفتاح</button><button data-v="key" aria-pressed="false">محتاجة مفتاح</button><button data-v="oauth" aria-pressed="false">تسجيل OAuth</button></div>
@@ -85,51 +92,96 @@ footer a{color:var(--blue)}
 var AR={"Animals":"حيوانات","Anime":"أنمي","Anti-Malware":"مكافحة البرمجيات الخبيثة","Art & Design":"فن وتصميم","Authentication & Authorization":"تسجيل الدخول والصلاحيات","Blockchain":"بلوكتشين","Books":"كتب","Business":"أعمال","Calendar":"تقويم ومناسبات","Cloud Storage & File Sharing":"تخزين سحابي ومشاركة ملفات","Continuous Integration":"التكامل المستمر","Cryptocurrency":"عملات رقمية","Currency Exchange":"أسعار العملات","Data Validation":"التحقق من البيانات","Development":"أدوات المطورين","Dictionaries":"قواميس","Documents & Productivity":"مستندات وإنتاجية","Email":"البريد الإلكتروني","Entertainment":"ترفيه","Environment":"البيئة","Events":"الفعاليات","Finance":"المال والأسواق","Food & Drink":"أكل وشرب","Games & Comics":"ألعاب وكوميكس","Geocoding":"الخرائط والمواقع","Government":"بيانات حكومية","Health":"الصحة","Jobs":"الوظائف","Machine Learning":"الذكاء الاصطناعي","Music":"موسيقى","News":"أخبار","Open Data":"بيانات مفتوحة","Open Source Projects":"مشاريع مفتوحة المصدر","Patent":"براءات الاختراع","Personality":"اقتباسات وشخصية","Phone":"الهاتف","Photography":"الصور","Programming":"البرمجة","Science & Math":"علوم ورياضيات","Security":"الأمان","Shopping":"التسوق","Social":"التواصل الاجتماعي","Sports & Fitness":"رياضة ولياقة","Test Data":"بيانات تجريبية","Text Analysis":"تحليل النصوص","Tracking":"تتبع الشحنات","Transportation":"النقل والمواصلات","URL Shorteners":"اختصار الروابط","Vehicle":"السيارات","Video":"الفيديو","Weather":"الطقس"};
 function $(i){return document.getElementById(i)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-var D, kind='apis', auth='', PAGE=60, shown=PAGE, hits=[];
+var D, ARD={}, view='apis', auth='', PAGE=60, shown=PAGE, hits=[];
+var LSPIN='kp-apis-pins';
+function pins(){try{var a=JSON.parse(localStorage.getItem(LSPIN)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
+function savePins(a){try{localStorage.setItem(LSPIN,JSON.stringify(a))}catch(e){}}
+function pid(x){return x[1]+' | '+x[0]}
+function isPinned(x){return pins().indexOf(pid(x))>-1}
+function togglePin(x){var a=pins(),i=a.indexOf(pid(x));if(i>-1)a.splice(i,1);else a.push(pid(x));savePins(a);return i===-1}
+function isApi(x){return x.length>=7}
+function items(){return view==='apis'?D.apis:view==='mcp'?D.mcp:D.apis.concat(D.mcp||[])}
+function au(x){return isApi(x)?x[4]:x[3]}
 function group(a){return (a==='No'||a==='User-Agent')?'no':(a==='OAuth'?'oauth':'key')}
 function label(a){var g=group(a);return g==='no'?(a==='No'?'من غير مفتاح':'من غير مفتاح (User-Agent)'):g==='oauth'?'تسجيل OAuth':'محتاجة مفتاح'}
-function items(){return kind==='apis'?D.apis:D.mcp}
-function au(x){return kind==='apis'?x[4]:x[3]}
 function pct(n,t){return t?Math.round(n*1000/t)/10:0}
 function match(){
   var q=$('q').value.trim().toLowerCase(), c=$('cat').value;
   hits=items().filter(function(x){
+    if(view==='pinned' && !isPinned(x)) return false;
     if(auth && group(au(x))!==auth) return false;
-    if(kind==='apis' && c && x[3]!==c) return false;
+    if(view!=='pinned' && isApi(x) && c && x[3]!==c) return false;
     if(!q) return true;
-    var s=x[0]+' '+x[2]+(kind==='apis'?' '+x[3]+' '+AR[x[3]]:'');
+    var s=x[0]+' '+x[2]+' '+(ARD[x[2]]||'');
+    if(isApi(x)) s+=' '+x[3]+' '+(AR[x[3]]||'');
     return s.toLowerCase().indexOf(q)>-1;
   });
 }
 function card(x){
-  var d=el('article','api'), a=el('a','n',x[0]); a.href=x[1]; a.target='_blank'; a.rel='noopener noreferrer';
-  d.appendChild(a); d.appendChild(el('p','',x[2]));
-  var t=el('div','tags'), g=group(au(x));
+  var arT=ARD[x[2]]||'';
+  var d=el('article','api'+(isPinned(x)?' pinned':''));
+  var a=el('a','n',x[0]); a.href=x[1]; a.target='_blank'; a.rel='noopener noreferrer';
+  d.appendChild(a);
+  var p=el('p',arT?'':'en'); p.textContent=arT||x[2];
+  d.appendChild(p);
+  var t=el('div','tags');
+  var pb=el('button','pin'+(isPinned(x)?' on':'')); pb.type='button'; pb.textContent=isPinned(x)?'★ مثبّت':'☆ ثبّت';
+  pb.onclick=function(){
+    var now=togglePin(x);
+    pb.textContent=now?'★ مثبّت':'☆ ثبّت';
+    pb.className='pin'+(now?' on':'');
+    d.className='api'+(now?' pinned':'');
+    syncPin();
+    if(view==='pinned'&&!now){match();draw();}
+  };
+  t.appendChild(pb);
+  if(arT){
+    var eb=el('button','en','EN'); eb.type='button'; eb.title='الوصف الإنجليزي الأصلي';
+    eb.onclick=function(){
+      if(p.classList.contains('en')){p.className='';p.textContent=arT;eb.textContent='EN';}
+      else{p.className='en';p.textContent=x[2];eb.textContent='عربي';}
+    };
+    t.appendChild(eb);
+  }
+  var g=group(au(x));
   t.appendChild(el('span','tag '+g,label(au(x))));
-  if(kind==='apis'){
+  if(isApi(x)){
     t.appendChild(el('span','tag',AR[x[3]]||x[3]));
-    t.appendChild(el('span','tag','HTTPS: '+(x[5]==='Yes'?'آه':'لأ')));
-    t.appendChild(el('span','tag','CORS: '+(x[6]==='Yes'?'آه':x[6]==='No'?'لأ':'غير معروف')));
+    t.appendChild(el('span','tag','HTTPS '+(x[5]==='Yes'?'✓':'✗')));
+    t.appendChild(el('span','tag','CORS '+(x[6]==='Yes'?'✓':x[6]==='No'?'✗':'؟')));
   } else t.appendChild(el('span','tag',x[4]));
-  var tr=el('a','tr','ترجمة'); tr.href='https://translate.google.com/?sl=en&tl=ar&op=translate&text='+encodeURIComponent(x[2]); tr.target='_blank'; tr.rel='noopener noreferrer';
-  t.appendChild(tr); d.appendChild(t); return d;
+  d.appendChild(t); return d;
+}
+function emptyText(){
+  if(view==='pinned') return 'مفيش حاجة مثبتة لسه. دوس «☆ ثبّت» على أي كارت وهتلاقيه هنا.';
+  return 'مفيش نتائج. جرّب كلمة إنجليزي أو عربي، أو شيل الفلتر.';
 }
 function draw(){
   var L=$('list'); L.textContent='';
   hits.slice(0,shown).forEach(function(x){L.appendChild(card(x))});
-  if(!hits.length) L.appendChild(el('div','empty','مفيش نتائج. جرّب كلمة إنجليزي أو شيل الفلتر.'));
-  $('count').textContent=hits.length+' نتيجة'+(hits.length>shown?' · معروض '+shown:'');
+  if(!hits.length) L.appendChild(el('div','empty',emptyText()));
+  $('count').textContent=(view==='pinned'?hits.length+' مثبتة':hits.length+' نتيجة')+(hits.length>shown?' · معروض '+shown:'');
   $('more').hidden=hits.length<=shown;
 }
 function run(){shown=PAGE;match();draw()}
 function press(id,b){Array.prototype.forEach.call($(id).children,function(x){x.setAttribute('aria-pressed',x===b)})}
+function syncPin(){
+  var n=pins().length;
+  $('kindPinned').textContent=(n?'★ مثبت بالفعل ('+n+')':'★ مثبت بالفعل');
+  if(view==='pinned') stats();
+}
 function stats(){
-  var all=items(), t=all.length, n={no:0,key:0,oauth:0};
-  all.forEach(function(x){n[group(au(x))]++});
   var S=$('stats'); S.textContent='';
-  [[t,kind==='apis'?'واجهة APIs':'خادم MCP'],[pct(n.no,t)+'%','من غير مفتاح ('+n.no+')'],[pct(n.key,t)+'%','محتاجة مفتاح ('+n.key+')'],[pct(n.oauth,t)+'%','تسجيل OAuth ('+n.oauth+')']].forEach(function(s){
-    var d=el('div','stat'); d.appendChild(el('b','',s[0])); d.appendChild(el('span','',s[1])); S.appendChild(d)});
-  $('cat').hidden=$('catBox').hidden=kind!=='apis';
+  var rows;
+  if(view==='pinned'){
+    rows=[[pins().length,'مثبتة عندك'],[D.apis.length+(D.mcp?D.mcp.length:0),'إجمالي الواجهات والخوادم']];
+  } else {
+    var all=items(), t=all.length, n={no:0,key:0,oauth:0};
+    all.forEach(function(x){n[group(au(x))]++});
+    rows=[[t,view==='apis'?'واجهة APIs':'خادم MCP'],[pct(n.no,t)+'%','من غير مفتاح ('+n.no+')'],[pct(n.key,t)+'%','محتاجة مفتاح ('+n.key+')'],[pct(n.oauth,t)+'%','تسجيل OAuth ('+n.oauth+')']];
+  }
+  rows.forEach(function(s){var d=el('div','stat');d.appendChild(el('b','',s[0]));d.appendChild(el('span','',s[1]));S.appendChild(d)});
+  $('cat').hidden=$('catBox').hidden=view!=='apis';
 }
 function cats(){
   var m={}; D.apis.forEach(function(x){var c=m[x[3]]||(m[x[3]]={t:0,n:0});c.t++;if(group(x[4])==='no')c.n++});
@@ -145,16 +197,27 @@ function cats(){
   $('catBox').querySelector('summary').textContent='الإجمالي لكل قسم ('+keys.length+' قسم)';
 }
 $('themeBtn').onclick=function(){var r=document.documentElement,n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('kp-theme',n)}catch(e){}};
-fetch('apis.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
-  D=j; cats(); stats(); run();
-  $('sub').textContent='من قائمة Public APIs · نسخة '+j.date;
-  var f=$('foot'); f.textContent='البيانات من جداول ';
-  var a=el('a','','Public APIs على GitHub'); a.href=j.source; a.target='_blank'; a.rel='noopener noreferrer'; f.appendChild(a);
-  f.appendChild(document.createTextNode(' (نسخة '+j.date+'، commit '+j.commit+'). نسخة ثابتة، مش بتتحدث لوحدها. إعلان الراعي في أول القائمة مش محسوب.'));
-  $('q').oninput=run; $('cat').onchange=run; $('more').onclick=function(){shown+=PAGE;draw()};
-  $('auth').onclick=function(e){var b=e.target.closest('button');if(!b)return;auth=b.dataset.v;press('auth',b);run()};
-  $('kind').onclick=function(e){var b=e.target.closest('button');if(!b)return;kind=b.dataset.v;press('kind',b);stats();run()};
-}).catch(function(){$('count').textContent='القائمة ماتحمّلتش. اعمل ريفرش.'});
+function boot(j){
+  D=j;
+  var arLoad=fetch('apis-ar.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(a){ARD=a||{}}).catch(function(){ARD={}});
+  arLoad.then(function(){
+    cats(); stats(); run(); syncPin();
+    $('sub').textContent='من قائمة Public APIs · نسخة '+j.date+' · الوصف مترجم عربي';
+    var f=$('foot'); f.textContent='البيانات من جداول ';
+    var a=el('a','','Public APIs على GitHub'); a.href=j.source; a.target='_blank'; a.rel='noopener noreferrer'; f.appendChild(a);
+    f.appendChild(document.createTextNode(' (نسخة '+j.date+'، commit '+j.commit+'). الترجمة العربية آلية بـ Google Translate. نسخة ثابتة، مش بتتحدث لوحدها. إعلان الراعي في أول القائمة مش محسوب.'));
+    $('q').oninput=run; $('cat').onchange=run; $('more').onclick=function(){shown+=PAGE;draw()};
+    $('auth').onclick=function(e){var b=e.target.closest('button');if(!b)return;auth=b.dataset.v;press('auth',b);run()};
+    $('kind').onclick=function(e){
+      var b=e.target.closest('button');if(!b)return;
+      view=b.dataset.v; press('kind',b);
+      if(view==='pinned'){ $('cat').value=''; }
+      stats(); run(); syncPin();
+    };
+  });
+}
+fetch('apis.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(boot)
+.catch(function(){$('count').textContent='القائمة ماتحمّلتش. اعمل ريفرش.'});
 })();
 </script>
 </body>
