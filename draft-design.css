@@ -82,7 +82,7 @@ html[data-theme="dark"]{
 /* ---------- 3) الأساس ---------- */
 html{-webkit-text-size-adjust:100%}
 body{
-  font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","SF Pro Text","Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+  font-family:'Tajawal',-apple-system,BlinkMacSystemFont,"SF Arabic","SF Pro Text","Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;
   -webkit-font-smoothing:antialiased;
   font-variant-numeric:tabular-nums;
   transition:background .22s ease,color .22s ease;
@@ -174,7 +174,7 @@ td,th{border-color:var(--kpd-line) !important}
 #draftbadge{
   position:fixed;bottom:calc(10px + var(--kpd-bar,0px) + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);
   z-index:2147483001;background:#ff9f0a;color:#1d1d1f;
-  font:800 10.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;
+  font:800 10.5px/1 'Tajawal',-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;
   padding:5px 10px;border-radius:999px;opacity:.94;pointer-events:none;
   box-shadow:0 2px 8px rgba(0,0,0,.18);
 }
