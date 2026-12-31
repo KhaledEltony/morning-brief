@@ -82,9 +82,6 @@ html[data-theme="light"] .top{background:linear-gradient(150deg,#fff,rgba(255,25
 .tgl.ts button{min-width:30px;padding:8px 6px;font-size:11px;letter-spacing:-.2px}
 .tgl.ts button:disabled{opacity:.35;cursor:default}
 :root{--ts:1}
-html[data-ts] .brand h1{font-size:calc(20px * var(--ts))}
-html[data-ts] .brand .sub{font-size:calc(12px * var(--ts))}
-html[data-ts] .brand .live{font-size:calc(11.5px * var(--ts))}
 html[data-ts] .chip{font-size:calc(12px * var(--ts))}
 html[data-ts] .chip .lb{font-size:calc(11px * var(--ts))}
 html[data-ts] .searchbtn{font-size:calc(12px * var(--ts))}
@@ -120,6 +117,15 @@ html[data-ts] .pray .k{font-size:calc(8.5px * var(--ts))}
 .mk .v small{font-size:10px;font-weight:700;color:var(--dim)}
 .mk .t{font-size:9.5px;font-weight:600;color:var(--dim)}
 .mk.na .v{color:var(--dim);font-size:14px}
+/* ---- big date + clocks card ---- */
+.daycard{display:grid;grid-template-columns:1.3fr .85fr .85fr;gap:10px;margin:14px 0 6px;
+  padding:15px 18px;border-radius:20px;border:1px solid var(--border);background:var(--glass);overflow:hidden}
+.dc{display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}
+.dc .dl{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.3px}
+.dc b{font-size:23px;font-weight:800;letter-spacing:-.5px;line-height:1.25;font-variant-numeric:tabular-nums}
+.dc .dh{font-size:10.5px;font-weight:600;color:var(--dim)}
+.dc.clk{border-inline-start:1px solid var(--border);padding-inline-start:16px}
+.dc.clk b{font-size:38px;letter-spacing:-1.6px;white-space:nowrap;line-height:1.1}
 
 /* ============ SECTIONS + CARDS ============ */
 .sec{margin-top:22px}
@@ -243,6 +249,12 @@ footer b{color:var(--muted);font-weight:700}
   .card{min-height:0;padding:14px}
   footer{flex-direction:column;align-items:flex-start;gap:8px}
   .crumb{order:3}
+  .daycard{grid-template-columns:1fr 1fr;gap:9px 12px;padding:13px 14px;border-radius:18px}
+  .daycard .dc.date{grid-column:1/-1;padding-bottom:9px;border-bottom:1px solid var(--border)}
+  .dc b{font-size:17px}
+  .dc.clk{border-inline-start:0;padding-inline-start:0}
+  .dc.clk + .dc.clk{border-inline-start:1px solid var(--border);padding-inline-start:12px}
+  .dc.clk b{font-size:28px;letter-spacing:-.9px}
   .strip{gap:8px}
   .mk{padding:9px 11px}
   .mk .v{font-size:15px}
@@ -406,6 +418,17 @@ html[data-theme="light"] .ideas{background:#fff}
   .appsgrid .card p{font-size:10.5px;line-height:1.45}
   .appsgrid .card .foot{font-size:9.5px}
 }
+@media(min-width:1180px){
+  .appsgrid{grid-template-columns:repeat(6,1fr);gap:9px}
+  .appsgrid .card{padding:24px 9px 9px}
+  html[data-ts] .appsgrid .card h3{font-size:calc(12.5px * var(--ts))}
+  html[data-ts] .appsgrid .card p{font-size:calc(10.5px * var(--ts))}
+  html[data-ts] .appsgrid .card .foot{font-size:calc(9.5px * var(--ts))}
+  .appsgrid .card p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .appsgrid .card h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .appsgrid .card .dragh{top:5px;left:6px;width:20px;height:20px;font-size:13px;border-radius:6px}
+  .appsgrid .card .ch .rt{font-size:9px;padding:2px 5px}
+}
 @media(max-width:760px){.ideaGrid{grid-template-columns:1fr}}
 .idc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:11px 12px;display:flex;flex-direction:column;gap:5px}
 .idc .top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -439,12 +462,6 @@ html[data-theme="light"] .ideas{background:#fff}
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"></circle><path d="M16 16l4 4"></path></svg>
         <span data-ar="بحث فوري في كل الأدوات" data-en="Search every tool">بحث فوري في كل الأدوات</span><kbd>Ctrl K</kbd>
       </button>
-      <div class="clockrow">
-      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"></circle><path d="M12 7.6V12l3 1.8"></path></svg>
-        <span class="lb" data-ar="بغداد" data-en="Baghdad">بغداد</span><b id="clkB">—</b></span>
-      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"></circle><path d="M12 7.6V12l3 1.8"></path></svg>
-        <span class="lb" data-ar="القاهرة" data-en="Cairo">القاهرة</span><b id="clkC">—</b></span>
-      </div>
       <div class="ctrlrow">
       <button class="chip alert" id="openPanel" aria-label="التنبيهات">
         <svg viewBox="0 0 24 24"><path d="M12 4.5a5.5 5.5 0 0 0-5.5 5.5v3.2L5 17h14l-1.5-3.8V10A5.5 5.5 0 0 0 12 4.5Z"></path><path d="M9.7 19.4a2.4 2.4 0 0 0 4.6 0"></path></svg>
@@ -465,18 +482,24 @@ html[data-theme="light"] .ideas{background:#fff}
     </div>
   </header>
 
-  <section class="strip" aria-label="أرقام اليوم">
-    <div class="mk" id="mkIq"><span class="l" data-ar="دولار العراق · سوق" data-en="Iraq USD · market">دولار العراق · سوق</span>
-      <span class="v"><span id="mkIqVal">—</span><small>د.ع</small></span><span class="t" id="mkIqNote">—</span></div>
-    <div class="mk" id="mkEg"><span class="l" data-ar="دولار مصر" data-en="Egypt USD">دولار مصر</span>
-      <span class="v"><span id="mkEgVal">—</span><small>ج.م</small></span><span class="t" id="mkEgNote">—</span></div>
-    <div class="mk" id="mkGold"><span class="l" data-ar="الذهب عيار ٢١ · جرام" data-en="Gold 21k · gram">الذهب عيار ٢١ · جرام</span>
-      <span class="v"><span id="mkGoldVal">—</span><small>ج.م</small></span><span class="t" id="mkGoldNote">—</span></div>
-    <div class="mk"><span class="l" data-ar="التاريخ" data-en="Date">التاريخ</span>
-      <span class="v" style="font-size:13px" id="vDate">—</span><span class="t" id="tHijri">—</span></div>
+  <section class="daycard" aria-label="التاريخ والساعة">
+    <div class="dc date">
+      <span class="dl" data-ar="التاريخ" data-en="Date">التاريخ</span>
+      <b id="vDate">—</b>
+      <span class="dh" id="tHijri">—</span>
+    </div>
+    <div class="dc clk">
+      <span class="dl" data-ar="بغداد" data-en="Baghdad">بغداد</span>
+      <b id="clkB">—</b>
+      <span class="dh" data-ar="توقيت العراق" data-en="Iraq time">توقيت العراق</span>
+    </div>
+    <div class="dc clk">
+      <span class="dl" data-ar="القاهرة" data-en="Cairo">القاهرة</span>
+      <b id="clkC">—</b>
+      <span class="dh" data-ar="توقيت مصر" data-en="Egypt time">توقيت مصر</span>
+    </div>
   </section>
 
-  <div class="focus" id="focusRow" hidden></div>
   <div id="appsDirectWrap"></div>
   <div id="sections"></div>
   <div id="archiveWrap"></div>
@@ -857,22 +880,8 @@ html[data-theme="light"] .ideas{background:#fff}
 
   /* ---------- focus row ---------- */
   function renderFocus(){
-    var row = $("focusRow"), parts = [];
-    if(state.alerts.length){
-      parts.push('<div class="fc"><h4><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2"><path d="M12 8v4M12 16h.02"></path><circle cx="12" cy="12" r="8.4"></circle></svg>'+
-        esc(t("قرارات وتنبيهات مفتوحة","Open decisions & alerts"))+' · '+state.alerts.length+'</h4><ul>'+
-        state.alerts.slice(0,3).map(function(a){
-          return '<li><b>'+esc(a.name||a.title||"")+'</b><span>'+esc(a.wait||a.note||"")+'</span></li>'; }).join("")+
-        '</ul></div>');
-    }
-    var drafts = state.manifest ? state.manifest.systems.filter(function(s){ return s.status==="draft"; }) : [];
-    if(drafts.length){
-      parts.push('<div class="fc"><h4><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2"><path d="M12 4.4 21 19.4H3Z"></path></svg>'+
-        esc(t("مسودات لسه مش متبنية","Drafts not built yet"))+' · '+drafts.length+'</h4><ul>'+
-        drafts.map(function(s){ return '<li><b>'+esc(t(s.name_ar,s.name_en))+'</b><span>'+esc(t("غير متاح للفتح","Not openable"))+'</span></li>'; }).join("")+
-        '</ul></div>');
-    }
-    if(parts.length){ row.hidden=false; row.innerHTML=parts.join(""); } else { row.hidden=true; row.innerHTML=""; }
+    var row = $("focusRow");
+    if(row){ row.hidden = true; row.innerHTML = ""; }
   }
 
   function renderArchive(){
@@ -899,16 +908,6 @@ html[data-theme="light"] .ideas{background:#fff}
     var d = state.data || {};
     var r = d.rates || {};
     var verified = fmtDate(d.checkedAt) || NA();
-    var okIq = r.iqUsd!=null, okEg = r.egUsd!=null, okG = r.gold!=null;
-    $("mkIqVal").textContent = okIq ? num(r.iqUsd,1) : NA();
-    $("mkIqNote").textContent = okIq
-      ? t("رسمي ","Official ") + num(r.cbiUsd||r.iqOfficial,0) + " · " + (fmtHM(r.iqUpd)||"")
-      : t("آخر تحقق ","Last verified ") + verified;
-    $("mkEgVal").textContent = okEg ? num(r.egUsd,2) : NA();
-    $("mkEgNote").textContent = okEg ? (fmtHM(r.egUpd)||"") : t("آخر تحقق ","Last verified ")+verified;
-    $("mkGoldVal").textContent = okG ? num(r.gold,0) : NA();
-    $("mkGoldNote").textContent = okG ? (fmtHM(r.goldUpd)||"") : t("آخر تحقق ","Last verified ")+verified;
-    ["mkIq","mkEg","mkGold"].forEach(function(id,ix){ $(id).classList.toggle("na",[okIq,okEg,okG][ix]===false); });
     var sal = d.sal || {};
     var _rv=$("rateVal"); if(_rv) _rv.textContent = sal.base ? num(sal.base,0) : NA();
     $("verified").textContent = (state.live ? t("آخر تحقق ","Last verified ") : t("بيانات محفوظة · آخر تحقق ","Cached data · last verified "))
