@@ -104,7 +104,7 @@
           if(r.IQD == null && r.EGP == null) throw new Error("مفيش أسعار في الرد");
           return '<div class="ld-row"><span class="ld-k">الدولار</span><span class="ld-v">'+num(r.IQD,0)+'</span><span class="ld-s">دينار عراقي</span></div>'+
             '<div class="ld-row"><span class="ld-k">الدولار</span><span class="ld-v">'+num(r.EGP,2)+'</span><span class="ld-s">جنيه مصري</span></div>'+
-            '<div class="ld-sub">اليورو '+num(r.EGP/(r.EUR||1),2)+' ج · الإسترليني '+num(r.EGP/(r.GBP||1),2)+' ج · الريال '+num(r.EGP/(r.SAR||1),2)+' ج</div>'+
+            '<div class="ld-sub">سعر مرجعي من المصدر — مش سعر السوق الموازي.</div><div class="ld-sub">اليورو '+num(r.EGP/(r.EUR||1),2)+' ج · الإسترليني '+num(r.EGP/(r.GBP||1),2)+' ج · الريال '+num(r.EGP/(r.SAR||1),2)+' ج</div>'+
             (j.time_last_update_utc ? '<div class="ld-sub">تحديث المصدر: '+esc(String(j.time_last_update_utc).slice(5,16))+'</div>' : '');
         });
       }},
@@ -139,16 +139,16 @@
     /* ---------- المواقيت والمناسبات ---------- */
     { id:"prayer", group:"المواقيت والمناسبات", title:"مواقيت الصلاة", icon:"🕌", src:"AlAdhan", srcUrl:"https://aladhan.com/prayer-times-api",
       load:function(){
-        function one(city, country, method){
+        function one(city, country, method, label){
           return getJSON("https://api.aladhan.com/v1/timingsByCity?city="+encodeURIComponent(city)+"&country="+encodeURIComponent(country)+"&method="+method)
           .then(function(j){
             var t = (j.data && j.data.timings) || {};
             var order = [["Fajr","الفجر"],["Sunrise","الشروق"],["Dhuhr","الظهر"],["Asr","العصر"],["Maghrib","المغرب"],["Isha","العشاء"]];
-            return '<div class="ld-row"><span class="ld-k">'+esc(city)+'</span><span class="ld-s">'+
+            return '<div class="ld-row"><span class="ld-k">'+esc(label)+'</span><span class="ld-s">'+
               order.map(function(p){ return p[1]+" "+esc(String(t[p[0]]||"—").slice(0,5)); }).join(" · ")+'</span></div>';
           });
         }
-        return Promise.all([ one("Baghdad","Iraq",3), one("Cairo","Egypt",5) ]).then(function(a){ return a.join(""); });
+        return Promise.all([ one("Baghdad","Iraq",3,"بغداد"), one("Cairo","Egypt",5,"القاهرة") ]).then(function(a){ return a.join(""); });
       }},
 
     { id:"holidays", group:"المواقيت والمناسبات", title:"الأعياد الرسمية", icon:"📅", src:"date.nager.at", srcUrl:"https://date.nager.at/",
@@ -165,7 +165,7 @@
           function rows(list, label){
             if(!list.length) return "";
             return '<div class="ld-sub" style="margin-top:3px">'+esc(label)+'</div>' + list.map(function(h){
-              return '<div class="ld-row"><span class="ld-k" style="min-width:0">'+esc(h.localName || h.name)+'</span>'+
+              return '<div class="ld-row"><span class="ld-k" style="min-width:0">'+esc(holAr(h.localName || h.name))+'</span>'+
                 '<span class="ld-s">'+esc(dayAr(h.date+"T12:00:00"))+'</span></div>';
             }).join("");
           }
@@ -237,6 +237,20 @@
         });
       }}
   ];
+
+  var HOL = [["New Year","رأس السنة الميلادية"],["Orthodox","عيد الميلاد المجيد (الأرثوذكسي)"],["Christmas","عيد الميلاد المجيد"],
+    ["Police","عيد الشرطة"],["Revolution","عيد الثورة"],["Sinai","عيد تحرير سيناء"],["Sham El-Nessim","شم النسيم"],
+    ["Easter","عيد القيامة"],["Labour","عيد العمال"],["Labor","عيد العمال"],["Army","عيد الجيش"],["Nowruz","نوروز"],
+    ["Armed Forces","عيد القوات المسلحة"],["Republic","عيد الجمهورية"],["Independence","عيد الاستقلال"],["Victory","عيد النصر"],
+    ["Evacuation","عيد الجلاء"],["Mother","عيد الأم"],["Eid al-Fitr","عيد الفطر"],["Eid al-Adha","عيد الأضحى"],
+    ["Islamic New Year","رأس السنة الهجرية"],["Prophet","المولد النبوي"],["Mawlid","المولد النبوي"],["Ashura","عاشوراء"],
+    ["National Day","العيد الوطني"],["Liberation","عيد التحرير"]];
+  function holAr(name){
+    var n = String(name||"");
+    if(/[\u0600-\u06FF]/.test(n)) return n;           /* أصلاً عربي */
+    for(var i=0;i<HOL.length;i++){ if(n.toLowerCase().indexOf(HOL[i][0].toLowerCase())>-1) return HOL[i][1]; }
+    return n;
+  }
 
   function byId(id){ for(var i=0;i<CARDS.length;i++){ if(CARDS[i].id===id) return CARDS[i]; } return null; }
 
