@@ -28,6 +28,80 @@
       .replace(/[\u06F0-\u06F9]/g, function(c){ return String(c.charCodeAt(0)-0x06F0); });
   }
   function fail(msg){ return '<div class="ld-fail">تعذّر الجلب دلوقتي · ' + esc(msg || "المصدر مش راد") + '</div>'; }
+  function getText(url, ms){
+    var ctl = ("AbortController" in window) ? new AbortController() : null;
+    var t = setTimeout(function(){ if(ctl) ctl.abort(); }, ms || 9000);
+    return fetch(url, ctl ? {signal: ctl.signal} : {}).then(function(r){
+      if(!r.ok) throw new Error("HTTP " + r.status);
+      return r.text();
+    }).then(function(s){ clearTimeout(t); return s; }, function(e){ clearTimeout(t); throw e; });
+  }
+
+  /* ---------- محطة الفضاء الدولية: المسافة من بغداد، «فوقك؟»، أقرب مرور ---------- */
+  var BAGHDAD = { lat:33.3152, lon:44.3661 };
+  var OVER_KM = 400, NEAR_KM = 1500;      /* حدود «فوقك» و«قريبة منك» */
+
+  function distKm(lat1, lon1, lat2, lon2){
+    var R = 6371, r = Math.PI/180;
+    var dLat = (lat2-lat1)*r, dLon = (lon2-lon1)*r;
+    var a = Math.sin(dLat/2)*Math.sin(dLat/2) +
+            Math.cos(lat1*r)*Math.cos(lat2*r)*Math.sin(dLon/2)*Math.sin(dLon/2);
+    return 2*R*Math.asin(Math.sqrt(a));
+  }
+
+  var satLibP = null;
+  function satLib(){
+    if(satLibP) return satLibP;
+    satLibP = new Promise(function(res, rej){
+      if(window.satellite) return res(window.satellite);
+      var s = document.createElement("script");
+      s.src = "satellite.min.js";
+      s.async = true;
+      s.onload = function(){ window.satellite ? res(window.satellite) : rej(new Error("مكتبة حساب المدار مش موجودة")); };
+      s.onerror = function(){ rej(new Error("مكتبة حساب المدار مش راضية تحمّل")); };
+      document.head.appendChild(s);
+    });
+    return satLibP;
+  }
+
+  function baghDay(ms){
+    try{ return new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(ms)); }
+    catch(e){ return ""; }
+  }
+
+  /* أول مرور فوق بغداد ارتفاعه 10° أو أكتر، من TLE حقيقي وحساب SGP4 في المتصفح */
+  function issNextPass(){
+    return Promise.all([ satLib(), getText("https://api.wheretheiss.at/v1/satellites/25544/tles?format=text", 9000) ])
+    .then(function(a){
+      var sat = a[0], lines = String(a[1]||"").split(/\r?\n/).map(function(l){ return l.trim(); });
+      var l1 = "", l2 = "";
+      for(var i=0;i<lines.length;i++){
+        if(/^1 25544/.test(lines[i])) l1 = lines[i];
+        if(/^2 25544/.test(lines[i])) l2 = lines[i];
+      }
+      if(!l1 || !l2) throw new Error("مفيش TLE في الرد");
+      var rec = sat.twoline2satrec(l1, l2);
+      var obs = { latitude: BAGHDAD.lat*Math.PI/180, longitude: BAGHDAD.lon*Math.PI/180, height: 0.034 };
+      var step = 30*1000, start = Date.now(), end = start + 48*3600*1000;
+      var cur = null, best = null;
+      for(var t=start; t<=end; t+=step){
+        var d = new Date(t), pv = sat.propagate(rec, d);
+        if(!pv || !pv.position) continue;
+        var ecf = sat.eciToEcf(pv.position, sat.gstime(d));
+        var la = sat.ecfToLookAngles(obs, ecf);
+        var el = la.elevation*180/Math.PI;
+        if(el > 0){
+          if(!cur) cur = { aos:t, peak:t, los:t, maxEl:el };
+          else { cur.los = t; if(el > cur.maxEl){ cur.maxEl = el; cur.peak = t; } }
+        } else if(cur){
+          if(cur.maxEl >= 10){ best = cur; break; }
+          cur = null;
+        }
+      }
+      if(!best && cur && cur.maxEl >= 10) best = cur;
+      return best;
+    });
+  }
 
   /* ---------- التثبيت على الجهاز ---------- */
   function pins(){
@@ -232,12 +306,34 @@
         });
       }},
 
-    { id:"iss", group:"الأرض والفضاء", title:"محطة الفضاء الدولية", icon:"🛰", src:"wheretheiss.at", srcUrl:"https://wheretheiss.at/",
+    { id:"iss", group:"الأرض والفضاء", title:"محطة الفضاء الدولية", icon:"🛰", src:"wheretheiss.at · SGP4", srcUrl:"https://wheretheiss.at/",
       load:function(){
         return getJSON("https://api.wheretheiss.at/v1/satellites/25544").then(function(j){
-          return '<div class="ld-row"><span class="ld-k">خط العرض</span><span class="ld-v">'+num(j.latitude,2)+'</span><span class="ld-s">درجة</span></div>'+
+          var d = distKm(BAGHDAD.lat, BAGHDAD.lon, j.latitude, j.longitude);
+          var st = d < OVER_KM ? {t:"فوقك", c:"#10B981", bg:"rgba(16,185,129,.14)", br:"rgba(16,185,129,.45)"}
+                 : d < NEAR_KM ? {t:"قريبة منك", c:"#F59E0B", bg:"rgba(245,158,11,.14)", br:"rgba(245,158,11,.45)"}
+                 : {t:"بعيدة عنك", c:"#8B96AC", bg:"rgba(139,150,172,.12)", br:"rgba(139,150,172,.35)"};
+          var head =
+            '<div class="ld-row"><span class="ld-k">خط العرض</span><span class="ld-v">'+num(j.latitude,2)+'</span><span class="ld-s">درجة</span></div>'+
             '<div class="ld-row"><span class="ld-k">خط الطول</span><span class="ld-v">'+num(j.longitude,2)+'</span><span class="ld-s">درجة</span></div>'+
-            '<div class="ld-sub">ارتفاع '+num(j.altitude,0)+' كم · سرعة '+num(j.velocity,0)+' كم/س</div>';
+            '<div class="ld-row"><span class="ld-k">بعدها عنك</span><span class="ld-v">'+num(d,0)+'</span><span class="ld-s">كم من بغداد</span>'+
+              '<span style="font-size:10.5px;font-weight:800;color:'+st.c+';background:'+st.bg+';border:1px solid '+st.br+';border-radius:999px;padding:4px 9px;white-space:nowrap">'+st.t+'</span></div>'+
+            '<div class="ld-sub">«فوقك» = أقل من '+num(OVER_KM,0)+' كم · «قريبة منك» = أقل من '+num(NEAR_KM,0)+' كم</div>';
+          var tail = '<div class="ld-sub">ارتفاعها '+num(j.altitude,0)+' كم · سرعتها '+num(j.velocity,0)+' كم/س</div>';
+
+          return issNextPass().then(function(p){
+            if(!p) return head + '<div class="ld-sub">مفيش مرور واضح فوق بغداد في الـ48 ساعة الجاية.</div>' + tail;
+            var today = baghDay(Date.now()), tomorrow = baghDay(Date.now()+86400000), pd = baghDay(p.peak);
+            var when = pd === today ? "النهاردة " : (pd === tomorrow ? "بكرة " : "");
+            var mins = Math.round((p.los - p.aos)/60000);
+            return head +
+              '<div class="ld-row" style="border-top:1px solid var(--border,rgba(255,255,255,.07));padding-top:8px">'+
+                '<span class="ld-k">أقرب مرور</span><span class="ld-v">'+esc(when)+clock(new Date(p.peak))+'</span>'+
+                '<span class="ld-s">أعلى نقطة '+num(p.maxEl,0)+'°</span></div>'+
+              '<div class="ld-sub">يبدأ '+clock(new Date(p.aos))+' · مدته '+num(mins,0)+' دقيقة · وقت ما تكون فوق بغداد.</div>' + tail;
+          }, function(){
+            return head + '<div class="ld-sub">أقرب مرور: تعذّر حسابه دلوقتي — المسافة و«فوقك؟» شغالين عادي.</div>' + tail;
+          });
         });
       }}
   ];
