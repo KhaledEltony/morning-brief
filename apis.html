@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>حصر الـAPIs — خالد بورتال</title>
+<link rel="stylesheet" href="tajawal.css">
+<script>(function(){var s=null;try{s=localStorage.getItem('kp-theme')}catch(e){}
+var d=s?s==='dark':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+document.documentElement.setAttribute('data-theme',d?'dark':'light')})();</script>
+<style>
+:root{--bg:#F2F2F7;--card:#fff;--label:#1d1d1f;--muted:#6e6e73;--sep:rgba(60,60,67,.14);--fill:rgba(120,120,128,.12);--blue:#0071e3;--green:#1a7f37;--orange:#a25b00;--purple:#8944ab}
+html[data-theme="dark"]{--bg:#000;--card:#1C1C1E;--label:#fff;--muted:#98989d;--sep:rgba(120,120,128,.32);--fill:rgba(120,120,128,.24);--blue:#0A84FF;--green:#30d158;--orange:#ff9f0a;--purple:#bf5af2}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--label);font-family:'Tajawal',-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:16px 14px 40px}
+.top{display:flex;align-items:center;gap:10px}
+.kback{flex:none;white-space:nowrap;background:var(--blue);color:#fff;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:800;text-decoration:none}
+h1{margin:0;font-size:20px;font-weight:800}
+.sub{margin:2px 0 0;font-size:11.5px;color:var(--muted);font-weight:700}
+.spacer{flex:1}
+button,input,select{font-family:inherit;color:var(--label)}
+button{cursor:pointer;border:0;-webkit-tap-highlight-color:transparent}
+#themeBtn{flex:none;width:40px;height:40px;border-radius:12px;background:var(--card);border:1px solid var(--sep);font-size:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 10px}
+.stat{background:var(--card);border:1px solid var(--sep);border-radius:16px;padding:12px}
+.stat b{display:block;font-size:24px;font-weight:800;line-height:1.2}
+.stat span{font-size:12px;color:var(--muted);font-weight:700}
+.note{font-size:12.5px;line-height:1.8;color:var(--muted);background:var(--card);border:1px solid var(--sep);border-radius:14px;padding:10px 13px;margin:0}
+.note b{color:var(--label)}
+details{background:var(--card);border:1px solid var(--sep);border-radius:14px;margin-top:10px;padding:0 13px}
+summary{cursor:pointer;font-weight:800;font-size:14px;padding:12px 0}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;padding-bottom:13px}
+.cats button{display:flex;justify-content:space-between;gap:8px;background:var(--fill);border-radius:11px;padding:9px 12px;font-size:13px;font-weight:700;text-align:right}
+.cats button small{color:var(--muted);font-size:11px;white-space:nowrap}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px}
+.seg{display:flex;background:var(--fill);border-radius:12px;padding:3px;gap:2px}
+.seg button{background:transparent;border-radius:9px;padding:8px 12px;font-size:13px;font-weight:800;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.2);color:var(--blue)}
+#q,#cat{height:42px;border-radius:12px;border:1px solid var(--sep);background:var(--card);padding:0 12px;font-size:16px;min-width:0}
+#q{flex:1 1 260px}
+#cat{flex:0 1 280px}
+#count{font-size:12.5px;color:var(--muted);font-weight:800;margin:0 2px 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.api{background:var(--card);border:1px solid var(--sep);border-radius:16px;padding:12px 13px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.api a.n{direction:ltr;text-align:right;unicode-bidi:plaintext;font-weight:800;font-size:15px;color:var(--blue);text-decoration:none;overflow-wrap:anywhere}
+.api p{margin:0;direction:ltr;text-align:left;font-size:13px;line-height:1.55;overflow-wrap:anywhere;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.tag{font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;background:var(--fill);color:var(--muted)}
+.tag.no{color:var(--green)}.tag.key{color:var(--orange)}.tag.oauth{color:var(--purple)}
+.tr{margin-inline-start:auto;font-size:11.5px;font-weight:800;color:var(--blue);text-decoration:none;padding:3px 0}
+#more{display:block;margin:16px auto 0;background:var(--blue);color:#fff;border-radius:999px;padding:12px 28px;font-size:14px;font-weight:800}
+#more[hidden]{display:none}
+.empty{text-align:center;color:var(--muted);padding:24px;font-weight:700}
+footer{margin-top:24px;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.9}
+footer a{color:var(--blue)}
+@media(max-width:600px){.wrap{padding:12px 10px 32px}h1{font-size:17px}.stats{grid-template-columns:repeat(2,1fr)}.seg{width:100%}.seg button{flex:1;padding:8px 4px}#cat{flex:1 1 100%}#q{flex:1 1 100%}.bar{position:static}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="kback" href="index.html">‹ رجوع للبورتال</a>
+    <div><h1>حصر الـAPIs</h1><p class="sub" id="sub">من قائمة Public APIs</p></div>
+    <span class="spacer"></span>
+    <button id="themeBtn" aria-label="تبديل الوضع">◐</button>
+  </div>
+  <div class="stats" id="stats"></div>
+  <p class="note"><b>المصدر مايذكرش الأسعار.</b> «من غير مفتاح» معناها إنك تستخدمها من غير مفتاح ولا تسجيل دخول، و«محتاجة مفتاح» مش معناها إنها بفلوس. السعر وحدود الاستخدام تتأكد منهم من موقع كل API. الوصف مكتوب بالإنجليزي زي المصدر، وتحت كل كارت زرار «ترجمة».</p>
+  <details id="catBox"><summary>الإجمالي لكل قسم</summary><div class="cats" id="cats"></div></details>
+  <div class="bar">
+    <div class="seg" id="kind"><button data-v="apis" aria-pressed="true">واجهات APIs</button><button data-v="mcp" aria-pressed="false">خوادم MCP</button></div>
+    <input id="q" type="search" placeholder="ابحث بالاسم أو الوصف… (مثلاً weather أو صحة)" aria-label="بحث">
+    <select id="cat" aria-label="القسم"></select>
+    <div class="seg" id="auth"><button data-v="" aria-pressed="true">الكل</button><button data-v="no" aria-pressed="false">من غير مفتاح</button><button data-v="key" aria-pressed="false">محتاجة مفتاح</button><button data-v="oauth" aria-pressed="false">تسجيل OAuth</button></div>
+  </div>
+  <p id="count" aria-live="polite">بنحمّل القائمة…</p>
+  <div class="grid" id="list"></div>
+  <button id="more" hidden>اعرض كمان</button>
+  <footer id="foot"></footer>
+</div>
+<script>
+(function(){
+var AR={"Animals":"حيوانات","Anime":"أنمي","Anti-Malware":"مكافحة البرمجيات الخبيثة","Art & Design":"فن وتصميم","Authentication & Authorization":"تسجيل الدخول والصلاحيات","Blockchain":"بلوكتشين","Books":"كتب","Business":"أعمال","Calendar":"تقويم ومناسبات","Cloud Storage & File Sharing":"تخزين سحابي ومشاركة ملفات","Continuous Integration":"التكامل المستمر","Cryptocurrency":"عملات رقمية","Currency Exchange":"أسعار العملات","Data Validation":"التحقق من البيانات","Development":"أدوات المطورين","Dictionaries":"قواميس","Documents & Productivity":"مستندات وإنتاجية","Email":"البريد الإلكتروني","Entertainment":"ترفيه","Environment":"البيئة","Events":"الفعاليات","Finance":"المال والأسواق","Food & Drink":"أكل وشرب","Games & Comics":"ألعاب وكوميكس","Geocoding":"الخرائط والمواقع","Government":"بيانات حكومية","Health":"الصحة","Jobs":"الوظائف","Machine Learning":"الذكاء الاصطناعي","Music":"موسيقى","News":"أخبار","Open Data":"بيانات مفتوحة","Open Source Projects":"مشاريع مفتوحة المصدر","Patent":"براءات الاختراع","Personality":"اقتباسات وشخصية","Phone":"الهاتف","Photography":"الصور","Programming":"البرمجة","Science & Math":"علوم ورياضيات","Security":"الأمان","Shopping":"التسوق","Social":"التواصل الاجتماعي","Sports & Fitness":"رياضة ولياقة","Test Data":"بيانات تجريبية","Text Analysis":"تحليل النصوص","Tracking":"تتبع الشحنات","Transportation":"النقل والمواصلات","URL Shorteners":"اختصار الروابط","Vehicle":"السيارات","Video":"الفيديو","Weather":"الطقس"};
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var D, kind='apis', auth='', PAGE=60, shown=PAGE, hits=[];
+function group(a){return (a==='No'||a==='User-Agent')?'no':(a==='OAuth'?'oauth':'key')}
+function label(a){var g=group(a);return g==='no'?(a==='No'?'من غير مفتاح':'من غير مفتاح (User-Agent)'):g==='oauth'?'تسجيل OAuth':'محتاجة مفتاح'}
+function items(){return kind==='apis'?D.apis:D.mcp}
+function au(x){return kind==='apis'?x[4]:x[3]}
+function pct(n,t){return t?Math.round(n*1000/t)/10:0}
+function match(){
+  var q=$('q').value.trim().toLowerCase(), c=$('cat').value;
+  hits=items().filter(function(x){
+    if(auth && group(au(x))!==auth) return false;
+    if(kind==='apis' && c && x[3]!==c) return false;
+    if(!q) return true;
+    var s=x[0]+' '+x[2]+(kind==='apis'?' '+x[3]+' '+AR[x[3]]:'');
+    return s.toLowerCase().indexOf(q)>-1;
+  });
+}
+function card(x){
+  var d=el('article','api'), a=el('a','n',x[0]); a.href=x[1]; a.target='_blank'; a.rel='noopener noreferrer';
+  d.appendChild(a); d.appendChild(el('p','',x[2]));
+  var t=el('div','tags'), g=group(au(x));
+  t.appendChild(el('span','tag '+g,label(au(x))));
+  if(kind==='apis'){
+    t.appendChild(el('span','tag',AR[x[3]]||x[3]));
+    t.appendChild(el('span','tag','HTTPS: '+(x[5]==='Yes'?'آه':'لأ')));
+    t.appendChild(el('span','tag','CORS: '+(x[6]==='Yes'?'آه':x[6]==='No'?'لأ':'غير معروف')));
+  } else t.appendChild(el('span','tag',x[4]));
+  var tr=el('a','tr','ترجمة'); tr.href='https://translate.google.com/?sl=en&tl=ar&op=translate&text='+encodeURIComponent(x[2]); tr.target='_blank'; tr.rel='noopener noreferrer';
+  t.appendChild(tr); d.appendChild(t); return d;
+}
+function draw(){
+  var L=$('list'); L.textContent='';
+  hits.slice(0,shown).forEach(function(x){L.appendChild(card(x))});
+  if(!hits.length) L.appendChild(el('div','empty','مفيش نتائج. جرّب كلمة إنجليزي أو شيل الفلتر.'));
+  $('count').textContent=hits.length+' نتيجة'+(hits.length>shown?' · معروض '+shown:'');
+  $('more').hidden=hits.length<=shown;
+}
+function run(){shown=PAGE;match();draw()}
+function press(id,b){Array.prototype.forEach.call($(id).children,function(x){x.setAttribute('aria-pressed',x===b)})}
+function stats(){
+  var all=items(), t=all.length, n={no:0,key:0,oauth:0};
+  all.forEach(function(x){n[group(au(x))]++});
+  var S=$('stats'); S.textContent='';
+  [[t,kind==='apis'?'واجهة APIs':'خادم MCP'],[pct(n.no,t)+'%','من غير مفتاح ('+n.no+')'],[pct(n.key,t)+'%','محتاجة مفتاح ('+n.key+')'],[pct(n.oauth,t)+'%','تسجيل OAuth ('+n.oauth+')']].forEach(function(s){
+    var d=el('div','stat'); d.appendChild(el('b','',s[0])); d.appendChild(el('span','',s[1])); S.appendChild(d)});
+  $('cat').hidden=$('catBox').hidden=kind!=='apis';
+}
+function cats(){
+  var m={}; D.apis.forEach(function(x){var c=m[x[3]]||(m[x[3]]={t:0,n:0});c.t++;if(group(x[4])==='no')c.n++});
+  var keys=Object.keys(m).sort(function(a,b){return m[b].t-m[a].t});
+  var s=$('cat'); s.appendChild(new Option('كل الأقسام ('+keys.length+')',''));
+  keys.forEach(function(k){
+    s.appendChild(new Option((AR[k]||k)+' ('+m[k].t+')',k));
+    var b=el('button'); b.type='button'; b.appendChild(el('span','',(AR[k]||k)));
+    b.appendChild(el('small','',m[k].t+' · من غير مفتاح '+m[k].n));
+    b.onclick=function(){s.value=k;$('catBox').open=false;run();$('count').scrollIntoView({block:'center'})};
+    $('cats').appendChild(b);
+  });
+  $('catBox').querySelector('summary').textContent='الإجمالي لكل قسم ('+keys.length+' قسم)';
+}
+$('themeBtn').onclick=function(){var r=document.documentElement,n=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('kp-theme',n)}catch(e){}};
+fetch('apis.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+  D=j; cats(); stats(); run();
+  $('sub').textContent='من قائمة Public APIs · نسخة '+j.date;
+  var f=$('foot'); f.textContent='البيانات من جداول ';
+  var a=el('a','','Public APIs على GitHub'); a.href=j.source; a.target='_blank'; a.rel='noopener noreferrer'; f.appendChild(a);
+  f.appendChild(document.createTextNode(' (نسخة '+j.date+'، commit '+j.commit+'). نسخة ثابتة، مش بتتحدث لوحدها. إعلان الراعي في أول القائمة مش محسوب.'));
+  $('q').oninput=run; $('cat').onchange=run; $('more').onclick=function(){shown+=PAGE;draw()};
+  $('auth').onclick=function(e){var b=e.target.closest('button');if(!b)return;auth=b.dataset.v;press('auth',b);run()};
+  $('kind').onclick=function(e){var b=e.target.closest('button');if(!b)return;kind=b.dataset.v;press('kind',b);stats();run()};
+}).catch(function(){$('count').textContent='القائمة ماتحمّلتش. اعمل ريفرش.'});
+})();
+</script>
+</body>
+</html>
