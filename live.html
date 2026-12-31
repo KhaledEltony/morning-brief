@@ -6,7 +6,7 @@
 <title>بيانات حيّة — خالد بورتال</title>
 <meta name="theme-color" content="#0B0F19">
 <link rel="stylesheet" href="tajawal.css">
-<link rel="stylesheet" href="live-data.css?v=1">
+<link rel="stylesheet" href="live-data.css?v=2">
 <style>
 :root{
   --bg:#0B0F19; --card:#121826; --card2:#161E2E;
@@ -51,7 +51,7 @@ footer{margin-top:26px;font-size:10px;color:var(--dim);text-align:center;line-he
       <p class="sub">مصادر مجانية بدون مفاتيح · بالعربي · تتحدث لما تفتح الصفحة</p>
     </div>
     <span class="spacer"></span>
-    <span class="pill" id="pinCount">٠ مثبّتة</span>
+    <span class="pill" id="pinCount">0 مثبّتة</span>
   </div>
 
   <p class="note">كل كارت بيجيب بياناته من مصدره وقت ما تفتح الصفحة، وتحت كل كارت مكتوب المصدر ووقت الجلب.
@@ -64,11 +64,11 @@ footer{margin-top:26px;font-size:10px;color:var(--dim);text-align:center;line-he
 
   <footer>كل الأرقام من مصادرها المعلنة، ومكتوب وقت كل جلب تحتها. لو مصدر وقع، الكارت بيقول كده ومش بيخفي باقي الصفحة.</footer>
 </div>
-<script src="live-data.js?v=1"></script>
+<script src="live-data.js?v=2"></script>
 <script>
 (function(){
   function ar(n){
-    try{ return new Intl.NumberFormat("ar-EG-u-nu-latn").format(n); }catch(e){ return String(n); }
+    try{ return new Intl.NumberFormat("en-US").format(n); }catch(e){ return String(n); }
   }
   function refresh(){
     var c = window.LiveData ? LiveData.pins().length : 0;
