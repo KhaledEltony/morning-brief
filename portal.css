@@ -19,7 +19,7 @@ html[data-theme="dark"]{
 html,body{margin:0;padding:0}
 body{
   background:var(--bg);color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+  font-family:'Tajawal',-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;
   line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   font-variant-numeric:tabular-nums;min-height:100dvh;
   display:flex;flex-direction:column;
