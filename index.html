@@ -79,6 +79,34 @@ html[data-theme="light"] .top{background:linear-gradient(150deg,#fff,rgba(255,25
 .tgl{display:inline-flex;background:var(--card2);border:1px solid var(--border);border-radius:12px;overflow:hidden}
 .tgl button{padding:8px 10px;font-size:11.5px;font-weight:800;color:var(--muted);min-width:34px}
 .tgl button[aria-pressed="true"]{background:rgba(0,210,255,.14);color:var(--cyan)}
+.tgl.ts button{min-width:30px;padding:8px 6px;font-size:11px;letter-spacing:-.2px}
+.tgl.ts button:disabled{opacity:.35;cursor:default}
+:root{--ts:1}
+html[data-ts] .brand h1{font-size:calc(20px * var(--ts))}
+html[data-ts] .brand .sub{font-size:calc(12px * var(--ts))}
+html[data-ts] .brand .live{font-size:calc(11.5px * var(--ts))}
+html[data-ts] .chip{font-size:calc(12px * var(--ts))}
+html[data-ts] .chip .lb{font-size:calc(11px * var(--ts))}
+html[data-ts] .searchbtn{font-size:calc(12px * var(--ts))}
+html[data-ts] .mk .l{font-size:calc(10.5px * var(--ts))}
+html[data-ts] .mk .v{font-size:calc(17px * var(--ts))}
+html[data-ts] .mk .t{font-size:calc(9.5px * var(--ts))}
+html[data-ts] .sechead h2{font-size:calc(13px * var(--ts))}
+html[data-ts] .card h3{font-size:calc(15px * var(--ts))}
+html[data-ts] .card p{font-size:calc(11.5px * var(--ts))}
+html[data-ts] .card .foot{font-size:calc(10px * var(--ts))}
+html[data-ts] .card .go{font-size:calc(10.5px * var(--ts))}
+html[data-ts] .card .tag{font-size:calc(10px * var(--ts))}
+html[data-ts] .meta{font-size:calc(9.5px * var(--ts))}
+html[data-ts] .mini{font-size:calc(10.5px * var(--ts))}
+html[data-ts] .idc .nm{font-size:calc(12px * var(--ts))}
+html[data-ts] .idc p{font-size:calc(11px * var(--ts))}
+html[data-ts] .idc .why{font-size:calc(10px * var(--ts))}
+html[data-ts] .idea h4{font-size:calc(12.5px * var(--ts))}
+html[data-ts] .idea p{font-size:calc(11px * var(--ts))}
+html[data-ts] footer{font-size:calc(10.5px * var(--ts))}
+html[data-ts] .pray .v{font-size:calc(11px * var(--ts))}
+html[data-ts] .pray .k{font-size:calc(8.5px * var(--ts))}
 .iconbtn{width:34px;height:34px;border-radius:12px;border:1px solid var(--border);background:var(--card2);
   display:grid;place-items:center}
 .iconbtn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -400,6 +428,10 @@ html[data-theme="light"] .ideas{background:#fff}
       <div class="tgl" role="group" aria-label="Time format">
         <button type="button" id="fmt12" aria-pressed="false">12</button>
         <button type="button" id="fmt24" aria-pressed="true">24</button>
+      </div>
+      <div class="tgl ts" role="group" aria-label="حجم النص">
+        <button type="button" id="tsDown" aria-label="نص أصغر" title="نص أصغر">A−</button>
+        <button type="button" id="tsUp" aria-label="نص أكبر" title="نص أكبر">A+</button>
       </div>
       <button class="iconbtn" id="themeBtn" aria-label="Dark / light">
         <svg viewBox="0 0 24 24"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2Z"></path></svg>
@@ -1073,6 +1105,29 @@ html[data-theme="light"] .ideas{background:#fff}
     if(q.get("fmt")) state.fmt24 = q.get("fmt") !== "12";
   }
 
+  /* ---------- حجم النص ---------- */
+  var TS_STEPS=[0.9,1,1.1,1.2], TS_KEY="kp-tsize";
+  function tsStep(){
+    var v=1; try{ v=parseFloat(localStorage.getItem(TS_KEY)||"1"); }catch(e){}
+    var i=TS_STEPS.indexOf(v); return i<0?1:i;
+  }
+  function tsApply(i, save){
+    i=Math.max(0, Math.min(TS_STEPS.length-1, i));
+    var f=TS_STEPS[i];
+    document.documentElement.setAttribute("data-ts", String(f));
+    document.documentElement.style.setProperty("--ts", String(f));
+    if(save){ try{ localStorage.setItem(TS_KEY, String(f)); }catch(e){} }
+    var d=$("tsDown"), u=$("tsUp");
+    if(d) d.disabled = (i===0);
+    if(u) u.disabled = (i===TS_STEPS.length-1);
+  }
+  function tsBoot(){
+    tsApply(tsStep(), false);
+    var d=$("tsDown"), u=$("tsUp");
+    if(d) d.addEventListener("click", function(){ tsApply(tsStep()-1, true); });
+    if(u) u.addEventListener("click", function(){ tsApply(tsStep()+1, true); });
+  }
+
   function renderAll(){
     renderAppsDirect(); renderSections(); renderAlerts(); renderArchive(); renderFocus();
     renderMeta(); renderRates();
@@ -1258,7 +1313,7 @@ html[data-theme="light"] .ideas{background:#fff}
       renderRates(); renderAlerts(); renderFocus();
     });
 
-    applyLang(); ideasBoot();
+    applyLang(); ideasBoot(); tsBoot();
     window.addEventListener("hashchange", hashHighlight);
   }
 
