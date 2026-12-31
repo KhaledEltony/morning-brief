@@ -12,6 +12,14 @@
   function clock(d){
     try{ return new Intl.DateTimeFormat("en-GB",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false}).format(d); }catch(e){ return "--:--"; }
   }
+  /* نفس الوقت بس بنظام 12 ساعة مع ص/م */
+  function clock12(d){
+    var s = clock(d), m = /^(\d{1,2}):(\d{2})$/.exec(s);
+    if(!m) return s;
+    var h = +m[1], mi = m[2], ap = h < 12 ? "ص" : "م", h12 = h % 12;
+    if(h12 === 0) h12 = 12;
+    return h12 + ":" + mi + " " + ap;
+  }
   function dayAr(iso){
     try{ return new Intl.DateTimeFormat("ar-EG-u-nu-latn",{timeZone:TZ,weekday:"long",day:"numeric",month:"long"}).format(new Date(iso)); }catch(e){ return String(iso||""); }
   }
@@ -40,6 +48,34 @@
   /* ---------- محطة الفضاء الدولية: المسافة من بغداد، «فوقك؟»، أقرب مرور ---------- */
   var BAGHDAD = { lat:33.3152, lon:44.3661 };
   var OVER_KM = 400, NEAR_KM = 1500;      /* حدود «فوقك» و«قريبة منك» */
+
+  /* اسم الاتجاه من زاوية السمت (0° = شمال، وبعدها مع عقارب الساعة) */
+  var DIRS = ["شمال","شمال شرق","شرق","جنوب شرق","جنوب","جنوب غرب","غرب","شمال غرب"];
+  function dirAr(az){ var a = ((az % 360) + 360) % 360; return DIRS[Math.round(a / 45) % 8]; }
+
+  /* بوصلة صغيرة: سهم على اتجاه المرور + اسم الاتجاه + السمت والارتفاع.
+     لو مفيش سمت محسوب، بترجع فاضية (أحسن من اتجاه غلط). */
+  function compassHtml(az, el){
+    if(az == null || isNaN(az) || el == null || isNaN(el) || el <= 0) return "";
+    var a = Math.round(((az % 360) + 360) % 360), name = dirAr(a);
+    return '<div class="ld-cmp" role="img" aria-label="اتجاه المرور '+esc(name)+'، سمت '+num(a,0)+' درجة، ارتفاع '+num(el,0)+' درجة">'+
+      '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">'+
+        '<circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="2"/>'+
+        '<circle cx="50" cy="50" r="35" fill="none" stroke="currentColor" stroke-opacity=".10" stroke-width="1"/>'+
+        '<line x1="50" y1="3" x2="50" y2="13" stroke="currentColor" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round"/>'+
+        '<line x1="50" y1="97" x2="50" y2="87" stroke="currentColor" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/>'+
+        '<line x1="3" y1="50" x2="13" y2="50" stroke="currentColor" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/>'+
+        '<line x1="97" y1="50" x2="87" y2="50" stroke="currentColor" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/>'+
+        '<text x="50" y="27" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor" fill-opacity=".5">ش</text>'+
+        '<g transform="rotate('+a+' 50 50)">'+
+          '<path d="M50 29 L57 58 L50 52 L43 58 Z" fill="var(--cyan,#00D2FF)"/>'+
+        '</g>'+
+        '<circle cx="50" cy="50" r="3.2" fill="var(--ink,#E9EEF9)"/>'+
+      '</svg>'+
+      '<div class="ld-cmp-t">'+esc(name)+'</div>'+
+      '<div class="ld-cmp-d">سمت '+num(a,0)+'° · ارتفاع '+num(el,0)+'°</div>'+
+    '</div>';
+  }
 
   function distKm(lat1, lon1, lat2, lon2){
     var R = 6371, r = Math.PI/180;
@@ -82,17 +118,34 @@
       if(!l1 || !l2) throw new Error("مفيش TLE في الرد");
       var rec = sat.twoline2satrec(l1, l2);
       var obs = { latitude: BAGHDAD.lat*Math.PI/180, longitude: BAGHDAD.lon*Math.PI/180, height: 0.034 };
+      /* اتجاه الرؤية من بغداد محسوب هنا من هندسة ECF نفسها:
+         شرق/شمال/سمت أعلى نقطة في مكان الراصد — مش معتمد على اصطلاح مكتبة. */
+      var obsEcf = sat.geodeticToEcf(obs);
+      var phi = obs.latitude, lam = obs.longitude;
+      var ux = Math.cos(phi)*Math.cos(lam), uy = Math.cos(phi)*Math.sin(lam), uz = Math.sin(phi);
+      var ex = -Math.sin(lam), ey = Math.cos(lam);
+      var nx = -Math.sin(phi)*Math.cos(lam), ny = -Math.sin(phi)*Math.sin(lam), nz = Math.cos(phi);
+      function lookAngles(ecf){
+        var vx = ecf.x-obsEcf.x, vy = ecf.y-obsEcf.y, vz = ecf.z-obsEcf.z;
+        var r = Math.sqrt(vx*vx + vy*vy + vz*vz);
+        if(!r) return null;
+        var el = Math.asin((vx*ux + vy*uy + vz*uz)/r)*180/Math.PI;
+        var az = Math.atan2(vx*ex + vy*ey, vx*nx + vy*ny + vz*nz)*180/Math.PI;
+        if(az < 0) az += 360;
+        return { el:el, az:az };
+      }
       var step = 30*1000, start = Date.now(), end = start + 48*3600*1000;
       var cur = null, best = null;
       for(var t=start; t<=end; t+=step){
         var d = new Date(t), pv = sat.propagate(rec, d);
         if(!pv || !pv.position) continue;
         var ecf = sat.eciToEcf(pv.position, sat.gstime(d));
-        var la = sat.ecfToLookAngles(obs, ecf);
-        var el = la.elevation*180/Math.PI;
+        var la = lookAngles(ecf);
+        if(!la) continue;
+        var el = la.el;
         if(el > 0){
-          if(!cur) cur = { aos:t, peak:t, los:t, maxEl:el };
-          else { cur.los = t; if(el > cur.maxEl){ cur.maxEl = el; cur.peak = t; } }
+          if(!cur) cur = { aos:t, peak:t, los:t, maxEl:el, az:la.az };
+          else { cur.los = t; if(el > cur.maxEl){ cur.maxEl = el; cur.peak = t; cur.az = la.az; } }
         } else if(cur){
           if(cur.maxEl >= 10){ best = cur; break; }
           cur = null;
@@ -306,7 +359,7 @@
         });
       }},
 
-    { id:"iss", group:"الأرض والفضاء", title:"محطة الفضاء الدولية", icon:"🛰", src:"wheretheiss.at · SGP4", srcUrl:"https://wheretheiss.at/",
+    { id:"iss", group:"الأرض والفضاء", title:"محطة الفضاء الدولية", icon:"🛰", src:"wheretheiss.at · SGP4", srcUrl:"https://wheretheiss.at/", h12:true,
       load:function(){
         return getJSON("https://api.wheretheiss.at/v1/satellites/25544").then(function(j){
           var d = distKm(BAGHDAD.lat, BAGHDAD.lon, j.latitude, j.longitude);
@@ -326,11 +379,12 @@
             var today = baghDay(Date.now()), tomorrow = baghDay(Date.now()+86400000), pd = baghDay(p.peak);
             var when = pd === today ? "النهاردة " : (pd === tomorrow ? "بكرة " : "");
             var mins = Math.round((p.los - p.aos)/60000);
-            return head +
+            var pass =
               '<div class="ld-row" style="border-top:1px solid var(--border,rgba(255,255,255,.07));padding-top:8px">'+
-                '<span class="ld-k">أقرب مرور</span><span class="ld-v">'+esc(when)+clock(new Date(p.peak))+'</span>'+
+                '<span class="ld-k">أقرب مرور</span><span class="ld-v">'+esc(when)+clock12(new Date(p.peak))+'</span>'+
                 '<span class="ld-s">أعلى نقطة '+num(p.maxEl,0)+'°</span></div>'+
-              '<div class="ld-sub">يبدأ '+clock(new Date(p.aos))+' · مدته '+num(mins,0)+' دقيقة · وقت ما تكون فوق بغداد.</div>' + tail;
+              '<div class="ld-sub">يبدأ '+clock12(new Date(p.aos))+' · مدته '+num(mins,0)+' دقيقة · وقت ما تكون فوق بغداد.</div>';
+            return '<div class="ld-iss"><div class="ld-iss-m">' + head + pass + tail + '</div>' + compassHtml(p.az, p.maxEl) + '</div>';
           }, function(){
             return head + '<div class="ld-sub">أقرب مرور: تعذّر حسابه دلوقتي — المسافة و«فوقك؟» شغالين عادي.</div>' + tail;
           });
@@ -371,10 +425,11 @@
         '<span class="ld-at">—</span></div>';
 
     var body = el.querySelector(".ld-b"), at = el.querySelector(".ld-at");
+    var clockOf = def.h12 ? clock12 : clock;     /* كارت بيطلب 12 ساعة (ص/م) */
     def.load().then(function(html){
-      body.innerHTML = html; at.textContent = "اتجابت " + clock(new Date());
+      body.innerHTML = html; at.textContent = "اتجابت " + clockOf(new Date());
     }, function(e){
-      body.innerHTML = fail(e && e.message ? e.message : ""); at.textContent = "فشل " + clock(new Date());
+      body.innerHTML = fail(e && e.message ? e.message : ""); at.textContent = "فشل " + clockOf(new Date());
     });
 
     if(opts.pinnedView){
