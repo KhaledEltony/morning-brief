@@ -65,6 +65,9 @@ html[data-theme="light"] .top{background:linear-gradient(150deg,#fff,rgba(255,25
 .status{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
 .clockrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .ctrlrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.srow{display:flex;gap:8px;align-items:center;flex-wrap:nowrap;min-width:0}
+.srow .searchbtn{flex:1 1 auto;min-width:0}
+.srow .chip.livebtn{flex:0 0 auto}
 .chip{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:14px;
   background:var(--card2);border:1px solid var(--border);font-size:12px;font-weight:700;color:var(--ink)}
 .chip svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
@@ -241,13 +244,13 @@ footer b{color:var(--muted);font-weight:700}
   .clockrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
   .clockrow .chip{justify-content:center}
   .ctrlrow{justify-content:space-between;gap:8px;flex-wrap:wrap}
-  .ctrlrow .chip.alert{flex:0 0 auto;justify-content:center}
-  .ctrlrow .chip.livebtn{flex:1 1 auto;justify-content:center;padding:7px 10px;font-size:11.5px}
-  .ctrlrow .chip.livebtn svg{width:14px;height:14px}
+  .ctrlrow .chip.alert{flex:1 1 auto;justify-content:center}
+  .srow{gap:7px}
+  .chip.livebtn{padding:9px 12px;font-size:12px}
+  .chip.livebtn svg{width:14px;height:14px}
   .ctrlrow{gap:6px}
-  .ctrlrow .chip.alert{padding:7px 8px;font-size:11px}
-  .ctrlrow .chip.alert span[data-ar]{display:none}
-  .ctrlrow .chip.alert{min-width:38px}
+  .ctrlrow .chip.alert{padding:7px 9px;font-size:11px}
+  .chip.livebtn{padding:8px 11px;font-size:11.5px}
   .tgl button{min-width:26px;padding:7px 6px}
   .tgl.ts button{min-width:22px;padding:7px 3px;font-size:10.5px}
   .ctrlrow .iconbtn{width:28px;height:28px;border-radius:10px}
@@ -474,14 +477,16 @@ html[data-ts] .livelink{font-size:calc(12px * var(--ts))}
         · <b id="sysCount">—</b> <span data-ar="نظام" data-en="systems">نظام</span></span>
     </div>
     <div class="status">
+      <div class="srow">
       <button class="searchbtn" id="openPalette" aria-label="بحث فوري">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"></circle><path d="M16 16l4 4"></path></svg>
         <span data-ar="بحث فوري في كل الأدوات" data-en="Search every tool">بحث فوري في كل الأدوات</span><kbd>Ctrl K</kbd>
       </button>
-      <div class="ctrlrow">
       <a class="chip livebtn" id="openLive" href="live.html" aria-label="بيانات حيّة">
         <svg viewBox="0 0 24 24"><path d="M4 19V5"></path><path d="M4 19h16"></path><path d="M8 16v-5"></path><path d="M12.5 16V8"></path><path d="M17 16v-3"></path></svg>
         <span data-ar="بيانات حيّة" data-en="Live data">بيانات حيّة</span></a>
+      </div>
+      <div class="ctrlrow">
       <button class="chip alert" id="openPanel" aria-label="التنبيهات">
         <svg viewBox="0 0 24 24"><path d="M12 4.5a5.5 5.5 0 0 0-5.5 5.5v3.2L5 17h14l-1.5-3.8V10A5.5 5.5 0 0 0 12 4.5Z"></path><path d="M9.7 19.4a2.4 2.4 0 0 0 4.6 0"></path></svg>
         <span data-ar="التنبيهات" data-en="Alerts">التنبيهات</span><span class="cnt" id="alertCount">0</span></button>
