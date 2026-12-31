@@ -400,6 +400,25 @@ html[data-theme="light"] .mini{background:rgba(16,24,40,.03)}
 .idea .soon{display:inline-block;margin-top:5px;padding:2px 8px;border-radius:99px;border:1px dashed var(--border);color:var(--dim);font-size:10px;font-weight:800}
 .ideas .if{padding:10px 14px 14px;border-top:1px solid var(--border);font-size:10.5px;color:var(--dim)}
 .ideas .if a{color:var(--muted);text-decoration:none;font-weight:700}
+html[data-theme="light"] .ideas .if{color:#6b7280}
+.ideasBtn .cnt{display:inline-block;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:var(--cyan);color:#04121b;
+  font:800 10.5px/17px 'Tajawal',system-ui,sans-serif;text-align:center}
+.ideas .ih h3 .cnt{margin-inline-start:6px;font-size:11px;font-weight:800;color:var(--muted)}
+.lgrp{margin:0 0 12px}
+.lgrp>h5{margin:0 0 4px;font-size:10.5px;font-weight:800;color:var(--dim)}
+.lrow{display:flex;gap:8px;align-items:flex-start;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.lrow:last-child{border-bottom:0}
+.lrow .lt{flex:1 1 auto;min-width:0}
+.lrow h4{margin:0 0 2px;font-size:12.5px;font-weight:800;color:var(--fg);overflow-wrap:anywhere}
+.lrow p{margin:0;font-size:11px;line-height:1.6;color:var(--muted)}
+.lrow a.lnk{display:inline-block;margin-top:5px;font-size:10.5px;font-weight:800;color:var(--cyan);text-decoration:none;overflow-wrap:anywhere}
+.lrow .del{flex:0 0 26px;width:26px;height:26px;padding:0;border-radius:8px;border:1px solid var(--border);
+  background:rgba(255,255,255,.04);color:var(--muted);font-size:12px;line-height:1;cursor:pointer}
+.lrow .del:hover{color:#ef4444;border-color:rgba(239,68,68,.45);background:rgba(239,68,68,.10)}
+.lrow .del:active{transform:scale(.94)}
+.l-empty{margin:0;font-size:11.5px;line-height:1.7;color:var(--muted)}
+html[data-theme="light"] .lrow{border-bottom-color:rgba(16,24,40,.07)}
+html[data-theme="light"] .lrow .del{background:rgba(16,24,40,.03)}
 html[data-theme="light"] .ideas{background:#fff}
 @media(min-width:1000px){
   html.ideas-open body{padding-right:340px}
@@ -546,13 +565,13 @@ html[data-ts] .livelink{font-size:calc(12px * var(--ts))}
 
 <div class="scrim" id="scrim"></div>
 <div class="menu" id="menu" role="dialog" aria-label="خيارات"></div>
-<button type="button" class="ideasBtn" id="ideasBtn" aria-expanded="false" aria-controls="ideas">
-  <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V15h7v-1.1A6 6 0 0 0 12 3Z"></path></svg>
-  <span>أفكار</span></button>
-<aside class="ideas" id="ideas" aria-hidden="true" aria-label="أفكار">
-  <div class="ih"><h3>أفكار سريعة</h3><button type="button" id="ideasClose" aria-label="إغلاق">✕</button></div>
+<button type="button" class="ideasBtn" id="ideasBtn" aria-expanded="false" aria-controls="ideas" aria-label="متعلقات">
+  <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><path d="M10 13.5a4.5 4.5 0 0 0 6.4 0l2.1-2.1a4.5 4.5 0 0 0-6.4-6.4l-1 1"></path><path d="M14 10.5a4.5 4.5 0 0 0-6.4 0l-2.1 2.1a4.5 4.5 0 0 0 6.4 6.4l1-1"></path></svg>
+  <span>متعلقات</span><b class="cnt" id="ideasCnt">0</b></button>
+<aside class="ideas" id="ideas" aria-hidden="true" aria-label="متعلقات">
+  <div class="ih"><h3>متعلقات<span class="cnt" id="ideasHeadCnt">(0)</span></h3><button type="button" id="ideasClose" aria-label="إغلاق">✕</button></div>
   <div class="ib" id="ideasList"></div>
-  <div class="if">من فيديو <a href="https://www.tiktok.com/@anas.the.engineer/video/7711764746235743527" target="_blank" rel="noopener noreferrer">@anas.the.engineer</a></div>
+  <div class="if">✕ بيشيل اللينك من عندك. عايزه يتمسح نهائي؟ قولّي وأنا أمسحه.</div>
 </aside>
 <div class="toast" id="toast"><span id="toastMsg"></span><button type="button" id="toastUndo">تراجع</button></div>
 
@@ -1250,24 +1269,72 @@ html[data-ts] .livelink{font-size:calc(12px * var(--ts))}
   }
 
 
-  /* ---------- ideas drawer ---------- */
-  var IDEAS = [
-    {t:"LocalSend", d:"تنقل ملفات بين الموبايل واللابتوب على نفس الشبكة بدل واتساب.", u:"https://localsend.org"},
-    {t:"Ollama", d:"تشغّل موديلات ذكاء اصطناعى على جهازك من غير إنترنت ولا اشتراك.", u:"https://ollama.com"},
-    {t:"Public APIs", d:"قائمة واجهات برمجية مجانية تلاقى منها حاجة لمشروعك الجاى.", u:"https://github.com/public-apis/public-apis"},
-    {t:"اتعلم بالبناء", d:"اتعلم البرمجة ببناء نسخة بسيطة من أداة انت بتستخدمها كل يوم."},
-    {t:"كتب عربية + SQL", d:"كتب برمجة بالعربى وكورس «اتعلم SQL من الصفر» — اللينك فى بايو صاحب الفيديو."},
-    {t:"المشرحة", tag:"فكرتك", u:"mashraha.html", same:true, d:"شبكة بصرية لمكونات أى تطبيق تختاره: كل شاشة وكل زرار وكل لينك وعلاقته بالتانى، تعرف منها البرنامج من غير ما تفتحه."}
+  /* ---------- متعلقات (saved links drawer) ---------- */
+  var LINKS_CATS = [
+    {id:"tools", name:"أدوات"},
+    {id:"learn", name:"تعلّم"},
+    {id:"portal", name:"البورتال"}
   ];
-  function renderIdeas(){
+  var LINKS = [
+    {id:"linksend", cat:"tools", t:"LocalSend", d:"تنقل ملفات بين الموبايل واللابتوب على نفس الشبكة بدل واتساب.", u:"https://localsend.org"},
+    {id:"ollama", cat:"tools", t:"Ollama", d:"تشغّل موديلات ذكاء اصطناعى على جهازك من غير إنترنت ولا اشتراك.", u:"https://ollama.com"},
+    {id:"publicapis", cat:"tools", t:"Public APIs", d:"قائمة واجهات برمجية مجانية تلاقى منها حاجة لمشروعك الجاى.", u:"https://github.com/public-apis/public-apis"},
+    {id:"learn-build", cat:"learn", t:"اتعلم بالبناء", d:"اتعلم البرمجة ببناء نسخة بسيطة من أداة انت بتستخدمها كل يوم."},
+    {id:"learn-books", cat:"learn", t:"كتب عربية + SQL", d:"كتب برمجة بالعربى وكورس «اتعلم SQL من الصفر» — اللينك فى بايو صاحب الفيديو."},
+    {id:"mashraha", cat:"portal", t:"المشرحة", d:"شبكة بصرية لمكونات أى تطبيق تختاره: كل شاشة وكل زرار وكل لينك وعلاقته بالتانى.", u:"mashraha.html", same:true}
+  ];
+  var LINKS_DEL = "kp-links-del";
+  function linksHidden(){
+    try{ var a = JSON.parse(localStorage.getItem(LINKS_DEL) || "[]"); return Object.prototype.toString.call(a) === "[object Array]" ? a : []; }
+    catch(e){ return []; }
+  }
+  function linksSaveHidden(a){ try{ localStorage.setItem(LINKS_DEL, JSON.stringify(a)); }catch(e){} }
+  function linksVisible(){
+    var h = linksHidden();
+    return LINKS.filter(function(x){ return h.indexOf(x.id) < 0; });
+  }
+  function linksCount(){
+    var n = linksVisible().length;
+    var b = document.getElementById("ideasCnt"); if(b) b.textContent = n;
+    var h = document.getElementById("ideasHeadCnt"); if(h) h.textContent = "(" + n + ")";
+    var btn = document.getElementById("ideasBtn"); if(btn) btn.setAttribute("aria-label", "متعلقات (" + n + ")");
+  }
+  function linkRow(it){
+    return '<div class="lrow"><div class="lt"><h4>' + esc(it.t) + '</h4>' +
+      (it.d ? '<p>' + esc(it.d) + '</p>' : '') +
+      (it.u ? '<a class="lnk" href="' + esc(it.u) + '"' + (it.same ? '' : ' target="_blank" rel="noopener noreferrer"') +
+        '>' + (it.same ? 'افتح الصفحة ‹' : 'افتح الرابط ‹') + '</a>' : '') +
+      '</div><button type="button" class="del" data-lid="' + esc(it.id) + '" aria-label="حذف ' + esc(it.t) + '" title="حذف">✕</button></div>';
+  }
+  function renderLinks(){
     var box = document.getElementById("ideasList"); if(!box) return;
-    box.innerHTML = IDEAS.map(function(it,i){
-      return '<div class="idea"><div class="n">'+(i+1)+'</div><div><h4>'+esc(it.t)+
-        (it.tag ? '<span class="tag">'+esc(it.tag)+'</span>' : '')+'</h4><p>'+esc(it.d)+'</p>'+
-        (it.u ? '<a class="lnk" href="'+esc(it.u)+'"'+(it.same ? '' : ' target="_blank" rel="noopener noreferrer"')+'>'+(it.same ? 'افتح الصفحة ‹' : 'افتح الرابط ‹')+'</a>' : '')+
-        (it.soon ? '<span class="soon">قريبًا</span>' : '')+
-        '</div></div>';
-    }).join("");
+    var vis = linksVisible();
+    if(!vis.length){
+      box.innerHTML = '<p class="l-empty">مفيش حاجة محفوظة. ابعتلي لينك وأنا أحطه هنا.</p>';
+      linksCount(); return;
+    }
+    var known = {};
+    var html = LINKS_CATS.map(function(c){
+      known[c.id] = 1;
+      var items = vis.filter(function(x){ return x.cat === c.id; });
+      if(!items.length) return '';
+      return '<div class="lgrp"><h5>' + esc(c.name) + '</h5>' + items.map(linkRow).join('') + '</div>';
+    }).join('');
+    var rest = vis.filter(function(x){ return !known[x.cat]; });
+    if(rest.length) html += '<div class="lgrp"><h5>غير مصنّف</h5>' + rest.map(linkRow).join('') + '</div>';
+    box.innerHTML = html;
+    linksCount();
+  }
+  function linksDelete(id){
+    var a = linksHidden();
+    if(a.indexOf(id) < 0){ a.push(id); linksSaveHidden(a); }
+    renderLinks();
+    if(typeof toast === "function") toast("اتشال من متعلقات", function(){ linksRestore(id); });
+  }
+  function linksRestore(id){
+    var a = linksHidden(); var i = a.indexOf(id);
+    if(i >= 0){ a.splice(i,1); linksSaveHidden(a); }
+    renderLinks();
   }
   function ideasSet(open, save){
     var el = document.getElementById("ideas"), btn = document.getElementById("ideasBtn");
@@ -1279,12 +1346,26 @@ html[data-ts] .livelink{font-size:calc(12px * var(--ts))}
     if(save){ try{ localStorage.setItem("kp-ideas", open ? "1" : "0"); }catch(e){} }
   }
   function ideasBoot(){
-    renderIdeas();
+    renderLinks();
+    /* links.json is the source: editing it adds a link without touching this page */
+    getJSON("links.json?v=1", 6000).then(function(x){
+      if(x && x.items && x.items.length){
+        if(x.categories && x.categories.length) LINKS_CATS = x.categories;
+        LINKS = x.items;
+        renderLinks();
+      }
+    }).catch(function(){});
     var st = null; try{ st = localStorage.getItem("kp-ideas"); }catch(e){}
     ideasSet(st === "1", false);
     var b = document.getElementById("ideasBtn"), c = document.getElementById("ideasClose");
     if(b) b.addEventListener("click", function(){ ideasSet(!document.getElementById("ideas").classList.contains("on"), true); });
     if(c) c.addEventListener("click", function(){ ideasSet(false, true); });
+    var list = document.getElementById("ideasList");
+    if(list) list.addEventListener("click", function(ev){
+      var t = ev.target;
+      while(t && t !== list && !(t.getAttribute && t.getAttribute("data-lid"))) t = t.parentNode;
+      if(t && t !== list && t.getAttribute){ linksDelete(t.getAttribute("data-lid")); }
+    });
     document.addEventListener("keydown", function(ev){
       if(ev.key === "Escape" && document.getElementById("ideas").classList.contains("on")) ideasSet(false, true);
     });
