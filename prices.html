@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cheapest Where — Arkhas Feen price finder</title>
+<meta name="description" content="Find the cheapest store in Egypt for any phone, TV or home appliance. Live prices from Arkhas Feen.">
+<style>
+  :root{
+    --bg:#ffffff; --bg2:#f6f7f9; --card:#ffffff; --ink:#0b0b0f; --ink2:#5a5f6a; --ink3:#8a8f99;
+    --line:#e6e8ec; --line2:#cdd6e5; --brand:#0a6cff; --brand-soft:#eaf1ff; --brand-ink:#ffffff;
+    --good:#0f9d58; --good-soft:#e8f7ee; --good-ink:#0b7a44;
+    --warn:#b45309; --warn-soft:#fff4e5; --bad:#c02a2a; --bad-soft:#fdecec;
+    --thumb:linear-gradient(135deg,#eef3ff,#f7f9ff); --thumb-ink:#4d7fd6;
+    --r:16px; --shadow:0 1px 2px rgba(11,11,15,.06), 0 8px 24px rgba(11,11,15,.06);
+  }
+  html[data-theme="dark"]{
+    --bg:#0b0d11; --bg2:#141821; --card:#111520; --ink:#e9ecf2; --ink2:#a3acbb; --ink3:#78828f;
+    --line:#232936; --line2:#333c4d; --brand:#4c9bff; --brand-soft:#12243d; --brand-ink:#04101f;
+    --good:#35d08a; --good-soft:#0f2a1f; --good-ink:#7ff0b8;
+    --warn:#f0b45e; --warn-soft:#2b2113; --bad:#ff6b6b; --bad-soft:#2c1618;
+    --thumb:linear-gradient(135deg,#16202e,#111823); --thumb-ink:#6ea8ff;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font:400 15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  html[dir="rtl"] body{font-family:"Segoe UI","Noto Kufi Arabic",Tahoma,Arial,sans-serif}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+  @media(min-width:820px){ .wrap{padding:0 28px} }
+
+  /* header */
+  .hd{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+  .hdrow{display:flex;align-items:center;gap:10px;height:60px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:-.2px;white-space:nowrap}
+  .mark{width:30px;height:30px;border-radius:9px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-size:15px;font-weight:800;flex:none}
+  .brand small{display:none;font-weight:500;color:var(--ink3);font-size:11.5px;letter-spacing:.2px}
+  @media(min-width:1000px){ .brand small{display:block} }
+  .sform{flex:1;display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:0 6px 0 14px;height:42px;max-width:520px;margin-inline-start:auto}
+  html[dir="rtl"] .sform{padding:0 14px 0 6px}
+  .sform svg{color:var(--ink3);flex:none}
+  .sform input{flex:1;border:0;background:transparent;outline:0;font:inherit;min-width:0;color:var(--ink)}
+  .sform button{border:0;background:var(--brand);color:var(--brand-ink);border-radius:999px;height:32px;padding:0 16px;font-weight:600;font-size:13.5px}
+  .ibtn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:36px;height:36px;padding:0 9px;border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:10px;font-size:12.5px;font-weight:700}
+  .ibtn:hover{border-color:var(--line2);color:var(--ink)}
+  .sv{position:relative;display:flex;align-items:center;gap:6px;color:var(--ink2);font-size:13px;font-weight:600;padding:8px 10px;border-radius:10px}
+  .sv:hover{background:var(--bg2)}
+  .sv b{background:var(--brand-soft);color:var(--brand);border-radius:999px;padding:1px 7px;font-size:11.5px}
+  @media(max-width:760px){
+    .brand span.t{display:none}
+    .sform{max-width:none}
+    .sform button{display:none}
+    .sv span.txt{display:none}
+    .hdrow{gap:7px}
+  }
+
+  /* hero */
+  .hero{padding:26px 0 10px}
+  .hero h1{font-size:27px;line-height:1.15;letter-spacing:-.6px;margin:0 0 8px;font-weight:750}
+  .hero p{margin:0;color:var(--ink2);font-size:14px;max-width:640px}
+  @media(min-width:820px){ .hero h1{font-size:38px} .hero p{font-size:15.5px} .hero{padding:44px 0 18px} }
+  @media(max-width:560px){ .hero h1{font-size:24px} .hero p{font-size:13.5px} .hero form{flex-wrap:wrap} .hero input{height:46px;font-size:16px} .hero button{width:100%;height:46px} }
+  .hero form{display:flex;gap:8px;margin-top:16px;max-width:640px}
+  .hero input{flex:1;height:50px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);padding:0 16px;font:inherit;outline:0;color:var(--ink)}
+  .hero input:focus{border-color:var(--brand);background:var(--card);box-shadow:0 0 0 4px var(--brand-soft)}
+  .hero button{height:50px;border:0;border-radius:14px;background:var(--brand);color:var(--brand-ink);font-weight:650;padding:0 20px}
+
+  .sec{margin:26px 0 0}
+  .sechead{display:flex;align-items:baseline;gap:10px;margin:0 0 12px}
+  .sechead h2{font-size:16px;margin:0;letter-spacing:-.2px}
+  .sechead span{color:var(--ink3);font-size:12.5px}
+  .sechead a{margin-inline-start:auto;font-size:13px;color:var(--brand);font-weight:600}
+
+  /* categories */
+  .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  @media(min-width:700px){ .cats{grid-template-columns:repeat(4,1fr);gap:10px} }
+  @media(min-width:1000px){ .cats{grid-template-columns:repeat(6,1fr)} }
+  .cat{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:11px 10px;border:1px solid var(--line);border-radius:14px;background:var(--card);transition:.15s}
+  @media(min-width:700px){ .cat{flex-direction:row;align-items:center;gap:10px;padding:12px} }
+  @media(max-width:699px){ .cat b{font-size:11.5px;line-height:1.2} .cat i{width:30px;height:30px;border-radius:9px} }
+  .cat:hover{border-color:var(--line2);box-shadow:var(--shadow)}
+  .cat i{width:34px;height:34px;border-radius:10px;background:var(--bg2);display:grid;place-items:center;color:var(--ink);flex:none}
+  .cat b{font-size:13px;font-weight:600;line-height:1.25}
+
+  /* product grid */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(min-width:700px){ .grid{grid-template-columns:repeat(3,1fr);gap:16px} }
+  @media(min-width:1000px){ .grid{grid-template-columns:repeat(4,1fr)} }
+  .pc{position:relative;border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:hidden;display:flex;flex-direction:column;transition:.15s}
+  .pc:hover{box-shadow:var(--shadow);transform:translateY(-1px);border-color:var(--line2)}
+  .thumb{aspect-ratio:16/10;background:var(--thumb);display:grid;place-items:center;color:var(--thumb-ink);position:relative;overflow:hidden}
+  .thumb svg{width:38%;height:38%}
+  .thumb img{width:100%;height:100%;object-fit:contain;background:var(--card);padding:6px}
+  .thumb .mv{position:absolute;inset-block-start:8px;inset-inline-start:8px;font-size:10px;letter-spacing:.4px;text-transform:uppercase;color:var(--ink2);background:color-mix(in srgb, var(--card) 85%, transparent);border-radius:6px;padding:2px 6px;font-weight:600}
+  .pcb{padding:11px 12px 12px;display:flex;flex-direction:column;gap:5px;flex:1}
+  .pn{font-size:13px;line-height:1.35;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:35px}
+  .pp{font-size:19px;font-weight:750;letter-spacing:-.4px;margin-top:2px}
+  .pp small{font-size:11.5px;font-weight:600;color:var(--ink3);letter-spacing:0}
+  .ps{font-size:11.5px;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  .pf{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink3)}
+  .pf .dot{width:6px;height:6px;border-radius:50%;background:var(--good);flex:none}
+  .pf.oos .dot{background:var(--bad)}
+
+  .badge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;letter-spacing:.2px;border-radius:6px;padding:2px 6px}
+  .badge.low,.badge.good{background:var(--good-soft);color:var(--good-ink)}
+  .badge.fair{background:var(--bg2);color:var(--ink2)}
+  .badge.high{background:var(--warn-soft);color:var(--warn)}
+  .badge.stock{background:var(--good-soft);color:var(--good-ink)}
+  .badge.out{background:var(--bad-soft);color:var(--bad)}
+  .badge.promo{background:var(--brand-soft);color:var(--brand)}
+
+  /* filters */
+  .fbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0 14px;border-bottom:1px solid var(--line);margin-bottom:16px}
+  @media(max-width:560px){ .fbar{gap:6px} .fbar .sp{display:none} .fbar label{font-size:12px} .fbar input[type=number]{width:82px} .chip{padding:6px 11px;font-size:12.5px} }
+  .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--ink2)}
+  .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .fbar .sp{flex:1}
+  .fbar label{font-size:12.5px;color:var(--ink2);display:flex;align-items:center;gap:6px}
+  .fbar input[type=number]{width:96px;height:34px;border:1px solid var(--line);border-radius:9px;padding:0 9px;font:inherit;font-size:13px;background:var(--card);color:var(--ink)}
+  .fbar select{height:34px;border:1px solid var(--line);border-radius:9px;padding:0 8px;font:inherit;font-size:13px;background:var(--card);color:var(--ink)}
+
+  /* product page */
+  .crumbs{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink3);padding:14px 0 0;flex-wrap:wrap}
+  .crumbs a{color:var(--ink2);font-weight:600}
+  .phead{padding:10px 0 0}
+  .phead h1{font-size:22px;line-height:1.25;letter-spacing:-.4px;margin:8px 0 6px;font-weight:750}
+  @media(min-width:820px){ .phead h1{font-size:29px} }
+  .pmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px;color:var(--ink2)}
+  .model{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg2);border-radius:6px;padding:2px 6px;font-size:11.5px}
+  .pbody{display:grid;gap:16px;margin-top:16px}
+  @media(min-width:900px){ .pbody{grid-template-columns:minmax(0,420px) minmax(0,1fr);align-items:start} }
+  .gallery{border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
+  .gmain{aspect-ratio:4/3;background:var(--thumb);display:grid;place-items:center;color:var(--thumb-ink);position:relative}
+  .gmain img{width:100%;height:100%;object-fit:contain;padding:10px}
+  .gmain .noph{font-size:12.5px;color:var(--ink3);text-align:center;padding:0 20px;line-height:1.6}
+  .gthumbs{display:flex;gap:6px;padding:8px;overflow-x:auto}
+  .gthumbs button{width:56px;height:56px;flex:none;border:1px solid var(--line);border-radius:10px;background:var(--bg2);padding:3px;overflow:hidden}
+  .gthumbs button[aria-current="true"]{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-soft)}
+  .gthumbs img{width:100%;height:100%;object-fit:contain}
+  .gcredit{padding:0 10px 10px;font-size:10.5px;color:var(--ink3);line-height:1.5}
+  .best{border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--card);box-shadow:var(--shadow)}
+  .best .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--ink3);font-weight:700}
+  .best .v{font-size:32px;font-weight:800;letter-spacing:-1px;line-height:1.1;margin-top:4px}
+  .best .s{font-size:13.5px;color:var(--ink2);margin-top:4px}
+  .best .acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:44px;border-radius:12px;padding:0 18px;font-weight:650;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+  .btn.primary{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+  .vstrip{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  @media(min-width:700px){ .vstrip{grid-template-columns:repeat(4,1fr)} }
+  .vbox{border:1px solid var(--line);border-radius:14px;padding:11px 12px;background:var(--card)}
+  .vbox .k{font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.5px;font-weight:700}
+  .vbox .v{font-size:16px;font-weight:700;margin-top:3px;letter-spacing:-.3px}
+  .vbox .n{font-size:11.5px;color:var(--ink2);margin-top:2px}
+  .offers{margin-top:18px}
+  .offer{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border:1px solid var(--line);border-radius:14px;margin-bottom:9px;background:var(--card)}
+  .offer.first{border-color:color-mix(in srgb, var(--good) 45%, var(--line));background:color-mix(in srgb, var(--good-soft) 55%, var(--card))}
+  .offer .l{flex:1;min-width:0}
+  .offer .sn{font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .offer .ot{font-size:12px;color:var(--ink2);margin-top:3px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .offer .ck{font-size:11px;color:var(--ink3);margin-top:5px}
+  .offer .r{text-align:end;flex:none}
+  .offer .pr{font-size:17px;font-weight:750;letter-spacing:-.4px;white-space:nowrap}
+  .offer .pr.old{color:var(--ink3);text-decoration:line-through;font-size:12.5px;font-weight:600}
+  .offer .go{margin-top:6px;display:inline-block;font-size:12.5px;font-weight:650;color:var(--brand)}
+  .note{font-size:12px;color:var(--ink3);margin-top:12px;line-height:1.6}
+  .note a{color:var(--brand);font-weight:600}
+
+  /* specs */
+  .specs{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;margin-top:14px}
+  .specs .sh2{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);font-size:13px;font-weight:700}
+  .specs .sh2 span{font-size:11px;font-weight:600;color:var(--ink3)}
+  .specs .row{display:flex;gap:12px;padding:9px 14px;border-bottom:1px solid var(--line);font-size:12.5px}
+  .specs .row:last-child{border-bottom:0}
+  .specs .row b{flex:none;width:38%;color:var(--ink3);font-weight:600}
+  .specs .row span{flex:1;color:var(--ink);line-height:1.5}
+  .specs .src{padding:10px 14px;font-size:10.5px;color:var(--ink3);line-height:1.5;border-top:1px solid var(--line)}
+
+  /* states */
+  .state{padding:40px 0;text-align:center;color:var(--ink2)}
+  .state .big{font-size:17px;font-weight:700;color:var(--ink);margin-bottom:6px}
+  .skel{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(min-width:700px){ .skel{grid-template-columns:repeat(4,1fr);gap:16px} }
+  .sk{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
+  .sk .a{aspect-ratio:16/10;background:linear-gradient(90deg,var(--bg2),var(--card),var(--bg2));background-size:200% 100%;animation:sh 1.3s linear infinite}
+  .sk .b{height:12px;margin:12px;border-radius:6px;background:var(--bg2)}
+  .sk .c{height:12px;margin:0 12px 16px;width:50%;border-radius:6px;background:var(--bg2)}
+  @keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+  footer{margin:40px 0 28px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink3);font-size:12px;line-height:1.7}
+  footer a{color:var(--ink2);font-weight:600}
+  .srow{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;margin-bottom:9px;background:var(--card)}
+  .srow .l{flex:1;min-width:0}
+  .srow .n{font-size:13.5px;font-weight:600;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  .srow .p{font-size:12px;color:var(--ink2);margin-top:2px}
+  .srow .x{border:0;background:var(--bg2);border-radius:9px;width:32px;height:32px;color:var(--ink2);font-size:15px;line-height:1}
+</style>
+</head>
+<body>
+<header class="hd">
+  <div class="wrap hdrow">
+    <a class="brand" href="#/"><span class="mark">A</span><span class="t"><span id="brandName">Cheapest Where</span><small id="brandSub">Egypt prices</small></span></a>
+    <form class="sform" id="topSearch" role="search">
+      <span id="sicon"></span>
+      <input id="topQ" type="search" autocomplete="off" aria-label="Search">
+      <button type="submit" id="topBtn">Find</button>
+    </form>
+    <button class="ibtn" id="langBtn" type="button" aria-label="Switch language">ع</button>
+    <button class="ibtn" id="themeBtn" type="button" aria-label="Switch theme"></button>
+    <a class="sv" href="#/saved"><span id="savedIcon"></span> <span class="txt" id="savedLbl">Saved</span> <b id="savedN">0</b></a>
+  </div>
+</header>
+<main id="app"><div class="wrap"><div class="state"><div class="big">Loading prices…</div></div></div></main>
+<footer class="wrap">
+  <div id="footMain"></div>
+  <div id="footStamp" style="margin-top:6px"></div>
+</footer>
+<script>
+/* prices-core.js — inlined */
+/* prices-core.js — shared data layer for the "Arkhas Feen" price app.
+   Prices come live from the free Arkhas Feen API (no key):
+   https://arkhasfeen.com/api/v1/search?q=...&limit=10
+   Nothing here invents a number: every price carries its own checked time. */
+(function (global) {
+  var API = 'https://arkhasfeen.com/api/v1/search';
+  var STORES_API = 'https://arkhasfeen.com/api/v1/stores';
+  var TTL = 20 * 60 * 1000;          // keep a result for 20 minutes
+  var NS = 'af-cache-v2';
+  var REG = 'af-prods-v2';
+  var SAVED = 'af-saved-v2';
+  var RECENT = 'af-recent-v2';
+
+  /* ---------- cache ---------- */
+  var mem = {};
+  function readAll() { try { return JSON.parse(localStorage.getItem(NS) || '{}'); } catch (e) { return {}; } }
+  function writeAll(o) { try { localStorage.setItem(NS, JSON.stringify(o)); } catch (e) {} }
+  function key(q, limit) { return limit + '|' + String(q).trim().toLowerCase(); }
+  function fromCache(k) {
+    if (mem[k]) return mem[k];
+    var c = readAll()[k];
+    if (c && Date.now() - c.t < TTL) { mem[k] = c.d; return c.d; }
+    return null;
+  }
+  function toCache(k, d) {
+    mem[k] = d;
+    var c = readAll(); c[k] = { t: Date.now(), d: d };
+    var keys = Object.keys(c);
+    if (keys.length > 40) {
+      keys.sort(function (a, b) { return c[a].t - c[b].t; });
+      for (var i = 0; i < keys.length - 40; i++) delete c[keys[i]];
+    }
+    writeAll(c);
+  }
+
+  var inflight = {};
+  function search(q, limit) {
+    q = String(q == null ? '' : q).trim();
+    limit = Math.min(10, Math.max(1, limit || 10));
+    if (q.length < 2) return Promise.reject(new Error('Type at least 2 characters to search prices.'));
+    var k = key(q, limit), hit = fromCache(k);
+    if (hit) return Promise.resolve(hit);
+    if (inflight[k]) return inflight[k];
+    var url = API + '?limit=' + limit + '&q=' + encodeURIComponent(q);
+    inflight[k] = fetch(url, { headers: { Accept: 'application/json' } })
+      .then(function (r) {
+        if (r.status === 429) throw new Error('The price service is rate-limiting right now (60 lookups a minute). Wait a minute, then try again.');
+        if (!r.ok) throw new Error('Arkhas Feen did not answer (HTTP ' + r.status + ').');
+        return r.json();
+      })
+      .then(function (j) {
+        if (!j || !Array.isArray(j.products)) throw new Error('Arkhas Feen sent a reply we could not read.');
+        toCache(k, j); remember(j.products); delete inflight[k]; return j;
+      }, function (e) {
+        delete inflight[k];
+        throw (e && e.message ? e : new Error('Could not reach Arkhas Feen. Check the connection and try again.'));
+      });
+    return inflight[k];
+  }
+
+  function stores() {
+    var k = 'stores|';
+    var hit = fromCache(k); if (hit) return Promise.resolve(hit);
+    return fetch(STORES_API, { headers: { Accept: 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (j) { toCache(k, j); return j; });
+  }
+
+  /* ---------- language ---------- */
+  var LANG = 'en';
+  function setLang(l) { LANG = (l === 'ar') ? 'ar' : 'en'; }
+  function isAr() { return LANG === 'ar'; }
+  var AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+  /* ---------- formatting ---------- */
+  function num(n) {
+    if (n == null || isNaN(n)) return '—';
+    return Number(n).toLocaleString('en-US', { maximumFractionDigits: 0 });
+  }
+  function egp(n) {
+    if (n == null || isNaN(n)) return '—';
+    return isAr() ? '<span dir="ltr">' + num(n) + '</span> ج.م' : 'EGP ' + num(n);
+  }
+  function egpPlain(n) { return (n == null || isNaN(n)) ? '—' : (isAr() ? num(n) + ' ج.م' : 'EGP ' + num(n)); }
+  function agoMinutes(m) {
+    var ar = isAr();
+    if (m == null || isNaN(m)) return ar ? 'وقت الفحص مش معروف' : 'checked time not given';
+    if (m < 1) return ar ? 'اتفحص دلوقتي' : 'checked just now';
+    if (m < 60) return ar ? 'اتفحص من ' + Math.round(m) + ' دقيقة' : 'checked ' + Math.round(m) + ' min ago';
+    var h = m / 60;
+    if (h < 24) return ar ? 'اتفحص من ' + Math.round(h) + ' ساعة' : 'checked ' + Math.round(h) + ' h ago';
+    var d = h / 24;
+    if (d < 2) return ar ? 'اتفحص امبارح' : 'checked yesterday';
+    return ar ? 'اتفحص من ' + Math.round(d) + ' يوم' : 'checked ' + Math.round(d) + ' days ago';
+  }
+  function agoFrom(iso, minutesHint) {
+    if (minutesHint != null && !isNaN(minutesHint)) return agoMinutes(minutesHint);
+    var t = iso ? Date.parse(iso) : NaN;
+    if (isNaN(t)) return isAr() ? 'وقت الفحص مش معروف' : 'checked time not given';
+    return agoMinutes((Date.now() - t) / 60000);
+  }
+  function stamp(iso) {
+    var t = iso ? Date.parse(iso) : NaN;
+    if (isNaN(t)) return '—';
+    var d = new Date(t), dd = ('0' + d.getDate()).slice(-2);
+    var hh = ('0' + d.getHours()).slice(-2), mm = ('0' + d.getMinutes()).slice(-2);
+    if (isAr()) return dd + ' ' + AR_MONTHS[d.getMonth()] + ' ' + hh + ':' + mm;
+    return dd + ' ' + d.toLocaleString('en-GB', { month: 'short' }) + ' ' + hh + ':' + mm;
+  }
+  function dateOnly(iso) {
+    var t = iso ? Date.parse(iso) : NaN;
+    if (isNaN(t)) return '—';
+    var d = new Date(t), dd = ('0' + d.getDate()).slice(-2);
+    if (isAr()) return dd + ' ' + AR_MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+    return dd + ' ' + d.toLocaleString('en-GB', { month: 'short' }) + ' ' + d.getFullYear();
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /* ---------- product helpers ---------- */
+  function byPrice(a, b) { return (a.price_egp || 0) - (b.price_egp || 0); }
+  function isIn(o) { return o && o.in_stock !== false; }
+  function offers(p) { return (p && p.offers ? p.offers : []).slice(); }
+
+  function stats(p) {
+    var all = offers(p);
+    var ins = all.filter(isIn).sort(byPrice);
+    var outs = all.filter(function (o) { return !isIn(o); }).sort(byPrice);
+    var storesIn = {};
+    ins.forEach(function (o) { storesIn[o.store] = 1; });
+    /* Arkhas Feen publishes its own "cheapest in stock" (the price with the phone tax paid).
+       We headline that figure rather than the lowest row in the list, because the list can
+       include listings the store itself marks as tax-not-paid. */
+    var head = (p && p.cheapest_in_stock && p.cheapest_in_stock.price_egp != null) ? p.cheapest_in_stock : null;
+    if (!head && ins.length) head = { price_egp: ins[0].price_egp, store: ins[0].store };
+    var headOffer = null;
+    if (head) {
+      for (var i = 0; i < ins.length; i++) {
+        if (ins[i].store === head.store && ins[i].price_egp === head.price_egp) { headOffer = ins[i]; break; }
+      }
+    }
+    var cheapestRow = ins.length ? ins[0] : null;
+    var maxIn = ins.length ? ins[ins.length - 1] : null;
+    var cheaperThanHead = (cheapestRow && head && cheapestRow.price_egp < head.price_egp) ? cheapestRow : null;
+    return {
+      best: headOffer,
+      head: head,
+      cheapestRow: cheapestRow,
+      cheaperThanHead: cheaperThanHead,
+      worst: maxIn,
+      cheapestOut: outs.length ? outs[0] : null,
+      inStock: ins,
+      outOfStock: outs,
+      inStockStores: Object.keys(storesIn).length,
+      offersShown: all.length,
+      storeCount: p && p.store_count != null ? p.store_count : all.length,
+      spread: (head && maxIn) ? (maxIn.price_egp - head.price_egp) : null,
+      lastChecked: all.reduce(function (m, o) {
+        var v = o.checked_minutes_ago;
+        if (v == null) return m;
+        return m == null || v < m ? v : m;
+      }, null)
+    };
+  }
+
+  function verdict(p, s) {
+    var pc = (p && p.price_check) || null;
+    var st = s || stats(p);
+    var best = st.head ? st.head.price_egp : null;
+    if (!pc || pc.typical_price_30d_egp == null || best == null) return null;
+    var typical = pc.typical_price_30d_egp;
+    var diff = best - typical;
+    var pct = typical ? (diff / typical) * 100 : 0;
+    var label = pc.label || (diff < -1 ? 'good' : diff > 1 ? 'high' : 'fair');
+    if (label === 'low') label = 'good';
+    var text = label === 'good' ? 'Good deal'
+      : label === 'high' ? 'Above its usual price'
+      : 'Around its usual price';
+    return {
+      label: label, text: text, typical: typical, lowest: pc.lowest_recorded_egp,
+      diff: diff, pct: pct, historyDays: pc.history_days,
+      saving: diff < 0 ? -diff : 0
+    };
+  }
+
+  /* keep every product we have seen, so a detail page opens with its full offer list */
+  function remember(list) {
+    try {
+      var reg = JSON.parse(localStorage.getItem(REG) || '{}');
+      var n = 0;
+      (list || []).forEach(function (p) {
+        var key = p.model_code || p.name;
+        if (!key) return;
+        reg[key] = p; n++;
+      });
+      var keys = Object.keys(reg);
+      if (keys.length > 220) {
+        for (var i = 0; i < keys.length - 220; i++) delete reg[keys[i]];
+      }
+      localStorage.setItem(REG, JSON.stringify(reg));
+    } catch (e) {}
+  }
+  function fromRegistry(key) {
+    try {
+      var reg = JSON.parse(localStorage.getItem(REG) || '{}');
+      return reg[key] || null;
+    } catch (e) { return null; }
+  }
+
+  function findProduct(modelCode) {
+    var reg = fromRegistry(modelCode);
+    if (reg) return reg;
+    var c = readAll(), k;
+    for (k in c) {
+      var j = c[k] && c[k].d;
+      if (!j || !j.products) continue;
+      for (var i = 0; i < j.products.length; i++) {
+        var pp = j.products[i];
+        if (pp.model_code === modelCode || pp.name === modelCode) return pp;
+      }
+    }
+    return null;
+  }
+
+  /* ---------- saved / recent ---------- */
+  function readJSON(k, dflt) { try { return JSON.parse(localStorage.getItem(k) || dflt); } catch (e) { return JSON.parse(dflt); } }
+  function saved() { return readJSON(SAVED, '[]'); }
+  function isSaved(code) { return saved().some(function (x) { return x.code === code; }); }
+  function toggleSaved(p) {
+    var s = stats(p);
+    var list = saved();
+    var i = list.findIndex(function (x) { return x.code === p.model_code; });
+    if (i >= 0) list.splice(i, 1);
+    else list.unshift({
+      code: p.model_code, name: p.name,
+      price: s.best ? s.best.price_egp : null,
+      store: s.best ? s.best.store : null,
+      page: p.page_url || null, at: Date.now()
+    });
+    try { localStorage.setItem(SAVED, JSON.stringify(list.slice(0, 60))); } catch (e) {}
+    return i < 0;
+  }
+  function recent() { return readJSON(RECENT, '[]'); }
+  function pushRecent(q) {
+    q = String(q || '').trim(); if (q.length < 2) return;
+    var l = recent().filter(function (x) { return x.toLowerCase() !== q.toLowerCase(); });
+    l.unshift(q);
+    try { localStorage.setItem(RECENT, JSON.stringify(l.slice(0, 8))); } catch (e) {}
+  }
+
+  /* ---------- product media (photos + specs) ----------
+     Built offline into prices-media.json: every photo and spec carries where it came from.
+     Nothing is shown for a model that is not in that file. */
+  var MEDIA = null;
+  function slug(s) {
+    return String(s || '').toLowerCase()
+      .replace(/[^a-z0-9\u0600-\u06FF]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70);
+  }
+  function loadMedia() {
+    if (MEDIA) return Promise.resolve(MEDIA);
+    return fetch('prices-media.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : { products: {} }; })
+      .catch(function () { return { products: {} }; })
+      .then(function (j) {
+        MEDIA = (j && j.products) ? j : { products: {} };
+        return MEDIA;
+      });
+  }
+  function mediaFor(p) {
+    if (!MEDIA || !p) return null;
+    var k = p.model_code || slug(p.name);
+    return MEDIA.products[k] || MEDIA.products[slug(p.name)] || null;
+  }
+
+  /* ---------- categories ---------- */
+  var CATS = [
+    { id: 'iphone', name: 'iPhone', q: 'iphone', glyph: 'phone' },
+    { id: 'infinix', name: 'Infinix', q: 'infinix', glyph: 'phone' },
+    { id: 'realme', name: 'Realme', q: 'realme', glyph: 'phone' },
+    { id: 'tv', name: 'TVs', q: 'تلفزيون', glyph: 'tv' },
+    { id: 'ac', name: 'Air conditioners', q: 'تكييف', glyph: 'ac' },
+    { id: 'fridge', name: 'Fridges', q: 'ثلاجة', glyph: 'fridge' },
+    { id: 'washer', name: 'Washing machines', q: 'غسالة', glyph: 'washer' },
+    { id: 'cooker', name: 'Cookers', q: 'بوتاجاز', glyph: 'cooker' },
+    { id: 'microwave', name: 'Microwaves', q: 'ميكروويف', glyph: 'microwave' },
+    { id: 'laptop', name: 'Laptops', q: 'لابتوب', glyph: 'laptop' },
+    { id: 'tablet', name: 'Tablets', q: 'تابلت', glyph: 'tablet' },
+    { id: 'watch', name: 'Smart watches', q: 'ساعة ذكية', glyph: 'watch' }
+  ];
+
+  var PATHS = {
+    phone: '<rect x="7" y="2.6" width="10" height="18.8" rx="2.6"/><path d="M10.6 18.6h2.8"/>',
+    tv: '<rect x="2.8" y="4.4" width="18.4" height="12" rx="2"/><path d="M8.4 20h7.2M12 16.4V20"/>',
+    ac: '<rect x="2.8" y="5" width="18.4" height="7.4" rx="2"/><path d="M6.4 9h.02M9.6 9h.02M12.8 9h.02"/><path d="M7.6 15.4c0 2 -1.4 2.6 -1.4 4M12 15.4c0 2 -1.4 2.6 -1.4 4M16.4 15.4c0 2 -1.4 2.6 -1.4 4"/>',
+    fridge: '<rect x="6" y="2.8" width="12" height="18.4" rx="2.4"/><path d="M6 9.4h12M9 6h.02M9 12.4h.02"/>',
+    washer: '<rect x="4.4" y="2.8" width="15.2" height="18.4" rx="2.6"/><circle cx="12" cy="14.4" r="4.2"/><path d="M7.6 6.4h.02"/>',
+    cooker: '<rect x="3.6" y="4" width="16.8" height="16.4" rx="2.2"/><circle cx="8.4" cy="9.4" r="1.6"/><circle cx="15.6" cy="9.4" r="1.6"/><path d="M3.6 14.2h16.8"/>',
+    microwave: '<rect x="2.6" y="5.4" width="18.8" height="13.2" rx="2.2"/><rect x="5.6" y="8.4" width="9.6" height="7.2" rx="1.2"/><path d="M18.2 9.4h.02M18.2 12h.02M18.2 14.6h.02"/>',
+    laptop: '<rect x="4.4" y="4.4" width="15.2" height="10.4" rx="1.8"/><path d="M2.4 18.4h19.2l-1.4-2.4H3.8Z"/>',
+    tablet: '<rect x="4.4" y="2.8" width="15.2" height="18.4" rx="2.4"/><path d="M10.6 18.4h2.8"/>',
+    watch: '<rect x="7" y="6.4" width="10" height="11.2" rx="3"/><path d="M9.4 6.4 10 2.8h4l.6 3.6M9.4 17.6 10 21.2h4l.6-3.6"/>',
+    kettle: '<path d="M6.6 8.4h9.2l1.2 9.2a2 2 0 0 1-2 2.2H7.4a2 2 0 0 1-2-2.2Z"/><path d="M15.8 9.6l3-3.4M6.6 8.4 4.4 6.4"/>',
+    tag: '<path d="M12.6 3.4H20v7.4l-9 9-7.4-7.4Z"/><path d="M16.6 7.4h.02"/>',
+    search: '<circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.4 4.4"/>',
+    arrow: '<path d="M5 12h13M13 6.6 18.4 12 13 17.4"/>',
+    star: '<path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1.1 5.8-5.3-2.9-5.3 2.9 1.1-5.8L3.5 9.8l5.9-.8Z"/>',
+    back: '<path d="M19 12H6M11 6.6 5.6 12 11 17.4"/>',
+    clock: '<circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3.2 2"/>'
+  };
+  function glyph(name, size) {
+    var p = PATHS[name] || PATHS.tag;
+    return '<svg viewBox="0 0 24 24" width="' + (size || 22) + '" height="' + (size || 22) + '" fill="none" ' +
+      'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
+  }
+  function catFor(q) {
+    q = String(q || '').toLowerCase();
+    for (var i = 0; i < CATS.length; i++) if (CATS[i].q.toLowerCase() === q) return CATS[i];
+    return { id: 'search', name: 'Results', q: q, glyph: 'tag' };
+  }
+
+  /* ---------- router ---------- */
+  function route() {
+    var h = (location.hash || '').replace(/^#/, '');
+    if (!h || h === '/') return { view: 'home' };
+    var m = h.match(/^\/q\/(.*)$/);
+    if (m) return { view: 'search', q: decodeURIComponent(m[1]) };
+    m = h.match(/^\/p\/(.*)$/);
+    if (m) return { view: 'product', code: decodeURIComponent(m[1]) };
+    if (h === '/saved') return { view: 'saved' };
+    return { view: 'home' };
+  }
+  function go(hash) { if (('#' + hash) === location.hash) render(); else location.hash = hash; }
+  function render() { if (typeof global.AF_RENDER === 'function') global.AF_RENDER(route()); }
+
+  global.AF = {
+    search: search, stores: stores, stats: stats, verdict: verdict, findProduct: findProduct,
+    offers: offers, isIn: isIn, byPrice: byPrice,
+    egp: egp, egpPlain: egpPlain, num: num, setLang: setLang, isAr: isAr,
+    loadMedia: loadMedia, mediaFor: mediaFor, slug: slug, agoFrom: agoFrom, agoMinutes: agoMinutes, stamp: stamp, dateOnly: dateOnly, esc: esc,
+    saved: saved, isSaved: isSaved, toggleSaved: toggleSaved, recent: recent, pushRecent: pushRecent,
+    CATS: CATS, catFor: catFor, glyph: glyph,
+    route: route, go: go, render: render,
+    SAVED_KEY: SAVED
+  };
+  window.addEventListener('hashchange', render);
+})(window);
+
+</script>
+<script>
+(function(){
+  var app = document.getElementById('app');
+
+  var T = {
+    en: {
+      brand:'Cheapest Where', brandSub:'Egypt prices', searchPh:'Search a phone, TV, fridge…', find:'Find', saved:'Saved',
+      home:'Home', heroT:'Where is it cheapest today?',
+      heroP:'One product, every Egyptian store that sells it, cheapest first. 119 stores, prices checked through the day.',
+      heroPh:'Try “iPhone 15”, “تكييف شارب”, “غسالة”', heroBtn:'Compare prices',
+      recent:'Recent searches', clear:'Clear', browse:'Browse by category', browseSub:'cheapest first in each',
+      savedSec:'Saved items', seeAll:'See all', open:'Open',
+      products:'products', productOne:'product', cheapestFirst:'cheapest first',
+      inStockOnly:'In stock only', maxPrice:'Max price', sort:'Sort', sortCheap:'Cheapest first', sortHigh:'Most expensive', sortStores:'Most stores',
+      nothingT:'Nothing matches those filters', nothingP:'Loosen the price limit or switch off “In stock only”.',
+      noDataT:'Prices could not be loaded', tryAgain:'Try again', feedTime:'feed time',
+      similarHidden:'hidden because they are not an exact match for this search',
+      similarOne:'similar product', similarMany:'similar products',
+      lowestToday:'Lowest price today', noStock:'No store has it in stock', lastSeen:'last seen',
+      inStockAt:'In stock at', storesWord:'stores', storeWord:'store', inTheList:'in the list below',
+      priceRange:'Price range', onlyOneOffer:'only one offer in stock', noInStock:'no in-stock offer',
+      vsUsual:'vs usual price', noChange:'no change', usualWord:'usual', noHistory:'no price history yet',
+      lowestEver:'Lowest ever seen', matchesIt:'today matches it', recordedBy:'recorded by Arkhas Feen', notRecorded:'not recorded',
+      daysHistory:'days of history', goodDeal:'Good deal', aboveUsual:'Above usual', aroundUsual:'Around its usual price',
+      everyStore:'Every store', offersWord:'offers', offerWord:'offer',
+      goToStore:'Go to', fullList:'Full list on Arkhas Feen', saveBtn:'☆ Save', savedBtn:'★ Saved',
+      remove:'Remove', checkToday:'Check today', savedEmptyT:'Nothing saved yet', savedEmptyP:'Open a product and tap ☆ Save to keep it here.',
+      savedNote:'Kept in this browser only. Prices are the ones captured when you saved the item.',
+      savedWhen:'saved', whenSaved:'when saved',
+      specs:'Specifications', specsSub:'from the store page', noSpecs:'No verified specs for this model yet.',
+      specsNote:'We only list what the store page states. Nothing is guessed or copied from another model.',
+      photosCredit:'Photos', noPhotos:'No photos for this model yet.',
+      noPhotosNote:'Photos come from the store page of this model and are only shown when we could verify them.',
+      photoOf:'Photo', photosCount:'photos',
+      disclaimer:'Prices come from Arkhas Feen, which reads each store’s own site. Amazon.eg is not in this feed, and Carrefour Egypt and noon do not allow automated reading. A price is only as fresh as the time printed next to it.',
+      sourceLine:'Prices from', showingOffers:'Showing the offers the API returns for this model',
+      ofListings:'of', listingsWord:'listings',
+      langBtn:'ع', themeToDark:'Dark mode', themeToLight:'Light mode',
+      cheaperExist:'Cheaper listings exist from', cheaperWhy:'but Arkhas Feen leaves them out of its lowest price: on phones those listings say the import fee is not paid, so you pay it yourself.',
+      notAvailable:'Not available', notEnough:'not enough offers', same:'same',
+      atStore:'at', inStock:'In stock', outStock:'Out of stock', goStore:'Go to store'
+    },
+    ar: {
+      brand:'قارن الأسعار', brandSub:'أسعار مصر', searchPh:'دوّر على موبايل، تليفزيون، ثلاجة…', find:'ابحث', saved:'المحفوظات',
+      home:'الرئيسية', heroT:'أرخص سعر النهارده فين؟',
+      heroP:'منتج واحد، وكل محل مصري بيبيعه، الأرخص الأول. 119 محل، والأسعار بتتفحص على مدار اليوم.',
+      heroPh:'جرّب: iPhone 15 أو تكييف شارب أو غسالة', heroBtn:'قارن الأسعار',
+      recent:'بحث سابق', clear:'امسح', browse:'اتصفح بالتصنيف', browseSub:'الأرخص الأول في كل واحد',
+      savedSec:'محفوظات', seeAll:'شوف الكل', open:'افتح',
+      products:'منتج', productOne:'منتج', cheapestFirst:'الأرخص الأول',
+      inStockOnly:'المتوفر بس', maxPrice:'أقصى سعر', sort:'ترتيب', sortCheap:'الأرخص الأول', sortHigh:'الأغلى الأول', sortStores:'أكتر محلات',
+      nothingT:'مفيش نتايج بالفلاتر دي', nothingP:'وسّع حد السعر أو شيل «المتوفر بس».',
+      noDataT:'معرفتش أجيب الأسعار', tryAgain:'جرّب تاني', feedTime:'وقت البيانات',
+      similarHidden:'مخفية لأنها مش مطابقة بالظبط للبحث ده',
+      similarOne:'منتج قريب', similarMany:'منتجات قريبة',
+      lowestToday:'أرخص سعر النهارده', noStock:'مفيش محل عنده المنتج', lastSeen:'آخر مرة اتشاف',
+      inStockAt:'متوفر في', storesWord:'محلات', storeWord:'محل', inTheList:'في القايمة تحت',
+      priceRange:'فرق السعر', onlyOneOffer:'عرض واحد بس متوفر', noInStock:'مفيش عرض متوفر',
+      vsUsual:'مقارنة بالسعر المعتاد', noChange:'زي المعتاد', usualWord:'المعتاد', noHistory:'مفيش تاريخ أسعار لسه',
+      lowestEver:'أقل سعر اتسجل', matchesIt:'النهارده زي أقل سعر', recordedBy:'مسجل عند أرخص فين', notRecorded:'مش مسجل',
+      daysHistory:'يوم تاريخ', goodDeal:'سعر كويس', aboveUsual:'أغلى من المعتاد', aroundUsual:'حوالين سعره المعتاد',
+      everyStore:'كل المحلات', offersWord:'عرض', offerWord:'عرض',
+      goToStore:'روح لـ', fullList:'القايمة الكاملة على أرخص فين', saveBtn:'☆ حفظ', savedBtn:'★ محفوظ',
+      remove:'شيل', checkToday:'شوف النهارده', savedEmptyT:'مفيش محفوظات', savedEmptyP:'افتح منتج ودوس ☆ حفظ عشان يتحفظ هنا.',
+      savedNote:'محفوظ في المتصفح ده بس. السعر هو اللي كان وقت الحفظ.',
+      savedWhen:'اتحفظ', whenSaved:'وقت الحفظ',
+      specs:'المواصفات', specsSub:'من صفحة المحل', noSpecs:'مفيش مواصفات متأكدين منها للموديل ده لسه.',
+      specsNote:'بنكتب بس اللي صفحة المحل بتقوله. مفيش تخمين ولا نسخ من موديل تاني.',
+      photosCredit:'الصور من', noPhotos:'مفيش صور للموديل ده لسه.',
+      noPhotosNote:'الصور بتتجاب من صفحة المحل، وبنعرضها بس لما نتأكد إنها للموديل ده.',
+      photoOf:'صورة', photosCount:'صور',
+      disclaimer:'الأسعار من أرخص فين، اللي بيقراها من مواقع المحلات نفسها. أمازون مصر مش في البيانات، وكارفور ونون بيمنعوا القراءة الآلية. السعر صح بس في حدود الوقت المكتوب جنبه.',
+      sourceLine:'الأسعار من', showingOffers:'بنعرض العروض اللي الـAPI بيرجّعها للموديل ده',
+      ofListings:'من', listingsWord:'عرض',
+      langBtn:'EN', themeToDark:'الوضع الداكن', themeToLight:'الوضع الفاتح',
+      cheaperExist:'فيه عروض أرخص من', cheaperWhy:'بس أرخص فين مش بيحسبها في أرخص سعر: في الموبايلات العروض دي مكتوب عليها إن ضريبة الاستيراد مش مدفوعة، فأنت اللي بتدفعها.',
+      notAvailable:'غير متاح', notEnough:'مفيش عروض كفاية', same:'زي بعض',
+      atStore:'في', inStock:'متوفر', outStock:'مش متوفر', goStore:'روح للمحل'
+    }
+  };
+
+  var state = { lang:'en', theme:'light', inStockOnly:true, sort:'best', max:null, query:'', oSort:'best' };
+  function t(k){ return (T[state.lang] && T[state.lang][k]) || T.en[k] || k; }
+
+  /* ---------- language + theme ---------- */
+  function applyLang(l){
+    state.lang = (l === 'ar') ? 'ar' : 'en';
+    AF.setLang(state.lang);
+    document.documentElement.lang = state.lang;
+    document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+    try{ localStorage.setItem('kp-lang', state.lang); }catch(e){}
+    document.getElementById('brandName').textContent = t('brand');
+    document.getElementById('brandSub').textContent = t('brandSub');
+    document.getElementById('topQ').placeholder = t('searchPh');
+    document.getElementById('topBtn').textContent = t('find');
+    document.getElementById('savedLbl').textContent = t('saved');
+    document.getElementById('langBtn').textContent = t('langBtn');
+    document.getElementById('footMain').innerHTML = t('disclaimer');
+    paintThemeBtn();
+  }
+  function applyTheme(th){
+    state.theme = th === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', state.theme);
+    try{ localStorage.setItem('kp-theme', state.theme); }catch(e){}
+    paintThemeBtn();
+  }
+  function paintThemeBtn(){
+    var b = document.getElementById('themeBtn');
+    if(!b) return;
+    b.innerHTML = state.theme === 'dark'
+      ? '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>'
+      : '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 14.4A8.4 8.4 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"/></svg>';
+    b.setAttribute('aria-label', state.theme === 'dark' ? t('themeToLight') : t('themeToDark'));
+    b.title = b.getAttribute('aria-label');
+  }
+  document.getElementById('langBtn').addEventListener('click', function(){
+    applyLang(state.lang === 'ar' ? 'en' : 'ar');
+    render();
+  });
+  document.getElementById('themeBtn').addEventListener('click', function(){
+    applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+  });
+
+  document.getElementById('sicon').innerHTML = AF.glyph('search',18);
+  document.getElementById('savedIcon').innerHTML = AF.glyph('star',16);
+  document.getElementById('topSearch').addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = document.getElementById('topQ').value.trim();
+    if(v.length < 2) return;
+    AF.pushRecent(v);
+    AF.go('/q/' + encodeURIComponent(v));
+  });
+
+  function savedCount(){ var el = document.getElementById('savedN'); if(el) el.textContent = AF.saved().length; }
+
+  /* ---------- shared bits ---------- */
+  function photo(p){
+    var m = AF.mediaFor(p);
+    return (m && m.images && m.images.length) ? m.images : null;
+  }
+  function badgeFor(p, s, v){
+    if(!s.head) return '<span class="badge out">' + t('noStock') + '</span>';
+    if(v && v.label === 'good') return '<span class="badge low">' + t('goodDeal') + '</span>';
+    if(v && v.label === 'high') return '<span class="badge high">' + t('aboveUsual') + '</span>';
+    return '';
+  }
+  function skeleton(n){
+    var s = '';
+    for(var i = 0; i < (n || 8); i++) s += '<div class="sk"><div class="a"></div><div class="b"></div><div class="c"></div></div>';
+    return '<div class="skel">' + s + '</div>';
+  }
+  function errBox(msg){
+    return '<div class="state"><div class="big">' + AF.esc(msg) + '</div>' +
+      '<div>' + t('noDataT') + ' — <a href="https://arkhasfeen.com" target="_blank" rel="noopener" style="color:var(--brand);font-weight:600">arkhasfeen.com</a></div>' +
+      '<div style="margin-top:14px"><button class="btn primary" id="retry">' + t('tryAgain') + '</button></div></div>';
+  }
+
+  function card(p){
+    var s = AF.stats(p), v = AF.verdict(p, s);
+    var price = s.head ? s.head.price_egp : null;
+    var out = !price;
+    var ph = photo(p);
+    var media = ph
+      ? '<img src="' + AF.esc(ph[0]) + '" alt="" loading="lazy" referrerpolicy="no-referrer">'
+      : AF.glyph(AF.catFor(state.query).glyph, 0);
+    var inStockN = s.inStockStores;
+    return '<a class="pc" href="#/p/' + encodeURIComponent(p.model_code || p.name) + '">' +
+      '<div class="thumb">' + media +
+        (p.model_code ? '<span class="mv">' + AF.esc(p.model_code) + '</span>' : '') + '</div>' +
+      '<div class="pcb">' +
+        '<div class="pn">' + AF.esc(p.name) + '</div>' +
+        '<div class="pp">' + AF.egp(price) + (out ? ' <small>' + t('lastSeen') + '</small>' : '') + '</div>' +
+        '<div class="ps">' + (s.head ? t('atStore') + ' ' + AF.esc(s.head.store) : t('noStock')) +
+          (inStockN ? ' · ' + inStockN + ' ' + storeWordFor(inStockN) : '') + '</div>' +
+        (badgeFor(p, s, v) ? '<div>' + badgeFor(p, s, v) + '</div>' : '') +
+        '<div class="pf' + (out ? ' oos' : '') + '"><span class="dot"></span>' + AF.esc(AF.agoMinutes(s.lastChecked)) + '</div>' +
+      '</div></a>';
+  }
+
+  /* ---------- home ---------- */
+  function viewHome(){
+    var rec = AF.recent(), sv = AF.saved();
+    var cats = AF.CATS.map(function(c){
+      return '<a class="cat" href="#/q/' + encodeURIComponent(c.q) + '"><i>' + AF.glyph(c.glyph, 19) + '</i><b>' + AF.esc(catName(c)) + '</b></a>';
+    }).join('');
+    app.innerHTML = '<div class="wrap">' +
+      '<section class="hero">' +
+        '<h1>' + t('heroT') + '</h1>' +
+        '<p>' + t('heroP') + '</p>' +
+        '<form id="heroForm"><input id="heroQ" type="search" placeholder="' + AF.esc(t('heroPh')) + '" autocomplete="off" aria-label="' + AF.esc(t('searchPh')) + '"><button type="submit">' + t('heroBtn') + '</button></form>' +
+      '</section>' +
+      (rec.length ? '<section class="sec"><div class="sechead"><h2>' + t('recent') + '</h2><a href="#" id="clearRec">' + t('clear') + '</a></div><div class="cats">' +
+        rec.slice(0, 6).map(function(q){
+          return '<a class="cat" href="#/q/' + encodeURIComponent(q) + '"><i>' + AF.glyph('clock', 18) + '</i><b>' + AF.esc(q) + '</b></a>';
+        }).join('') + '</div></section>' : '') +
+      '<section class="sec"><div class="sechead"><h2>' + t('browse') + '</h2><span>' + t('browseSub') + '</span></div><div class="cats">' + cats + '</div></section>' +
+      (sv.length ? '<section class="sec"><div class="sechead"><h2>' + t('savedSec') + '</h2><a href="#/saved">' + t('seeAll') + ' ' + sv.length + '</a></div>' +
+        sv.slice(0, 3).map(function(x){
+          return '<div class="srow"><div class="l"><div class="n">' + AF.esc(x.name) + '</div>' +
+            '<div class="p">' + AF.egp(x.price) + (x.store ? ' · ' + AF.esc(x.store) : '') + '</div></div>' +
+            '<a class="btn" style="height:36px;padding:0 12px;font-size:13px" href="#/p/' + encodeURIComponent(x.code) + '">' + t('open') + '</a></div>';
+        }).join('') + '</section>' : '') +
+      '<div class="note">' + t('disclaimer') + '</div>' +
+    '</div>';
+    document.getElementById('heroForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var v = document.getElementById('heroQ').value.trim();
+      if(v.length < 2) return;
+      AF.pushRecent(v); AF.go('/q/' + encodeURIComponent(v));
+    });
+    var cr = document.getElementById('clearRec');
+    if(cr) cr.addEventListener('click', function(e){ e.preventDefault(); try{ localStorage.removeItem('af-recent-v2'); }catch(_){} render(); });
+    savedCount();
+  }
+  function storeWordFor(n){
+    if(state.lang !== 'ar') return n === 1 ? t('storeWord') : t('storesWord');
+    if(n === 1) return 'محل';
+    if(n === 2) return 'محلين';
+    if(n >= 3 && n <= 10) return 'محلات';
+    return 'محل';
+  }
+  function catName(c){
+    if(state.lang !== 'ar') return c.name;
+    var map = { iphone:'آيفون', infinix:'إنفينكس', realme:'ريلمي', tv:'تليفزيونات', ac:'تكييفات', fridge:'تلاجات',
+      washer:'غسالات', cooker:'بوتاجازات', microwave:'ميكروويف', laptop:'لابتوبات', tablet:'تابلت', watch:'ساعات ذكية' };
+    return map[c.id] || c.name;
+  }
+
+  /* ---------- search ---------- */
+  var lastResults = null;
+  function viewSearch(q){
+    var cat = AF.catFor(q);
+    state.query = q;
+    app.innerHTML = '<div class="wrap">' +
+      '<div class="crumbs"><a href="#/">' + t('home') + '</a> / <span>' + AF.esc(cat.name !== 'Results' ? catName(cat) : q) + '</span></div>' +
+      '<div class="phead"><h1>' + AF.esc(cat.name !== 'Results' ? catName(cat) : q) + '</h1>' +
+        '<div class="pmeta"><span id="rcount">…</span></div></div>' +
+      '<div class="fbar">' +
+        '<button class="chip" id="fStock" aria-pressed="true">' + t('inStockOnly') + '</button>' +
+        '<label>' + t('maxPrice') + ' <input type="number" id="fMax" min="0" step="500" placeholder="EGP"></label>' +
+        '<span class="sp"></span>' +
+        '<label>' + t('sort') + ' <select id="fSort"><option value="best">' + t('sortCheap') + '</option><option value="high">' + t('sortHigh') + '</option><option value="stores">' + t('sortStores') + '</option></select></label>' +
+      '</div>' +
+      '<div id="rgrid">' + skeleton(8) + '</div>' +
+      '<div class="note" id="rnote"></div>' +
+    '</div>';
+    document.getElementById('fStock').addEventListener('click', function(){
+      state.inStockOnly = !state.inStockOnly;
+      this.setAttribute('aria-pressed', state.inStockOnly ? 'true' : 'false');
+      paint();
+    });
+    document.getElementById('fMax').addEventListener('input', function(){ state.max = this.value ? Number(this.value) : null; paint(); });
+    document.getElementById('fSort').addEventListener('change', function(){ state.sort = this.value; paint(); });
+
+    function paint(){
+      if(!lastResults) return;
+      var list = lastResults.products.filter(function(p){
+        if(p.matches_search === false) return false;
+        var s = AF.stats(p);
+        if(state.inStockOnly && !s.head) return false;
+        var price = s.head ? s.head.price_egp : (s.cheapestOut ? s.cheapestOut.price_egp : null);
+        if(state.max != null && price != null && price > state.max) return false;
+        return true;
+      });
+      if(state.sort === 'high') list = list.slice().sort(function(a, b){
+        var A = AF.stats(a), B = AF.stats(b);
+        return (B.head ? B.head.price_egp : 0) - (A.head ? A.head.price_egp : 0);
+      });
+      if(state.sort === 'stores') list = list.slice().sort(function(a, b){ return AF.stats(b).inStockStores - AF.stats(a).inStockStores; });
+      var el = document.getElementById('rgrid');
+      el.innerHTML = list.length
+        ? '<div class="grid">' + list.map(card).join('') + '</div>'
+        : '<div class="state"><div class="big">' + t('nothingT') + '</div><div>' + t('nothingP') + '</div></div>';
+      document.getElementById('rcount').textContent = list.length + ' ' + (list.length === 1 ? t('productOne') : t('products')) + ' · ' + t('cheapestFirst');
+      var hidden = lastResults.products.length - lastResults.products.filter(function(p){ return p.matches_search !== false; }).length;
+      document.getElementById('rnote').innerHTML = t('sourceLine') + ' <a href="' + AF.esc(lastResults.search_url || 'https://arkhasfeen.com') + '" target="_blank" rel="noopener">Arkhas Feen</a> · ' +
+        t('feedTime') + ' ' + AF.esc(AF.stamp(lastResults.as_of)) +
+        (hidden > 0 ? ' · ' + hidden + ' ' + (hidden === 1 ? t('similarOne') : t('similarMany')) + ' ' + t('similarHidden') : '') + '.';
+    }
+
+    AF.search(q, 10).then(function(j){ lastResults = j; paint(); }).catch(function(e){
+      document.getElementById('rgrid').innerHTML = errBox(e.message);
+      document.getElementById('rcount').textContent = '';
+      var b = document.getElementById('retry');
+      if(b) b.addEventListener('click', function(){ lastResults = null; viewSearch(q); });
+    });
+  }
+
+  /* ---------- product ---------- */
+  function viewProduct(code){
+    var p = AF.findProduct(code);
+    if(p) return paintProduct(p);
+    AF.search(code, 10).then(function(j){
+      var hit = (j.products || []).filter(function(x){ return x.model_code === code || x.name === code; })[0] || (j.products || [])[0];
+      if(!hit){ app.innerHTML = '<div class="wrap">' + errBox(t('noDataT')) + '</div>'; return; }
+      paintProduct(hit);
+    }).catch(function(e){ app.innerHTML = '<div class="wrap">' + errBox(e.message) + '</div>'; });
+  }
+
+  function galleryHTML(p){
+    var ph = photo(p);
+    var m = AF.mediaFor(p);
+    if(!ph){
+      return '<div class="gallery"><div class="gmain"><div class="noph"><b>' + t('noPhotos') + '</b><br>' + t('noPhotosNote') + '</div></div></div>';
+    }
+    var thumbs = ph.length > 1
+      ? '<div class="gthumbs">' + ph.map(function(u, i){
+          return '<button type="button" data-i="' + i + '" aria-current="' + (i === 0 ? 'true' : 'false') + '"><img src="' + AF.esc(u) + '" alt="" loading="lazy" referrerpolicy="no-referrer"></button>';
+        }).join('') + '</div>'
+      : '';
+    var credit = (m && m.image_source) ? t('photosCredit') + ' ' + AF.esc(m.image_source) + (m.fetched ? ' · ' + AF.dateOnly(m.fetched) : '') : '';
+    return '<div class="gallery">' +
+      '<div class="gmain"><img id="gmain" src="' + AF.esc(ph[0]) + '" alt="' + AF.esc(p.name) + '" referrerpolicy="no-referrer"></div>' +
+      thumbs +
+      (credit ? '<div class="gcredit">' + credit + ' · ' + ph.length + ' ' + t('photosCount') + '</div>' : '') +
+    '</div>';
+  }
+
+  function specsHTML(p){
+    var m = AF.mediaFor(p);
+    var specs = (m && m.specs && m.specs.length) ? m.specs : null;
+    if(!specs){
+      return '<div class="specs"><div class="sh2">' + t('specs') + '</div><div class="row"><span>' + t('noSpecs') + '</span></div></div>';
+    }
+    var rows = specs.map(function(s){
+      return '<div class="row"><b>' + AF.esc(s.k) + '</b><span>' + AF.esc(s.v) + '</span></div>';
+    }).join('');
+    var src = m.spec_source ? '<div class="src">' + AF.esc(m.spec_source) + (m.fetched ? ' · ' + AF.dateOnly(m.fetched) : '') + ' · ' + t('specsNote') + '</div>' : '';
+    return '<div class="specs"><div class="sh2">' + t('specs') + '<span>' + t('specsSub') + '</span></div>' + rows + src + '</div>';
+  }
+
+  function paintProduct(p){
+    var s = AF.stats(p), v = AF.verdict(p, s);
+    var isSv = AF.isSaved(p.model_code || p.name);
+    var best = s.best;
+    var storeLink = best ? best.link : (s.cheapestRow ? s.cheapestRow.link : null);
+    var storeName = s.head ? s.head.store : (s.cheapestRow ? s.cheapestRow.store : null);
+
+    var vboxes = '';
+    vboxes += '<div class="vbox"><div class="k">' + t('inStockAt') + '</div><div class="v">' + s.inStockStores + ' ' + (s.inStockStores === 1 ? t('storeWord') : t('storesWord')) + '</div><div class="n">' + t('inTheList') + '</div></div>';
+    vboxes += '<div class="vbox"><div class="k">' + t('priceRange') + '</div><div class="v">' + (s.spread ? AF.egp(s.spread) : '—') + '</div><div class="n">' +
+      (s.spread ? AF.egp(s.head.price_egp) + ' → ' + AF.egp(s.worst.price_egp) : (s.head ? t('onlyOneOffer') : t('noInStock'))) + '</div></div>';
+    vboxes += v
+      ? '<div class="vbox"><div class="k">' + t('vsUsual') + '</div><div class="v" style="color:' + (v.label === 'good' ? 'var(--good-ink)' : v.label === 'high' ? 'var(--warn)' : 'inherit') + '">' +
+        (v.diff < 0 ? '−' + AF.egp(Math.abs(v.diff)) : v.diff > 0 ? '+' + AF.egp(v.diff) : t('noChange')) + '</div><div class="n">' + t('usualWord') + ' ' + AF.egp(v.typical) + (v.historyDays ? ' · ' + v.historyDays + ' ' + t('daysHistory') : '') + '</div></div>'
+      : '<div class="vbox"><div class="k">' + t('vsUsual') + '</div><div class="v">—</div><div class="n">' + t('noHistory') + '</div></div>';
+    vboxes += '<div class="vbox"><div class="k">' + t('lowestEver') + '</div><div class="v">' + (v && v.lowest ? AF.egp(v.lowest) : '—') + '</div><div class="n">' +
+      (v && v.lowest ? (s.head && s.head.price_egp <= v.lowest ? t('matchesIt') : t('recordedBy')) : t('notRecorded')) + '</div></div>';
+
+    var cheaper = s.cheaperThanHead
+      ? '<div class="note" style="border:1px solid var(--warn);border-radius:12px;padding:11px 13px;margin-top:12px;background:var(--warn-soft);color:var(--ink)">' +
+        t('cheaperExist') + ' ' + AF.egp(s.cheaperThanHead.price_egp) + ' (' + AF.esc(s.cheaperThanHead.store) + '), ' + t('cheaperWhy') + '</div>'
+      : '';
+
+    app.innerHTML = '<div class="wrap">' +
+      '<div class="crumbs"><a href="#/">' + t('home') + '</a>' +
+        (state.query ? ' / <a href="#/q/' + encodeURIComponent(state.query) + '">' + AF.esc(AF.catFor(state.query).name !== 'Results' ? catName(AF.catFor(state.query)) : state.query) + '</a>' : '') + '</div>' +
+      '<div class="phead"><h1>' + AF.esc(p.name) + '</h1>' +
+        '<div class="pmeta">' +
+          (p.model_code ? '<span class="model">' + AF.esc(p.model_code) + '</span>' : '') +
+          (p.used_or_refurbished ? '<span class="badge fair">' + t('notAvailable') + '</span>' : '') +
+          (v ? '<span class="badge ' + v.label + '">' + AF.esc(v.label === 'good' ? t('goodDeal') : v.label === 'high' ? t('aboveUsual') : t('aroundUsual')) + '</span>' : '') +
+        '</div></div>' +
+      '<div class="pbody">' +
+        '<div>' + galleryHTML(p) + '</div>' +
+        '<div>' +
+          '<div class="best">' +
+            '<div class="k">' + (s.head ? t('lowestToday') : t('noStock')) + '</div>' +
+            '<div class="v">' + AF.egp(s.head ? s.head.price_egp : (s.cheapestOut ? s.cheapestOut.price_egp : null)) + (s.head ? '' : ' <small style="font-size:13px;color:var(--ink3)">' + t('lastSeen') + '</small>') + '</div>' +
+            '<div class="s">' + (storeName ? t('atStore') + ' ' + AF.esc(storeName) + ' · ' + AF.esc(best ? AF.agoFrom(best.checked_at, best.checked_minutes_ago) : AF.agoMinutes(s.lastChecked)) : t('noStock')) + '</div>' +
+            '<div class="acts">' +
+              (storeLink ? '<a class="btn primary" href="' + AF.esc(storeLink) + '" target="_blank" rel="noopener">' + t('goStore') + ' ↗</a>' : '') +
+              '<a class="btn" href="' + AF.esc(p.page_url || 'https://arkhasfeen.com') + '" target="_blank" rel="noopener">' + t('fullList') + '</a>' +
+              '<button class="btn" id="svBtn">' + (isSv ? t('savedBtn') : t('saveBtn')) + '</button>' +
+            '</div>' +
+          '</div>' +
+          cheaper +
+          '<div class="vstrip">' + vboxes + '</div>' +
+        '</div>' +
+      '</div>' +
+      specsHTML(p) +
+      '<div class="offers">' +
+        '<div class="sechead"><h2>' + t('everyStore') + '</h2><span id="offCount"></span></div>' +
+        '<div class="fbar"><button class="chip" id="oStock" aria-pressed="' + (state.inStockOnly ? 'true' : 'false') + '">' + t('inStockOnly') + '</button>' +
+          '<span class="sp"></span><label>' + t('sort') + ' <select id="oSort"><option value="best">' + t('sortCheap') + '</option><option value="high">' + t('sortHigh') + '</option><option value="store">' + t('sort') + '</option></select></label></div>' +
+        '<div id="olist"></div>' +
+        '<div class="note">' + t('showingOffers') +
+          (s.offersShown < s.storeCount ? ' (' + s.offersShown + ' ' + t('ofListings') + ' ' + s.storeCount + ' ' + t('listingsWord') + ')' : '') +
+          '. <a href="' + AF.esc(p.page_url || 'https://arkhasfeen.com') + '" target="_blank" rel="noopener">Arkhas Feen</a></div>' +
+      '</div>' +
+    '</div>';
+
+    var mainImg = document.getElementById('gmain');
+    [].forEach.call(app.querySelectorAll('.gthumbs button'), function(b){
+      b.addEventListener('click', function(){
+        var ph = photo(p); if(!ph) return;
+        var i = Number(b.getAttribute('data-i'));
+        if(mainImg && ph[i]) mainImg.src = ph[i];
+        [].forEach.call(app.querySelectorAll('.gthumbs button'), function(x){ x.setAttribute('aria-current', x === b ? 'true' : 'false'); });
+      });
+    });
+
+    document.getElementById('svBtn').addEventListener('click', function(){
+      var now = AF.toggleSaved(p);
+      this.textContent = now ? t('savedBtn') : t('saveBtn');
+      savedCount();
+    });
+    document.getElementById('oStock').addEventListener('click', function(){
+      state.inStockOnly = !state.inStockOnly;
+      this.setAttribute('aria-pressed', state.inStockOnly ? 'true' : 'false');
+      paintOffers();
+    });
+    document.getElementById('oSort').addEventListener('change', function(){ state.oSort = this.value; paintOffers(); });
+
+    function paintOffers(){
+      var list = AF.offers(p).filter(function(o){ return state.inStockOnly ? AF.isIn(o) : true; });
+      var sort = state.oSort || 'best';
+      list.sort(function(a, b){
+        if(sort === 'high') return (b.price_egp || 0) - (a.price_egp || 0);
+        if(sort === 'store') return String(a.store).localeCompare(String(b.store));
+        return (a.price_egp || 0) - (b.price_egp || 0);
+      });
+      document.getElementById('olist').innerHTML = list.length ? list.map(function(o){
+        var isHead = s.head && o.store === s.head.store && o.price_egp === s.head.price_egp;
+        return '<div class="offer' + (isHead ? ' first' : '') + '">' +
+          '<div class="l"><div class="sn">' + AF.esc(o.store) +
+            (AF.isIn(o) ? '<span class="badge stock">' + t('inStock') + '</span>' : '<span class="badge out">' + t('outStock') + '</span>') +
+            (isHead ? '<span class="badge low">' + t('lowestToday') + '</span>' : '') +
+            (o.promo_code ? '<span class="badge promo">' + AF.esc(o.promo_code) + '</span>' : '') +
+          '</div>' +
+          '<div class="ot">' + AF.esc(o.title || '') + '</div>' +
+          '<div class="ck">' + AF.esc(AF.agoFrom(o.checked_at, o.checked_minutes_ago)) + ' · ' + AF.esc(AF.stamp(o.checked_at)) + '</div></div>' +
+          '<div class="r"><div class="pr">' + AF.egp(o.price_egp) + '</div>' +
+            (o.price_without_code_egp && o.price_without_code_egp !== o.price_egp ? '<div class="pr old">' + AF.egp(o.price_without_code_egp) + '</div>' : '') +
+            '<a class="go" href="' + AF.esc(o.link) + '" target="_blank" rel="noopener">' + t('goStore') + ' ↗</a></div>' +
+        '</div>';
+      }).join('') : '<div class="state"><div class="big">' + t('noStock') + '</div><div>' + t('nothingP') + '</div></div>';
+      var oc = document.getElementById('offCount');
+      if(oc) oc.textContent = list.length + ' ' + (list.length === 1 ? t('offerWord') : t('offersWord'));
+    }
+    paintOffers();
+    savedCount();
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- saved ---------- */
+  function viewSaved(){
+    var sv = AF.saved();
+    app.innerHTML = '<div class="wrap"><div class="crumbs"><a href="#/">' + t('home') + '</a> / <span>' + t('savedSec') + '</span></div>' +
+      '<div class="phead"><h1>' + t('savedSec') + '</h1><div class="pmeta"><span>' + t('savedNote') + '</span></div></div>' +
+      '<div class="sec">' + (sv.length ? sv.map(function(x){
+        return '<div class="srow"><div class="l"><div class="n">' + AF.esc(x.name) + '</div>' +
+          '<div class="p">' + AF.egp(x.price) + (x.store ? ' · ' + AF.esc(x.store) : '') + ' · ' + t('savedWhen') + ' ' + AF.dateOnly(new Date(x.at).toISOString()) + '</div></div>' +
+          '<a class="btn" style="height:36px;padding:0 12px;font-size:13px" href="#/p/' + encodeURIComponent(x.code) + '">' + t('checkToday') + '</a>' +
+          '<button class="x" data-rm="' + AF.esc(x.code) + '" aria-label="' + AF.esc(t('remove')) + '">×</button></div>';
+      }).join('') : '<div class="state"><div class="big">' + t('savedEmptyT') + '</div><div>' + t('savedEmptyP') + '</div></div>') + '</div></div>';
+    [].forEach.call(app.querySelectorAll('[data-rm]'), function(b){
+      b.addEventListener('click', function(){
+        var code = b.getAttribute('data-rm');
+        var list = AF.saved().filter(function(x){ return x.code !== code; });
+        try{ localStorage.setItem('af-saved-v2', JSON.stringify(list)); }catch(e){}
+        viewSaved(); savedCount();
+      });
+    });
+    savedCount();
+  }
+
+  /* ---------- boot ---------- */
+  function render(){
+    var r = AF.route();
+    var tq = document.getElementById('topQ');
+    if(r.view === 'search' && tq) tq.value = r.q;
+    if(r.view === 'home') viewHome();
+    else if(r.view === 'search') viewSearch(r.q);
+    else if(r.view === 'product') viewProduct(r.code);
+    else if(r.view === 'saved') viewSaved();
+    else viewHome();
+  }
+  window.AF_RENDER = render;
+
+  var savedLang = 'en', savedTheme = null;
+  try{ savedLang = localStorage.getItem('kp-lang') || 'en'; }catch(e){}
+  try{ savedTheme = localStorage.getItem('kp-theme'); }catch(e){}
+  try{
+    var qp = new URLSearchParams(location.search);
+    if(qp.get('lang')) savedLang = qp.get('lang');
+    if(qp.get('theme')) savedTheme = qp.get('theme');
+  }catch(e){}
+  if(!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) savedTheme = 'dark';
+
+  applyLang(savedLang);
+  applyTheme(savedTheme || 'light');
+  AF.loadMedia().then(function(){ render(); });
+  savedCount();
+})();
+</script>
+</body>
+</html>
