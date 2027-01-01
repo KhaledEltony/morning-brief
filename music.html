@@ -249,6 +249,7 @@ footer{margin-top:26px;font-size:10px;color:var(--dim);text-align:center;line-he
       <button data-mode="artists">الفنان</button>
       <button data-mode="radio">راديو</button>
       <button data-mode="sounds">أصوات</button>
+      <button data-mode="books">كتب صوتية</button>
     </div>
   </div>
 
@@ -649,6 +650,42 @@ function loadPlaylist(id){
   });
 }
 
+/* ---------- كتب صوتية (محطات عربية ثقافية/أدبية من Radio Browser) ---------- */
+function rbStations(qs){
+  return fetch(RB + "/stations/search?" + qs).then(function(r){ return r.json(); }).catch(function(){ return []; });
+}
+function loadBooks(){
+  var tok = ++S.req;
+  setView(section("كتب صوتية", skeletons(6)));
+  var base = "limit=40&hidebroken=true&order=clickcount&reverse=true";
+  Promise.all([
+    rbStations(base + "&language=arabic&tag=literature"),
+    rbStations(base + "&language=arabic&tag=culture"),
+    rbStations(base + "&language=arabic&tag=books"),
+    rbStations(base + "&language=arabic&tag=audiobook"),
+    rbStations(base + "&language=arabic&tag=podcast"),
+    rbStations(base + "&language=arabic&tag=islamic")
+  ]).then(function(all){
+    if(tok !== S.req) return;
+    var seen = {}, out = [];
+    all.forEach(function(list){
+      (list || []).forEach(function(s){
+        if(!s || !s.stationuuid || seen[s.stationuuid]) return;
+        if(!/^https:/.test(s.url_resolved || "")) return;
+        seen[s.stationuuid] = 1; out.push(s);
+      });
+    });
+    var st = out.slice(0, 30).map(normStation);
+    setView(section("كتب صوتية — محطات عربية",
+      st.length ? rowsHTML(st) : '<p class="note">مفيش محطات عربية متاحة دلوقتي.</p>',
+      "جلسات أدبية ومحطات ثقافية عربية بتقرأ كتب وحكايات — بث مباشر كامل") +
+      '<p class="note">بصراحة: <b>مفيش محطة كتب صوتية عربية متخصصة</b> في الفهارس المجانية (Radio Browser) دلوقتي — اللي موجود جلسات أدبية ومحطات ثقافية وإسلامية بتقرأ. المحطات اللي بتبث على HTTPS بس هي اللي بتظهر، عشان الصفحة نفسها HTTPS. قسم البودكاست العربي (زي podcast.ps) شغال على السيرفر بس مش بيسمح للمتصفح يقرا منه، فمش أقدر أشغّله من غير وسيط.</p>');
+  }).catch(function(e){
+    if(tok !== S.req) return;
+    setView(failNote("مش قادر أجيب محطات الكتب دلوقتي (" + e.message + ")."));
+  });
+}
+
 /* ---------- أصوات طبيعية (ويكيميديا كومنز — حرة وبتتكرر) ---------- */
 var WM = "https://upload.wikimedia.org/wikipedia/commons/";
 var SOUNDS = [
@@ -828,7 +865,7 @@ function route(){
   var h = decodeURIComponent((location.hash || "").replace(/^#\/?/, ""));
   if(!h){ setMode(S.mode); return; }
   var p = h.split("/"), k = p[0], id = p[1];
-  if(k === "lists" || k === "genres" || k === "artists" || k === "radio" || k === "sounds"){ setMode(k); return; }
+  if(k === "lists" || k === "genres" || k === "artists" || k === "radio" || k === "sounds" || k === "books"){ setMode(k); return; }
   if(k === "g") return loadGenre(id);
   if(k === "a") return loadArtist(id);
   if(k === "p") return loadPlaylist(id);
@@ -842,6 +879,7 @@ function setMode(m){
   else if(m === "genres") loadGenres();
   else if(m === "radio") loadRadio(S.rtag || "arabic");
   else if(m === "sounds") loadSounds();
+  else if(m === "books") loadBooks();
   else loadArtistsRoot();
 }
 
