@@ -1544,7 +1544,7 @@ html[data-ts] .livelink{font-size:calc(12px * var(--ts))}
   function renderSourcesTab(){
     var box = document.getElementById("ideasList"); if(!box) return;
     var h = '<div class="srchead"><b>' + SRC.kept + ' مصدر شغال من ' + SRC.tested + ' اتجرّبوا النهاردة</b>' +
-      '<span>الـ' + SRC.dropped + ' اللي اتشالوا: بقى بمفتاح، أو متوقف، أو محجوب، أو مفيش له endpoint، أو مفيش بيانات لبلدنا. كل مصدر تحت اتجرّب بطلب حقيقي ' + esc(SRC.verified) + '.</span></div>';
+      '<span>الـ' + SRC.dropped + ' اللي اتشالوا: بقى بمفتاح، أو متوقف، أو محجوب، أو مفيش له endpoint، أو مفيش بيانات لبلدنا، أو شغال بس مش بيضيف. كل مصدر تحت اتجرّب بطلب حقيقي ' + esc(SRC.verified) + '.</span></div>';
     h += '<div class="srclens">١ · حسب شغلنا <em>(' + SRC.kept + ')</em></div>';
     h += SRC.groups.map(function(g){
       var body = g.items.length ? g.items.map(srcRow).join('') : '';
