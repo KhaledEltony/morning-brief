@@ -1,0 +1,19 @@
+name: inject-player
+on:
+  push:
+    branches: [ main ]
+permissions:
+  contents: write
+jobs:
+  inject:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: inject
+        run: |
+          python3 inject.py
+          git config user.name "portal-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "المشغل المصغر في كل صفحات البورتال" || true
+          git push
