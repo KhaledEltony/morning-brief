@@ -93,6 +93,11 @@ button{cursor:pointer;border:0;-webkit-tap-highlight-color:transparent}
 .loading{font-size:13px;color:var(--muted);font-weight:700;padding:6px 0}
 .ctlrow2{display:flex;gap:8px;flex-wrap:wrap}
 .ctlrow2 button{background:linear-gradient(135deg,var(--gradA),var(--gradB));color:#fff;border-radius:13px;padding:13px 18px;font-size:14px;font-weight:800}
+.ctlrow2 button.off{background:var(--fill);color:var(--muted)}
+.flabel{font-size:12.5px;font-weight:800;color:var(--label);margin:0 0 7px}
+.chips2{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.chips2 button{background:var(--fill);border-radius:99px;padding:8px 13px;font-size:12px;font-weight:800;color:var(--blue)}
+.retry{margin-top:10px;background:var(--blue);color:#fff;border-radius:12px;padding:10px 16px;font-size:12.5px;font-weight:800}
 .ctlrow2 input{flex:1;min-width:180px;background:var(--fill);border:1px solid var(--sep);border-radius:13px;padding:12px 13px;font-size:13.5px}
 .tryhint{font-size:12.5px;color:var(--muted);line-height:1.85;margin:0 0 11px}
 details.more{margin-top:12px;border-top:1px solid var(--sep);padding-top:11px}
@@ -420,7 +425,7 @@ var QUOTES={
 /* --- مولّدات النتيجة: كل واحدة بترسم كارت مفهوم --- */
 var HADITH_BOOKS=[['sahih-al-bukhari',7000],['sahih-muslim',7000],['sunan-abi-dawud',5200],['jami-al-tirmidhi',3900],['sunan-al-nasai',5700],['sunan-ibn-majah',4300],['musnad-ahmad',27000],['al-muwatta',1800],['sabil-al-rashad',4000]];
 function showHadith(out){
- busy(out);
+ out.textContent='';out.appendChild(el('div','loading','بيجيب حديث…'));
  var tries=0;
  (function go(){
   var bk=HADITH_BOOKS[Math.floor(Math.random()*HADITH_BOOKS.length)];
@@ -443,7 +448,7 @@ function showHadith(out){
  })();
 }
 function showPrices(out,q){
- busy(out);
+ out.textContent='';out.appendChild(el('div','loading','بيدوّر على الأسعار في المتاجر…'));
  fetch('https://arkhasfeen.com/api/v1/search?limit=3&q='+encodeURIComponent(q)).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
   out.textContent='';
   var ps=(j.products||[]).filter(function(p){return p.matches_search!==false});
@@ -464,12 +469,20 @@ function showPrices(out,q){
    out.appendChild(d);
   });
   out.appendChild(el('div','sub','الأسعار من أرخص فين (arkhasfeen.com) وبتتحدّث كل شوية.'));
- }).catch(function(){failOut(out,'أرخص فين مش بيرد من المتصفح دلوقتي — جرّب تاني.')});
+  try{out.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}
+ }).catch(function(){
+  out.textContent='';
+  var d=msgCard('أرخص فين مش بيرد دلوقتي. اتأكد إن النت شغال وجرّب تاني.','warn');
+  var b=el('button','retry','جرّب تاني'); b.type='button'; b.onclick=function(){showPrices(out,q)};
+  d.appendChild(b); out.appendChild(d);
+ });
 }
 function showFact(out){
- busy(out);
+ out.textContent='';out.appendChild(el('div','loading','بيجيب معلومة ويترجمها…'));
+ (function getFact(n){
  fetch('https://uselessfacts.jsph.pl/api/v2/facts/random').then(function(r){return r.json()}).then(function(j){
   var en=j.text||'';
+  if(en.length<45&&n<3){return getFact(n+1)}
   return fetch('https://api.mymemory.translated.net/get?langpair=en%7Car&q='+encodeURIComponent(en)).then(function(r){return r.json()}).then(function(t){
    var ar=t&&t.responseData&&t.responseData.translatedText;
    if(ar&&/MYMEMORY WARNING/i.test(ar))ar='';
@@ -485,6 +498,7 @@ function showFact(out){
    var d=el('div','rc');d.appendChild(el('h4','','معلومة غريبة'));d.appendChild(el('div','big',en));d.appendChild(el('div','sub','المعلومة بالإنجليزي — الترجمة مش شغالة دلوقتي.'));out.appendChild(d);
   });
  }).catch(function(){failOut(out,'الخدمة مش بترد دلوقتي — جرّب تاني.')});
+ })(0);
 }
 function showQuote(out,ep,pick,label){
  busy(out);
@@ -638,13 +652,31 @@ function renderTrial(it){
  }
  if(t.kind==='blocked'||t.kind==='note'||t.kind==='none'){ T.appendChild(msgCard(t.text,'warn')); return; }
  if(t.kind==='input'){
+  T.appendChild(el('div','flabel','١. اكتب اسم الموبايل أو الجهاز اللي عايز تعرف سعره'));
   var row=el('div','ctlrow2');
   var inp=el('input'); inp.type='text'; inp.placeholder=t.placeholder||'';
   var b=el('button','',t.label); b.type='button';
-  var go=function(){var q=(inp.value||'').trim(); if(q.length<2){inp.focus();toast('اكتب اسم المنتج الأول');return} t.run(O,q)};
+  var go=function(){
+   var q=(inp.value||'').trim();
+   if(q.length<2){
+    O.textContent='';
+    var m=msgCard('لسه مفيش اسم في الخانة. اكتب اسم المنتج فوق (مثلاً iPhone 15) أو دوس على واحد من الأمثلة، وبعدها «دوّر على الأسعار».','warn');
+    O.appendChild(m); inp.focus();
+    try{O.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}
+    return;
+   }
+   t.run(O,q);
+  };
   b.onclick=go; inp.onkeydown=function(e){if(e.key==='Enter')go()};
   row.appendChild(inp); row.appendChild(b); T.appendChild(row);
-  T.appendChild(el('p','tryhint','دي تجربة حقيقية: الاسم اللي بتكتبه بيروح لخدمة «أرخص فين» وترجع أسعار المتاجر المصرية دلوقتي.'));
+  var chips=el('div','chips2');
+  ['iPhone 15','تكييف شارب 1.5','بوتاجاز'].forEach(function(x){
+   var c=el('button','',x); c.type='button';
+   c.onclick=function(){ inp.value=x; inp.oninput(); t.run(O,x); };
+   chips.appendChild(c);
+  });
+  T.appendChild(chips);
+  T.appendChild(el('p','tryhint','دي تجربة حقيقية: الاسم بيروح لخدمة «أرخص فين» وترجع أسعار المتاجر المصرية دلوقتي — أو دوس على واحد من الأمثلة اللي فوق.'));
   return;
  }
  var row2=el('div','ctlrow2');
