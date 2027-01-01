@@ -1,29 +1,21 @@
-import io, glob, os, shutil
+import io, glob, os, re
 
-TAG = '<script src="kp-player.js?v=1" defer></script>\n'
-SKIP = {'music.html'}
+pat = re.compile(r'<script src="kp-player\.js[^"]*" defer></script>\n?')
 changed = []
 for p in sorted(glob.glob('*.html')):
-    if p in SKIP or ' (' in p:
-        continue
     s = io.open(p, encoding='utf-8').read()
-    if 'kp-player.js' in s:
+    if 'kp-player.js' not in s:
         continue
-    i = s.lower().rfind('</body>')
-    if i < 0:
-        continue
-    io.open(p, 'w', encoding='utf-8').write(s[:i] + TAG + s[i:])
-    changed.append(p)
-print('patched', len(changed), changed)
+    s2 = pat.sub('', s)
+    if s2 != s:
+        io.open(p, 'w', encoding='utf-8').write(s2)
+        changed.append(p)
 
-if os.path.exists('music2.html'):
-    shutil.copyfile('music2.html', 'music.html')
-    os.remove('music2.html')
-    print('music.html replaced from music2.html')
+print('cleaned', len(changed))
+for c in changed:
+    print(' -', c)
 
-JUNK = ['index (2).html', 'live (2).html', 'music (2).html', 'music (3).html', 'orders (2).html',
-        'player (2).js', 'purchases (2).html', 'sap-codes (2).html', 'stock (2).html']
-for f in JUNK:
+for f in ['kp-player.js', '.github/workflows/inject-player.yml', 'inject.py']:
     if os.path.exists(f):
         os.remove(f)
         print('removed', f)
