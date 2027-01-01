@@ -24,6 +24,12 @@
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
+  html{overflow-x:hidden;max-width:100%}
+  body{overflow-x:clip;max-width:100%}
+  .wrap{max-width:100%}
+  .sform{min-width:0}
+  .pc,.pn,.cats,.grid,.skel,.card,.phead,.fbar,.hdrow{min-width:0}
+  h1,h2,h3,.pname,.nm,.ttl,.pmeta span{overflow-wrap:anywhere}
   body{
     background:var(--bg); color:var(--ink);
     font:400 15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -222,7 +228,6 @@
   <div id="footStamp" style="margin-top:6px"></div>
 </footer>
 <script>
-/* prices-core.js — inlined */
 /* prices-core.js — shared data layer for the "Arkhas Feen" price app.
    Prices come live from the free Arkhas Feen API (no key):
    https://arkhasfeen.com/api/v1/search?q=...&limit=10
@@ -776,7 +781,6 @@
             '<div class="p">' + AF.egp(x.price) + (x.store ? ' · ' + AF.esc(x.store) : '') + '</div></div>' +
             '<a class="btn" style="height:36px;padding:0 12px;font-size:13px" href="#/p/' + encodeURIComponent(x.code) + '">' + t('open') + '</a></div>';
         }).join('') + '</section>' : '') +
-      '<div class="note">' + t('disclaimer') + '</div>' +
     '</div>';
     document.getElementById('heroForm').addEventListener('submit', function(e){
       e.preventDefault();
