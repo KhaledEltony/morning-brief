@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بيانات حيّة — خالد بورتال</title>
+<meta name="theme-color" content="#0B0F19">
+<link rel="stylesheet" href="tajawal.css">
+<link rel="stylesheet" href="live-data.css?v=4">
+<style>
+:root{
+  --bg:#0B0F19; --card:#121826; --card2:#161E2E;
+  --border:rgba(255,255,255,.075); --border2:rgba(255,255,255,.14);
+  --ink:#E9EEF9; --muted:#8B96AC; --dim:#5E6A80;
+  --cyan:#00D2FF; --green:#10B981; --amber:#F59E0B;
+  --glass:rgba(18,24,38,.72);
+}
+html[data-theme="light"]{--bg:#F2F4F8;--card:#fff;--card2:#fff;--ink:#101828;--muted:#475467;--dim:#667085;
+  --border:rgba(16,24,40,.10);--border2:rgba(16,24,40,.16);--glass:rgba(255,255,255,.8)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font-family:'Tajawal',-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:16px 14px 40px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.kback{display:inline-flex;align-items:center;gap:8px;background:#0071e3;color:#fff;border-radius:999px;padding:11px 18px;
+  font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap;flex:none;box-shadow:0 3px 14px rgba(0,113,227,.32)}
+.kback svg{width:17px;height:17px}
+.kback:hover{background:#0a7cf0}
+.kback:active{transform:scale(.98)}
+.kbback-bottom{display:flex;justify-content:center;margin:26px 0 0}
+h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.2px}
+.sub{margin:2px 0 0;font-size:11.5px;color:var(--muted);font-weight:600}
+.spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;color:var(--green);
+  border:1px solid rgba(16,185,129,.4);background:rgba(16,185,129,.10);border-radius:999px;padding:5px 10px}
+.note{margin:12px 0 0;padding:11px 13px;border-radius:14px;border:1px solid var(--border);background:var(--card);
+  font-size:11px;line-height:1.7;color:var(--muted)}
+.note b{color:var(--ink)}
+.empty{margin:14px 0 0;padding:12px;border-radius:14px;border:1px dashed var(--border2);font-size:11.5px;color:var(--muted);text-align:center}
+.kgo{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--border2);color:var(--ink);
+  border-radius:999px;padding:9px 14px;font-size:12.5px;font-weight:800;text-decoration:none;white-space:nowrap;flex:none}
+.kgo b{color:var(--cyan);font-weight:800}
+.kgo:hover{border-color:rgba(0,210,255,.55)}
+footer{margin-top:26px;font-size:10px;color:var(--dim);text-align:center;line-height:1.8}
+@media(max-width:520px){h1{font-size:16px}.wrap{padding:12px 10px 32px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="kback" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      رجوع للبورتال
+    </a>
+    <div>
+      <h1>بيانات حيّة</h1>
+      <p class="sub">مصادر مجانية بدون مفاتيح · بالعربي · تتحدث لما تفتح الصفحة</p>
+    </div>
+    <span class="spacer"></span>
+    <a class="kgo" href="apis.html"><b>⌘</b> حصر الـAPIs</a>
+    <span class="pill" id="pinCount">0 مثبّتة</span>
+  </div>
+
+  <p class="note">كل كارت بيجيب بياناته من مصدره وقت ما تفتح الصفحة، وتحت كل كارت مكتوب المصدر ووقت الجلب.
+  دوس <b>«ثبّتها في الرئيسية»</b> على أي كارت تحبه، وهتلاقيه في الصفحة الرئيسية فوق بلوك التطبيقات.
+  التثبيت محفوظ على جهازك لوحده، وتقدر تشيله من الرئيسية في أي وقت.
+  وعايز تشوف كل الواجهات (٢٨٥٩ API) بالعربي؟ من زرار <b>«حصر الـAPIs»</b> فوق.</p>
+
+  <div id="ldAll"></div>
+
+  <p class="empty" id="pinHint" hidden>مفيش حاجة مثبّتة لسه — اختار من فوق.</p>
+
+  <div class="kbback-bottom">
+    <a class="kback" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      رجوع للبورتال
+    </a>
+  </div>
+
+  <footer>كل الأرقام من مصادرها المعلنة، ومكتوب وقت كل جلب تحتها. لو مصدر وقع، الكارت بيقول كده ومش بيخفي باقي الصفحة.</footer>
+</div>
+<script src="live-data.js?v=6"></script>
+<script>
+(function(){
+  function ar(n){
+    try{ return new Intl.NumberFormat("en-US").format(n); }catch(e){ return String(n); }
+  }
+  function refresh(){
+    var c = window.LiveData ? LiveData.pins().length : 0;
+    document.getElementById("pinCount").textContent = ar(c) + " مثبّتة";
+  }
+  LiveData.mountAll(document.getElementById("ldAll"));
+  refresh();
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest(".ld-pin");
+    if(b) setTimeout(refresh, 10);
+  });
+})();
+</script>
+<script src="player.js?v=1" defer></script>
+</body>
+</html>
