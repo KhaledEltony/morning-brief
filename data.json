@@ -2,29 +2,25 @@
  "hist": {
   "eg": [
    {
-    "t": "2026-12-31T05:26:59+03:00",
-    "v": 53.45
+    "t": "2027-01-01T05:25:31+03:00",
+    "v": 53.36
    }
   ],
   "iq": [
    {
-    "t": "2026-12-31T05:26:59+03:00",
+    "t": "2027-01-01T05:25:31+03:00",
     "v": 168700
    }
   ],
   "gold": [
    {
-    "t": "2026-12-31T05:26:59+03:00",
-    "v": 5313
+    "t": "2027-01-01T05:25:31+03:00",
+    "v": 5370
    }
   ]
  },
  "hist7": {
   "eg": [
-   {
-    "d": "2026-12-18",
-    "v": 54.13
-   },
    {
     "d": "2026-12-21",
     "v": 52.63
@@ -52,13 +48,13 @@
    {
     "d": "2026-12-30",
     "v": 53.76
+   },
+   {
+    "d": "2026-12-31",
+    "v": 53.35
    }
   ],
   "gold": [
-   {
-    "d": "2026-12-18",
-    "v": 5600
-   },
    {
     "d": "2026-12-21",
     "v": 5383
@@ -86,43 +82,47 @@
    {
     "d": "2026-12-30",
     "v": 5344
+   },
+   {
+    "d": "2026-12-31",
+    "v": 5387
    }
   ],
   "src": "ياهو فاينانس · إغلاق يومي",
-  "asof": "2026-12-30"
+  "asof": "2026-12-31"
  },
- "gen": "2026-12-31T05:26:59+03:00",
- "genAr": "٠٥:٢٦",
- "date": "الخميس ٣١ ديسمبر ٢٠٢٦",
+ "gen": "2027-01-01T05:25:31+03:00",
+ "genAr": "٠٥:٢٥",
+ "date": "الجمعة ١ يناير ٢٠٢٧",
  "rates": {
-  "eg": 53.45,
-  "egUsd": 53.45,
-  "iqOfficial": 1513.29,
-  "egUpd": "2026-12-31T03:02:31+03:00",
-  "gold": 5313,
-  "goldOz": 3533.41,
-  "goldUpd": "2026-12-31T05:27:00+03:00",
+  "eg": 53.36,
+  "egUsd": 53.36,
+  "iqOfficial": 1513.78,
+  "egUpd": "2027-01-01T03:02:31+03:00",
+  "gold": 5370,
+  "goldOz": 3577.63,
+  "goldUpd": "2027-01-01T05:25:31+03:00",
   "iqBuy": 168400,
   "iq": 168700,
   "iqUsd": 1687.0,
-  "iqUpd": "2026-12-31T05:27:00+03:00",
+  "iqUpd": "2027-01-01T05:25:33+03:00",
   "cbiUsd": 1510.0,
   "cbiNote": "من موقع البنك المركزي"
  },
  "wx": {
   "bag": {
-   "t": 10,
+   "t": 6,
    "code": 0,
-   "max": 16,
-   "min": 9
+   "max": 14,
+   "min": 5
   },
   "cai": {
-   "t": 10,
-   "code": 2,
+   "t": 9,
+   "code": 1,
    "max": 19,
-   "min": 10
+   "min": 8
   },
-  "upd": "2026-12-31T05:27:02+03:00",
+  "upd": "2027-01-01T05:25:34+03:00",
   "src": "open-meteo"
  },
  "sal": {
@@ -134,316 +134,384 @@
  },
  "sections": {
   "news": {
-   "upd": "2026-12-31T05:27:20+03:00",
+   "upd": "2027-01-01T05:25:58+03:00",
    "src": "BBC عربي · CNN عربي · RT عربي · أخبار جوجل",
    "items": [
     {
-     "t": "كيف يدفع العراق نحو سيطرة الدولة على جميع المعابر الحدودية؟",
-     "u": "https://www.bbc.com/arabic/articles/c5m224991ry4o?at_medium=RSS&at_campaign=rss",
-     "m": "BBC عربي",
-     "scl": "العراق",
-     "sc": "iq",
-     "ts": "2026-12-31T05:10:13+03:00",
-     "q": "حملة رئيس الوزراء العراقي علي الزيدي تواجه تحديات كثيرة بين نفوذ المنظمات المسلحة وصعوبة السيطرة على معابر غير رسمية",
-     "img": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/ade3/live/a98ff5a0-049c-11f2-857b-116d6e26972c.jpg"
-    },
-    {
-     "t": "إيران ستشن هجوما واسعا على إسرائيل إذا تعرضت لضربة أمريكية والجيش يرفع الجاهزية إلى القصوى",
-     "u": "https://rtarabic.com/world/1869713-%D8%B9%D8%A7%D8%AC%D9%84-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D8%B3%D8%AA%D8%B4%D9%86-%D9%87%D8%AC%D9%88%D9%85%D8%A7-%D9%88%D8%A7%D8%B3%D8%B9%D8%A7-%D8%B9%D9%84%D9%89-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84-%D8%A5%D8%B0%D8%A7-%D8%AA%D8%B9%D8%B1%D8%B6%D8%AA-%D9%84%D8%B6%D8%B1%D8%A8%D8%A9-%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%AC%D9%8A%D8%B4-%D9%8A%D8%B1%D9%81%D8%B9-%D8%A7%D9%84%D8%AC%D8%A7%D9%87%D8%B2%D9%8A%D8%A9-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D9%82%D8%B5%D9%88%D9%89/",
-     "m": "RT عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-31T04:44:04+03:00",
-     "q": "حذر مسؤولون إسرائيليون من أن إيران سترد باستهداف إسرائيل في حال تعرضها لهجوم عسكري أمريكي جديد، وسط مخاوف من اندلاع مواجهة إقليمية واسعة.",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b35b6754c59b76ce1512798.jpg"
-    },
-    {
-     "t": "بعد ضربة ترامب.. ما تقييم الاستخبارات الأمريكية لقدرة النظام الكوبي على \"الصمود\"؟",
-     "u": "https://arabic.cnn.com/world/article/2026/12/31/us-intel-assesses-cuban-regime-remains-deeply-entrenched-despite-a-year-of-trump",
-     "m": "CNN عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-31T04:36:40+03:00",
-     "q": "كشفت 5 مصادر لشبكة CNN أن الاستخبارات الأمريكية تُقدّر أن النظام الكوبي لا يزال راسخاً بقوة، ولا تظهر عليه أي مؤشرات توحي بأنه مهدد بالانهيار، وذلك رغم مرور أكثر من عام ع",
-     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/x_0,y_435,w_8245,h_4638,c_crop/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/31/images/354066.jpg"
-    },
-    {
-     "t": "إسرائيل.. هجوم عنصري ضد آيزنكوت وأنصار نتنياهو يصفونه بـ\"القرد\" ويهاجمون أصوله المغربية",
-     "u": "https://rtarabic.com/world/1869708-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84-%D9%87%D8%AC%D9%88%D9%85-%D8%B9%D9%86%D8%B5%D8%B1%D9%8A-%D8%B6%D8%AF-%D8%A7%D9%84%D9%82%D8%B1%D8%AF-%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8%D9%8A/",
-     "m": "RT عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-31T03:57:27+03:00",
-     "q": "تحولت الأصول المغربية لرئيس الوزراء الإسرائيلي غادي آيزنكوت إلى مادة لحملات تحريض وإهانات ذات طابع عنصري، تستهدف هويته العائلية وانتماءه الشرقي .",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b35a298423604167e4be5cd.jpg"
-    },
-    {
-     "t": "الرئيس الكوبي يتعهّد بعدم \"الخضوع لإمبرطورية\" الولايات المتحدة، ويقول: \"لسنا مستعدين لأن نوصَم بالجبن\"",
-     "u": "https://www.bbc.com/arabic/articles/ck9qqw4gg3xno?at_medium=RSS&at_campaign=rss",
-     "m": "BBC عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-31T03:48:37+03:00",
-     "q": "الرئيس الكوبي يقول إن بلاده لن \"تخضع أبدا لإمبراطورية\" الولايات المتحدة، في وقت تلوح فيه واشنطن بإنهاء الحكم الشيوعي عقب قصف جوي استهدف هافانا.",
-     "img": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/a786/live/f4cf7150-04a4-11f2-9322-abe92da59890.jpg"
-    },
-    {
-     "t": "واشنطن تنتظر تقدما من أنقرة بشأن إخراج منظومات \"إس-400\" من تركيا",
-     "u": "https://rtarabic.com/world/1869710-/",
-     "m": "RT عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-31T03:47:17+03:00",
-     "q": "أعلن البنتاغون أن الولايات المتحدة تنتظر من تركيا تفاصيل إضافية وإحراز تقدم في إخراج منظومات الدفاع الجوي الروسية الصنع \"إس-400\" من أراضيها.",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b359ecd4236041b9c3c26cd.jpg"
-    },
-    {
-     "t": "ميرتس: نبذل ما في وسعنا من أجل إنهاء الحرب في أوكرانيا",
-     "u": "https://rtarabic.com/world/1869709-%D9%85%D9%8A%D8%B1%D8%AA%D8%B3-%D9%86%D8%A8%D8%B0%D9%84-%D9%85%D8%A7-%D9%81%D9%8A-%D9%88%D8%B3%D8%B9%D9%86%D8%A7-%D9%85%D9%86-%D8%A3%D8%AC%D9%84-%D8%A5%D9%86%D9%87%D8%A7%D8%A1-%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D9%81%D9%8A-%D8%A3%D9%88%D9%83%D8%B1%D8%A7%D9%86%D9%8A%D8%A7/",
-     "m": "RT عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-31T03:47:02+03:00",
-     "q": "صرح المستشار الألماني فريدريش ميرتس بأن ألمانيا تبذل كل ما في وسعها من جهود لأجل إنهاء النزاع في أوكرانيا.",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b35a16a4c59b7188522a86c.jpg"
-    },
-    {
-     "t": "نتنياهو يستأجر مقرّ رئيس الحكومة!",
-     "u": "https://rtarabic.com/world/1869712-%D9%86%D8%AA%D9%86%D9%8A%D8%A7%D9%87%D9%88-%D9%8A%D8%B3%D8%AA%D8%A3%D8%AC%D8%B1-%D9%85%D9%82%D8%B1-%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D8%A9/",
-     "m": "RT عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-31T03:28:35+03:00",
-     "q": "وقع رئيس المعارضة الإسرائيلية بنيامين نتنياهو وزوجته سارة بمبادرة منها، عقد إيجار خاصا يتيح لهما الاحتفاظ بمقر الإقامة المؤقت لرئيس الحكومة في القدس.",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b35a31e4c59b7188522a871.jpg"
-    },
-    {
-     "t": "هجوم سيبراني يعطل موقع البرلمان الفرنسي",
-     "u": "https://rtarabic.com/world/1869711-%D9%87%D8%AC%D9%88%D9%85-%D8%B3%D9%8A%D8%A8%D8%B1%D8%A7%D9%86%D9%8A-%D9%8A%D8%B9%D8%B7%D9%84-%D9%85%D9%88%D9%82%D8%B9-%D8%A7%D9%84%D8%A8%D8%B1%D9%84%D9%85%D8%A7%D9%86-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A/",
-     "m": "RT عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-31T03:18:14+03:00",
-     "q": "تعرض الموقع الإلكتروني للجمعية الوطنية الفرنسية (مجلس النواب) لهجوم سيبراني خلال ليل الثلاثاء الأربعاء، أدى إلى تعطيله وإخراجه من الخدمة.",
-     "img": "https://cdnv.russiatoday.com/media/pics/2026.12/thumbnail/6b35a046423604192a7bd43e.jpg"
-    },
-    {
-     "t": "حصرياً لـCNN.. تقييم لـCIA عن مسيّرات كوبا يثير تساؤلات حول مبررات ترامب لشن الضربات",
-     "u": "https://arabic.cnn.com/world/article/2026/12/31/exclusive-recent-cia-assessment-about-cuban-drone-capability",
-     "m": "CNN عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-31T02:45:09+03:00",
-     "q": "كشفت 3 مصادر مطلعة على تقييم حديث لوكالة الاستخبارات المركزية الأمريكية (CIA) لشبكة CNNأن التقييم خلص إلى أن الطائرات المسيّرة التي تصنعها كوبا محلياً لا يمكنها الوصول إل",
-     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/x_0,y_629,w_5997,h_3373,c_crop/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/31/images/354065.jpg"
-    },
-    {
-     "t": "نبيل عماد دونجا يعلن فسخ عقده مع النجمة السعودى بالتراضى",
-     "u": "https://news.google.com/rss/articles/CBMi3wNBVV95cUxOZWtRRkxlUjdxUERDSTNkN0pCSXZuREVXRU92SnFvSmc3ZFRwdm1IUWxQWFU0aHBuSC15NUQwQktQZFlVdmxKSFZEZDdvR0ZnZ2xOc1ppdW8taEI2VHpSd1NUX0JYYUV0UUVaVGdicVR0cWNoWHZsazNOQ01NM2Jsc1hKUk1aZWxLNXlheDJYb2g2VmQyS0dnR2JiWWdNX0txY0FvNFBTZU0xX3JtVUhyZVFWc2t0X0dzSkhyY3pCOGJVc0dlWERvTUdfN3RMeXpIVW1EMWNmWnozTzk1YVZ2RE5LemJZV3ZwU1pzSFJldjJRTThFVE81SjBaUndWc05nU3VlRXhYbkJsVEdHdWh3aFR3RlNNLUFtVHNrNE5mV00yamFLMkJFTWQwTVdxZ3JwV1ZXc2JGMlhESXNhX3JLWDJ1RGZyWVk0MDM4Y2FMQ2I3d0Nvd05mTl9JazVLNHNJVXpfMF8wQnVlaWJoWHFZU2lDS0J6ckx6bnJyWkVzUlBIdEF6WjRCWkpmQWM5VlBpWmNRZEg2dWNDa2JrZERrUmNYeVJ2bjQyV0RSVnQzTl9yVjY1eHZHSGNXYVd0ZVFlRzJZSjMwbnE4b3IwYmVJVXF3S3dlQncyUm4ydFF1QdIB2gNBVV95cUxPYjMwcDM4V0pGSTl5Yl9wYkxGWi1Xb0xiZ0JnMFN0ZEdJT1JmSHliMzR4bGd2TzhvWFZUbTF6QXBZWEFVVXNqTFBDRlMwQy1nbTVMRDIwNmF4SGxWN3YtXy1GRHNBWHNob2Rta2tYZGJIYjQzQ3QtM0JiMW5Ec3RzRzBqcWhiS1ZvUkotczZqOUVWXzVwOTV5UkxOc2dqYWRkeDMyVDNOY0RLbUZPc2J2N0RVeGM3M3hfWmNtTmJCWTJ6ZVlQVXAtcnhzNmN3SXE0NkdacmpZR2tZVUlhaWo3SGhQT29BWmhUdFNaOWRyQ2lxVGdodklPeXFaZF9UOFRRX2dKQnd6YVVJeW9VcEJ0NmE1Y1ZCaVFHelBiRzdGcWpHSXQxSm9rR0dGSzFRZkpwVGVGNG42bk9sNUVyQ1NXZS1mTHp5V3lFLU9EWEU1VFJMVXNKSHl3M1hBSDVmZEd5di1jTW1YYkRJZHd0MjdNWmk3REVDbWZYNDVqeGNqeExySE1OSVJhS0o3NVpyWEhPS1Mtc3I3ZnhxUlNNZnJfV1A5RzBYeFI4dlk0cEQzN3BGMHJVQlJaaWdsOUFSOFV2SW9DZjFOVUluNzZWbW9sM3Z3WGRWc3VIUGc?oc=5",
-     "m": "اليوم السابع",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-31T01:08:00+03:00"
-    },
-    {
-     "t": "أكسيوس: ترامب يدرس استئناف العمليات الكبرى في إيران",
-     "u": "https://news.google.com/rss/articles/CBMipwNBVV95cUxObXNwSXlzdHphLUFzRUcwTW1MQUpjZXZHS09xbEx3MVFpOXppMk16MmYzbUpsV3J4Q21sVkxScDJCNXdXbXZkc2lmTHFnOG5LdExvTC0zalAyQUpaU2VhdjVfYUtKOU1BZHdBXzYwRHkxaFBwTkpMMGZXdzAxSlEtQ3o4aHRhTE1SbWZGY0l5WExKeDVYUWVWNU9fQm5Xejd5RThpYkwybF8teURDUy1IOUVoM3J1Ym95azFnMDFMaGhMSDNsN3JqU184Mmdyb1FCNVdoSU95UlZIZ2RKak1HaDNLNEZUVWlRNTdrSF84b3lZYkZhY1dyTWphRVhLRVhiVlhTMmNlTmtMcDJRM0hDMTVqdnU0SnU1RERBQUJVT1B4ZHI1TGtSMUloZTFzNzNBSWxNN3NERXM2dzFveFk5b2pscmhnUnJPal90NTZET3YyNjZHbUpTY2VjTFRHUkF1NU5LcHlKcUlFaWZzOWhUbGNSLUhUSjc2ZFJYNlhiMG8takROS0hHczVoNEtsNko4a2RwOXBCOE1PR0EtTFpYbWtfY0JSdjTSAawDQVVfeXFMTmh6Q1RhVUcxdjEzeXVvYjN3LU5kbHdBT1cxSHVkajExT21HdnRUYlNPb2F4UEUzVzRXTXhMT3ZzbGRZdzRRSUVRTjdfZ1c1ZkpmZXRzNXg0LXROblBkOExzZ25jc05VOXJZdUlfOWQ5WDdvdmdpc3hHTmNtbVM1anhwOFk3WWxhRFR4MzctN2JkRElfRU9hcGc1RVQzQXdhR3FtcFAxM3h4NWJWUXhmSGdHSkZPekUxRndGR2JWSVlLNjJnR2ExS2F3OWlMZGZEdk5Qdm5LeVkwVWQ3aVV6VGltTzdydDRocC1WTXEtWnlsdGRrVzdlTU95UUJnZ01Wb2RwZ2VJa1V6VzZjOTB1bURVS3JTQzVZaFpfbjQ5MXNvRzNJQ2ZXTncwbHdKUnUtdy1SSk1EcndWMXg0TFprZjBsUEYwNVNUMlhwYWFUYnpVWU1jZ1FoREI0OTVoR3hmMkpYdTlwT2VkRlgzLW1ERmhOcmN4aUJRM1dXUlUwakFMOW8td3ZUY2YyN0hNZXFTQU0tN3M5akdYY0hpMW9Ka3UyR3J3LVZrSVVlTmM?oc=5",
-     "m": "سكاي نيوز عربية",
-     "scl": "مصر",
-     "sc": "eg",
-     "ts": "2026-12-31T01:05:12+03:00"
-    },
-    {
-     "t": "أمطار تصل إلى القاهرة.. تفاصيل حالة الطقس اليوم الخميس 31 ديسمبر 2026",
-     "u": "https://news.google.com/rss/articles/CBMiygNBVV95cUxPRGFmZWdQLU1jUFBzVzNiQWc4OWJnQjhqU05zblZGMGhPbkF2S0J6ZWtzaXFyNnJ0UDI3OXJlSFEydUk2YnQ3UFNRSkFIX0JZRlpPMHd0RlpETVVXSlNQTlBnVklkb2E5MkRTTVZiMWxWVVB4LUFKRWRMbWNUdkt2dzBwVHdPQW15VEZOQS1jT051azFXT04ybkxoRDFJbkNodmJ3WHB6U2NaQ29zd3laaldGczRHZDJRclN4eEYxa3ItS2FDX0JMVFpfbDctb2MyUE1uUS1CckpWcEdvR1JJWC1DTDE3cmw4bWc1S2pRLTdSZEdJMlRMRkV1RklmQjVSenNCU1V1QlAzWUR6M0xoU3RoVmNNR1FZSElpcjVDUzBkTlhKUVluVTg2M0M5VExJVlh4R2FRTWxORWhIMFl0UXQ0SjNzcGtXX2syOWx5RkJjOV9RZ0pVNldTbnB2SGs5eVozQVQ3RTBqRTc3b2k0YTJrckJSLXoxWHZyekhyenVzNjlqMlpOeldrdVcyVW54ZEhxenR3bGlzSVBsdGdjb2lUQ3QzYTNOV2dWcXdtam9kWWtvTnBsOHNnWUQxbWR4SkR6MFJkVUhFQdIBxANBVV95cUxNclVvRFFCd3VMMHplSU9KSld1c080TFVmdEcxTzkzSXZhd3pIWDM1WU1pZE5MM0hfeDV5aFdibXVnSmxVRzNYRTduWFEwUHFwUGZPdjZtQVcySm1taldOekF2V3cydTBmQVJLUTcyeE9zQk14ZkhQSkg3anBGS0FSaW92SkFmamFiZTRYMUo2aUpLbTlsVS0zRE1NcUpOdzZ0eTZFWWEyUWUzSkRkalViWFNvQTlBOHM4ZTZkclhrcllmZXJmVkZGOTlPSnBiLWxKNExobzdxUGQwNTdRa2M1V1BVNGJGeGZjMEtRTXBnQ1dfX04yTi1PVVB3cEhtOUg2SmMtM01uQ0M1VHo2UzJnbVo4YkVXRHBBaVJvQ3pIMGFuYTk1M0x6U3pmcGtuWW5vdkdfYUN3d1p2dURRM2hBd0E4Y05UOHJWSHdMaUhzTlYwVUxiVFYxZGNlZVZHNkxMRkVXV2VxYTJPQWJuczhNcngteTNJUFNqN1BWMEFSRFRHVnpVZm9rUjRQLVE0OGhkZS1LWTB1LWtkV1FSRjFFWkNYSnZZQjFEUExSRm5oTUNaaHd6TFBkT3FoT1U1d1NSQmNwaQ?oc=5",
-     "m": "اليوم السابع",
-     "scl": "مصر",
-     "sc": "eg",
-     "ts": "2026-12-31T01:00:00+03:00"
-    },
-    {
-     "t": "اجتماع \"رفيع المستوى\" لإدارة ترامب بشأن إيران.. ومصدران يوضحان لـCNN التفاصيل",
-     "u": "https://arabic.cnn.com/middle-east/article/2026/12/31/trump-and-cabinet-officials-meet-wednesday-to-discuss-next-steps-on-iran",
+     "t": "لماذا بقيت أسعار النفط دون 100 دولار للبرميل رغم تعرض العالم لـ\"أكبر تهديد\" لأمن الطاقة؟",
+     "u": "https://arabic.cnn.com/middle-east/article/2027/01/01/keeping-oil-prices-below-100-a-barrel",
      "m": "CNN عربي",
      "scl": "الشرق الأوسط",
      "sc": "me",
-     "ts": "2026-12-31T00:41:38+03:00",
-     "q": "ذكر مسؤولان في الإدارة الأمريكية، لشبكة CNN، أن الرئيس دونالد ترامب عقد اجتماعاً، الأربعاء، مع كبار مسؤولي إدارته وفريق الأمن القومي لمناقشة الخطوات القادمة تجاه إيران.",
-     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/x_0,y_314,w_2996,h_1685,c_crop/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/31/images/354064.jpg"
+     "ts": "2027-01-01T05:16:50+03:00",
+     "q": "شهد 2026 أكبر تهديد لأمن الطاقة واجهه العالم على الإطلاق، ومع ذلك، تدخل عقود خام برنت الآجلة 2027 بسعر يقل عن 90 دولاراً للبرميل، وهو مستوى لا يمكن اعتباره بأي حال من الأ",
+     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/x_0,y_390,w_8000,h_4500,c_crop/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2027/01/01/images/354191.jpg"
     },
     {
-     "t": "اشتباك جنوب سوريا بعد تعرض دورية إسرائيلية لإطلاق نار",
-     "u": "https://news.google.com/rss/articles/CBMiuANBVV95cUxNNUJTTjNZYmgxcmpkRHZGUkg5S1B1dnl3R3JraktuQmxZQjBVMU5mTEljMWt4bnJoWk40VFFyWkhnelZ0bm9kT2JuLXF6bmRTRXJibGt3N2o3a2NENFo2eVlBQmZUb3VseFIxLWpLaWZwOTAyQks1Y2hVR1NVblZBYjR1WHNqbUJXZGpsQ3pnZmszVHZBTnVzTzlfZ1hlQjhSY1BkS0JkR3M4UGhFUnZGbU9xTWhhWXdhcGplMlotaDZhMEttLXNFQjJsOV9MSlhMblNTRU1ieVNrdW9OVW9WREV4OEdnTldzNW41ZFNtdFMxWm5zWkE3WmtvZ1piaGx1OHh1aC05Wk9rWVZLanJCR2FpYlpRTUNFZG5CMmI2WDU5YlMwdFJyMURjYUU2eDQ4V2oxLW9WTzlPUGNTX3RxalNtQUk4eUlrRnVhTnVtOE1uaFUxRWhHSzJFTGNZQ1I3SloweDlYWGdiTmVPaVdLRW1BMTlncWFGRHJPSUUtSWxIOUZOMGtOMWtNVUFZa2NlTExySS05eHUzM19LaDliYlh3Z2xrRTdRZTY5RUpGV2I1d09zUHFpSdIBvgNBVV95cUxQMlV5UFA5RE5BUnVFckp1OTZ5WGpQNW1JZnB0bWVkdTNjRVdNeVpKeldsVUxYa3QtT3F5aUxzLU83aFN1YVVtU3JZajRCRi1vOFhlVlZFOXd5bWZhaWZGWVB6TWNNODl6aTBDOXRqN0pOcHlqOWMtdURIUlk5OXVUTEJPcU1TcmpEWmxlWFZvem1kRi1RNElUN21qaE5scW83cWpNdjhWRElVMFBlUmJTcUFlanNPZTU4MnlaMmxKUDctdGx6cmJDSVVMdUZacTUxMFFkbTI0cWRsQkJqdkFoZjdMblNWdkl4aF9MMHNKUEZuZVk1UVBPdnR2WjRzMVJncmw2d19WeVNxMnE1RGlubDg3cHhWeTBQaTVMd0JxTlphOFhLc1BjYktCaEViWmpEblE0MTZCN1h1WXVNUHhPQXZZb01OTlpZSGZhNTZmUjRmZzN1dTdYbFVUdmw0WlhWUktQbG5ReXlRaVBHc25nV21maVhVcHRrOEVDamZkb2M4V2ZOZHhpbzdHS0J2a01TamJmZGxNZk1PWmpOT2hMcW1Ycm1XY0ppb0M4T3ZiWmpZbjdPRUhFeWVWOXVYQQ?oc=5",
-     "m": "سكاي نيوز عربية",
-     "scl": "العراق",
-     "sc": "iq",
-     "ts": "2026-12-31T00:19:04+03:00"
-    },
-    {
-     "t": "مصر للطيران تصدر بياناً بشأن \"بلاغ كاذب عن عبوة ناسفة على متن رحلة نيويورك\"",
-     "u": "https://arabic.cnn.com/middle-east/article/2026/12/31/egyptair-statement-regarding-a-false-report-explosive-device-new-york-flight",
-     "m": "CNN عربي",
-     "scl": "مصر",
-     "sc": "eg",
-     "ts": "2026-12-31T00:09:12+03:00",
-     "q": "أعلنت شركة مصر للطيران، الأربعاء، عن ورود بلاغ كاذب للسلطات الأمريكية بمطار كينيدي يفيد بوجود عبوة ناسفة على متن طائرتها المتجهة إلى نيويورك وهي من طراز 900 A350 وعلى متن",
-     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/31/images/354063.jpg"
-    },
-    {
-     "t": "مصادر لـCNN: نتنياهو يرفض إخلاء المسكن الرسمي.. وآيزنكوت يقيم في فندق",
-     "u": "https://arabic.cnn.com/middle-east/article/2026/12/31/israels-new-prime-minister-is-living-in-a-hotel-because-netanyahu-wont-vacate",
+     "t": "أمريكا توزع على جنودها \"أموال عملات مشفرة إيرانية مُصادرة\"",
+     "u": "https://arabic.cnn.com/middle-east/article/2027/01/01/centcom-announces-distribution-of-funds-from-seized-iranian-cryptocurrency",
      "m": "CNN عربي",
      "scl": "الشرق الأوسط",
      "sc": "me",
-     "ts": "2026-12-30T23:41:24+03:00",
-     "q": "بعد نحو 3 أسابيع من توليه منصبه، لم ينتقل رئيس الوزراء الإسرائيلي الجديد، غادي آيزنكوت، بعدُ إلى الشقة الواقعة في القدس والتي تُستخدم كمسكن رسمي لرئيس الوزراء؛ وذلك لأن س",
-     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/x_0,y_0,w_4494,h_2528,c_crop/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/31/images/354062.jpg"
+     "ts": "2027-01-01T04:28:43+03:00",
+     "q": "أعلنت القيادة المركزية الأمريكية (سنتكوم)، الخميس، عن مصادرة أصول من العملات المشفرة تابعة لإيران بقيمة تقارب 475 مليون دولار خلال 2026،",
+     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/x_0,y_0,w_6711,h_3775,c_crop/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2027/01/01/images/354190.jpg"
     },
     {
-     "t": "«مصر للطيران» تكشف تفاصيل بلاغ كاذب عن عبوة ناسفة على متن رحلة نيويورك",
-     "u": "https://news.google.com/rss/articles/CBMixwNBVV95cUxNdGRGZDNab2Z1Y2Z5aXBXNUxncUNIYkVKR0c5ckI5aWdOWkd1ekxMbGM1WkEySG5FV3RpNUcxWlJxYUQ2TGFxdnp6OGlsV1VDaDh6RkI4bmk2cDVNMHJTYkZ6YTZBTUc2NXROVGhTUzhCbGw3TkJnQUotUFZpZUdCc1dPcjdIVzNvWnR1UGtWdzkzWnhwejJwcmtOM3NzVGNEcHRqUGJNalM3eGJTem52anl3SWgxZ2g3ZzBWX1p3X1BvaW1UXzhENjhtODFfQWNiQkpLbXpqX1NJazRmQm9aZ19mTWo1eGI0Z2VhVUZMd21Xb3YyVF9HbWc4UU93LURlNm9EMmYtU0dSZjRqR2lYd2pIMEhiNGNZOG9VLTlFT2xfQy13TV9ySGpkbmZhMUttdkw2eGQyN3FvTjlrY0RHZnpiTGhCUEY4TW9sNkpRamNXRzBSUXNWeElrb0tHNU81aUJRdEhLOHp5QVhDakNCN0dFcXQzSkVJbDMzc001RFhvRjI3QUlXZ1NGS1VuWFRiRE12SmFXcnBKQ204Wi1Bc19MN0wyVUdXNzBxWWdOQVNPcGZsWXlCNEJCUC1jcXlqNWpOUTZPc9IBwgNBVV95cUxNXzR3WUFwT0tKWDFHWU1tQjd2WDZ4cThoa0N6VkplX0hVQ001M3RLUVh2ZUpKSS1FV29tTHpSaFRNb2lIejRlV0ZmemZ0U2JVdTVJRWpZbnRUd1FZSkNTSG1UZmowcEZoWk91Vnd2VWVoZzVZemJxNEVDQTBNYTZhNWZJZTB2NXN5a08yRGs5NEpUZndCaGtGUEZ0Y2cySllzTFFia1RPZ2tGTTIyajBYRFZib2Q2VDZESTU5VlJNa0lIZnRySGt5cmxlbTdsWUtWc3ZSZ3NXc24zcFlhMG9JS25uQnhHYmNZQ0J3MDdYMU9lVzR6dVlfRmE2SFZNQ0M3S3E1T0VlT1BFYmJRamExdk1TTDhzWnF6U1Byb1ctUFBwY2xiZGdkUnBCaHZxY0R5VG1sSmdxUkRoT2NFZUs1T2hkYkZQT1R6NHVMb3lUZUNLZnhkREhBeHk1cGpEVUNpTzg3dnNOTTFoLWFqWUx1ZGNOUGRCLTVLT01tOUVJMkJuSE1VeEJEcFZNWGJxbDUwOVNfakw5QllzbjBSemtYMHZhaFE4Wk82RDNidkEwNGpqaTY5Mi13eGl2MEdvVjVwWFE?oc=5",
-     "m": "اليوم السابع",
+     "t": "أوروبا والشرق الأوسط وإفريقيا تستقبل عام 2027، وتواصل احتفالات العام الجديد في جميع أنحاء العالم",
+     "u": "https://www.bbc.com/arabic/articles/cxr55d9zq71yo?at_medium=RSS&at_campaign=rss",
+     "m": "BBC عربي",
      "scl": "عالمي",
      "sc": "wd",
-     "ts": "2026-12-30T23:38:00+03:00"
+     "ts": "2027-01-01T03:45:07+03:00",
+     "q": "بدأ المحتفلون في أنحاء العالم يوم الخميس توديع عام 2026 واستقبال العام الجديد 2027.",
+     "img": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/22aa/live/22b5a350-056d-11f2-b462-6bbda1ac84cb.jpg"
     },
     {
-     "t": "أرقام قياسية وجدل وحضور دولي: حصاد السينما العربية في 2026",
-     "u": "https://arabic.cnn.com/entertainment/article/2026/12/30/arab-cinema-2026-records-controversy-global-presence",
+     "t": "ميروشنيك: 2026 الأكثر دموية جراء الهجمات الأوكرانية",
+     "u": "https://rtarabic.com/world/1869954-/",
+     "m": "RT عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2027-01-01T03:43:31+03:00",
+     "q": "أكد سفير المهام الخاصة بالخارجية الروسية روديون ميروشنيك أن عام 2026 سجل أعلى حصيلة من القتلى والمصابين المدنيين جراء الهجمات الأوكرانية منذ فبراير 2022.",
+     "img": "https://cdnv.russiatoday.com/media/pics/2027.01/thumbnail/6b36f31e42360436861c62cc.webp"
+    },
+    {
+     "t": "كيم جونغ أون يعلن نجاح منظومة دفاع جوي في تدمير صواريخ باليستية",
+     "u": "https://rtarabic.com/world/1869950-/",
+     "m": "RT عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2027-01-01T03:33:28+03:00",
+     "q": "أعلن زعيم كوريا الشمالية كيم جونغ أون نجاح منظومة دفاع جوي مطورة محليا في تدمير صواريخ باليستية، مؤكدا أنها أظهرت دقة عالية في إصابة أهدافها.",
+     "img": "https://cdnv.russiatoday.com/media/pics/2027.01/thumbnail/6b36f16842360436861c62c2.webp"
+    },
+    {
+     "t": "ناقلة تبلغ عن تعرضها لهجوم بمقذوف قبالة صحار في عمان",
+     "u": "https://rtarabic.com/world/1869955-%D9%86%D8%A7%D9%82%D9%84%D8%A9-%D8%AA%D8%A8%D9%84%D8%BA-%D8%B9%D9%86-%D8%A7%D9%86%D9%81%D8%AC%D8%A7%D8%B1-%D9%86%D8%A7%D8%AC%D9%85-%D8%B9%D9%86-%D9%85%D9%82%D8%B0%D9%88%D9%81-%D9%85%D8%AC%D9%87%D9%88%D9%84-%D9%82%D8%A8%D8%A7%D9%84%D8%A9-%D8%B5%D8%AD%D8%A7%D8%B1-%D9%81%D9%8A-%D8%B9%D9%85%D8%A7%D9%86/",
+     "m": "RT عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2027-01-01T03:29:48+03:00",
+     "q": "أبلغت ناقلة عن انفجار ناجم عن مقذوف مجهول عند جانبها الأيسر، على بُعد 9 أميال بحرية شمال صحارٍ في عمان، وفقاً لهيئة عمليات التجارة البحرية البريطانية التي تلقت البلاغ.",
+     "img": "https://cdnv.russiatoday.com/media/pics/2027.01/thumbnail/6b36f51a4236043532569ea6.png"
+    },
+    {
+     "t": "ترامب يحيي قانونا من حقبة أيزنهاور لتضييق الخناق على الشيوعية",
+     "u": "https://rtarabic.com/world/1869953-%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D9%8A%D8%AD%D9%8A%D9%8A-%D9%82%D8%A7%D9%86%D9%88%D9%86%D8%A7-%D9%85%D9%86-%D8%AD%D9%82%D8%A8%D8%A9-%D8%A3%D9%8A%D8%B2%D9%86%D9%87%D8%A7%D9%88%D8%B1-%D9%84%D8%AA%D8%B6%D9%8A%D9%8A%D9%82-%D8%A7%D9%84%D8%AE%D9%86%D8%A7%D9%82-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%B4%D9%8A%D9%88%D8%B9%D9%8A%D8%A9-%D9%88%D8%B3%D8%B7-%D8%AA%D8%B5%D8%B9%D9%8A%D8%AF-%D8%A7%D9%84%D8%B6%D8%BA%D9%88%D8%B7-%D8%B9%D9%84%D9%89-%D9%83%D9%88%D8%A8%D8%A7/",
+     "m": "RT عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2027-01-01T03:22:15+03:00",
+     "q": "أعلن الرئيس الأمريكي دونالد ترامب أنه وقع أمرا تنفيذيا يقضي بتفعيل \"قانون السيطرة على الشيوعية\"، مؤكدا أنه يهدف للتصدي لنشاط المنظمات المتطرفة أو التحريضية داخل الولايات ",
+     "img": "https://cdnv.russiatoday.com/media/pics/2027.01/thumbnail/6b36f2e642360436861c62c7.jpg"
+    },
+    {
+     "t": "تقرير يرصد حجم القوات الأمريكية في الشرق الأوسط وسط ترقب لرد إيراني \"مؤلم\" يشعل المنطقة",
+     "u": "https://rtarabic.com/world/1869952-%D9%86%D8%AD%D9%88-50-%D8%A3%D9%84%D9%81-%D8%AC%D9%86%D8%AF%D9%8A-%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%82-%D8%A7%D9%84%D8%A3%D9%88%D8%B3%D8%B7-%D9%88%D8%B3%D8%B7-%D8%AA%D8%B1%D9%82%D8%A8-%D9%84%D9%82%D8%B1%D8%A7%D8%B1-%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D8%A8%D8%B4%D8%A3%D9%86-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86/",
+     "m": "RT عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2027-01-01T03:20:37+03:00",
+     "q": "تحتفظ الولايات المتحدة بحشد عسكري واسع في الشرق الأوسط يضم نحو 50 ألف جندي وفق بيانات تعود إلى يوم السبت في وقت لم يتخذ فيه الرئيس ترامب قرارا نهائيا بشأن توجيه ضربات جدي",
+     "img": "https://cdnv.russiatoday.com/media/pics/2027.01/thumbnail/6b36f1fd423604340438e5e2.jpg"
+    },
+    {
+     "t": "القوات الروسية تعلن السيطرة على 318 بلدة وقرية في 2026",
+     "u": "https://rtarabic.com/russia/1869951-%D8%A7%D9%84%D9%82%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D9%88%D8%B3%D9%8A%D8%A9-%D8%AA%D8%B9%D9%84%D9%86-%D8%A7%D9%84%D8%B3%D9%8A%D8%B7%D8%B1%D8%A9-%D8%B9%D9%84%D9%89-318-%D8%A8%D9%84%D8%AF%D8%A9-%D9%88%D9%82%D8%B1%D9%8A%D8%A9-%D9%81%D9%8A-2026/",
+     "m": "RT عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2027-01-01T03:15:53+03:00",
+     "q": "أعلنت وزارة الدفاع الروسية أن قواتها سيطرت على 318 بلدة وقرية في نطاق ما تسميه موسكو \"العملية العسكرية الخاصة\" خلال عام 2026.",
+     "img": "https://cdnv.russiatoday.com/media/pics/2027.01/thumbnail/6b36f2ce4c59b712de40e101.jpg"
+    },
+    {
+     "t": "لماذا يفكر ترامب في ضرب إيران مجدداً؟",
+     "u": "https://arabic.cnn.com/middle-east/article/2027/01/01/why-trump-is-considering-new-strikes-on-iran",
      "m": "CNN عربي",
-     "scl": "عالمي",
-     "sc": "wd",
-     "ts": "2026-12-30T22:41:02+03:00",
-     "q": "تجاوز شباك التذاكر السعودي مليار ريال (نحو 266.67 مليون دولار) للمرة الأولى، وسجّلت مصر نحو 2.532 مليار جنيه (نحو 47.12 مليون دولار)، وأثارت أعمال عدة جدلًا نقديًا، وشارك",
-     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2026/12/30/images/354061.jpg"
+     "scl": "الشرق الأوسط",
+     "sc": "me",
+     "ts": "2027-01-01T03:01:22+03:00",
+     "q": "بعد مرور أشهر على صراع بدأ بموجات من الضربات الأمريكية على إيران، تتردد أنباءٌ عن أن الرئيس الأمريكي دونالد ترامب يُفكّر في شنّ هجوم جديد.",
+     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/x_0,y_0,w_2996,h_1685,c_crop/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2027/01/01/images/354189.jpg"
     },
     {
-     "t": "التحالف يعلن سقوط مقذوف في جازان، والحوثيون يعلنون مقتل 12 في الضالع",
-     "u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBkQ1RJeS1OUmVacVo3d2JVY1JGT0lpcy1HbDR3cXNFb0dVN0RKZjB4Qk45ckE0eEoxX3RZRlg5OTNKc1k4U2J5MWxqZUM2UlJNeVpJMTV4aFUxSzNoUHfSAWNBVV95cUxPUW5FR2ZrQW9ybnQ4d0pPZTFhZ1ZHbUJnR29wcGFwQjM5djI4OWwxZkpSeF9Gb0dxVmhNTENocUF0WklOQm9jU1BOVUVuM0Zob2VBSGpKRDA4ajVlbGMxUzRfRjA?oc=5",
-     "m": "BBC",
-     "scl": "مصر",
-     "sc": "eg",
-     "ts": "2026-12-30T21:17:42+03:00"
-    },
-    {
-     "t": "قبل هدنة رأس السنة.. تصعيد دام بين روسيا وأوكرانيا",
-     "u": "https://news.google.com/rss/articles/CBMi7wJBVV95cUxNel9CSENqVEZtUkI1MExDTUc2WHExZUNQNXBnb0xqdzM1bHBFWXhmZmZ5SFZtSFl6WTBDNWJHa1R2MnpwZVEzSm03THdBT09IRWhjdXpmdC1SYjU2RUV1OGV4UlgtWGNkTFB2SkFxN0dtZFgxcmlOeGF6aWNvX2FUOEhSMHF2cWsyUnFDS2FiV0E0ejdKQmtNcmlUTnZWaHdpLWV0RlQzYXcyN1JiN0FaRWFNZHRiWXNMQzR1OVR2bC1UZUk3aUQ5WllDNGhrcTcwQ1ZLa3hxb1lBbXBBWXRaT19oNGxXSVdONTNhSENFdWZ5bHBiMF8tcU5aNjNwYTZnVnVrSlBYdjlqMG9wcjFXZjhfajh6eXRpOHgwbDhKRmJnYU9fdFY1WVJJXzlqMkg1TUNMN2dhc25JenBsb21pMWtUSE1kckY2OThjOWlBLWt5NWFmVHNVWHdJeGhpWldGS0N6ckJ6STF5SkhNa3l30gH0AkFVX3lxTE5wV2ZLTWZYYkpaX1BBOUlKNmo5dmxKSXBnY0RNWkZhMmxUVS1XWTEyY0w0Z3F5UGNicy1OalZvckpSd2pUeE1VTGpPN2hwcUhGMXNKcW81WEstMDMycnUyZWdfQlpXQlZxSzBNQ3R3cWJjQ2VoamN1UDdHcXpFajhnN3Zuc0ptcHVCYk84Tmp0dFRseTBNTm1OczVLWmxGNFp1dUtvUE1PWThsb0NzalkzdUpBdmpaNUhYNVJrZ1NZSEgxWTh3U2hQY1N5b09BWGtPWEVKNHBSdXpYT1BmejJ6SnhRcHBlVWRwenVhQUFvdGpQbnZpazZvMXVtQ0JQa2ZBWGIwZWZFRW55cFppVDRvcTlrVjlFa3F4Si1MV2RXTG4wdHFmUW9mbXN4Qmt4dEtSS29QR0lFSnZoUDdUZEY3RndoNWtNUjJicWJqOE5UR25pSDdCRnE4MEZzempzOUIzaUJBeXladWZwTUJlZGpsLUxveA?oc=5",
-     "m": "سكاي نيوز عربية",
-     "scl": "مصر",
-     "sc": "eg",
-     "ts": "2026-12-30T20:41:06+03:00"
-    },
-    {
-     "t": "ترامب بعد اتصال ببوتين: لدي شعور قوي بأنه يريد إنهاء الحرب",
-     "u": "https://news.google.com/rss/articles/CBMiwwNBVV95cUxQUUJOblF0T1RRRnd6VnF5TTRXUE1zcGNlaHlwTzFJbW9xQWZUZEhidGVlUzVFNm5HRk1XQ193aTlWSzFpWVA4YnlQaU9zRVpPbk9OYjdJcTdrNmlLelFjSTJJZVgyeVZubU44cnJCOTllbDI1d2F6bGRBczEzdnNPVFRNSjZiRmdfaHd1WHdrclBJUjRRY1V4SjVEMXZaT1MzODd0N1FKNG40eXdBWHhNR1RrOGRpaW12NTJJSXZ1QnUta2FRWVhCcDdnZDZTd3QzTXVkVUtteXN5bHJySWVwSS1BT2xrUFpmSFFwdkJfam1tcnliSUwxWnNWblk5SDJIUFJXWU5FQTdGV01aOFdqRTQ5VkVVOG8wTURjYURjMEdVU0oxdU1WQ0FWek5Gd2U4UnB2RDExZ2RHdlpTSHgwRnpDV2FYZ092MFd5SjY5c0NKNkxaaGhOamtVYTJNY0t2MUlUTU90MFllSk9lbkJIcFRLV2VYRXJKT1J2bXB1TUt1OEhyY25HdnlRRUk5eHFud1ZGX3piNnNYMkFEYXNlM2pqYTQ0SWNTaWZlcGxEQTFFcFplUDZoUzJ4YlY0MV9acV9N0gHIA0FVX3lxTE1UYUhVRDJxakRmNy1SVkdWcy1PcE0wUXlmYTZyNEJ5cVVuWkpaMTNaYlp4UFF1RWdHS2xFOWxxTlJucUpTR0RBUTk3SmZwNEJxWXBDTDNtWnQ3N2wtdF9XbFZwVlNCQVBqV2NDY3AwNEZCRUZvdV9nbjZiRUFENWo3a1dUNG5GZFNOUUxJRGJLMHFqcTdrSWhscVdBY05GYTRld1RjUkwtcGRZYTcydlZnNG95cWU1Sy16d01ib3d0aVYtM1hLQlNRMDlJTTBrZEtya1lROTZEbUdOWkRmWEc2bDNndmVWWF96WUpLSzFTTlFQN3psaXZpN0RMS1k0NklPQkxZT0J2TlZkTkdwaWQ3TWY4MjRDbWhDc1gtX3A5Q0hhek5EU2FkN2ZCX0IxcFRXSzB1UzNuWkJJaU5XU09HZmRoOTI0aDBlejFEYlRqMUZxbHNYcG9uZE9RZjFveHRZVG5iWDJFRFhtYmNJV2VKRTlTUTdEN3ZnbDNzbTBrVWE0enFGQ1llZjRicnh1eWYzcFlEd3lDSGhjZktkeGZ1Z1pWTEwwN3pJYklIN3ZoX0VXVGNlUGl6Zk8yNlVHNC1tY2wzQzF1Ug?oc=5",
-     "m": "سكاي نيوز عربية",
-     "scl": "العراق",
-     "sc": "iq",
-     "ts": "2026-12-30T19:53:10+03:00"
-    },
-    {
-     "t": "الذهب يرتد مؤقتاً بعد تراجع مؤشر شيكاغو إلى 53.9 نقطة، قبل أن يغلق منخفضاً عند 3,5",
-     "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5WbXZKbVlRYzc5R0dfNGppQXIyZUpwQVJBNEx4MHRFN29QdUZvcF9XdXB6UFEtT0N6Unlxd1hkOE4xdGFkajRTRGR4c21nVGRpclRHdVdOclo1NEhjUHNBLTFFVEdCd3NTZncyM3Q5WHBpUW8?oc=5",
-     "m": "Investing.com",
-     "scl": "العراق",
-     "sc": "iq",
-     "ts": "2026-12-30T18:12:00+03:00"
-    },
-    {
-     "t": "متحور فيروس كورونا الجديد.. كيف تتشابه الأعراض مع الأنفلونزا ونزلات البرد",
-     "u": "https://news.google.com/rss/articles/CBMipwRBVV95cUxQYjlyaGxvMk1xYjJJOGI2QVJOZ19XMHhucnF0RE42RFc4eHpMTURkeUNpR25ZTUNrXzhhNER6aVY1ckJGRERSQXY2Z29oNk50dmt4d285OEQyQTloM0h2ZTU4VVgtUU9SdnlIendObzM1Ym9zRW5oeGI2RkNPRE1yQjV6azJtMnJqQ2pEeVRVb3RTWlF3Q2NlVUM4Y1RNRTh0QUdKTzVfSHNfVnNxWDVzRkFMMWlXR3lDcjc2QTdxdGx3OU1BWENXaTQtZ2hIeWtvUFVnbFk4U0psLWZoUTY2ZDIxcEZjWmFtcjR1djF6ZmR4QS1wYVQ0c1Y3clNRY2w0djJhMHhaYk95WDRNVkFHNVpRMlpvRG11Wm4xeDBOeEluRWdNbmdMTzBmVlZTcUpJcE9BV1p1SkdwRDNFTDk3YUZTa3BRdi1jcWhCaUs2TnZEUXpJc0Jrak5ZVkhnQzBSMzY4NXM4dnZja0FKRUtiWC1JY09EV1VmMDZnRzdKQ1dyeGJlUjNTZm5PNTZaSDVqRDBtQWduT0ZRU09GZUt2VEdlY1E5cVFNX3MyNDItcmRRQ0hrc3hXZEpQQXZVSEFDcVJMOGMzR0lMX0RCbzAta0doYUNmOUlLMXdqR1Q3c2xFa043eEJWblA3RHc3SWt3VXA1T1RJcGZwUGNJejN2TUVESEN4VTdoUGNtYWR6NWNlT0Nqdk9kVUpPaW0tcnNQZEtMRnlSTdIBogRBVV95cUxNNDlDbFk2WUphaE9RVzV4Sms2dGdwSllzTG1NQmJKcGRuM2Ryb2V6V3d0aVlXdmZVcnJfTTZneHVGWVRfdFJyakp6NXgwSzR2UlBVcENmUjc5YjB0Z3VvR3QtenZSYm1paE5aaW90cG5NVDBvSTNaVGVTTDhRNUJpSXhIUFE4Z1FmMjNRZlpNVEpkRjNKQzNCdHhpWThoU2lSV2s4Mmp0ZDl2cUNqNkc2STdXMHVMNUxCQV9ycEJSRWFyUU9ILTFEcXhBMWt3UUNnTlFJSVBHLUJya0VlX0NlTmZVWFp5bG84V0RIOENScFFuY2dnemRXSDlLblhSempTeXJhQUNkbng3UXl1QTlFR1JzblNoakszdUI0OGZibEdSY0lBNm9Id0QyWU95VnFfVjJfeURaUTIxeGs3bThVWVZvdmk2WUJIQk5jVTI3aUdEVzdiZkNDbW1GdDNzeml0LUZENTNxZXYtLXhldEpvajhCcjdaYUVtWEpvNm1OY2xMUU5LOC1sLXRBR3l5V2p1UGRvUDdGNnhtRjBFaEVFbVNKNGJoYUZyTDFPUzdQSTJIbjI0RDRnTXpZWVlyQlNHZndCWkhaTkdWbS1qa2tMR1VTOWVvUHNLNFRDZlNIMUtRaHVEV0NSS3NScm5yN0ZTWUZrVVdBZDV4WDZWQWw5cDVDSVhkU2c1YnFENEJxTkhsVXpSM3pUOC1fRFZPV0U2dXc?oc=5",
-     "m": "اليوم السابع",
-     "scl": "مصر",
-     "sc": "eg",
-     "ts": "2026-12-30T18:00:00+03:00"
-    },
-    {
-     "t": "إثيوبيا توجه انتقادات إلى مصر والسودان.. وتحذر من شن هجمات على أراضيها",
-     "u": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOV09JQV9ENnFWVTZLR2ZySXJzcHBmbkQxQXE2ZUw1LXg2NkRhNnR5OEdFUTJtdDlvYnFhUTdxeW8yNDRCTjJ0SGw4XzBoUzVqcHA4TWVKcjB5eUgzSXlkRUxUbTIxR3ZMbzlPQmNURUtka2o5NzJzNDdsNXkyT1R3NlhHbjkyU0lSZlZtamlXSWVtV2tnNEVGQ3B1VzdaaURZdUxJ?oc=5",
-     "m": "CNN Arabic",
-     "scl": "مصر",
-     "sc": "eg",
-     "ts": "2026-12-30T16:35:13+03:00"
-    },
-    {
-     "t": "مد فترة تلقى طلبات التقنين على الأراضى أملاك الدولة 6 أشهر",
-     "u": "https://news.google.com/rss/articles/CBMiwANBVV95cUxNLUItSml4UC1DZmJuYUhZTjNZWk51ZURWQVgyQkt0eGx5Q1VxbzRIak54SGtNRkVackFTUngzOERVMGdJNGNZRWx1NWJtQ0ttMTJqc19xUmh3QzM3UXB6T0NPOFM5YVc2NkNiZUFELVI3Z0JhX2tuSEFFalRDMWJ0b25vSXRFajFWWk1iTjRFdV9MVFRtcUY0elduR2N4eWFIekpqZHY3cVZQcEZrNnhzeVBHUkxQc0lkVWdFemVSbDVySE5GZkxWZFd1WFpFWTRaeF85X2taaG1JaDJWNDVZNXZCQnR5TTFPdld5ZlVuVEx3eVNKaXVqYXNDbk9zcUpSWDJRMUl2Q3dWYzZ5YldJajlKcVZmLUVXbDV5TzNjUmFQaEVjWmlNOW9XWDBFT0lRZTBkN2JVRThUMWE4ZzROb0V6b2xCU3ItZDhpUTRmWnA4ZGtkbHpwS2p0dGZSTHA0WFpLbkg3YUx5czY0d0t1SU94MThzUGR4M0g3UzRzbXFseG9CUndPTDVNZGJwSk9fQTh3ZmxLS3lXNGVwRE43SzNGTjlOckwxN3FTMWhRbFBTSHdkeDRULXYxeVVyYlhS0gG7A0FVX3lxTE1GNWp2azVFMUJYSV9sRUF6NTQ3cG1HYktGV3FESHFHRG5abl9SbVEtYVEyLWg4aXdEQ0RkWWNZM3ZIcGhheC1OdGJCNnowOHJqcVYyMlJ5YTRJSkZ1US1hbWlWTV9qMzN1U2w5R0dIMjYyVTM2OTFTM180TDhqVFRjQVZ5d2YtekRQMnEtcHBrdUdKOEdUNlY5UGIxNUxJcWUzWWh3aE00WmppSDZSd3AwM2lCMWRVRTB4clZ1Vms5MFJhcXZScGVrRE5BMzB4MHlIYzFlZXlSMHVRS1NPTDVJY3d2M2JFTlloUEdJYUo3U29MMFdmVUZCa1VFVDI5VkNGZ1hYNkE3cmxxWHA0QzJvaU5CM0x5VEdmbXBoYmRxTVlIUGNqay14alhjbndyTVFkcUdfOTYwVWV5N1V1Ym9NeWdEYzgtVUFDUGFCbHZjMEdUdVZGbXFMSS0zWjdteTJjejhjYWUtanBaWmtoWkpmSGhzeE4wNnduNWlIT3RhU3JlQ0txRW00UFdEYnk3RW51eVhaSTJjQWtVU05SaGUzczd5UUtzR0VjWTdxUXpjMFBSU1p1b0d5bGNn?oc=5",
-     "m": "اليوم السابع",
-     "scl": "مصر",
-     "sc": "eg",
-     "ts": "2026-12-30T15:17:00+03:00"
-    },
-    {
-     "t": "تحذير من مايكروسوفت.. ماذا ينتظر البشرية بنهاية 2027؟",
-     "u": "https://news.google.com/rss/articles/CBMi8gJBVV95cUxQbTM1c0FSUDhEbGxjWXV2NWpvMWU1SEd0UlhCcjFIbzZSd1RnTEFqQ2Nhd0hmcFR5c2dkWE9lVkJWNzE3cXZaaVBRMHptbmJPWDVTQ1IxX3luWjk4VV80SFdHaWRxMWwtUDJmek51b0lLZnFpMldwaFZJem5aNGt4cWlzZHZaUkZsT0xwLUx4UXU1aU1peFVvU0JlSkQ4YldhWW8xbjA4STlpYU9iNVdDZzFLbzViYUptMmszMEowbHNZb0QyQW9YcURZMi1lLTQ0UFdPbzNiQzc4dFVLaVU2S3ZVV2ZFUndIQkZBUmVkTnZzMHVtZTNiQ2c0TmZEWWFsRlpnNUstSHRvX3JhRWhMTy1NU2dPUGM2Q0lsLWtNM1pmWmsteEdvTTkwSHY0T1FfS2JkX09DNjNCSkQzQVM1ZzBFOWhEQTZyWXFRR0hUdEs1M2Q3VmZsenowNXhLdjJ4MzFrNnZvQ1FlZjZqZWF5SzVB0gH3AkFVX3lxTFBsUjBHdy13NE14a3NuMmVBT0Q4VE9qVVJuX09kOS1Gem9GRlVMMU5VajlVaEtJNVJPbUJPTmJSWTJ2T3VGVHVITTdjS3JHZGlUVDdpd1lwSnVBQkI1RVNpbEZBWi1nMnliVnNQeHg4ZDctN253ZWFUMkhLV3hHaTMtRjdTNWxJOVFfREJELUE5bkJjeVhGdDV0SDZUaE1NNUpXcm4wMUtlc0ZyN2dMaXRlYWEyNTdQS3FIekVleEVSVHhKc0p5Ym5NTk5EWlM2VlZUUFVGZkxFaENXMzNvZVFrOEFXSHUtNnp0V2toQXFHT2xnRHRDdUZsOXdhOWpUNlkxWTRDdUl3ZTNnSlFXd0JiTGwzeGRvRGxlQmJfWElwYUpiakFRMzA2UzVRTktkcmNNbnlpNGdDRF85d3lPWk1ZTnVfOTdpMERkTnAwM0tIeUdzcmtHVGlQU1l6SFlaYl9hRTNRNFh5M1lXa0VObzVoNWNuWnFqMA?oc=5",
-     "m": "سكاي نيوز عربية",
-     "scl": "العراق",
-     "sc": "iq",
-     "ts": "2026-12-30T14:38:51+03:00"
-    },
-    {
-     "t": "غزة : استشهاد القيادي الكبير في سرايا القدس أحمد مهنا متأثرا بجراحه",
-     "u": "https://news.google.com/rss/articles/CBMikARBVV95cUxNeVhIQ2tiV0xtcFFEWFY3S3YyZVZXWmpJNmNwMXgwZEZLYklXcTBNUWdLVE13VEx1cE51V01HNndYem1pNTN3SzNwLW1GX1Q0RFVuU1VkVjJWVUxMX2xJb0hZX0d0VTZHZmsyN1VDRTlPYXNScTFHaG9vVFFOS2MwaV9oLUo3NnctQ0VRdDczNDBaYkVoeFM0TkpUcnlQeXRrQm4zOFNYSWNMS1lxQ3Z4ZnYwdWFNRWM2TVJnUXIxRTlrbFJQQ01US0tncjMtbXFNbDZXYnNYS0M4WThyUlJJbGFrcUdJSkdZd1UwZGQ5TjFXcklSRGpRWmNKYTQyUWMtTFJZVFVwQ0ZrWDFRU1Y1Q0JlTVdmQXJkc01BZjN1ZjlMVDVfVEFkU3FGYXNMQWZCV0tlaUhHNXhqeDd3cTVXQTNseDVvQ0RrdzczU01RVmNKT25UVDdNRndTM1QyQ19TSGhLaTFpSHc0dDNVajVnOXdCYnZtdkl4ZVZZWFdCNHJTOUNpLTIwNVdwLUd1OWpieTF1TjIyZEdDT2xWNjdRNl9yTkpOcWF5TG5lT0Zubk5hVXotdVBSZW4wLWJaNTlMVWdZSlMyV1pGRVR6MTM5MzY5Qzh0WDI4VHBabl9rTnJVMjlwbV9Pb3pxX1R2TjhJVnRCVTBGZGJhdjU4QmxkQ28wc2FpNUtObU1IZnlEbHo?oc=5",
-     "m": "samanews.ps",
-     "scl": "العراق",
-     "sc": "iq",
-     "ts": "2026-12-30T14:02:48+03:00"
-    },
-    {
-     "t": "فرت بشعر مستعار وجواز سفر مزور .. رسالة من ابنة فيدل كاسترو فى المنفى",
-     "u": "https://news.google.com/rss/articles/CBMipwNBVV95cUxOWWo3dnBnbXpTbDMyU1ZzTWV6OV9mQTlUeFlNcVVGdkozejJqVkVUZFJUQU5ZNDVQZ00yNEMwMll0aDlocXcxVEl1aEFXQklWRjBkX2syVU05WHhaYjFmVTNVVE82OU90amh3d1RfS09BZkZTYTdlNDZuNGlQdDVTTnBMODk3cl9qX1Etb296QkZ5SDFnNXo1ZG9HQWlzajhUNUx4cXNmRE15dTdtYjI0V1VCNU1nWm1yaF83VWlDVUt3Zlh1b3pzTVI5NmxOTFdyaWNnTHdaenQyek1SZHRBRWZlekdfZ1oyNlpBRkZSYzk1Q2pWQl80WkNFVHNsQ3BGMzVPLUpTd3JhZ254TmpRbjc5NWtjdXVzLVhraDJJZUNicEsxNF9YSTlucGdOVGZGZjl3bHp5dlpTaWtmNWV5bFR5dzVDMVhqUFViTm11NmluUW1MUlJUR3JJM0g1R0x6SDh6U2dVNVRQQzgtSFE3Sm10S0hwN1dBSVpnc3JHLWJ5SUZHTTZ1MUlXX0xoTFVSZFpvc05tOXNqQi0yeVV1b0kyYkl0Z3fSAaIDQVVfeXFMTzVOVmIyM1FJeVlyQ0hrSl8tbmMwcmgtUkFURU9XVmpwMTk0UmZnV1BmZTZ6dUNObVhFeGxBVHZQMUpfdElrTENROWhRTjJFSEotakNPa2hXZnBpbjI5bnVCTGpOWnVjRDhfdWVXVHZVRlNxZWpXVlQyek5XbmpnYzdfX2JYb1UyQk1ZSU9DS2xmOXRYc1F3VjI4T29KSjc5bzBYYTh3dUFQbGxGVS1aOWh3Ymc0TS1zWEp4Tm5JdU5nRXlyYzZOajZkQ3MxbS00OVhCQjk3RjRJNjNTeTRVU1phcXJJOGNqbHBfYzVLcDY2d1pOR1p5V3ljRmhvWUc4X0tUQnJnNHh5aldtckJyRklITHNoazhLNE9SVUd4eUV4eXhCSzVkVnZFQU5MTUJRcWNOajRnbzJMT0pZQk1yXy0zX08ybUFDUG9YckVJejBlV2Job2VzaURNVXFmQkFWWGhmbnFERDhKVXRmaHJ1a3hMc3hJOVZDQ0Q5QmR4ZzF1dGk4U09CWXN3aE9fdUZPSmxOOE1IYlJJb2liU1Bka1R2QQ?oc=5",
-     "m": "اليوم السابع",
-     "scl": "مصر",
-     "sc": "eg",
-     "ts": "2026-12-30T13:44:00+03:00"
-    },
-    {
-     "t": "رئيس البنك الأهلي: ندرس تحمل جزء من تكلفة باقات تجوال مخفضة للمصريين بالخارج",
-     "u": "https://news.google.com/rss/articles/CBMigAVBVV95cUxPazNtMkxXS0pBYm9KbzV3anQta09wNFNMQTg5aktFTnktLXNaUXM1S1A3bUhJejZwSUg4RnF2SXk3c2plT29wYU4yd3BhWUhGdUsxckpES2dlTHdrSVFmeUp5dmJ5amM0a00zekJFODQ2U3VmQ01yVGJIUnhpMGVseWdIQU1fWHJGbV91RGlkcmM1V1duRmFHN2Y1UEdHRkVHTEhHYkViOGZtR2hPdFgtaHBNcDQ1VFVBUmdObDI5QWFBM0xCRzRFM1h4d1lQcUVFMXNZcWMzNGc1clM0RGFHdzg1ZzlPczFmVDlPT2tSakF2MDQwbWxueUhUWmJ0YmQ4T0hRUlc2eG10Tnh4clkwT1V6WDQ4VFVhX3dPcUc1MTJoV3d6dkFPekZJU254MEV4X1N0NzBxY1hOTlc5Z1pNeVJuMHZMSHAta0p0aWNNbXBsZXpRRlFITG1NUHJhejlTdklyY1FnZXZTNnZnS09DSUUwQ1RNRGpzbTA4QUhRZzdJRDl6UUExZlEyZUZwLXZra1Y0U2o3S3d0SVBsMXZ2RzJCM3htRjUyRHlXOHZlc0tHTi1YTGVOWUpGbmhteGpvQlBGbHh4WUxqbFhNaHkyM1l4bXVEckl2UnJ4ZWJmUWhYdzUxQ2k2T1ZXeml1aW1fWnhOVEdjSXFzbGl1NmZnS05XelZJSHFZY2NHS2IxWEV1TXRfeFk4eHNESDM3aDFmUDZzOHkxSk9lX1BQSEItOGV1YU5UendIUGEtalIyQ1ZnaDFtOEl5R3NFQXhTQVZ6blp0VkVhemM3VUoxTFI0MEt2bDV1ZDN6a01ncTgxbFVsU09GMF8zVUhMV3lfeU4y0gGGBUFVX3lxTE5sdmo1TXZrci1oSjlLWm1NX2dHQ3B0eDVPWUFKNjRrWjM1YlhfSGlwX3BpUmpIemhBVWNvYXZrYWJHS2NqeG5ES1hLYVZ3aFZLdU5nSTlPRmhoQXRKczAtM2FvY1VweG1lSVNRYVdNX0p4bmRtcnlpTkljYjFQSVVXSWc2SmVBbDgxT0ZoTVJBMUFrbmtYMGxCTmZ6NXBNNUZMb1l5NDRiZnpEdUF3QXpMLWg1aklMNG0tODB0N1pOb0llQUp1LTlHbVg3Ni13ZGJwMExJMml4WVdPelZrVVUtQ244VGktaVFsUTdvbXkxRjFuZ3hRbVNoU0Yzb2hNSVFrT0UyTWFPZDczZFJycWZ5NjVlMm5ITE5YRWtlWW1qU0lCUmk4bWdMSmhpMFFqZ3FGYmd1N1BCdFNzRXFKWEozR3hLSlNELXZkYmFmUGd3NC1wdndYOUF4OUFXZlVKR09Hd0JWb3JXb291Uy1Oc1ozc2ZSSEZjSENDazE2REowZFdmei1JVE1sYzl0WjJnZW9lUVhSRmtJbTl4MHpfcDN6ZEFJLTRLRVhXUm5fX2FNUWJOVDM1Ymw2M2dQTGJGUEs4ekhmLVJlQmpoUFdPTm9NNDNNaHFsaW8yWWdXRHlWWnptd0Q3UTVUOEN0S2hGLWR6Q1lRUUhPbVFFcHhVRUg4c3JMY0wzUmF5eXNxMlRNX0dkbTlDQzdZbEZiNGFvNlZLR2tVVXIyeVVJRDZzTk01U2s1T2JCOGMyYi1odXFIX0FxdlR5LW9yV3VJMVg0OWFEZWZoZmNqTEZrVTJSR0ZVbkUtOFpKTjhtR2JRRUFSNGNqN1Q0MHZMZ1J1MlB3dUlETXFkbFE?oc=5",
-     "m": "Masrawy",
-     "scl": "العراق",
-     "sc": "iq",
-     "ts": "2026-12-30T13:00:33+03:00"
-    },
-    {
-     "t": "من التقارب السياسي إلى الإعمار.. خبراء يكشفون دلالات التحرك المصري في سوريا",
-     "u": "https://news.google.com/rss/articles/CBMikgVBVV95cUxQVzltdzRtMS1xeG5GVVdDeGotdGRwTHRSY3BWclV6S200WVM2c2x2NkJZWUE4NExncHZTMG9tdERpcXhLYkpJRHB5M0lJZ1pPa3FZSnRCbUtISmRITWtqd21Hb3VSY3ZlZmZEaWZLZHJwcXZ0aTB1XzJLSW9RTDctWWtJaVROU0hkdWdza1ZoeXkxcUpUVFpMR3FheU9hZ24za2ZHQk5DUnV3amxqN3dPX2JtMHdlcmhhbTFsMUhjWEpyeTBQX3JFaFg5OElNek5vV19RSVhLOEFzYVYwcHRYTUI4d2VZaFFRbk9MaUpFa3JpeDBiS21NM1RERC00S0ZtYmd0SUw3V0pDdEtFZkdwQ29JdG13amZvbFJQTUx6ajluSnJXNUh4WjU2bEstUnlPUHlBVW9zRW45XzhMM1QweE1pdzJjMTJ1T0l1dEs5YWNsUHZyVGw4MExkZVRmeWxCYm5BeGpMYjFxbGhwWlhXUEN5ZWd2ajNEd1RmOXpyNEMtbXRaVkV4N19oWFBDaEY4SGRuT1pyYXRxbmRpMHpvenJlclg3YkRNZ3FycUVXMHE5S2N4SkJzQjVaM0c0SUdlSnU0WE5DRzFHR0I2RU9IcjFfLUFoUVRoV2xhQm1nZ0hVMUZDeE8ybHJObDlaV2cweTF5SW0yT0FLbmp4SktEVFBaU2JJVVlLdGd3T1VzdXlZOG94OHpNNENsVlRocnJUcS12dXBNNl9jMWZSN2duOXBqQ3NHV1hHc0lfSzFkUkt5TjY0VFZpVXZaMGsxdEdYYmdHdXRlVFk4bGdzVV9YeWpBRHR1SGt6YTF5eU0wMmZsTnZBRjF1emJrUEhMbXhQN3NBTmRQdFhnaWZ1RjUteEp30gGXBUFVX3lxTE94ZVY4cUhrNWhNQ1g5QnkwajV5VU9pWE1SWkt3ZnFTVUJZVmpaQ3g0M3dscHpBS3BabnNPNnFfR0xlV1FmZmUtYzVNNG15VHprVkN0d3VQcU0wd3RWcWNveGttVk9VWWNlYkFFaDFFRTNNQzM2VDJqU2k2LU0wWFdZRlNTNVM4aVVfYnVkQnREOWl6SjJtdC1CbkRvSTk5cFZlQjFOZGRmU1VmZ0hiQmRrLTdJRDRaSUk4cWc1bmx0OG4xM25GWFNZVWxHTkVtUFo3aUNiSW9LM0U0TTBtdlJlbG0yY1h5WWtXQjRYN0NyRUREY3J4SlU0ODJvbHk1dElUS2EyUzZ4MGtFQTNwWWxQb3ZHdUthTkJOTU5tMWxsR2E3YVBvVTFHOTdKT2hXcWkzcndKM1dkRDdwNkVmb3VlbG51RDF2Q25kV3kxV1d6aFJ5SEtFMzUxc3NrRWVGdm1qZ3VIYkRHNG5RSXpmT3lUT1ppQlIxcHN3T19DMlB6Ukw2TTBHalB0ZktGTVAwSDducmQ0ZDRuWWkwX0piR1R4QTRtbXhSSWtrWmF3ZnZuLVVReTg4cGhGdmtLdENGX3Z0WHdhX3FXdk5hb09SSFY3TEhsaTdQdExTMnU4SjdQcVU0aE40ZVJtMmY5WkVyd0NYRDZsalFybGRUUV9zRl9LcFJIQnBWX01TVmNubFU0N3RNNS1zOTlJdVJyU2NpVHFBelNtU1NzN2lydVdxME9XeFZuQ2piTGVGdHQyMTEyMFcxMDVyMmFmam4ybnNRQm9GaVdpQTFmMTVPZVpsbElpdkdGNVdMMnZhQXh6R1ZnYVctUjVaNWtxb2FodnltREZuTFc1WV9ocERTcDRUQ3N0Sl9fb0xzWQ?oc=5",
+     "t": "انفجارات تهز أصفهان وبندر عباس وقشم في إيران",
+     "u": "https://news.google.com/rss/articles/CBMihgNBVV95cUxNNFZ5OV9CbnVlU05oNDREaXJnNVI4M2pwdkR3UEpNRkF3cDIwZ1J5VzNQZHZSU3BsUTNpbFJkMV9Zak9GV0NKbml6TE5Td242SENhd1RSVGNQa2ppQmh2dzZwSU1IUk8ybWpMZ0lhN0Y1eFRvcnItNnBlUnBFeE03ZXFvdHk2RXhjekUxV1dmaVJySTZjQk9SOU1wOG4zcEZWdENfb0RKNm14cFdpSUk5RjZJelE0WHhzTHNTNkxyeDNDVGNHY01LQWRyZ05aQWtOWUwwaHJ2NXlwb3Q0Rl80Y3Q5ZTI4N1BmYllhT0pGSEF2Z1FrdUh6NkV2QmFwTHNSVW5CQVUwUWJaWkVoQ0ZEMFdTclFoenhuNV9TcTc3Qm5DYTFmYm9CQ1BTbnE0NmVCdm1wekM0UHdDLW53VmNiUk9LMjladFRXS1EyNVRyV2tibDY5T2luMHZEcHp4cVVxVHhKd1ZHTUx2MUpSeTVEM3ZJM3V3cTFFUEEzSFNMeTJneU5idGfSAYsDQVVfeXFMTzhNUVFOTVFpeTM2MTlfc01rUEFubXhQa3pOa2JfY3k2RXgwRDVWenE3OEMteXFhSGVuTVlXdVd2d1R0TE44QzhmTE1jTDFIVVN2djR3eWZxUEFBV3ZIQnpCTG1faVhSX0FOdUZfckJYczN3cDVON3E0N2NxbXdaWWNPc2hSMGZram9lQTM1WkF1MmR0aDcwVlhRNkxkc0hka29Obi11TnNBTVpPYnNQSjNDUUVRQTRJb2ZNakR1T2c5TmtCd0Y1YUt6R29PeU9VRk91RDBqRUdkOTlERy16RVk2TWxBY1RPbGg3VnRteDMwNkJSaTB1SmNSUWkwNG8xbHg2NFZRSkVNSU5nVDZXS0ZTMFhPNnEwYXNfN1g4MXYzZzJQTmdxZmhnWlZ6WUktNTNDUV93OFVLaDg4ZzNUTlFPMnp2di1RSXZ3Q0Y3LVNtUUI1TExmZWhURUVBT0pCSnEteGF6WHpxbHlHOGZMeVpTQVFsc004OVVzRjRRblpXbkxBOXNycWV5dVE?oc=5",
      "m": "العربية",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2027-01-01T02:18:00+03:00"
+    },
+    {
+     "t": "ترامب: إسرائيل أبلغتنا بهجوم كوبي محتمل على فلوريدا",
+     "u": "https://news.google.com/rss/articles/CBMinwNBVV95cUxOZW1pMmlyaWtvVFprZDZ3dm9WWjBFdkV1VTVVelFHem44ZWJvQ2l2V1RueEpaZjZCWk1fYzlJaXR3cHVMQVBuUENPSDVqSDB1QWJrRFl6RVhlLXpEOWZ1VGtab1lEVlNvSjZ3SG95UllpaGduc3JDVVJHOTVfY3U5aktJeEM2MXNaR05jNDI0M0cxX1RROG45aHBrVzB0UjZvdUstTDVmRXFzRXFlV2M2Y1pHMkVPOUNycWZFa0RIMkhma01CRElTbEdZdDZoM3daeGhzLW1fSnUzUl92dFJ6Qm9zNVo3R0NGR3F0Q3dSTzhjSUxHU1VjendFdkNPVmRzeTh6bVNXYmpnM2VkSlZyQklBS18zSE1yWHJwTVJvM3FZUGFKRE0zamkwTzdBcXdsQllXNDBwNTVMd3ZIQW1iMGktTHNPQXltNkdDVXlxQXBISnU2UGRWaTh5TFh0N212Si1xX2dZMFVIUWNKRDh1UVVyLVNUQWFnU2JxbEZhVDE1UGgteWtoeTJMNWMxWmJ0eDRaYS1jUE81dlNVLTVZ0gGkA0FVX3lxTE5tNk02cHVhLWlINlpRWlZpeWJUa2lSOTlWN216OEJTeXBIaUxvYWJVYzg0MmJUT1Iyd1NSeGpCQ0J2MURRZ3lCcW1aU3RDVVpuZlRlTUFNVDk2S0dLYlB6bXhHclhYVFFoV1l5YkRIOGlvYUQ1YmtPMXh0NUdBNkRXS3NaWjZSODlRbHVIQ3VJMERvb29sdUJIV3VwUmdWdEtNTllFSnNtOHM3Tkl3UDFVSWRWd1VCWWZjMGlWRjREY0lzZjVvaWRTWGJiVFNhX05QS3R6R1ZIaUVYa3dRa0I3NXdBNkFuZGlwUVVNMG1XZlZ6d01XbW80cEdWelBYblVzZTFrYVJZZVRwdTRnRmo5RmlaTkt1R0RFNDg4Zkp5Zk8ydWxMTWdpT25NSm1KcDlaSWVNLTRQdC1XWm1maFdiQzNlblNpVTFJUG5YdXlFSkViQmFJQlN4bVpTbEc2REh1VXZiZ0w4aElPUEtUclg5ZHd3RTJxX0ZnNHRLa3ZNcVBvSjE5SFlLcHI3RUR2bVFuSWNpRmV3blo0X3FqYnBPUTVreQ?oc=5",
+     "m": "سكاي نيوز عربية",
      "scl": "مصر",
      "sc": "eg",
-     "ts": "2026-12-30T11:37:00+03:00"
+     "ts": "2027-01-01T02:12:08+03:00"
     },
     {
-     "t": "الدولار يقترب من أعلى مستوى في 22 شهراً",
-     "u": "https://news.google.com/rss/articles/CBMixAJBVV95cUxNZ2NWZnFXRlNNQVZTc1RMU1ItSlhqNER3V1NHVXhBdS0wRzdoX2I3N3RfbGdxVUl2SVdIUlVrVUtELUVacE51b09kMnhhWmRxUDl0MlpQbjZLUURoMHZFeG9BNXIxb0J6UXBwQng0OW0yWUJ4dGpuaXAwNk1VRDNJWlZKdWV2VUZGQmRFRnFmSXFieEpVQVdqQkxiOXdqSk1ibFA3RGdaazJhRW1HeXZDeUZ0MzhLOHB5QV84dWlvejExQU1Xa00yazV0N0ZnSHY4dkxwQ043U2NzU2ZKUnVxbUtpeHk1UVFuUzFHNE1SVUJqeHFKLW1WcHFtdEx0U1VIaVNzUUxkakJFMlRhN1hySjVJZG11ekxVX29xc2ZXQkVzVHdZX2F2c2ZPdzc5am5pbk81eG43ZW8ycnY1dzNtU1FTVVY?oc=5",
-     "m": "مباشر",
+     "t": "ساعة حوار | 2027.. عام نهاية الحروب أم انفجار صراعات الشرق الأوسط من جديد؟",
+     "u": "https://news.google.com/rss/articles/CBMipwRBVV95cUxOZjAzX0hNa1lGbDR5TjhieGdIN0hMODlLbXhRSTdXQUJZYmNYM3ZBOEw1T3JWeWx0cnpHSGF0LXdfb3lMZGU1ZXROMnZjNXdqWXd2U2dYekxBM3lxVl9HTTdqcUl3eVVtMnozb3hIdG0takRKZ0xSN1l0d1p5LUl5ZUcyM0xHRzY5UlRKLWNzcTF6bDdveS1zbVNZLWRoSmw4VzFieVVzOXRBSlZ4SmxtQlB6U2tuR2tPNEhjblRfNDdxOUtRaTh4ZnlGeFprRzJyVWRveHlTSGtwemRLeDFHbFhTTDNmeDhWcHlnRE1aczI0MjJFX1BYaFpyTkxYQVR2eGpVdklydTBkT0pIMXFjSXhOZk5DYnpxTUxYbGNVOE1sejV1SzBSQ2lZM3htV0xQd3lLV2dXTHRVY2xlM2twU3ZFTXZJOTRMWlZ6T2dSd1ltcHlTYkwtWjFsNWFhT0ZMR1BIaExjZ0F5OVRrQU1SNmRzaEpGQXJQMU9HTmhSOTRKV3hKQ0pVMkFYTVdIbk5KZ2RsWnQzU2dBT0xlY3JwWWlibUxLVTJaN21MaXNMRU40ZWZFRmxySTIwTEVWbTJ0Q0FKdDRfU3RrOFBjdF9NSWpJMWxtNDMxQzBrZVQ5emJNdUFHdDNtWkJfcjJtXzQ2WDlsNVVTcDJzVk9VblZ4RUhkd2ZDbk9vX0hXc0ppRkFpQ0JwcWUtbkJJTFVzTElUQndUQjVHb9IBrARBVV95cUxQZ2xNQWwwZVdfOG5Tel9sdGZHQ3FaOElCVmJmNU9sVElKTVk1R3N3VXpjTnZxMHZTZHlCQUVBSGRvZ01vV18xMkctb1cwM2d3dXZNMTAxb3NZZmNMM1lqWEk2blRlSlhEZF9qbjdscl9GVVFhbjdtbFZkMDVZNTU1OEE5d2lMZzZ0VTRmTDRXSFhMcldmNy1QR25TVkdKMGJyUmRjWTJKb2JrTmprRUxreFl4TXNsU3pwRmNWRjFRUHA3T0tVeTVJdUl0OXRJRm81M19ZQWl5Tk9BZTE2cmJUMzhNcHNadFduQUJpdEFYMEJNZXRsQVVUSHFxRVNmZWJlUnBMei11ODlKTjMwa1kzcWprZ3RSbmlHVl9MUXhDZGFPbGZ1NTY2eEdxcXgtdmtFcHNTcUZNSWNiYjFxZDRFZEcwclAtenVqVVZvTzlaZ1NTWkNiMkhhWUVieEhWTWNxamdqRFB4QjZETGJJOWswUldaR29kWXhJTmw1U3F1ZEpGNW4zeXJEVG5TdWk4c2laVnNtNkxoSnBzQUNYZk1tMkMzVXV2ZmVYem5hcHpCSXZjb0wtb1VlTkgwaUl0b3hKdTEydVB4UEhVVnJTc2s2a1JJbkNod0h4cm5BX1g0U2VoZGxwTU1pRjQyckxRM0ZIai1nb0h6REltdXJwS3Q4QndsOU5raWtKNzZreWRkbGRmNmZvTUZPS1o2SlNGMFZ6di1zZVFucnZKUWRm?oc=5",
+     "m": "العربية",
+     "scl": "الشرق الأوسط",
+     "sc": "me",
+     "ts": "2027-01-01T01:57:00+03:00"
+    },
+    {
+     "t": "أمير قطر يحث ترامب على \"إعطاء الأولوية للحوار\" في ظل دراسة أمريكا ضرب إيران",
+     "u": "https://arabic.cnn.com/middle-east/article/2027/01/01/qatari-emir-urges-trump-to-prioritize-dialogue-as-us-weighs-renewed-iran-strikes",
+     "m": "CNN عربي",
+     "scl": "الشرق الأوسط",
+     "sc": "me",
+     "ts": "2027-01-01T01:19:01+03:00",
+     "q": "أجرى أمير قطر، الشيخ تميم بن حمد، اتصالاً هاتفياً، الخميس، بالرئيس الأمريكي دونالد ترامب، أكد خلاله على \"ضرورة اللجوء إلى الدبلوماسية\"، وذلك وفقاً لبيان صادر عن الجانب ال",
+     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2027/01/01/images/354188.jpg"
+    },
+    {
+     "t": "في بداية العام الجديد.. أون سبورت القناة الأكثر مشاهدة في الشرق الأوسط بـ40 مليار مشاهدة في 2026",
+     "u": "https://news.google.com/rss/articles/CBMi1ANBVV95cUxOb2VRUUxCM05TbjY0NzBIalYzV21XMnpKdHdWcElyM0o5WjlXSHBJSUJNX1NVTnFEdkhaWUVwbkxoQm9ISktZdk9fOEpYVTU4dUV1TVBSUnhuNm5yXzB6aUNRVFJyTzJlbnppYXdmbVRXMGhWSkREcTZua3I4SFNDdmtBcnhZSHo0WmxHdDV3OFRYalk4eGpXUWJSUFBqZVR6QnRTeEh2a25GdjZhOEFkeENtbEhKLXFNWXhhZEhEWUhqcGJ2NWdBWTFEcG9MRU9YZS01YmJveGloYk50UFdiWGNqRDE3ZlN1cE5UZ2F1YUk5Um1nV1VhaUhUYjRILWlVbExYSWcxQmtKSHhoTUhKTEc3UWExM2JUc0Z2bXRlRGwxQV9lamJXLWNDNGdENTMwaFZJSWJ6OXc2c2gxYXpKMVl4dFgwWnhZQlg1TXg1UjNtTTdhVTdVSE5ITFpuOHlnTVhJVi1wNmhCWHNPMTRYNFRjZXpWSWl5dXJ6bTZUNEVEeWFqY01xV01IS2hoY21nSm5NWklqU1ZldmpFc3JOZmNpb1lBUVFlZUVseUxKcXZaRy1MZjlFVkZ1OWk2bmVKRVFIcjd2WFhFRE1XcDNSakNQaDPSAc8DQVVfeXFMTmhHdjBEZG9XdmhuMVNwYnpMU2sxa1NDa1Z2d205dS1lWkJEVzhGOEtFOEpadm4xaUp4bF9hSTNObWtZTzhGUjFXQUptQ0J3SUtQMU9RQk9yaUJaQU1sVy1vWnAtbjJ6MjByTWRBQXN6TWhma05TQmZMXzF1c3hQTi1FM1kwZ2ItYm5UcUMxbkRGQzZXSkREak9YQktRMThMbmVsaF9GODFGZnpiOGRoOGRKaUw0WkZUdVVKZUhoR1dlRkprMFdsTm0tOUsyQXpiN2pYYVU4RHkxb0k5WU51Y3QycEZUbGl5UkZRbFRzR3pSQXVmMFJCZjZPR0RkaXhKWG83bXY2aDNQcXVtaDFtNmQzckd0Z1V5azFvRGI2VWM4NzFHOTlxa0g5SFBEZ3Y2ZDR4WEdFbmtQeF9STUFVWXFaZUxleWZtc1FGbHVKN3EzQUlEeW85bUdDcHNpS0dsT3ZpWWVpMno4eTlWY1JsbmVtWmpYYmk5bXUxVGFMdkp4cGk1azRqaFRjZkdVTVVfV0xlMENCWWpSdGlfSjNUbU9EZTlIdGZ6b0xOR1lkWG1DbXp3ZF84eDRuTlNwOWRHeFQ5Slk3VXhFN2djdm1hMA?oc=5",
+     "m": "اليوم السابع",
+     "scl": "الشرق الأوسط",
+     "sc": "me",
+     "ts": "2027-01-01T01:16:00+03:00"
+    },
+    {
+     "t": "نتنياهو: إسرائيل جاهزة لتوجيه ضربة لإيران حتى من دون أميركا",
+     "u": "https://news.google.com/rss/articles/CBMi2gNBVV95cUxQdjBLUlpSRWhlX1ZYeEFRMm5taWxwS1VLR2RURXJvSDV1LUFORzRqU2lHY1R6elF1THJjX2xYd1JER0xfclBiclVFZTR0V3M3cGRQS3Jlb0g3LVA4QmpIWTFDOU9MbWN2bjFBOWlMQ3NaUmRaYUJYWWtGcVZMTC01bWhFTFNJdE9PWmItdk5UQXVhdjlMeXNwNWZ2M3JLV1puUVA3UmJaTEloblhWZHhyZWNVR2JfTy0zTHhHN1QtRkxBV2g5WDhyVHV3bnZTYjF1anFxSmVSTDBSVVFjRzRmYzRfa3dyUDNMX0NkLV9ad3BNaDlKNXM4QkxsRUVqVUlhOGJ5RFlQMTFIT2ppSUVwcjFzRkdfTlVIVHozVmRpS1d3QVRyRUVDQjcwTHV2ekUtYkVlVTdWcjBYVDMzUDZjcENpUkZZV196U3ZSamVmc3A4TF85ZXd2NkVJWDVBS1gzTkd3VjhwbHJnWmF1SjlFbGNuNU1vc2RyTVNJdE9WZV8tSG9mSGZwMHhuNEtsYjRhZHg0Z3otYTlhMVdKTXlxbk5ybWJ3NlFUUlhjYWZhdDdYWXoxREFZZGRXb2phcjFDQThXaFlhYloxTThjTndWQTA1Ulowa1RWT0HSAd8DQVVfeXFMTWZJZFR1d1ZiM2FHRjZPQWRpZllTNTQtY2RoQUc0YjdMYUhnakthLXQ5VkhQN2dDUjVVQ2hfMVkzeW9jUENjZExMVS1BM0dDS196UmR2NmduRnRkczN3M0pCVHNvcTFJSlFTNkhUMDZ0VkxyenZOZF91V3hoVVppTkkzcmtKaXN6RTBUeU82YmRoWUlyVG5nNnE1TS1UYnJuRTVld3FsUm5lc3hmSlY4bjdsZXN2WkxtcWkxVDFyVWVaMnVVVXVld2tNOUZtX0VmSzJJMEpwc1ZLVHdDQUdHS1VPbHIxU3NjV2tYOHQ5SUF2R1VlTUhpRjl3VTdFdm9MNUdvT3N6alJSWkJiM3BXX1E3ODZhYVlpY1BDaGp6cEw0bzgyNmxlY1pxeFNad3k3QnduMzNIQkdKRU9URGVyYU1MSW1OdzVrVW45TUNMVDZEVmF6RGFlbGxyR20wU1VBNkNxQmVET0prV3Y2STE2YWRmcndTaVRYMEtfR0RMbkZYQXVIMmZhS1FPamhMTEE1UHJLaWEtWHRzMzFDNFNaU2ZkWFdxTFowZzJRMUdqZXNKd2Z1amltdTRqbENEeWZyS3JEUlFTTHNmT3hnTi11azVRci1pcC1pVTZteEpjeGc?oc=5",
+     "m": "سكاي نيوز عربية",
+     "scl": "مصر",
+     "sc": "eg",
+     "ts": "2027-01-01T01:01:59+03:00"
+    },
+    {
+     "t": "انخفاض أم استقرار.. آخر تطورات أسعار الذهب اليوم الجمعة 1 يناير 2027",
+     "u": "https://news.google.com/rss/articles/CBMizgNBVV95cUxQUlh4SFcxUFpBSVpyenpxNmJocXV2S3kwN21sWXNXNm81TTlCUFh0aVBVRDcxZzQwRGtGOFdiamhyRWhPMWhlR0FsbG5qSVg1R0l5Nnd4c1dkWEw1c0lGZGZfYnB1ZnY0bjA5czBFb1F2dXVtaE9DaUhJMEhBVTROX0NtaDc4RFpuR2hDQ1lNWm9KdFowdDkyTFlRV3pkTE1jZWZPY3ZaMUVyR0NROVFiTmRMbUpnalZLdlNNN2ljRHNKUmtWeklBMy05U0pQS0lwQVNyMVhrdUt0ckVfcGt1aWh4YnM4dExGYzBMQjhYY0s1Tndka2ZxaWc1b2ZqelFpMWlOOFR6VTF5eGNxTWktT3RDM05pN25QdFlSODRtc3hORmRHankyRnRCUHZSbExoaHpPT1VBcjh2eXJPTlNId3VFSDU0Z0hYa0NWdUZjd0Y5QUh6T29EOWRMYnZPbVlKQmpSUnVybndWUHdFQnFWNzVIeUtUZTJBQ3dVc01FQ3JoT0ZuZGE4al90NUdNQWQ5WHEzZmR1R2d4RHhfVzh1YWtxZ0V6aGszSjNtQkU3bDYtdXhzYzF4TnVXTXNUY2dhMFdPWWg1ZVpCblJzekHSAcgDQVVfeXFMTUtSNElyXzlIRGxZWTN3QW5VNC1URHVTRjJ2bHJVOGFnX0JMQlZRSkJSVF9GNGt5VVgzNW9SMHV6VnM2YW9EX052VHVlWll2VWswaEk1b3VxdDQtV0hEdm9kSXVSWmtldDBTVVpSVDZsS0JwVTgxU2J6cUZYTE00NEQyVFhQeTZ6WUFTV3R2d1h4d3hqbDR6eGZ1Mk13NnlOV1hTdHhyQTRTT2FJZGFwTHF0N1VqYzFOUlZ5MDRUNi1WUGlGSnZlemFKLXV5eFBRNE0zMUwyRXczUk5hUWMtMnFxdXBmcUprbG1jNDZ5QmFkNTJnMFdrekpnc0RjMl81TFBBQ3lkUGJOWmlSNFlTTGJaRHhpODBUcmpuT0dJYWJPQ2cwVVV2SER3TTEyRnNENnJ4azFLSm9Ga1RXWVc4R1J3eV8tM1ZPVDdnWkJWN1BJOTc3OFo4Wm5ZZFJmZXpENWhRaUxDOFdWYzFwY0RFLVpYZUJBLUZRTGFReVpuTFJyOHhSa0VjS1RGU3JqS2k5MEFyQ3VsYUdKS0M0dTJkTm1BYkNhSUFKYnh6UmtVQTVUUklaekoxMG5TNDJleEhDb3RYNTZGb1JO?oc=5",
+     "m": "اليوم السابع",
      "scl": "العراق",
      "sc": "iq",
-     "ts": "2026-12-30T08:45:23+03:00"
+     "ts": "2027-01-01T01:00:00+03:00"
     },
     {
-     "t": "زعيم كوريا الشمالية كيم جونغ أون يعلق على ضربة أمريكا في كوبا ومشاعره تجاه ترامب",
-     "u": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNMXprd0pZbDAtcDQ5VGs0RHBVWjhnOXl6djNDdGtEVUtHbE9Lblp5YkVzOUZPckFFNTNCdzVaTkRiY0RJTlZ3VnZ1bUpEVFN6eEprSzljNGFWc1hWQklnVHZLREV5RVdDWVZVTXBUd2QyVUNNQkpLZ25KMkhLXzdlUmNqNFJTZmZYTFdPUWtXLVlWRHc?oc=5",
-     "m": "CNN Arabic",
+     "t": "أمير قطر يبحث مع ترامب تطورات الشرق الأوسط وسبل خفض التصعيد",
+     "u": "https://news.google.com/rss/articles/CBMilgRBVV95cUxQck0wU0NQWlc2NUh0VjhDRVYxOXNSZFQza0RWQUlod3lFZWQ3UVBCeXNuMDJMN1NFSDhGWjhWbmpYNmdIcDNHdjVobHJEMEZZekpjMWg2aDYxV2duUTFGeGZHRmtBUmwtLWwxbDNuYTJ1SXhzek10YkdMSzl0eU1fc1NyMFBfSWl3VWlTMzVNdml4UTljUkQzSTJnM2RwNUd0bXRJOGVOWW5FZHR5TGVJT0lremlnS2JFZm1xRzV1YzJrbGFYbzJadjEtVEVDRzdTdU1PZDV0eWxLRlR1djM1YTYxODJ5bWVIYkliX051Y0N4T1FzdHNkUVc2YnVqamd5S1JMbmw4aUREWTdlWXlHbXVBcWV4VDRZYVl1T1NQdWtrV3c4UXhzRFVNRXNXVzZEVUpsNk5uWHJuY2R3UFp1b3VkZE5SM2NtZlY3TV9nNVpvNEpJR1pwbnN4TTdVY1dVZklHQ0pnWGhlSnp0T2pac0EwX1l5MXA4MWFxM2tTbnhLSFoydndyb2dGWmJIWmUtRFZoQmM4N3lRUmJtUkJKUWo2YnZVY0JTcHdzemNfQVdlRTQwNnh4dURpVlJaMmlPRTAyNDR3djcyNlVsMWtRTDBkcWVPT1VPeUR1OERqQ3pncVJ4UUo4WW91b0dFc1NFSkdNam85MC1hcmJEdFlyWXUtc2lWUnllOWYyNzgyUE5DSWxmQXfSAZsEQVVfeXFMTlYyZ25OVEJoWWd2Y1dhTHdnYTA5czcxOWo2MVRRbEstVGZIMHlrT085UU9zTENOUFEwemNrUldKLXJUWWRDb3hzUFpwazZMSmtfa1BvdXF6MFV5NXhBN0M3LXJIVE1xY1ZucXpLMGQ2RHBrd1Y4ZHRkTzFnRWNLdjEyU2p4WDM5a21wZjQ5V3RMUDEzWEFMTzE0bjVmZzQwb0UwSi1kSVJLZzdFeHRIbzlhRFJMa0JfM2dkMkhWdWdVR0RqX3JrX3p2VEdWYS1seTYzVjVlZWZoc0E3cHVZWWdDNXJMUVNrR0UtOFlSY1hpWmpiR3R3TEttbzZKOGJPRndob0NYWXdjMEV0YThSSXFIeWt0TjYzOUtST3o5YXRSTVFPRWJfdEQ4b2ZPaXJmUHdaeDQ2MFd2UjdBRGdvLUhMQnZVa1AwSFN1MFlsOENpR001YmdMTVVlcmdVUEZVZ01qb0lsWmwyRnlHY2dfZDh4ZXo3UUZEQWFNXzRfUjZkREJWZGZYTUlna2VKLThwWXJTRHpfWEllZEpLaENBN3VkVHZ1N2pNSVRjWF96eVpiSF9RUVpXZWV2Y2liMjUtVzBPM1I2Z0ZxcVZRdkhVUFhzNzVGbkYxVFZNMWdHUjF3dDVJQVJCTVNsT0hZUXQ5YTJ6cmtaV09OcnA0c2lJNzBmME80N25QU3h6UzdGaVF5OW9RSmRHcFV5Qkk?oc=5",
+     "m": "Masrawy",
+     "scl": "الشرق الأوسط",
+     "sc": "me",
+     "ts": "2027-01-01T00:54:38+03:00"
+    },
+    {
+     "t": "مشاهد من احتفالات أبوظبي ودبي ورأس الخيمة بحلول العام الجديد 2027",
+     "u": "https://arabic.cnn.com/miscellaneous/video/2027/01/01/v207981-uae-celebrates-the-new-year-2027",
+     "m": "CNN عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2027-01-01T00:45:16+03:00",
+     "q": "استقبلت الإمارات العام الجديد بعروض للألعاب النارية وطائرات بدون طيار بالإضافة إلى عروض موسيقية ولوحات استعراضية سبقت دخول العام الجديد. وفي ما يلي تقرير لمشاهد ضمت كل من",
+     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2027/01/01/images/354186.jpg"
+    },
+    {
+     "t": "العالم يستقبل عام 2027 بعروض الألعاب النارية والاحتفالات الجماهيرية",
+     "u": "https://news.google.com/rss/articles/CBMitANBVV95cUxOc0FRX1BhQUY5ZU1hT2pFT3BnWGs4UzZHYXBNTlJ0NXBtTHpWbzIySVlWMW1hR1RIM2otLU9LV1dOTElYbklKb0lqeWtEQzg4VERfdWpYMlprUkxRNnFWSl9ZVWVQZTBjM0MxSmtxM21iRUhOYTRfdWo0TjVkZElpRjFVaEkzNGpRMmpDVXV0ekZ6SDA1SXJBYndNZTlHWmI4cXplaHFsSXNmOWdtVHY3WXhLWWFfbk4weWhyM0ZETm9RNFdWb1liYUFGS1VxMWt2M2ZkbVhCQjVyQVVVWG1NSm5UeTRCZWRlOEpzY1FMMVRVX2tlM25pT21KWmFhb1cxRlZRN2NkNjJBMXQtZFpKd0hqbDdXcFJ5ZklQMHJHcERUcVF4cmMzWjB6SkNYa2JpSWhzX0k2cGxSQlg0N0pHdnQ1c200eVpQVkdTZnlPWWhpUnJnX0xJQjRqWnFUWlh3aGp0U2QxY0l4ZnFxNUk2V3JsaVNrd19LZ1NkQUNUWGlNZXlGTldqeFhGQXo5MGxEOVFJSmVhbjRCbEJlY280VkpuLVBRUGV1V0hsbzFQWnc1MjVK?oc=5",
+     "m": "الشرق",
+     "scl": "الشرق الأوسط",
+     "sc": "me",
+     "ts": "2027-01-01T00:13:50+03:00"
+    },
+    {
+     "t": "سمير فرج: الأحداث في الشرق الأوسط ما زالت هي المسيطرة على العالم كله",
+     "u": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOWHBpMklYR1dxd08xYUFuMko5MVBBbGVQam5CT2ZOZFFjUlkzNXJ0RG10ajN2UHhFMWRsTE13NThVTXR1OHBfdTVSWXdiWlVsSTdhRV9ka2lZTXdrTGFZX2F2VXE3OGFNdWkzTWI3Z1ZsS1RwNkxtN1hYZHlOUmtHYkExbWJUTXJqRE1pTlJIcjZLMFRDMjJLWTlVdWdnUEJqWkF5TGhFNA?oc=5",
+     "m": "بوابة الشروق",
+     "scl": "الشرق الأوسط",
+     "sc": "me",
+     "ts": "2027-01-01T00:12:49+03:00"
+    },
+    {
+     "t": "جميع من اشترى خسر.. مفاجأة لحائزي الذهب بعد خسائر 2026 وتوقعات الخبراء لعام 2027",
+     "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1FVTlfTl9acUNBV2d3LUZBVFhlWDRtckJia2k5NWJZSGw1OFNNcHdrVjVNeko1dzZHMHd4S2d2TUJMeFNyWUdaQmxMVUpRM2JJT1NWNEZBcEVLdVRiemhr?oc=5",
+     "m": "المصري اليوم",
      "scl": "العراق",
      "sc": "iq",
-     "ts": "2026-12-30T08:08:48+03:00"
+     "ts": "2026-12-31T23:53:00+03:00"
     },
     {
-     "t": "إِشاعة: الإعلان قريباً عن موعد إصدار نسخة الحاسب الشخصي من GTA VI",
-     "u": "https://news.google.com/rss/articles/CBMi2wJBVV95cUxObVMzOHlMeVptY29lTGh2TGpvVU1CMnlRekViWGVpd2tiVW16Qm56Y3U4UFJEeGcycXloSG42T2hjOTV6bkM1OTJNOUYwNUFobmVKV1NtNHpoY3hPbEFKeUZQNlZuSlV0ODF4NFNSQnB5NllLbDhudjJKNmYyMlVCUmJTaDVzSV9LLW9TMlk2N0FnMm5fcnk0VTZ1VFBFYkxhdEpENDNUMkQyTU9ud0lNMDBIcFZORmdDd2Nxd0M0eG9oNlF0ZnpqNk9pcEVqV0tfaDVZWjlrYUdiVHg5aFV3UDFTTm9TQkRXWXduRXdBamkzS2VjZW1kcHo0NGR5MUMtbDVFOHdvdzl4YWlvTzdvR0ktanNTM1ZmdXNncjBHR1psbGxLZHk0cUtCTmQ2TjhJZktzdV9YRUpIdnZyNmU3VTBnNkJzeFdJc19XRkxvYWk3c3pnM2F5UzZfMA?oc=5",
-     "m": "تروجيمنج",
-     "scl": "العراق",
-     "sc": "iq",
-     "ts": "2026-12-29T21:24:28+03:00"
+     "t": "أول تعليق لترامب عن اجتماع إدارته \"رفيع المستوى\" بشأن إيران",
+     "u": "https://arabic.cnn.com/middle-east/article/2027/01/01/iran-threatens-painful-middle-east-war-as-trump-mulls-new-strikes",
+     "m": "CNN عربي",
+     "scl": "الشرق الأوسط",
+     "sc": "me",
+     "ts": "2026-12-31T23:49:37+03:00",
+     "q": "أعلن الرئيس الأمريكي دونالد ترامب، الخميس، أنه لم يقرر بعد ما إذا كان سيستأنف العمليات القتالية الكبرى في إيران.",
+     "img": "https://cnn-arabic-images.cnn.io/cloudinary/image/upload/x_0,y_0,w_8185,h_4604,c_crop/w_1920,h_1080,c_fill,q_auto,g_center/cnnarabic/2027/01/01/images/354183.jpg"
     },
     {
-     "t": "ضحكة رئيس الحكومة",
-     "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBta0lPV0RkcDZtaXAtOHgxbzg0YlVBQzN4cnVzZmZYU1dxd01iQ1VjbXlBbVRud2RuMFRLdDZmcHRoY1FXRl9FakE2RG9YZTQ4Z3pPQjgxR1pnb3RuTzF3?oc=5",
+     "t": "«الجو هيقلب».. إنذار جوى بشأن حالة الطقس غدا الجمعة 1 يناير 2027",
+     "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1MRVVUTVhyUlg2VXhiOFE4YnRkbERZQlVmZDU2X3lpYmRvc1cyVjR2cU00UlFwdGJKTXlpVElxbl9SbXktQ3M5dTVzN3B3WGJvWF9iMTNSR3JOZnVqUDRv?oc=5",
      "m": "المصري اليوم",
      "scl": "مصر",
      "sc": "eg",
-     "ts": "2026-12-29T03:37:00+03:00"
+     "ts": "2026-12-31T22:39:00+03:00"
+    },
+    {
+     "t": "ليبرمان يضع مهلة أمام مجلس السلام لنزع سلاح حماس، أو \"التدخل عسكرياً\"",
+     "u": "https://www.bbc.com/arabic/articles/cwzrrv26y2vro?at_medium=RSS&at_campaign=rss",
+     "m": "BBC عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-31T22:38:01+03:00",
+     "q": "في حين لم يحدّد مجلس السلام موعداً لتجريد حماس من سلاحها، أفادت وسائل إعلام إسرائيلية الأسبوع الماضي بأن حكومة غادي آيزنكوت حدّدت في مباحثات مع ممثلي المجلس، الخامس عشر م",
+     "img": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/5b6c/live/72e8f920-0550-11f2-83aa-1be806eb3ef7.jpg"
+    },
+    {
+     "t": "وزير الخارجية يبحث مع نظرائه في 4 دول تعزيز أمن الشرق الأوسط",
+     "u": "https://news.google.com/rss/articles/CBMi4gNBVV95cUxOczkycHRqbDlDcGpad01abkNXQ19oWk4yUFZjS18yTkgySE42OTR5aG5Nb3BXTWRmVDA5WThvd0c2SnRUNEtpNEJta0thaUxGSlZrSU5GSFJTbFRkOExSNXhLek1qSk80VGxrY1FyWUtBLWVaRU9uLUJiZGlKdmdMVkpJNUpPcFZ0d2thX2dNeEtQZVFybnZ3bnpaTHNVS1plank2RFBNdmhrTHdJOVdXMmZiNUtOM2N1WmQxLVFCZk5kbndFQ3dUZFlVX0RXMGY2b1FRWDJuQjlTMVAtdzVHMWRtbDNtcU5BZnhraktrX29DZXB5MS14STdjc3B3elZZWmp1cmJzd0hEYm5jQ0lVRXBjYU4xd0JRZjk4REhDeWkxM1YyMU5PZDBuMW1qUjRrOVJpXzQwMGdhQkxaNHBFYVh6MEdyVHE4V0hBdWpHUnpTeS1HaVd2ZEtuQkt5S3prVDJDNGtCOEJHcjJQUGUzSkdjM0pCRGJraDl6dnFma29JS1BVMEFpbzZSekoydEN0V0FIZVlUQ1FqSEF4cl95MWtORGtZRDlWMzFKdWZYWGZJQWhlbmR3MjN3eXdsVDhNYnR0bUVvZ1Q3bUY0eHhJemdoVE5BMXk1NENKZGk2aXA2dw?oc=5",
+     "m": "مباشر",
+     "scl": "الشرق الأوسط",
+     "sc": "me",
+     "ts": "2026-12-31T22:17:44+03:00"
+    },
+    {
+     "t": "ابنة فيدل كاسترو: كوبا تعاني منذ 67 عاماً والنظام يقمع الشعب",
+     "u": "https://news.google.com/rss/articles/CBMi4gNBVV95cUxPdlJ3VkhTaW95RFd5eDBfc1BSUGFFSTlKUkZNSS1IZFBCeFdrREtYdEUwbVpoQ0RLcTFWRWZfZGtLX1BmTWhWbHc1SlFRbVBTWklwUnFyZ1ZHb3FKYnhaMFBiM0dpMnlsTXhiS3YzM0N2WHRJNUtCblNqOHhRNEU5eGtmZ3oyQlJxTGEydzFXWE85bV9ZYzk0cUx6b3hfRkZhYjRMWkpENVNOa2VoWC1MNHNGemFZcG1wYnBzRzNxTUVVNEdXcG4zMGsybG4zVzAyZk5yNWM4THdSVkRvODZTQmMteEtqQmt6bzg0cjRRYmYtaVJLS0pTTFJvc2xsS3FfX18welJDakZNb2t2OUpBdEI5NG82NVRLNnJ1X2NzbkF1QjdjZEhSeVJ5czY2aU80UlFXcWVvT1EzNGcxa3Eya1N5TWJMS3JhVk10S09QbFFkMXFFS2FuN3B5Z0RUN2tBc2NXVlpvZDdidVo2ODRxcHJudVhTLUFrOGNQSG8xWTdldzc0RlFHY3VnbWJzSVpDbXcxbklBSzd4S3FyaVNlZGxPWDZES09YczdGazg1cGhQaXp3QTVMZUxtVzVkMjVDRWMzTlBJYk56QlFVbVdpUkRBTHE4MjBkY1RQdEpielFKd9IB5wNBVV95cUxQQlJjdUswTXN3bm1TSHVTX182ZHh4aW9HWDUxNEpYLVpBWHdqVjYzdHVRZXc3dDZOM0c4SjJxOXA5eFY5UDdZUXhmMDNHZHZrYXp6YnJ6aGhOdTcxSHppSDlBekUtUjlucXdDR283b3RxUFVKLWk2eWMxaVdWLWpobThDbnlRa0tlX2NfSUNSNkdiS1ZtVUp6eE9mQm9sbHV5QWprYnk5Wi12OW50T0Vad0dxbmwzM2Zob0d2S0JRNFktQ1hpbHVkTmo4YTdJVjd3XzBLMXFLeGd2dXJnQ1VHT3pDUTJhOXNiS0pRbk9Xd0NUUS0tcEt4a0pTaUN0MERvQU0xNVluRGJxX2l3dkx4dUVDTTJQcGEyNnBSYzFjdWc2Z1hGeXFrSTR1VmpkbjNwNTF2VmNXOFJSVFExUnZZejVpNjJpcHJ2bGI0RjJRdGppdlNGV2F4UXBYc1h6OThoblBnSlZYZy1mdERGQW9Rbk9DdmE1U2IzVWxsbFczTTZLSUx4X1Z6SmpyaFNYU3JEUUVWaGlmdnVPWktLLUx6ejRTbEN2cEVKcjQ0aXpZUnpQMm92Rl83aXA3YzQyUVB0M09Ram1pcTRkeEN5NHBrSmtNVUxKTTl5bVpzM2hHS2VFaFBlTWpj?oc=5",
+     "m": "العربية",
+     "scl": "مصر",
+     "sc": "eg",
+     "ts": "2026-12-31T21:55:00+03:00"
+    },
+    {
+     "t": "انهيار ثلجي يدفن قرية في كشمير ومقتل وفقدان العشرات",
+     "u": "https://www.bbc.com/arabic/articles/c5evvd7lg43vo?at_medium=RSS&at_campaign=rss",
+     "m": "BBC عربي",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-31T20:06:30+03:00",
+     "q": "دفن الانهيار الثلجي عدداً من المنازل في قرية جي جي شيخ، الواقعة في وادي غوريز المعروف بجماله، وهو وجهة سياحية شهيرة بالقرب من خط السيطرة الذي يفصل بين كشمير الخاضعة للإدا",
+     "img": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/f470/live/ad91b410-0526-11f2-857b-116d6e26972c.jpg"
+    },
+    {
+     "t": "نبوءات الذكاء الاصطناعي لـ 2027.. 3 روبوتات تتفق: كارثة كبرى في الطريق إليك",
+     "u": "https://news.google.com/rss/articles/CBMizwRBVV95cUxQODJDMXNxLTBiUzhGSzJneTZ5ZGFPd0s1VnRDVGZlS251MEREUjJzNXgtWW9qOU1TZ1lRcTBiYUpHQjU5VUFrMzliOXFRNTJIVk5mRHl6WTg2TEFyN2E3S1FRaUZOQmJMU1RPSlpUcHBrMjU2LS1NbDZLNHM4aUJNTmp2TkwwenNCdFdyd0NKZE5kMnVvRUVfODZvbHJLdkwxWXZZUEJ5aXVRcW1kNktaMzUteXJ2clZzX19Xd2ZEcFVTbENaa25WcXV0WlpvYjVXTHdmLXBPckhuVXJYRllVWmZVRF9fdml6LWh6bXFuRC1McFBBMml1QWZoTi1QY25qckY3bnZUck0wQ2ZoQXJYN0xNN1RrdElRRGVWV3dZdktnOHhQZURUb2MySUFzU0JkQl9scFZYR3RSWUZfdmgzWWVGQzhGSTJCNTBFd0RWTWxZZXlCQzZObEtlWGJKb25ackJUZG1KdzlFVHlhTTQtNlhRZTQ0d3lTSHB0M3lSYlU2cWdDS2l5dlNKU3Z0RjhETTJLR0JvanVhdW00VHFvY2hzdjZPQWZFcDlWQXVDeTY4dExXdDBzTlNPMzFKay1RSW00N1dNV2hSLWFUN2RkWVA5dkVEYkxabWNQc0RUS0Qzc1BZTk93MjJTZmpqUTUzNTFwd1RkLUR3VnVVLW9qNmxsY2ViSk9fVFRmR0NjelNuVFM2TTF6LUlWVVpZWVVBci1ZWnRnWU5VVGpmV2RtRzVMS2EwWDEzY01QSmdVamxTTUprMF9JSktUd3RJOEHSAdQEQVVfeXFMTlJWNndWLXNqWlNjLVpTOGFGNGpHN2xHQ2FLS2lnM0s0LU9JS1NIVGRHWHRXeEtaV3p4R08tZC1aSTZtb0FWa2xOQTA5ZXNqd0c5eW1HdUp2S2JlMVcyZklQai1VckZYZ1JQTk5HbWpUS0habE5KazhjSzEyWEhDcHJwZHBwdjRZZzlXRXlMaFBMLUZtRkM2Q3FLNWY3NUZGa2I2ZHFjT19XRFZqUXFXY25VcC1OQjdnTnh6bW5rUFdzRDhVVDhVbmhSeEdMS3JCNDNHSWRvbXlDYnlRMm1GOVh1NFN6d1BFZndPa2tqelBURmxUaXpJUUtZeGoybllscmdSTXN1dXQxd2tDdXpuT3ZJZVFlTTktcG5kSnZUNFRMWF9QQlJ2MFB0aHZiQWJILXlkTzZ1RzNsb1BZd0RCLXhMeFJwbXVHWUl3SG45OW9LaFlFTnp5V21KRDNzVW04VTVEX24tT0pEaDV1ZndzMTEwZ1RIVldKejAzbkp6SkxiUzJRN2VJS21lNTNLYUl5Q3pZbHowclVDbTVEeWhMcTlYNGdpcXh1UUdxaTZPVW1wZk1EMUFzMVE0MjZfaVQyWEhUMWlzQ3FtbXp1bW9wRWZveU01MG5KWWIzc0FHUTZBTDRiV0tvc2JYanlCcjFvaFppLXIzSkhSbDQ4SklJVnZ0Yk5jOUhPRDZJVFZwM3ZKSWtUZURpWnhMMEVpM1VXa3Q4YWVuSVZpaE9TT1h3TGN1THNnc3hFVy1JWkp0OGhuaGJCVzZfNUdhN050UlRBcGFhNDU?oc=5",
+     "m": "Masrawy",
+     "scl": "العراق",
+     "sc": "iq",
+     "ts": "2026-12-31T19:39:00+03:00"
+    },
+    {
+     "t": "احتفالات تتوالى عبر القارات.. العالم يستقبل 2027",
+     "u": "https://news.google.com/rss/articles/CBMihANBVV95cUxPb1h5YmVNM2tiSjhpaVQ3NjhDVHpGYnk0b0hoU1JzcGlhZ2QxZF9iUnNUU3VTOVZsdUZZUE4yTlQwZzAwV0hCWjVOR2llSFAzdGVxTFBvMkZIcmt6RkpRSXFrUEZRbU4zQTJ4ODRJT2dTNHFTbC1SR1o3MDIxMmFIenJEOUZRZkQ3Sk5WVXZWcU9nYWY3R0FSeHpDamRYVDV2dHlhSlB6VEdXUEs5dlZWaXd2TWl5UjdEb2pQTkxmbjBzaXY5YkctdGh0d2hQaWhtZEdNbGgwdHVUY2RtQUVxRXN6R1RwZDZON1FHbDFfWG81VGlMTmlOYmhzd2VxOTVWcDBFd1MtdTl4Y2dHQ0ZEZkYxalVZVEplUGQ5VnNsWW5tdVJFM0E5Tk9VX0xPdGxSUEJWeXNTTFJCWGktRlFRN3BBSmF1ZEwwcGN6NGV3MTFKVGhDbXVkMUI2d2ZCMmlFOVpzU2Z3TzlaREdUMFBqUW54RVhKc1I3N0tXZEthOVZDT2x60gGKA0FVX3lxTFBuQi1IZTBDWHczbVU5a0dHMGxHNGp5clllZ2drU1VjdDMxV3lWbHhrWFRpS2VJQ25tYTFGeG5vdVFmbmpWWXpoQ00xNjV2X3dla0hiT3p6QXIzcnBBRzI5dFV4dzVhd29FdzdVTzg2SkN5VUlBdm9aeHRBSGY2amRfelE5MGN6aVdxcUJnOG1qY0Eyd012UXMwOFpSY1BVTG5xNWE4VWc1X3VwTVl2OHBicTJfV0NPc2g0ZnFGSXRJX3M5TEdobjNvQXhxRXkwZHQ1UG5QT0pMRVh5X1BLekEtZFNSOXVpQUtEbHJoR0JtOF9rYjhPdndyMmRxRnpJbHoxeTJRZEJfTUN3TXFlZE1sQ0xUd0hVZGtiWnFTN05UMkF2OEpBOFJJSlpKekpVY0NmN1NUZjNCUW9iRkxUYlNwSnlKY3poQUNSVW1VQUlBWVRWRWJEbVVHVmVudjNUTktndDFHZEVpUV9OaVlUWlRESHRTSGZ6N1ZXTXk4MWhKTVZBQW9BUExlblE?oc=5",
+     "m": "سكاي نيوز عربية",
+     "scl": "عالمي",
+     "sc": "wd",
+     "ts": "2026-12-31T19:04:01+03:00"
+    },
+    {
+     "t": "مقتل مصور قناة الجزيرة في هجوم على فندق الربوة في القضارف السودانية",
+     "u": "https://www.bbc.com/arabic/articles/ck8ddgr7dz2no?at_medium=RSS&at_campaign=rss",
+     "m": "BBC عربي",
+     "scl": "العراق",
+     "sc": "iq",
+     "ts": "2026-12-31T18:30:02+03:00",
+     "q": "قالت مصادر لبي بي سي إنّ سرباً من الطائرات المسيّرة هاجم مواقع في القضارف لليوم الثاني على التوالي، مشيرة إلى أن الهجوم استهدف فندق الربوة، الذي يقيم فيه عدد من الصحفيين.",
+     "img": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/33ec/live/840fd0e0-04fe-11f2-83aa-1be806eb3ef7.png"
+    },
+    {
+     "t": "على عمق مليمترات فقط.. هنا قد تختبئ الحياة على المريخ",
+     "u": "https://news.google.com/rss/articles/CBMitwNBVV95cUxORlFNakZYbVE2TTdHeGRLX0ZoM0pHSTRSVFRPZ01mZTMyaVhLMy1LeGwzdUQ5em94a2RjVlJyMmt5cE11czlHY1NHcWRuSFB3UnVpS0pPek0wSlRKS1AtWWFwejc2M1JROGUxSEo2aHBiR0dSaDllTmJWZnk3bDVHa3A4V3M4dVBOWThfeU5CX2tFMjQyWWZWM1NCQVpCWnl4ZjhMSnVwM3QzZk1EWXZULTNkWkMtb3VONmoxbVdlTkpyR0ZTc2lNZlUzQ2N1bnRPclY1QUlIVV9lZ2otWmlwQzNuNlNoM0VTMmg2R3BrTkFoVmVDRGRxbEtCTVRyY2J3dk5aYjhzZkFsOVNMcXQ2TzFldnFGNUZiQVdHRGpsbkk4QzAwaXFLbFNoZlBlb1VYUk9tbnlpYllKWEFSRFo3RDlqcUs1T2YycHRSOTM3WXFQTkw4R05DYW4zSWlENnlKbWd1aU1BdVo4TXR4ZjJ6by1abHBTSDZTaW15VzFra2ZpUkIzdnRRd1ZzUnRiTkpXcndDQ1RoY3pySXpqQTh0UTJpVnJTWUdEZ0IwZ2JfOU9kQmpfSGNn0gG8A0FVX3lxTE42SDZ5Ni1weEZuNndFMU1LN1NYX2tZX181anNEXzBMZzM0TVZUU0k1c1h5ZzNLcThhNXVpY1dmdWNVZVVha3UyaUotR252RC03cG5IcnlNa3hkY1AyamdQOVpNWHdNbzNtdTE1dWx1Q2VnWTl4ZzhiZkUyRDZlRVZDUmV2dTVvSWNQYk9TNXVZYW1MTUwyaXotbHhUN0lnWFR5ZFd3MFdrWnBtZFo5U1RSV2t5SmJJRlp5WVBCSmJ5cWV1dmQwUjdIZDMzR2FCUUxDcUF3ZnlYQjcycTdZTVVkVVAzQ21qa2k3RWhBRW9nMVBuX0otNWxsUmtKWjBXMVZLOUFkYXFkbG9BTlh4ai1pdEM3SlRuQjBiTGo4bzRSN3JnU0kwT19jYnZ6bmEyZ0tnTmN2RjJmNkszUzVEYy1ZT0tBa3AwdGZER0FndXYweC1UbU1xNlFZU2NwSkdrWFVYa3I4aHF0QkVFRTNGS0FGR1dNblhrWUd5ck1qNE9jNWlmU1h6NWo5U1I3eUNySWw0ZUoyWWc0VDd4X3FDMWdwSGxpNHZCRzU3WDctTHYwV1NSZXRRMlJZTFlBXw?oc=5",
+     "m": "العربية",
+     "scl": "العراق",
+     "sc": "iq",
+     "ts": "2026-12-31T17:55:00+03:00"
+    },
+    {
+     "t": "المالية: مد فترة تقديم إقرارات الضريبة العقارية بكل الحوافز لـ 31 مارس 2027",
+     "u": "https://news.google.com/rss/articles/CBMihwRBVV95cUxPc3pJaHdIZVU0Tms1d0pSTkJ4d1VHcFN1UDEtYk9OdGxXZkR3T1FBRjNLUTE0RlpmUHI2a3dVWGpfYWVxQnQyMGlEeF9EMlVHVTdMWENsR1l5WE9UdmZwWDgtNnZMQnp1bTFGTVZoZGw4bE8wYVpnM1E5RFByZzBWSjQtdEZIT19xZlhOVHoxcFhad2JXSGpGWkZWUlFiMnR2ZDFvbUs2MTF4bU5MMFloektCcDhud0FiQ1pxbFhIdU9DVDkxNThHOW1QRi1KVlRrLUYySm94Z01pNi15NjZtYVdBdXFCWkVEVUplLS1UZzNqVmZoaG1UcDZVSU1sbjVUZnpoeFhjVzlmV3d3RjlhZDM4SjFuZUxqTHpjdThsMHlnWHRGQ1AwYU5MTi1JU2VsLTl1cUJWdVMzQ1B2TmRtcWFJRHFMZVNUUU95bThHYkF4TE5NMTVJOTFXM1M5ZzJJWmhVME1rd3FhUW1QblpFbVpmS0k5UnJEWWk1eUhsVENtUWJILVY5d1RJNUNCeHkwSnhBaS1saHFZcnZtUFBka1dJRDQ5SmZiWXBCbDhYcFZRVmpUb095bFpZaU8zdEZjN1hNeDNaVnBGbFoybmFEMHRpWTJ2cTBfU2ktVEg1UnpISmRsN2FmSFR5VjF0SWN4Z0xlZmVvQmhmVmk0WmVvSDRueUktQ2_SAYIEQVVfeXFMTU43NlFNU2NKRXJ5UUlkTVRodXRrQTViMHRTN0JSYU9DZ0VMWDNBV3FzSTJSWmpkek9GMi1lWFFfdzJRNldBTW5FWmU2LWd0RVRWdjA5UVM0SGZqTUhpbEFFUGpZTVlkcjZabFhWWXJVNnM4X21fM0J6VUc5Yk9BTjBBdTNTZjRMRWZ4OFQtVms0NXh1Y2NyZ1RsVGNkVlZxMFVRX0xhRjR3MWV1REJsaE1MenlLcHRjRWtjUHc5Zm1KM0sySjhBOG1UcElWYUlEalkxR3dGNnJkeXhUUnMtQ2tFVkY1R21qblRMUWhLclltakhJa2NqalNzTGFiYUs3ODVDb0RuRW1weERqWG9KNVVZRzFFZUhlZnY1MmVfSTdtRlhpMzdpRkFBRDZRaDg4bHhlWk9kUjRCSEppdFFFUEM1MUZpQzlCZVEwZWJOdFhoZW5vSE1nS1pXOTFKNEVrTXRIeGVXYjNnZFFNeHBuTmpqVTNiMVBnZTJfbXBVQVRXTDFMbFM5dHYyaWdjbXVMMjJTOVo5U3NDWXg0S2xpRTlPblFJQnVfU2Q1TmtIQmtKZWlXaFduaUQxQl9xRXlnSE5zVzZGQTNSV3JuX043ZnR2dnRHbk1wNFZLMGdvN19XeURoMnBMT3dSWHl0LW0wTHFKa3dzME5KbU4xTVRQdXpUQQ?oc=5",
+     "m": "اليوم السابع",
+     "scl": "مصر",
+     "sc": "eg",
+     "ts": "2026-12-31T17:47:00+03:00"
+    },
+    {
+     "t": "اتصال بين طهران والحوثيين في اليمن، وتدمير صاروخ باليستي أُطلق باتجاه الرياض",
+     "u": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBJeUJ2MjZxYldtQWxHejBqV1p0UzY3b0pXcFgtTE1XUW5rVVotQlM4UHpLZkw0bnA4LU9aazVXTnU2bzBtNWtDZTFPN0NPRWJvOW0zZVZTaUxhd2J4YWfSAWNBVV95cUxPNjZ5SnhTRXdOV1NwT01UeU9zbVJaWVRTYjJWdFRjd0RNRm1oa2tlbk4wOVI4OFc2d0ZlOEVXMnhtRi1KYWtUWktUQmRrMGFSdEVlUmtlVDhva1haWEFCb0lMdGc?oc=5",
+     "m": "BBC",
+     "scl": "مصر",
+     "sc": "eg",
+     "ts": "2026-12-31T15:14:39+03:00"
+    },
+    {
+     "t": "عراقجي: إيران مستعدة للحرب أكثر من أي وقت مضى",
+     "u": "https://news.google.com/rss/articles/CBMi_wJBVV95cUxQZGtXek9hdnM0RkE0YXVSWUdXTnZKdzFhRmVxeEp2TjQ1bndpU2Npa1hIWnpnWWtWNXJOSWhmZnlmTWZDcDJoQXd0alhLeU9WOVU3ODVNRUpyMzJNX2dVQURqUm9ONDY1VHVraVRqWUg5OE81bHV0cFEyaEo4ZEJpQUVsSF9RcDY0al9tcVNiUXFmU0NUdWluTjRjbk9OalBoUGNMcVEtcERFOFJONFlpWGtNTFlRdUhTb1J4aEkzM0hDT1VJS0FGOGswd0hiYnMwUmJER1NyR0w0d0JRYkNNOFVhYmVKbXk2RkZIS1dieERHUlc3N1hDMTc3T2R5ekcta0FsNUl2OWttdXRjalZMNmpkakpxdzBZREpCUk5xdExfWTc2Y0hRUlI5Z213Y2RlclJTZUZWTm51cXRXOWhtWWR4c3ZoZ3RCTWNOUS1UR0l2cjZEZ2hUZXV6NGtNVFpXSURnMmFvbFVfM01tSUJpb2xJUTRodjFZamJ4RjVWVdIBhANBVV95cUxPVHlZbUxhZWVmSnFIeDVOQWhPeEw1UU9FYXVvMHZhRFk5dDYtdDZORmZIbF92OXE1UkJmYlllMEpGNFVVNEdDbk5CY0pXSzhMUUFRZVFwRG1fM0ptYndfQ3hXUUJmZ2dzb1pNN2Y2bWdzaDZkZVk3NFRXU29PNzRTN2YtaVpwUW1nTEdBa1NGYkJHZFpDeDZlTG9QcmF5RXNuOW1IbVo1TDhIV1NQQnlTN1dRMjJRTHlqcC1xR3lxZWd1MDRtSnB0Q2tnWG1Vc0JvQTh4OGZ0LVBQTXdnV0Y0OTNpMVBvYXc4eHFJT1RzYXpRLW5KMm5lOXhyVUk3R01IOU94ZGgzU0drWHQtX0hHVzNyOU9rTmJIZk5yaS1sRVlDTjl6cmZqeHo3eFJZbzNRdmZDZEtpLVh1RlJqbzBEeWR1LXBhT0NPd3RwcFJGVUNkT3Uxb3pFOTRKOG1CMEh6MUdVVll2dFNXMVpjZXI5azhmRE5RSVVuTUdfcTQ0QmNZbjh3?oc=5",
+     "m": "العربية",
+     "scl": "العراق",
+     "sc": "iq",
+     "ts": "2026-12-31T11:01:00+03:00"
+    },
+    {
+     "t": "دون العودة إلى مصر.. شريحة إلكترونية قد تحل أزمة المغتربين",
+     "u": "https://news.google.com/rss/articles/CBMinANBVV95cUxPZm9FR0cwN2wxRUh3UDVobnhjUmVjSXVyNEZJdURIMVI3ejhrZ3I2MmJFQ0dmc3VWeTBTZElSNTZfS0NjTER0Z2p5RThEMlpKVmlqQnZyS1pUZkNTenJWcTduR21INjRnY2hHNEpsOV9jSk9IODl0SnoyTFVlS05TOExJR0h0ZFBXYkhDZzJLRDJObXRTSUdYeHJaVnBxVHhFWjdXSmZHX1hJNzJmYUFINFdxbjBYaEdxZkxndUNPYlhNTUhLb25MYW9qNk04NHlsUnVxdFh2UE9ZaE5Da1hCNUFzSGtiNjc4S2F2aG1iZVc4Ti1KazlROTBKWjA2S3lDSkJkQmxUNmlZTnZ1UktTb21ZTmR4QWZZZnlON1FxR1NldndaaUZTUUpuRlFqQXYtUnFNMUhoODRJUVNnU2czWmJlelFqUHk2My1Ya255NXdaNTZQc2xXUXpFYVlRY2FleVQ4eV9KWUVSTlloNktTUWdHS19lVkVjeEFsS292Ri1hdTNIV0RiQUdlTk15MkQyRGVZSzN0MTdfMjlh0gGiA0FVX3lxTE43MnBUQXJ3UUNjVVdncHRwNno3QlRadkNYM2t1cHU0RVhwWTJDbV9TWjFBeldnSTZiNEZVU3ptNmV5MFZrUU5YaHAzTk0yRVMtNDZfamMyWFlESXlLejBUbEltMjQ3eG9vR1doZE4yaUZFWW16MGgtTVRKN0tkZHBBMGtmTFVqNTdpbFMzNGFOSDlZMHBISWVSQ2VQOXFqbFhDcWVid0NlMjU2UzhoV3dpNmxPY2xiZzRKMDZsWElna1BuWURWRzVmYncyZnQ2cWtmUk5rcnJTOUdaV2FNRXFXZmNHaWs3Nkx6Mld5RkFZS1hOS0dkWTA0NU9oZUNrT1M4NmVnRWlxMDRKd0JPWTIxeW16ZzdqdDU3NmE5TFlNNVlUc2ZBMzRzelRyd1h1RUt1c0U0UThWazNKUndBWHFHc0RMZHFKcW5DR1UtTWdjTVhNYnloVk1GSnc0Yno1U0lQYmVIS0VIRjIyQ05lWGFRaWpFYmpCSFZhQURCXzEtS3V0d1F4cWc0MVZyeTg2RzlzLUNEc2lTbElfV0tINEVIMlE?oc=5",
+     "m": "سكاي نيوز عربية",
+     "scl": "مصر",
+     "sc": "eg",
+     "ts": "2026-12-31T10:13:11+03:00"
+    },
+    {
+     "t": "الطقس اليوم.. أجواء شديدة البرودة وأمطار متفاوتة والصغرى بالقاهرة 9 درجات",
+     "u": "https://news.google.com/rss/articles/CBMioARBVV95cUxNNmQ2QkNuVWdESkRtMVZnS2FMNWxWVkpjTUY2MEVaa2YxSVFmeDB1VVBsSk1CWExVN3g3Q09CZTRXTEYtU3YxcmEwMTN4Z2tuTUUyUzloLXFMTWhUVmF4QkJmc21UUk0yRjhvMUNiMDl0NUJiZ25oZUlPMWtXSTRYZmdSWGlBdjFFcFJLZHhLakFEdEVRWkdlQnduZFdKOEFzNHVaZGFvaWNEVTZUcDcwTGxhUUN5VU42aHdBWHRjMmZrZjZUMmZ3Z3hSUlBCakJsdmNDTlhCQ1htU0VjaEJqMEpVOHR1SGVfRXZCMnlzSm1OOHhYa0JBMVZXZkVzc3NHRU83OGhsdzBIRUR0UV9oeWg2MWdfejVRMVVvUzZVS2ZwcUZOOXVMMDRteWZuSXVhdzUwbkV2Q1p6R2p3RGctZ2hlOFNhQjdsYnJPSU5XR21PQW8zdEVicE5acU9rNmdFbzRZMTdvWTdBVVc3a2J0QktBN0V4OUN6Rlc4TENUandOZTlKU0MwSTdRd2NVOHlnRW9WOU1NaDZzQWpRbGtyWXh6cG44cm9QdEgtamIxSjN2RVZtMlZZQjBLRTh2ME8zZ012ZEFQNjhoakdPWlBXLTNWOTdWbEs0YUppeUdHalJOMENmQ0RhRjZsSGNLNTA2T3BvNnhScEdNRWx4MVo4OTdTdU9Rb0NnbGI3SUI5ekJwb3ZVbXB6OGtFNDlVb1Vt0gGbBEFVX3lxTE5pb2NGOGZuQlY5ZzIwbWZWMWlWekxvZExOeXF5Mkk3ZHByT0dXdTJJVjdmZVJDMU40cTdRN3JNMk8tTWFiZUR0bS1pM21mYXNXUVpaVm1aSFRMbHY5bkNXeTZfYUtBRERnTHg2U1dUSEZscllHd3J2T0oxXzU0anN5NTQ1OG8zVGZoYS1nbnhZUnRHWjNvNHFlVjlnSE1XeElGTjFjd0tYc1owOUE4NEE0NEFqeExYMGFfM1hFVXREWlA2MzN3aXh5d1ZveTZIcU9MN3lPUERpX0JwN1pEVlVGQzFPNk9UTjA3NV9OcjhMa1NvYlIxX1pScERnMHZvU013UmtFRFFGanF1RmxBXzd3QUdLMTN2Tno3WTUzZ0FPSGw3Z2wyc0FoM2EtbEpqMzVHUlVXR0ZXQUh5dkMtWlpWMjhtalpkMEZUV2ZqUndXeWV2Vm9aR2RvcFpIeW5EYmhnZXRFeGJCT2JoZ0RHOXk1SE5BWnJYTTE4VWp2bThkV3VCOFp2Y2FLVEp2bThLVDNlY2YzUDJHRjdKQVBlbDF0SEVJZ1Zsa2pMdXk3LWU1eGM4UWk4aVpMTTFWbWtiNlM3M2NBcG9RUGRmSmpuaG0tY3N1RzBwbDBUSDFtSG5aeERJZUx1SFEwa2RGdXFvNV96TEN4TWlta3FYV0Q4LTJwR25tMTNKcW5JNDFyRkxrVmNoVXpINFBKaVRV?oc=5",
+     "m": "اليوم السابع",
+     "scl": "مصر",
+     "sc": "eg",
+     "ts": "2026-12-31T09:00:00+03:00"
+    },
+    {
+     "t": "العملة الخضراء الآن.. ارتفاع لـ الدولار الأمريكي مقابل 6 عملات اليوم الخميس 31-12-2026",
+     "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBiNy10VzYwaGFhLW1VR1REczFLbURTRDJBLUpfcDIyZmtzV2JoTjF4emZaWE9fYU5BT280aFVSd2gwNGV1SWlUN05fem1PNnYtdVUyVkd4Tkd1WERKbW9j?oc=5",
+     "m": "المصري اليوم",
+     "scl": "العراق",
+     "sc": "iq",
+     "ts": "2026-12-31T07:10:00+03:00"
+    },
+    {
+     "t": "توم باراك يعلق على إعلان الدفاع التركية مغادرة منظومة صواريخ S400 الروسية للبلاد",
+     "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPbThzU2paaDRDTF9NS3N2bUNtaVQ0VDNNcnlGTHQ4VllUY3ZnQVZtRkJtazZfSml1WFdqd0VYSHF3WmhXQWdnU05KYl9LZ2NhZGVOSjFtMVh4Y1hlX2ZaM25kTDdkRjRUNFZKRExBaThoTUhDaEQ4TW50bXN1RlBhazVpVkJ2b2dVQy15RFVJME1QM2ZXbkItZlRYcw?oc=5",
+     "m": "CNN Arabic",
+     "scl": "مصر",
+     "sc": "eg",
+     "ts": "2026-12-31T06:56:05+03:00"
+    },
+    {
+     "t": "هدنة رأس السنة تبدأ بين روسيا وأوكرانيا بعد ليلة دامية",
+     "u": "https://news.google.com/rss/articles/CBMi1gNBVV95cUxQZmduR19JVncyWmNBbTNTMjE2UWlmTDItY2lsa3FkRm12ZWk3VERMUzM4SHpkaWNHb1UwM1V4V3g4T1FKTkwyLVJEdHpnMjFPbWpsQWNZMzJhdUZ0YUFlWmRDYmxjb1A3QW1LXzBCTXZPU19md096cXZXak1vZVRKYmpNclJQd3hRMlJzZGd2N3Vmb0liQnZsT08wMkdwUUtHSHFSOTl2OW1UQXppX24wendJcUs0U1Y4VjdEYk9paWJZbDJvOUZEcWdwUUNWWm1YY3ZEZlNvci15WUtHVG5DVUZuUFdsRFI1ZFdqSGVwaW9OdWU3RG5vZndxanVlX1JyVlBVTXVrRm5FY2Nob3lDcnp1VTdQRjdTZFM5aGZhVUtSNEd4bkItVzl2cFpmRFBXNzB1S1pySl96MHlicXlVcEEtYXFLaW94N2pKYjJ4Tlpqb3lzblI2TkVxdUk0WVBENmRhbGduV1RpRXgzdkRiNzByN3o3aWYxNWl6UkxZZUlWM2RqTHdZRWl0RDlJMmFwNlQzNUdyYU9DY1pNZ3U5RjZETGRHdng5NUN4UlhEb0V2ZDllSll4MmY5V1kwUUxDYV9HZ0J0aEhmYm1RbmFvQ3pGeGt4QdIB2wNBVV95cUxOVkFFd2Z0Yk05UkxNVlBaTGlBUXQ0RnZ0WHFpM0dWUVVvQ1hJNzV4TDZjVjBSMUZyNThWRi1yN0c3dzh6UF80aThUa09MUE5XRWJEUEQ2ajFiNU5xU2ZSZ3E4Uk12amJGWnlBVlhBS1A1aGRGQzlJV2tHU0N1TUxNZVJBeFNtN0g5U29qSlZqaEVlRXpwVmVWcWlwS2I5NXM3NkFiVE9WRWFSeFVHOEVMV0FqOVp1QjQ3TFBsaHlpYndIcVpmWE1NdWZldW92OERoR3lnZmhINS1QQnREcVRLLWxOVlJZX2hSb21oZkVrcllRb3ktMm5wbERhRjlGVkRfUXdrbTR6SXFCbFVFdFllVlRQMk93OF9wdEl2UERpczVOTTlaNUhrRm5oNlU0T1FjRXpZTFltckN0Nm52b1hCbkVRaE55TFBGRzFtdXZIS0ZvLVhvU2NjQ2kzOUZlT2xFbUFPSHlEcEVDczZQQTNMNlJEaEhJVTduMDdWY3ZyZFR1SWVBLU5CWDJURzdqYXhjaGpOeDFwZXV3a0J2TDVKUmFoQlZibzNFTUIzTHBEbFdMVnZmNlZ1akh6NjJNZmhKUEdaY1JPbE5SNHNpN002b0Z4QWU5ZGhIMGF3?oc=5",
+     "m": "العربية",
+     "scl": "العراق",
+     "sc": "iq",
+     "ts": "2026-12-31T02:32:00+03:00"
+    },
+    {
+     "t": "هيئة السوق توافق على طرح وحدات صندوق \"سيكو\" لأسهم الشرق الأوسط وشمال إفريقيا",
+     "u": "https://news.google.com/rss/articles/CBMi0gRBVV95cUxOSzVPZllLVjlnQ2pjUkJVN2pGNEpWUzVvR0p1MEJjbWM2ZHVkSHI2SVp0NlJxV0dERHhYS2FXY01DeEstQ0dLUmQtUmlHZk8yMVlYbTQ1NzdjdDFQTGc1UXJvVC03N3JrYUY5QXhzLUJQeENHZDljVnVlVmxoYTF3ZmRtTjRHUkEzczN4UVFxS19xdS1nbEJRZll2SExhUnBVbEFwaU5BQjUtQWlXc2NGSFBmNmRtU2RTc3lFZHZkV2FnVzZkYm5HZFJXeVlOOHJ3bzJYRlNLMGFyNjJraE5XbEpoMWphNjRYbUZjdlJxaTBabFNyRjlCT3loYzYtZGZhdFNESDE5THJDR0JieTdMQ3d5TUJHbE9xNWZ5WGtQNkUzazZ1T0hxTk1vaUtjTmFVUkpYZlhpRmhFWllLREpzU2g1UWhBWHRQVnVQR01rTC11VThFS2hHbUdONzcxbDc3NWdob1JCOThDUWFmT0FOUVRwQUJ6RVJGNWhxdEV6eWo2c2xkaV9DNkg1M19IQWdGLW1DcVlhSFdxUzRWbWx2V19hamNwbjNCb0tQdjRaQVFMQk9fQkNHM1ZWcnBfcU0wUE5BYm5vNkVVNzRfaGJBWFBKZDJLOWNEMk14SE1wRi1tdVpjbmFDeGNBN202UU9JQWhzdWRLOWlOYldqT0VuVEZIMVphU3J4WnRST3lvUkRKV0FjYW5ZU0d2Ti1BblM1aElKcnh6cS1yRjBsdXpaaVNETWs2UHkzSlN2Q25DYjBGYno4STA3OEdtcGJ0SURuSXc?oc=5",
+     "m": "مباشر",
+     "scl": "الشرق الأوسط",
+     "sc": "me",
+     "ts": "2026-12-30T20:10:26+03:00"
+    },
+    {
+     "t": "اطلاق Oppo A7c الجديد بشكل رسمي في مصر",
+     "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE53T25UamN2U1o0X2ZlbkxmbWJhWEMtM1g3VHpLWnNrc0RlTG5mdGpmdVlLUkhYYjJBYTNGdGp4ZDBXOVB1NFpSM1pVckpPLW1vTUE?oc=5",
+     "m": "موبيزل",
+     "scl": "العراق",
+     "sc": "iq",
+     "ts": "2026-12-30T17:19:39+03:00"
+    },
+    {
+     "t": "مواصفات هاتف هونر X6f.. اقتصادي بشاشة خلفية وبطارية ضخمة",
+     "u": "https://news.google.com/rss/articles/CBMi1ANBVV95cUxNSHc3aHVkZGVMNFlBd3FqWHMwUXNRQVJrOEtjNFJzOEdsOThBTTNSM21HeTFqSFNON3JfWF9tOVg1N2tuOW5naE53SXBzWWlZSzBtVU1sb1pmXzhMeW9yaktNMk11LVBVbEF4YU1jWHI3UVR2UEVfYTV1emVER1lHajh3TXMwZ2hnQ3ZBTkx2dXJGYkYtYS1JelpZbERKMVBpTEthTi1EY0xYSnNXbFNKQ3p2Tjd2MFhCdHlTY0VpVVZmNy1YaWRzZUZMbG9STkFMT1RlX1lKYUVQZE5nT2p6SVFMaE1fLXlJcEZtb2JRa2pJS3FraXdzZDlPLUJfVHVmT3RJbEFtN1NDWjNjUk1YLW1PMTBnTG96elA5a0wzdEdPcVlxS3dpUy1hUEV3QjBMVXkyQ3dmLXptbEZKNUoyYWdLeXVLdUhHdmh3cDVrZWQ3NF9ESzBtbzdPaWk2aXRrZ1Nub21FalFWekpGUlBOejFsNkJlQnRxWlM0WTRCV2xFM3R4N2c1WWVVVEV1Qm1WR01hR3FrWm1PdEs2S0RvUTA0YWczRWh3T2FGdVA4bGJ1djdFVV81Yk5WdE43SmQ2bG9hQ3lvbzZ3MUdQbDd3emlGYzPSAdoDQVVfeXFMUGVsWk8wcF9jZ2tmNEVTR005MXhNNC14TVk4WXlObDdWblIzWlJJZ19UZUJVSHU1Q1d2NFAyVy1hTzRGNmdMUzZqVUI4cXhIMmV2NmVVbXl4M2N3UFhwUW8yenl3T3phTy14TFpUTzNiM3dhSVZzcmQ1b2c0U1NPV2UzT0pScVVfS3NFUEtpOXZpRl9JZzRZd1hCRFUxLWdlMzV6cFJmTFowQy1UNW9CZEU3eUowS1JfaEh6eHFfSnJIN2dXWVVPNmFMcERuUHhWaUpSQmtvNUxXYzRmVUZuWWNVdFliaG02TXo3UENJWm5yVExtcVdadF9JSWU5dmlPVlhVVWMtRWdJTlFSaF9paHZKYUFPVktJWlJKcC1MVTVlanFocmxpOVR1cDludk5mcDRyMFd3Y2RrMHl0d01NUlZjUHR6R2JWQlRaQVQtNjRyTXFmSkxXbmpQNVU2QnhhS2t4SFRGV1VaMVBXM3ZvamJlX0w1LTlGckJRNHpJU1hvSVFMLVB6aXRwXzhSdEExeml0Y1Y2LVI5ejJSQ3VISHJNS3FzZTdGTHFHdEllTzh0TjRKdUNDUktMMmhhMUQ3QkhScERPa1YxNWsyLUdFVEc0VTcybHI4ZnBn?oc=5",
+     "m": "العربية",
+     "scl": "العراق",
+     "sc": "iq",
+     "ts": "2026-12-29T17:12:00+03:00"
     },
     {
      "t": "سعر و مواصفات HONOR Choice 17 Mini",
@@ -3905,7 +3973,7 @@
    "note": "قسم السينما متوقف في البورتال بقرار خالد 31 ديسمبر — السينما بقت في تقرير الصبح."
   },
   "shop": {
-   "upd": "2026-12-31T05:27:27+03:00",
+   "upd": "2027-01-01T05:26:06+03:00",
    "src": "Miswag · أسعار المنتجات اللي بتشتريها",
    "items": [
     {
@@ -3953,19 +4021,30 @@
    ]
   },
   "flights": {
-   "upd": "2026-12-31T05:35:00+03:00",
+   "upd": "2027-01-01T05:26:00+03:00",
    "src": "Duffel · فحص مع تقرير الصباح",
    "items": [
     {
      "code": "RJ",
      "al": "الملكية الأردنية",
      "dir": "بغداد → القاهرة",
-     "date": "2027-01-09",
-     "usd": 226.39,
+     "date": "2027-01-16",
+     "usd": 203.39,
      "typ": "ترانزيت 1",
      "prev": null,
      "o": "BGW",
      "d": "CAI"
+    },
+    {
+     "code": "G9",
+     "al": "العربية للطيران",
+     "dir": "القاهرة → بغداد",
+     "date": "2027-01-16",
+     "usd": 250.94,
+     "typ": "ترانزيت 1",
+     "prev": null,
+     "o": "CAI",
+     "d": "BGW"
     },
     {
      "code": "MS",
@@ -3983,7 +4062,7 @@
      "al": "العربية للطيران",
      "dir": "بغداد → القاهرة",
      "date": "2027-01-09",
-     "usd": 312.82,
+     "usd": 316.1,
      "typ": "ترانزيت 1",
      "prev": null,
      "o": "BGW",
@@ -3999,33 +4078,11 @@
      "prev": null,
      "o": "CAI",
      "d": "BGW"
-    },
-    {
-     "code": "G9",
-     "al": "العربية للطيران",
-     "dir": "القاهرة → بغداد",
-     "date": "2027-01-02",
-     "usd": 388.16,
-     "typ": "ترانزيت 1",
-     "prev": null,
-     "o": "CAI",
-     "d": "BGW"
-    },
-    {
-     "code": "MS",
-     "al": "مصر للطيران",
-     "dir": "بغداد → القاهرة",
-     "date": "2027-01-02",
-     "usd": 599.49,
-     "typ": "مباشر",
-     "prev": null,
-     "o": "BGW",
-     "d": "CAI"
     }
    ]
   },
   "jobs": {
-   "upd": "2026-12-31T05:28:16+03:00",
+   "upd": "2027-01-01T05:26:19+03:00",
    "src": "LinkedIn · وظايف مفتوحة دلوقتي (مصر والعراق)",
    "items": [
     {
@@ -4053,27 +4110,11 @@
      "q": "operations manager"
     },
     {
-     "t": "Operations Manager",
-     "c": "CODEleader Academy",
-     "m": "القاهرة القاهرة الجديدة مصر",
-     "d": "2026-12-30",
-     "u": "https://www.linkedin.com/jobs/view/4507525204/",
-     "q": "operations manager"
-    },
-    {
      "t": "Operations Manager, Fulfilment Center Operations",
      "c": "Amazon",
      "m": "القاهرة القاهرة مصر",
-     "d": "2026-12-09",
+     "d": "2026-12-31",
      "u": "https://www.linkedin.com/jobs/view/4480979161/",
-     "q": "operations manager"
-    },
-    {
-     "t": "Operations Manager",
-     "c": "DiDi",
-     "m": "القاهرة القاهرة مصر",
-     "d": "2026-12-01",
-     "u": "https://www.linkedin.com/jobs/view/4488136310/",
      "q": "operations manager"
     },
     {
@@ -4090,7 +4131,8 @@
      "m": "الجيزة الجيزة مصر",
      "d": "2026-08-07",
      "u": "https://www.linkedin.com/jobs/view/4450744111/",
-     "q": "operations manager"
+     "q": "operations manager",
+     "req": "KAD Commercial Property Management is seeking to hire an Operation Manager for one of the malls we manage in Cairo. Job Skills • Minimum 2 years of operation experience in a similar position, preferably in a mall or FM company • Experience in: • Facility management/ supervision of service providers, • Contract Management • Familiarity wit"
     },
     {
      "t": "Center Operations Manager",
@@ -4098,7 +4140,8 @@
      "m": "القاهرة القاهرة مصر",
      "d": "2026-10-12",
      "u": "https://www.linkedin.com/jobs/view/4477586239/",
-     "q": "operations manager"
+     "q": "operations manager",
+     "req": "from the donor center; ensures accurate labeling and documentation; and, authorizes final shipment. Perform a review of the documentation of unsuitable test results and the disposition of the associated results. Document, investigate, and perform root cause analysis for deviations and customer complaints, specifically, in how they relate "
     },
     {
      "t": "Operations Manager",
@@ -4106,11 +4149,30 @@
      "m": "مصر",
      "d": "2026-11-23",
      "u": "https://www.linkedin.com/jobs/view/4437593079/",
-     "q": "operations manager"
+     "q": "operations manager",
+     "req": "3+ years of experience managing holiday lets, serviced accommodation, or short-term rental operations (required) Proven experience with: • Airbnb • Booking.com • Lodgify or similar channel management software. • Dynamic pricing tools (PriceLabs or equivalent). • Guest messaging automation platforms (ChargeAutomation or similar). • Excelle"
+    },
+    {
+     "t": "Last Mile - Hub Manager ( Mahalla)",
+     "c": "Bosta",
+     "m": "الغربية طنطا مصر",
+     "d": "2026-12-21",
+     "u": "https://www.linkedin.com/jobs/view/4504815076/",
+     "q": "operations manager",
+     "req": "Bachelor’s degree. • Minimum of 5-7 years of experience in logistics, shipping, or warehouse management, with at least 3 years in a managerial role. • Proficient in English. • Proven ability to lead and motivate a diverse team, fostering a collaborative and results-oriented environment. • Strong verbal and written communication skills for"
+    },
+    {
+     "t": "First Mile - Area Manager ( Cairo - Giza )",
+     "c": "Bosta",
+     "m": "القاهرة القاهرة مصر",
+     "d": "2026-09-28",
+     "u": "https://www.linkedin.com/jobs/view/4472704413/",
+     "q": "operations manager",
+     "req": "Bachelor’s degree in business administration, Logistics, or a related field. • Minimum of 5 Years of experience in a managerial role within logistics or shipping. • Strong leadership and team management capabilities. • Excellent problem-solving and decision-making skills. • Proficient in data analysis and performance management. • Excepti"
     }
    ]
   }
  },
  "staleSections": [],
- "checkedAt": "2026-12-31T05:35:24+03:00"
+ "checkedAt": "2027-01-01T05:27:07+03:00"
 }
