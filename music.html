@@ -290,6 +290,21 @@ var APP = "app_name=KhaledPortal";
 var API = "https://api.audius.co";
 var S = { mode:"lists", scope:"all", query:"", queue:[], qi:-1, playing:false, map:{}, req:0 };
 
+/* ---------- حفظ الحالة عشان المشغل المصغر في باقي الصفحات ---------- */
+var MKEY = "kp-music", mlast = 0;
+function msave(playing){
+  var t = S.queue[S.qi];
+  try{
+    if(!t){ localStorage.removeItem(MKEY); return; }
+    localStorage.setItem(MKEY, JSON.stringify({
+      t: {id:t.id, title:t.title, artist:t.artist, cover:t.cover, stream:t.stream, link:t.link, dur:t.dur, live:!!t.live},
+      queue: S.queue.slice(0, 40), qi: S.qi,
+      pos: (t.live || !isFinite(audio.currentTime)) ? 0 : (audio.currentTime || 0),
+      vol: audio.volume, live: !!t.live, playing: !!playing, at: Date.now()
+    }));
+  }catch(e){}
+}
+
 /* ---------- theme ---------- */
 function applyTheme(t){
   document.documentElement.setAttribute("data-theme", t);
@@ -781,6 +796,7 @@ function playCurrent(){
   var p = audio.play();
   if(p && p.catch) p.catch(function(){ setPlayIcon(false); });
   renderQueue(); markPlaying();
+  msave(true);
 }
 function setPlayIcon(on){
   S.playing = on;
@@ -800,9 +816,11 @@ function addToQueue(t, playNow){
   if(playNow){ S.qi = ex < 0 ? S.queue.length - 1 : ex; playCurrent(); }
   renderQueue();
 }
-audio.addEventListener("play", function(){ setPlayIcon(true); });
-audio.addEventListener("pause", function(){ setPlayIcon(false); });
+audio.addEventListener("play", function(){ setPlayIcon(true); msave(true); });
+audio.addEventListener("pause", function(){ setPlayIcon(false); msave(false); });
 audio.addEventListener("timeupdate", function(){
+  var n = Date.now();
+  if(n - mlast > 2500){ mlast = n; msave(!audio.paused); }
   var live = !isFinite(audio.duration) || !audio.duration;
   if(live){
     $("pfill").style.width = "100%";
@@ -818,7 +836,7 @@ audio.addEventListener("timeupdate", function(){
 });
 audio.addEventListener("ended", function(){
   if(S.qi + 1 < S.queue.length){ S.qi++; playCurrent(); }
-  else { setPlayIcon(false); $("pfill").style.width = "100%"; }
+  else { setPlayIcon(false); $("pfill").style.width = "100%"; msave(false); }
 });
 audio.addEventListener("error", function(){
   if(audio.currentSrc || audio.src){
@@ -888,6 +906,7 @@ function swap(a, b){
 }
 $("qclear").addEventListener("click", function(){
   S.queue = []; S.qi = -1; audio.pause(); audio.removeAttribute("src");
+  try{ localStorage.removeItem(MKEY); }catch(e){}
   $("player").classList.remove("on"); renderQueue(); markPlaying();
 });
 function openSheet(on){
@@ -898,6 +917,31 @@ function openSheet(on){
 $("pqueue").addEventListener("click", function(){ renderQueue(); openSheet(!$("sheet").classList.contains("on")); });
 $("qclose").addEventListener("click", function(){ openSheet(false); });
 $("scrim").addEventListener("click", function(){ openSheet(false); });
+
+/* استرجاع آخر تراك من غير تشغيل تلقائي */
+function mrestore(){
+  var d = null;
+  try{ d = JSON.parse(localStorage.getItem(MKEY) || "null"); }catch(e){}
+  if(!d || !d.t || !d.t.stream || d.cleared) return;
+  S.queue = (d.queue && d.queue.length ? d.queue : [d.t]).map(function(x){ S.map[x.id] = x; return x; });
+  S.qi = Math.min(d.qi || 0, S.queue.length - 1);
+  if(typeof d.vol === "number") audio.volume = d.vol;
+  var t = S.queue[S.qi];
+  $("player").classList.add("on");
+  $("player").setAttribute("aria-hidden", "false");
+  $("pcover").src = t.cover || "";
+  $("ptitle").textContent = t.title;
+  $("partist").textContent = t.artist || "";
+  $("pdz").href = t.link || "#";
+  audio.src = t.stream;
+  var rp = (!t.live && d.pos) ? d.pos : 0;
+  if(rp){
+    var once = function(){ try{ audio.currentTime = rp; }catch(e){} audio.removeEventListener("loadedmetadata", once); };
+    audio.addEventListener("loadedmetadata", once);
+    $("ptime").textContent = mmss(rp) + " / " + mmss(t.dur);
+  } else if(t.live){ $("ptime").textContent = "مباشر"; }
+  renderQueue(); markPlaying();
+}
 
 /* ---------- boot ---------- */
 document.addEventListener("error", function(e){
@@ -911,6 +955,7 @@ document.addEventListener("error", function(e){
 }, true);
 renderQueue();
 setPlayIcon(false);
+mrestore();
 window.addEventListener("hashchange", route);
 route();
 })();
