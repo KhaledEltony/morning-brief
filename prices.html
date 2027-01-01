@@ -151,6 +151,7 @@
   .gthumbs button[aria-current="true"]{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-soft)}
   .gthumbs img{width:100%;height:100%;object-fit:contain}
   .gcredit{padding:0 10px 10px;font-size:10.5px;color:var(--ink3);line-height:1.5}
+  .gcredit bdi{unicode-bidi:isolate}
   .best{border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--card);box-shadow:var(--shadow)}
   .best .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--ink3);font-weight:700}
   .best .v{font-size:32px;font-weight:800;letter-spacing:-1px;line-height:1.1;margin-top:4px}
@@ -499,10 +500,37 @@
         return MEDIA;
       });
   }
+  function normKey(s) {
+    return String(s || '').toLowerCase().replace(/[^a-z0-9\u0600-\u06FF]+/g, '');
+  }
+  function buildMediaIndex() {
+    var idx = {};
+    if (!MEDIA || !MEDIA.products) return idx;
+    Object.keys(MEDIA.products).forEach(function (k) {
+      var e = MEDIA.products[k];
+      idx[normKey(k)] = e;
+      if (e && e.name) idx[normKey(e.name)] = e;
+    });
+    return idx;
+  }
   function mediaFor(p) {
     if (!MEDIA || !p) return null;
+    if (!MEDIA._idx) MEDIA._idx = buildMediaIndex();
+    var idx = MEDIA._idx;
     var k = p.model_code || slug(p.name);
-    return MEDIA.products[k] || MEDIA.products[slug(p.name)] || null;
+    if (MEDIA.products[k]) return MEDIA.products[k];
+    if (MEDIA.products[slug(p.name)]) return MEDIA.products[slug(p.name)];
+    var byCode = idx[normKey(p.model_code)];
+    if (byCode) return byCode;
+    var byName = idx[normKey(p.name)];
+    if (byName) return byName;
+    var n = normKey(p.name);
+    var hit = null;
+    Object.keys(idx).some(function (key) {
+      if (key.length > 8 && (n.indexOf(key) === 0 || key.indexOf(n) === 0)) { hit = idx[key]; return true; }
+      return false;
+    });
+    return hit;
   }
 
   /* ---------- categories ---------- */
@@ -639,7 +667,7 @@
       priceRange:'فرق السعر', onlyOneOffer:'عرض واحد بس متوفر', noInStock:'مفيش عرض متوفر',
       vsUsual:'مقارنة بالسعر المعتاد', noChange:'زي المعتاد', usualWord:'المعتاد', noHistory:'مفيش تاريخ أسعار لسه',
       lowestEver:'أقل سعر اتسجل', matchesIt:'النهارده زي أقل سعر', recordedBy:'مسجل عند أرخص فين', notRecorded:'مش مسجل',
-      daysHistory:'يوم تاريخ', goodDeal:'سعر كويس', aboveUsual:'أغلى من المعتاد', aroundUsual:'حوالين سعره المعتاد',
+      daysHistory:'يوم تاريخ', goodDeal:'سعر كويس', aboveUsual:'أغلى من المعتاد', aroundUsual:'حوالي سعره المعتاد',
       everyStore:'كل المحلات', offersWord:'عرض', offerWord:'عرض',
       goToStore:'روح لـ', fullList:'القايمة الكاملة على أرخص فين', saveBtn:'☆ حفظ', savedBtn:'★ محفوظ',
       remove:'شيل', checkToday:'شوف النهارده', savedEmptyT:'مفيش محفوظات', savedEmptyP:'افتح منتج ودوس ☆ حفظ عشان يتحفظ هنا.',
@@ -888,11 +916,11 @@
           return '<button type="button" data-i="' + i + '" aria-current="' + (i === 0 ? 'true' : 'false') + '"><img src="' + AF.esc(u) + '" alt="" loading="lazy" referrerpolicy="no-referrer"></button>';
         }).join('') + '</div>'
       : '';
-    var credit = (m && m.image_source) ? t('photosCredit') + ' ' + AF.esc(m.image_source) + (m.fetched ? ' · ' + AF.dateOnly(m.fetched) : '') : '';
+    var credit = (m && m.image_source) ? t('photosCredit') + ' <bdi dir="ltr">' + AF.esc(m.image_source) + '</bdi>' + (m.fetched ? ' · <bdi>' + AF.dateOnly(m.fetched) + '</bdi>' : '') : '';
     return '<div class="gallery">' +
       '<div class="gmain"><img id="gmain" src="' + AF.esc(ph[0]) + '" alt="' + AF.esc(p.name) + '" referrerpolicy="no-referrer"></div>' +
       thumbs +
-      (credit ? '<div class="gcredit">' + credit + ' · ' + ph.length + ' ' + t('photosCount') + '</div>' : '') +
+      (credit ? '<div class="gcredit">' + credit + ' · <bdi>' + ph.length + ' ' + t('photosCount') + '</bdi></div>' : '') +
     '</div>';
   }
 
