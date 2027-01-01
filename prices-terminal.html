@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cheapest Where — price terminal</title>
+<meta name="description" content="A dark, dense price board for electronics in Egypt. Live prices from Arkhas Feen.">
+<style>
+  :root{
+    --bg:#08090b; --panel:#0f1115; --panel2:#14171c; --line:#1e232b; --line2:#2a313c;
+    --ink:#e9ecf2; --ink2:#98a1b0; --ink3:#646e7d;
+    --amber:#ffb02e; --green:#3ddc97; --red:#ff6b6b; --blue:#5aa2ff;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink)}
+  body{font:400 14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button,input,select{font:inherit;color:inherit}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 14px}
+  @media(min-width:900px){ .wrap{padding:0 22px} }
+  .num{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+
+  /* bar */
+  .bar{position:sticky;top:0;z-index:30;background:rgba(8,9,11,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .barrow{display:flex;align-items:center;gap:10px;height:52px}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;letter-spacing:.6px;text-transform:uppercase}
+  .logo i{width:22px;height:22px;border-radius:6px;background:var(--amber);color:#08090b;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px}
+  .logo span.t{display:none}
+  @media(min-width:820px){ .logo span.t{display:inline} }
+  .q{flex:1;display:flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--panel);border-radius:8px;height:34px;padding:0 10px;max-width:520px;margin-left:auto}
+  .q:focus-within{border-color:var(--amber)}
+  .q svg{color:var(--ink3);flex:none}
+  .q input{flex:1;min-width:0;border:0;background:transparent;outline:0;font-size:13px}
+  .q kbd{font-family:var(--mono);font-size:10.5px;color:var(--ink3);border:1px solid var(--line2);border-radius:4px;padding:1px 5px}
+  @media(max-width:700px){ .q kbd{display:none} }
+  .sv{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2);padding:6px 9px;border:1px solid var(--line2);border-radius:8px;white-space:nowrap}
+  .sv b{color:var(--amber);font-family:var(--mono)}
+
+  /* hero */
+  .hero{padding:22px 0 6px}
+  .hero h1{font-size:22px;letter-spacing:-.5px;margin:0 0 6px;font-weight:700}
+  .hero p{margin:0;color:var(--ink2);font-size:12.5px;max-width:660px}
+  @media(min-width:900px){ .hero{padding:36px 0 10px} .hero h1{font-size:30px} }
+  .bigq{display:flex;gap:8px;margin-top:14px;max-width:680px}
+  .bigq input{flex:1;height:44px;border-radius:9px;border:1px solid var(--line2);background:var(--panel);padding:0 14px;outline:0;font-size:15px;font-family:var(--mono)}
+  .bigq input:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(255,176,46,.12)}
+  .bigq button{height:44px;border:0;border-radius:9px;background:var(--amber);color:#0a0b0d;font-weight:700;padding:0 18px;font-size:13.5px;letter-spacing:.2px}
+
+  /* section label */
+  .lbl{display:flex;align-items:center;gap:10px;margin:26px 0 10px;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink3);font-weight:700}
+  .lbl:after{content:"";flex:1;height:1px;background:var(--line)}
+  .lbl a{color:var(--amber);letter-spacing:0;text-transform:none;font-size:12px}
+
+  /* category rows */
+  .crow{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid var(--line);border-radius:9px;margin-bottom:7px;background:var(--panel)}
+  .crow:hover{border-color:var(--line2);background:var(--panel2)}
+  .crow .g{color:var(--ink2);display:grid;place-items:center;width:26px}
+  .crow b{font-size:13.5px;font-weight:600;flex:1}
+  .crow .q2{font-family:var(--mono);font-size:11.5px;color:var(--ink3)}
+  @media(max-width:640px){ .crow .q2{display:none} }
+  .crow .ar{color:var(--ink3)}
+
+  /* results table */
+  .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 12px}
+  .tg{border:1px solid var(--line2);background:var(--panel);border-radius:7px;padding:6px 11px;font-size:12px;color:var(--ink2);font-weight:600}
+  .tg[aria-pressed="true"]{border-color:var(--amber);color:var(--amber);background:rgba(255,176,46,.08)}
+  .tools .sp{flex:1}
+  .tools select{background:var(--panel);border:1px solid var(--line2);border-radius:7px;padding:6px 8px;font-size:12px}
+
+  table{width:100%;border-collapse:collapse}
+  thead th{font-size:10.5px;letter-spacing:.9px;text-transform:uppercase;color:var(--ink3);font-weight:700;text-align:left;padding:0 8px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+  thead th.r{text-align:right}
+  tbody tr{border-bottom:1px solid var(--line);cursor:pointer}
+  tbody tr:hover{background:var(--panel)}
+  tbody td{padding:11px 8px;vertical-align:middle}
+  td.r{text-align:right}
+  .pname{font-size:13px;font-weight:600;line-height:1.3;display:block;max-width:520px}
+  .pcode{font-family:var(--mono);font-size:10.5px;color:var(--ink3);text-transform:uppercase;margin-top:3px}
+  .price{font-family:var(--mono);font-size:15px;font-weight:700;letter-spacing:-.4px;white-space:nowrap}
+  .sub{font-family:var(--mono);font-size:11px;color:var(--ink3);white-space:nowrap}
+  .pill{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.3px;border-radius:4px;padding:2px 6px;white-space:nowrap}
+  .pill.g{background:rgba(61,220,151,.12);color:var(--green)}
+  .pill.a{background:rgba(255,176,46,.12);color:var(--amber)}
+  .pill.r{background:rgba(255,107,107,.12);color:var(--red)}
+  .pill.n{background:rgba(152,161,176,.12);color:var(--ink2)}
+  td.c-sub{display:none}
+  @media(max-width:760px){
+    thead{display:none}
+    td.c-sub{display:block}
+    tbody tr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:11px 4px}
+    tbody td{border:0;padding:0}
+    tbody td.c-hide{display:none}
+    tbody td.r{grid-row:1;grid-column:2;align-self:center}
+    tbody td.c-name{grid-column:1;grid-row:1}
+    tbody td.c-sub{grid-column:1 / -1;grid-row:2;padding-top:5px}
+  }
+
+  /* product */
+  .phead{margin-top:18px}
+  .phead h1{font-size:20px;line-height:1.25;letter-spacing:-.4px;margin:6px 0 8px;font-weight:700}
+  @media(min-width:900px){ .phead h1{font-size:26px} }
+  .pmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:11.5px;color:var(--ink3);font-family:var(--mono)}
+  .quote{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:11px;overflow:hidden;margin-top:14px;grid-template-columns:repeat(2,1fr)}
+  @media(min-width:820px){ .quote{grid-template-columns:repeat(4,1fr)} }
+  .qc{background:var(--panel);padding:12px 13px}
+  .qc .k{font-size:10px;letter-spacing:.9px;text-transform:uppercase;color:var(--ink3);font-weight:700}
+  .qc .v{font-family:var(--mono);font-size:17px;font-weight:700;margin-top:4px;letter-spacing:-.5px}
+  .qc .n{font-size:11px;color:var(--ink3);margin-top:2px;font-family:var(--mono)}
+  .cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .btn{display:inline-flex;align-items:center;gap:7px;height:40px;border-radius:8px;padding:0 15px;font-size:13px;font-weight:700;border:1px solid var(--line2);background:var(--panel)}
+  .btn.amber{background:var(--amber);color:#0a0b0d;border-color:var(--amber)}
+  .offerrow td{padding:11px 8px}
+  .offerrow .st{font-size:13px;font-weight:600}
+  .offerrow .ti{font-size:11.5px;color:var(--ink3);margin-top:2px;max-width:460px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  @media(max-width:760px){ .offerrow .ti{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical} }
+  .go{color:var(--amber);font-size:12px;font-weight:700;white-space:nowrap}
+
+  .note{font-size:11.5px;color:var(--ink3);margin-top:14px;line-height:1.65;border-top:1px solid var(--line);padding-top:12px}
+  .note a{color:var(--blue)}
+  .state{padding:36px 0;text-align:center;color:var(--ink2)}
+  .state .big{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:6px}
+  .warn{border:1px solid rgba(255,176,46,.28);background:rgba(255,176,46,.06);color:#ffd79a;border-radius:9px;padding:10px 12px;font-size:12px;margin-top:12px;line-height:1.55}
+  footer{margin:34px 0 24px;border-top:1px solid var(--line);padding-top:14px;color:var(--ink3);font-size:11.5px;line-height:1.7}
+  footer a{color:var(--blue)}
+  .sk{height:44px;border-radius:8px;background:linear-gradient(90deg,#0f1115,#171b21,#0f1115);background-size:200% 100%;animation:sh 1.4s linear infinite;margin-bottom:7px}
+  @keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap barrow">
+  <a class="logo" href="#/"><i>A</i><span class="t">Cheapest Where</span></a>
+  <form class="q" id="qForm"><span id="qi"></span>
+    <input id="qInput" type="search" placeholder="Search a model — iphone 15, تكييف شارب" aria-label="Search" autocomplete="off">
+    <kbd>/</kbd>
+  </form>
+  <a class="sv" href="#/saved"><span id="svIco"></span> <b id="svN">0</b></a>
+</div></div>
+<main id="app"><div class="wrap"><div class="state"><div class="big">Connecting to Arkhas Feen…</div></div></div></main>
+<footer class="wrap">
+  <div style="margin-bottom:8px;font-weight:700;color:var(--ink2);letter-spacing:.4px">Design B · Terminal</div>
+  <div>Live from <a href="https://arkhasfeen.com" target="_blank" rel="noopener">Arkhas Feen (arkhasfeen.com)</a> · prices are read from each store's own site, every figure with the time it was checked. Carrefour Egypt and noon do not allow automated reading, so they never appear. Amazon.eg is not in this feed.</div>
+  <div id="stamp" style="margin-top:6px"></div>
+</footer>
+<script src="prices-core.js"></script>
+<script>
+(function(){
+  var app=document.getElementById('app');
+  var st={inStockOnly:true,sort:'best',oSort:'best',query:''};
+  document.getElementById('qi').innerHTML=AF.glyph('search',15);
+  document.getElementById('svIco').innerHTML=AF.glyph('star',14);
+
+  function savedN(){var e=document.getElementById('svN'); if(e) e.textContent=AF.saved().length;}
+
+  document.getElementById('qForm').addEventListener('submit',function(e){
+    e.preventDefault(); var v=document.getElementById('qInput').value.trim();
+    if(v.length<2) return; AF.pushRecent(v); AF.go('/q/'+encodeURIComponent(v));
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='/' && document.activeElement!==document.getElementById('qInput')){
+      e.preventDefault(); document.getElementById('qInput').focus();
+    }
+  });
+
+  function verdictPill(v){
+    if(!v) return '';
+    var cls = v.label==='good'?'g':v.label==='high'?'r':'n';
+    return '<span class="pill '+cls+'">'+AF.esc(v.label==='good'?'GOOD DEAL':v.label==='high'?'ABOVE USUAL':'USUAL PRICE')+'</span>';
+  }
+
+  function rowHTML(p){
+    var s=AF.stats(p), v=AF.verdict(p,s);
+    var price=s.head?s.head.price_egp:null;
+    var stock = price? (s.inStockStores+' in stock') : 'out of stock';
+    return '<tr data-code="'+AF.esc(p.model_code||p.name)+'">'+
+      '<td class="c-name"><span class="pname">'+AF.esc(p.name)+'</span>'+
+        (p.model_code?'<div class="pcode">'+AF.esc(p.model_code)+'</div>':'')+'</td>'+
+      '<td class="r"><div class="price">'+AF.egp(price)+'</div></td>'+
+      '<td class="c-hide"><div class="sub">'+(s.head?AF.esc(s.head.store):'—')+'</div></td>'+
+      '<td class="c-hide r"><div class="sub">'+stock+'</div></td>'+
+      '<td class="c-hide r">'+(v? verdictPill(v):'')+'</td>'+
+      '<td class="c-hide r"><div class="sub">'+AF.esc(AF.agoMinutes(s.lastChecked))+'</div></td>'+
+      '<td class="c-sub"></td>'+
+    '</tr>';
+  }
+  function mobileSub(p){
+    var s=AF.stats(p), v=AF.verdict(p,s);
+    return (s.head?AF.esc(s.head.store):'—')+' · '+(s.head? s.inStockStores+' in stock':'out of stock')+
+      ' · '+AF.esc(AF.agoMinutes(s.lastChecked))+(v?' · '+(v.label==='good'?'good deal':v.label==='high'?'above usual':'usual price'):'');
+  }
+
+  function bindRows(products){
+    [].forEach.call(app.querySelectorAll('tr[data-code]'),function(tr){
+      tr.addEventListener('click',function(){ AF.go('/p/'+encodeURIComponent(tr.getAttribute('data-code'))); });
+    });
+  }
+
+  /* ---------- home ---------- */
+  function home(){
+    var rec=AF.recent(), sv=AF.saved();
+    var cats=AF.CATS.map(function(c){
+      return '<a class="crow" href="#/q/'+encodeURIComponent(c.q)+'"><span class="g">'+AF.glyph(c.glyph,17)+'</span>'+
+        '<b>'+AF.esc(c.name)+'</b><span class="q2">'+AF.esc(c.q)+'</span><span class="ar">→</span></a>';
+    }).join('');
+    app.innerHTML='<div class="wrap">'+
+      '<div class="hero"><h1>Every store, one price board</h1>'+
+      '<p>Type a model once. See what each Egyptian store charges for it today, cheapest first, with the minute each price was checked.</p>'+
+      '<form class="bigq" id="hq"><input id="hqi" placeholder="iphone 15 · غسالة · تكييف كاريير" aria-label="Search" autocomplete="off"><button>Search</button></form></div>'+
+      (rec.length? '<div class="lbl">Recent <a href="#" id="clr">clear</a></div>'+rec.slice(0,4).map(function(q){
+        return '<a class="crow" href="#/q/'+encodeURIComponent(q)+'"><span class="g">'+AF.glyph('clock',16)+'</span><b>'+AF.esc(q)+'</b><span class="ar">→</span></a>';
+      }).join('') : '')+
+      '<div class="lbl">Categories</div>'+cats+
+      (sv.length? '<div class="lbl">Saved <a href="#/saved">all '+sv.length+'</a></div>'+sv.slice(0,4).map(function(x){
+        return '<a class="crow" href="#/p/'+encodeURIComponent(x.code)+'"><span class="g">'+AF.glyph('star',16)+'</span>'+
+          '<b>'+AF.esc(x.name)+'</b><span class="q2">'+AF.egp(x.price)+'</span><span class="ar">→</span></a>';
+      }).join('') : '')+
+      '<div class="note">Nothing on this board is invented or cached from memory: every number is the last price Arkhas Feen read from that store, with its own checked time. If a model has no history yet, the verdict is left blank instead of guessed.</div>'+
+    '</div>';
+    document.getElementById('hq').addEventListener('submit',function(e){
+      e.preventDefault(); var v=document.getElementById('hqi').value.trim();
+      if(v.length<2) return; AF.pushRecent(v); AF.go('/q/'+encodeURIComponent(v));
+    });
+    var c=document.getElementById('clr');
+    if(c) c.addEventListener('click',function(e){e.preventDefault();try{localStorage.removeItem('af-recent-v2')}catch(_){}render();});
+    savedN();
+  }
+
+  /* ---------- search ---------- */
+  var last=null;
+  function search(q){
+    st.query=q;
+    var cat=AF.catFor(q);
+    app.innerHTML='<div class="wrap">'+
+      '<div class="phead"><h1>'+AF.esc(cat.name!=='Results'?cat.name:q)+'</h1>'+
+      '<div class="pmeta" id="cnt">searching…</div></div>'+
+      '<div class="tools"><button class="tg" id="tStock" aria-pressed="true">In stock only</button>'+
+        '<span class="sp"></span><label class="sub" style="color:var(--ink3)">SORT</label>'+
+        '<select id="tSort"><option value="best">Price ↑</option><option value="high">Price ↓</option><option value="stores">Stores ↓</option></select></div>'+
+      '<div id="tbl"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>'+
+      '<div class="note" id="nt"></div></div>';
+
+    document.getElementById('tStock').addEventListener('click',function(){ st.inStockOnly=!st.inStockOnly; this.setAttribute('aria-pressed',st.inStockOnly?'true':'false'); paint(); });
+    document.getElementById('tSort').addEventListener('change',function(){ st.sort=this.value; paint(); });
+
+    function paint(){
+      if(!last) return;
+      var list=(last.products||[]).filter(function(p){ return p.matches_search!==false; });
+      if(st.inStockOnly) list=list.filter(function(p){ return !!AF.stats(p).head; });
+      if(st.sort==='high') list=list.slice().sort(function(a,b){var A=AF.stats(a),B=AF.stats(b);return (B.head?B.head.price_egp:0)-(A.head?A.head.price_egp:0);});
+      if(st.sort==='stores') list=list.slice().sort(function(a,b){return (AF.stats(b).inStockStores)-(AF.stats(a).inStockStores);});
+      document.getElementById('cnt').textContent=list.length+' models · cheapest first · feed '+AF.stamp(last.as_of);
+      var tbl=document.getElementById('tbl');
+      if(!list.length){ tbl.innerHTML='<div class="state"><div class="big">No model matches those filters</div><div>Try a looser search, or switch off “In stock only”.</div></div>'; return; }
+      tbl.innerHTML='<table><thead><tr><th>Model</th><th class="r">Lowest</th><th>Store</th><th class="r">Stock</th><th class="r">Verdict</th><th class="r">Checked</th></tr></thead><tbody>'+
+        list.map(function(p){
+          var s=AF.stats(p);
+          var html=rowHTML(p);
+          return html;
+        }).join('')+'</tbody></table>';
+      [].forEach.call(tbl.querySelectorAll('tbody tr'),function(tr,i){
+        var p=list[i]; if(!p) return;
+        var td=tr.querySelector('.c-sub'); if(td){ td.textContent=mobileSub(p); }
+        tr.addEventListener('click',function(){ AF.go('/p/'+encodeURIComponent(tr.getAttribute('data-code'))); });
+      });
+      document.getElementById('nt').innerHTML='Prices from <a href="'+AF.esc(last.search_url||'https://arkhasfeen.com')+'" target="_blank" rel="noopener">Arkhas Feen</a>. Feed time '+AF.esc(AF.stamp(last.as_of))+
+        '. “Lowest” is Arkhas Feen\'s own cheapest in-stock price — for phones that is the price with the import fee paid.';
+    }
+
+    AF.search(q,10).then(function(j){ last=j; paint(); }).catch(function(e){
+      document.getElementById('tbl').innerHTML='<div class="state"><div class="big">'+AF.esc(e.message)+'</div><div>The board reads Arkhas Feen directly; nothing is shown when it does not answer.</div></div>';
+      document.getElementById('cnt').textContent='';
+    });
+  }
+
+  /* ---------- product ---------- */
+  function product(code){
+    var p=AF.findProduct(code);
+    if(p) return paintProduct(p);
+    AF.search(code,10).then(function(j){
+      var hit=(j.products||[]).filter(function(x){return x.model_code===code||x.name===code;})[0]||(j.products||[])[0];
+      if(!hit){ app.innerHTML='<div class="wrap"><div class="state"><div class="big">That model is not in the feed any more.</div></div></div>'; return; }
+      paintProduct(hit);
+    }).catch(function(e){
+      app.innerHTML='<div class="wrap"><div class="state"><div class="big">'+AF.esc(e.message)+'</div></div></div>';
+    });
+  }
+
+  function paintProduct(p){
+    var s=AF.stats(p), v=AF.verdict(p,s);
+    var head=s.head, isSv=AF.isSaved(p.model_code||p.name);
+    var offers=AF.offers(p).slice().sort(function(a,b){return (a.price_egp||0)-(b.price_egp||0);});
+    var rows=offers.map(function(o){
+      var isHead=head&&o.store===head.store&&o.price_egp===head.price_egp;
+      return '<tr class="offerrow"><td><div class="st">'+AF.esc(o.store)+' '+
+        (isHead?'<span class="pill a">LOWEST TODAY</span> ':'')+
+        (AF.isIn(o)?'<span class="pill g">IN STOCK</span>':'<span class="pill r">OUT</span>')+
+        (o.promo_code?' <span class="pill n">CODE '+AF.esc(o.promo_code)+'</span>':'')+'</div>'+
+        '<div class="ti">'+AF.esc(o.title||'')+'</div></td>'+
+        '<td class="r"><div class="price">'+AF.egp(o.price_egp)+'</div></td>'+
+        '<td class="c-hide r"><div class="sub">'+AF.esc(AF.agoMinutes(o.checked_minutes_ago))+'</div></td>'+
+        '<td class="r"><a class="go" href="'+AF.esc(o.link)+'" target="_blank" rel="noopener">store ↗</a></td></tr>';
+    }).join('');
+
+    app.innerHTML='<div class="wrap">'+
+      '<div class="phead"><h1>'+AF.esc(p.name)+'</h1>'+
+        '<div class="pmeta">'+(p.model_code? AF.esc(p.model_code)+' · ':'')+
+          (head?'lowest '+AF.egp(head.price_egp):'no in-stock price')+
+          ' · '+AF.esc(AF.agoMinutes(s.lastChecked))+' · '+(s.offersShown)+' listings</div></div>'+
+      '<div class="quote">'+
+        '<div class="qc"><div class="k">Lowest today</div><div class="v" style="color:var(--amber)">'+AF.egp(head?head.price_egp:null)+'</div><div class="n">'+(head?AF.esc(head.store):'no store in stock')+'</div></div>'+
+        '<div class="qc"><div class="k">In stock</div><div class="v">'+s.inStockStores+'</div><div class="n">stores in the list</div></div>'+
+        '<div class="qc"><div class="k">Spread to top</div><div class="v">'+(s.spread?AF.egp(s.spread):'—')+'</div><div class="n">'+(s.worst&&head?AF.egp(head.price_egp)+' → '+AF.egp(s.worst.price_egp):'one offer')+'</div></div>'+
+        '<div class="qc"><div class="k">Usual price</div><div class="v">'+(v?AF.egp(v.typical):'—')+'</div><div class="n">'+(v? (v.diff<0?'−'+AF.egp(Math.abs(v.diff))+' vs usual': v.diff>0?'+'+AF.egp(v.diff)+' vs usual':'level with usual')+(v.historyDays?' · '+v.historyDays+'d':'') :'no history yet')+'</div></div>'+
+      '</div>'+
+      (s.cheaperThanHead? '<div class="warn">Cheaper listings exist from '+AF.egp(s.cheaperThanHead.price_egp)+' at '+AF.esc(s.cheaperThanHead.store)+
+        '. Arkhas Feen keeps them out of the lowest price: on phones the listing says the import fee is not paid, so you pay it yourself.</div>':'')+
+      '<div class="cta">'+
+        (head&&s.best? '<a class="btn amber" href="'+AF.esc(s.best.link)+'" target="_blank" rel="noopener">Go to '+AF.esc(head.store)+' ↗</a>':'')+
+        '<a class="btn" href="'+AF.esc(p.page_url||'https://arkhasfeen.com')+'" target="_blank" rel="noopener">Full list on Arkhas Feen</a>'+
+        '<button class="btn" id="svb">'+(isSv?'★ saved':'☆ save')+'</button></div>'+
+      '<div class="lbl">Every listing <span style="letter-spacing:0;text-transform:none;color:var(--ink3)">'+offers.length+'</span></div>'+
+      '<table><thead><tr><th>Store</th><th class="r">Price</th><th class="r">Checked</th><th class="r"></th></tr></thead><tbody>'+rows+'</tbody></table>'+
+      '<div class="note">Amazon.eg is not in the feed and Carrefour Egypt and noon block automated reading, so a cheaper price may exist there — <a href="'+AF.esc(p.page_url||'https://arkhasfeen.com')+'" target="_blank" rel="noopener">the Arkhas Feen page</a> is the full record.</div>'+
+    '</div>';
+    document.getElementById('svb').addEventListener('click',function(){ var n=AF.toggleSaved(p); this.textContent=n?'★ saved':'☆ save'; savedN(); });
+    savedN();
+    window.scrollTo(0,0);
+  }
+
+  function savedView(){
+    var sv=AF.saved();
+    app.innerHTML='<div class="wrap"><div class="phead"><h1>Saved</h1><div class="pmeta">kept in this browser only</div></div>'+
+      '<div class="lbl">'+sv.length+' item'+(sv.length===1?'':'s')+'</div>'+
+      (sv.length? sv.map(function(x){
+        return '<a class="crow" href="#/p/'+encodeURIComponent(x.code)+'"><span class="g">'+AF.glyph('star',16)+'</span>'+
+          '<b>'+AF.esc(x.name)+'</b><span class="q2">'+AF.egp(x.price)+(x.store?' · '+AF.esc(x.store):'')+'</span><span class="ar">→</span></a>';
+      }).join('') : '<div class="state"><div class="big">Nothing saved</div><div>Open a model and tap ☆ save.</div></div>')+
+      '<div class="note">Saved prices are a snapshot from the moment you saved the item. Open it to see today\'s price.</div></div>';
+    savedN();
+  }
+
+  function render(){
+    var r=AF.route();
+    var qi=document.getElementById('qInput');
+    if(r.view==='search'&&qi) qi.value=r.q;
+    if(r.view==='home') home();
+    else if(r.view==='search') search(r.q);
+    else if(r.view==='product') product(r.code);
+    else if(r.view==='saved') savedView();
+    else home();
+  }
+  window.AF_RENDER=render;
+  render(); savedN();
+})();
+</script>
+</body>
+</html>
