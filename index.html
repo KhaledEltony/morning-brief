@@ -1389,8 +1389,8 @@ html[data-ts] .livelink{font-size:calc(12px * var(--ts))}
   }
   /* ---------- مصادر مفيدة: تقرير المصادر المجرّبة ---------- */
   var SRC = {
-    verified: "31/12/2026 · 9:38 م",
-    tested: 27, kept: 14, dropped: 13,
+    verified: "1/1/2027 · 5:17 م",
+    tested: 50, kept: 25, dropped: 25,
     groups: [
       {name:"مخازن وشحن", items:[
         {n:"Strait of Hormuz Ship Monitor", free:true,
@@ -1447,6 +1447,58 @@ html[data-ts] .livelink{font-size:calc(12px * var(--ts))}
          u:"لاصق المخزن لما تطبعه بمقاس كبير.",
          l:"https://orcascan.com/guides/free-barcode-image-api-0e4a4fa6"}
       ]},
+      {name:"سينما", note:"مواعيد العرض في مصر وبغداد ملهاش مصدر مجاني بدون مفتاح، بنجيبها من elcinema. والإيرادات مفيش لها API مجاني، بس موجودة مكتوبة جوه مقال ويكيبيديا.", items:[
+        {n:"Wikipedia (عربي)", free:true,
+         w:"بحث واستخراج نص مقالات الأفلام بالعربي: القصة، المخرج، الإيرادات، تاريخ العرض.",
+         u:"صفحة السينما: تفاصيل الفيلم وإيراده من غير ما نكتبها بإيدينا.",
+         l:"https://www.mediawiki.org/wiki/API:Main_page"},
+        {n:"Galaxy Movies", free:true,
+         w:"الجديد واللي خارج من نتفليكس وأمازون وغيرهم، بتاريخ لكل عنوان.",
+         u:"قسم السينما: إيه اللي نزل أو هينزل على المنصات.",
+         l:"https://galaxymovies.app/api/streaming-changes?provider=netflix"}
+      ]},
+      {name:"ألعاب", items:[
+        {n:"CheapShark", free:true,
+         w:"أرخص سعر للعبة على المتاجر الرسمية، والتخفيضات الحالية والتاريخية.",
+         u:"قسم الألعاب: تعرف السعر الحقيقي قبل ما تشتري.",
+         l:"https://www.cheapshark.com/api"},
+        {n:"Steam", free:true,
+         w:"بيانات اللعبة وسعرها وتاريخ إصدارها وتقييمها من متجر Steam.",
+         u:"قسم الألعاب: تفاصيل أي لعبة بسعرها بالدولار.",
+         l:"https://store.steampowered.com/api/appdetails"},
+        {n:"GamerPower", free:true,
+         w:"ألعاب مجانية وهدايا لحظة بلحظة، بقيمة كل عرض ومدة توفره.",
+         u:"قسم الألعاب: تلحق الألعاب المجانية قبل ما تخلص.",
+         l:"https://www.gamerpower.com/api-read"}
+      ]},
+      {name:"صحة عامة", note:"مفيش API مجاني لموقع WHO أو NIH بشكل مباشر (DailyMed اللي في القائمة مش بيفتح). اللي تحت بيانات رسمية أمريكية (FDA وNIH) ومفتوحة بدون مفتاح.", items:[
+        {n:"openFDA", free:true,
+         w:"نشرة الدواء وتحذيراته واستدعاءاته من إدارة الغذاء والدواء الأمريكية.",
+         u:"قسم الصحة: أي دواء بتستخدمه، تحذيراته واستدعاءاته الرسمية.",
+         l:"https://open.fda.gov"},
+        {n:"RxNorm (NIH)", free:true,
+         w:"الأسماء والجرعات الرسمية للأدوية، ومنها تعرف الاسم العلمي لأي دواء تجاري.",
+         u:"قسم الصحة: تتأكد من اسم الدواء وجرعته قبل ما تدور عليه.",
+         l:"https://lhncbc.nlm.nih.gov/RxNav/APIs/RxNormAPIs.html"},
+        {n:"Open Food Facts", free:true,
+         w:"السكر والأملاح والدهون لكل منتج بالباركود، لكل 100 جرام.",
+         u:"قسم الصحة وسجل الأصناف: تقرا اللي جوه المنتج قبل ما تشتريه.",
+         l:"https://world.openfoodfacts.org/data"}
+      ]},
+      {name:"موسيقى", items:[
+        {n:"Deezer", free:true,
+         w:"بحث الأغاني والفنانين والألبومات، ومع كل أغنية مقطع 30 ثانية.",
+         u:"شريط الموسيقى في البورتال: تشغيل حقيقي مش أسامي بس.",
+         l:"https://api.deezer.com"},
+        {n:"iTunes Search", free:true,
+         w:"نفس الفكرة من آبل: أغاني وألبومات وفنانين، ومقطع تجربة لكل أغنية.",
+         u:"شريط الموسيقى: مصدر تاني لو Deezer وقع.",
+         l:"https://itunes.apple.com/search"},
+        {n:"Lyrics.ovh", free:true,
+         w:"كلمات الأغنية بالعربي والإنجليزي بمجرد اسم الفنان والأغنية.",
+         u:"شريط الموسيقى: الكلمات جنب الأغنية.",
+         l:"https://lyricsovh.docs.apiary.io"}
+      ]},
       {name:"أدوات مساعدة", items:[
         {n:"World Time & Weather", free:true,
          w:"وقت المدينة والمنطقة الزمنية والتوقيت الصيفي وطقسها في JSON واحد.",
@@ -1475,8 +1527,8 @@ html[data-ts] .livelink{font-size:calc(12px * var(--ts))}
        d:"Open-Meteo للطقس وOpen-Meteo Air Quality لجودة الهوا."},
       {name:"الأسهم", ok:false,
        d:"مفيش مصدر أسعار أسهم مجاني بدون مفتاح في القائمة، اللي موجود كريبتو أو مؤشرات مزاج. الطريقة الحالية زي ما هي."},
-      {name:"السينما", ok:false,
-       d:"مفيش. TMDB بمفتاح، وإحنا بنجيب الأفلام من elcinema."},
+      {name:"السينما", ok:true,
+       d:"Wikipedia (عربي) لكلام الفيلم وإيراده، وGalaxy Movies للمنصات. مواعيد العرض لسه من elcinema."},
       {name:"حركة المخازن", ok:true,
        d:"Hormuz وcaldays وk7labs وGeraCode أو Orca للليبل وProductGuru للباركود."}
     ]
@@ -1492,7 +1544,7 @@ html[data-ts] .livelink{font-size:calc(12px * var(--ts))}
   function renderSourcesTab(){
     var box = document.getElementById("ideasList"); if(!box) return;
     var h = '<div class="srchead"><b>' + SRC.kept + ' مصدر شغال من ' + SRC.tested + ' اتجرّبوا النهاردة</b>' +
-      '<span>الـ' + SRC.dropped + ' اللي اتشالوا مش شغالين فعلًا: واحد بقى بمفتاح، واحد متوقف، واحد محجوب، والباقي مفيش له endpoint أو مفيش بيانات للعراق. كل مصدر تحت اتجرّب بطلب حقيقي ' + esc(SRC.verified) + '.</span></div>';
+      '<span>الـ' + SRC.dropped + ' اللي اتشالوا: بقى بمفتاح، أو متوقف، أو محجوب، أو مفيش له endpoint، أو مفيش بيانات لبلدنا. كل مصدر تحت اتجرّب بطلب حقيقي ' + esc(SRC.verified) + '.</span></div>';
     h += '<div class="srclens">١ · حسب شغلنا <em>(' + SRC.kept + ')</em></div>';
     h += SRC.groups.map(function(g){
       var body = g.items.length ? g.items.map(srcRow).join('') : '';
