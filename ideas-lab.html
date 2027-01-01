@@ -73,6 +73,28 @@ button{cursor:pointer;border:0;-webkit-tap-highlight-color:transparent}
 .out .head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12px;font-weight:800;margin-bottom:8px}
 .out pre{margin:0;background:var(--fill);border-radius:12px;padding:11px 12px;font-size:11.5px;line-height:1.6;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-word;max-height:320px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .out .err{background:rgba(255,69,58,.12);border:1px solid rgba(255,69,58,.3);border-radius:12px;padding:11px 12px;font-size:12.5px;line-height:1.8;color:var(--red);font-weight:700}
+.rc{background:var(--fill);border-radius:15px;padding:14px 15px;margin-top:12px}
+.rc h4{margin:0 0 8px;font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:.2px}
+.rc .big{font-size:15.5px;line-height:2;font-weight:700}
+.rc .sub{font-size:12px;color:var(--muted);margin-top:9px;font-weight:700;line-height:1.8}
+.rc .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.rc .kv{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--sep);font-size:13.5px}
+.rc .kv:last-of-type{border-bottom:0}
+.rc .kv b{font-weight:800;white-space:nowrap}
+.rc .kv span{color:var(--label);font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc img{max-width:100%;max-height:260px;border-radius:13px;display:block;margin-top:11px}
+.rc .link{display:inline-block;margin-top:11px;font-size:12.5px;font-weight:800;color:var(--blue);text-decoration:none}
+.rc pre{margin:9px 0 0;background:var(--card);border-radius:11px;padding:10px 11px;font-size:11px;line-height:1.6;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-word;max-height:240px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.pill{display:inline-block;font-size:11.5px;font-weight:800;border-radius:99px;padding:6px 11px;background:rgba(48,209,88,.16);color:var(--green)}
+.pill.warn{background:rgba(255,159,10,.16);color:var(--amber)}
+.pill.bad{background:rgba(255,69,58,.14);color:var(--red)}
+.note1{font-size:13.5px;line-height:1.95;font-weight:700}
+.note1.warn{color:var(--amber)}.note1.bad{color:var(--red)}
+.loading{font-size:13px;color:var(--muted);font-weight:700;padding:6px 0}
+.ctlrow2{display:flex;gap:8px;flex-wrap:wrap}
+.ctlrow2 button{background:linear-gradient(135deg,var(--gradA),var(--gradB));color:#fff;border-radius:13px;padding:13px 18px;font-size:14px;font-weight:800}
+.ctlrow2 input{flex:1;min-width:180px;background:var(--fill);border:1px solid var(--sep);border-radius:13px;padding:12px 13px;font-size:13.5px}
+.tryhint{font-size:12.5px;color:var(--muted);line-height:1.85;margin:0 0 11px}
 details.more{margin-top:12px;border-top:1px solid var(--sep);padding-top:11px}
 details.more summary{cursor:pointer;font-size:12.5px;font-weight:800;color:var(--muted)}
 .ep{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
@@ -147,17 +169,16 @@ document.documentElement.setAttribute('data-theme',d?'dark':'light')})();
     </div>
 
     <div class="card">
-      <h3>التجربة</h3>
-      <p class="hint" id="tryWhy">—</p>
-      <button class="trybtn" id="tryBtn" type="button">جرّب</button>
-      <div class="out" id="tryOut"></div>
+      <h3>جرّب الفكرة</h3>
+      <div id="tryCtl"></div>
+      <div id="tryOut"></div>
       <details class="more">
-        <summary>أو جرّب إندبوينت بنفسك</summary>
+        <summary>للمتقدمين: جرّب إندبوينت بنفسك</summary>
         <div class="ep">
           <input id="epUrl" type="url" placeholder="https://..." autocomplete="off" spellcheck="false">
           <button id="epGo" type="button">شغّل</button>
         </div>
-        <p class="hint">الصق رابط الإندبوينت من صفحة توثيق الـAPI. الطلب بيتبعت من متصفحك للسيرفر ده مباشرة.</p>
+        <p class="hint">الصق رابط إندبوينت من صفحة توثيق الـAPI. الطلب بيتبعت من متصفحك للسيرفر ده مباشرة، والرد بيظهر زي ما هو.</p>
       </details>
     </div>
 
@@ -361,6 +382,278 @@ function toast(t){var e=$('toast');e.textContent=t;e.className='on';clearTimeout
 /* ---------- شاشة الفكرة ---------- */
 var CUR=null;
 
+function msgCard(txt,cls){var d=el('div','rc');d.appendChild(el('div','note1'+(cls?' '+cls:''),txt));return d}
+function pill(t,cls){return el('span','pill'+(cls?' '+cls:''),t)}
+function money(n){return Math.round(n).toLocaleString('en-US')+' ج.م'}
+function busy(out){out.textContent='';out.appendChild(el('div','loading','لحظة…'))}
+function failOut(out,txt){out.textContent='';out.appendChild(msgCard(txt||'الخدمة مش بترد دلوقتي — جرّب تاني بعد شوية.','warn'))}
+
+/* شكل النتيجة للعناصر اللي محتاجة مفتاح — مكتوب بالعربي عشان يعرف هي هتديه إيه */
+var KEY_EXAMPLE={
+ 'tastedive.com':'تكتب اسم فيلم أو مغنّي، ويرجعلك 5 ترشيحات مشابهة بأسمائها ونوعها وسبب الترشيح.',
+ 'gnews.io':'أخبار بكلمة بحث: عنوان الخبر + المصدر + وقت النشر + اللينك.',
+ 'currentsapi.services':'قايمة أخبار حديثة: العنوان والمصدر والتاريخ واللينك، بلغات كتير.',
+ 'mediastack.com':'أخبار من آلاف المصادر: عنوان + مصدر + وقت + لينك، حسب كلمة أو بلد.',
+ 'the-one-api.dev':'بيانات سيد الخواتم: الكتب والفصول، الشخصيات، الأفلام، والاقتباسات.',
+ 'carspecsapi.com':'مواصفات عربية: الماركة والموديل والموتور والقوة وسنة الصنع والفئة.',
+ 'transcriptdock.com':'تفريغ فيديو يوتيوب أو تيك توك أو إنستجرام: النص كامل + توقيت كل جملة.',
+ 'bulktranscripts.co':'تفريغ قناة يوتيوب أو قايمة تشغيل كاملة: نص كل فيديو مع التوقيت.',
+ 'thecocktaildb.com':'اسم مشروب، مقاديره، وطريقة تحضيره خطوة خطوة.',
+ 'themealdb.com':'اسم أكلة، مقاديرها، وخطوات عملها، مع صورة.',
+ 'weatherapi.com':'درجة الحرارة والجو المتوقع في مدينة لأيام قدام.',
+ 'newsapi.org':'عناوين أخبار حسب كلمة أو مصدر، مع وقت النشر واللينك.'
+};
+var KEY_EXAMPLE_DEFAULT='بيانات من الخدمة في شكل قايمة أو كارت (حسب الـAPI). عشان تجربها فعليًا محتاج تسجّل وتاخد مفتاح، وبعدها الصفحة دي تقدر تجيب نتايج حقيقية.';
+var NAME_NOTE={
+ 'upscayl':'دي مش API — دي برنامج مجاني بتنزّله على الكمبيوتر وبيكبّر الصور ويوضّحها. مفيهاش تجربة من المتصفح.'
+};
+
+var QUOTES={
+ 'catfact.ninja':{ep:'https://catfact.ninja/fact',label:'معلومة عن القطط',pick:function(j){return j.fact}},
+ 'icanhazdadjoke.com':{ep:'https://icanhazdadjoke.com/',label:'نكتة',pick:function(j){return j.joke}},
+ 'adviceslip.com':{ep:'https://api.adviceslip.com/advice',label:'نصيحة',pick:function(j){return j.slip&&j.slip.advice}},
+ 'kanye.rest':{ep:'https://api.kanye.rest/',label:'اقتباس',pick:function(j){return j.quote}},
+ 'api.chucknorris.io':{ep:'https://api.chucknorris.io/jokes/random',label:'نكتة',pick:function(j){return j.value}},
+ 'v2.jokeapi.dev':{ep:'https://v2.jokeapi.dev/joke/Any?type=single',label:'نكتة',pick:function(j){return j.joke}}
+};
+
+/* --- مولّدات النتيجة: كل واحدة بترسم كارت مفهوم --- */
+var HADITH_BOOKS=[['sahih-al-bukhari',7000],['sahih-muslim',7000],['sunan-abi-dawud',5200],['jami-al-tirmidhi',3900],['sunan-al-nasai',5700],['sunan-ibn-majah',4300],['musnad-ahmad',27000],['al-muwatta',1800],['sabil-al-rashad',4000]];
+function showHadith(out){
+ busy(out);
+ var tries=0;
+ (function go(){
+  var bk=HADITH_BOOKS[Math.floor(Math.random()*HADITH_BOOKS.length)];
+  var num=1+Math.floor(Math.random()*bk[1]);
+  fetch('https://bayan.alwa7i.com/api/hadith/'+bk[0]+'?number='+num).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+   out.textContent='';
+   var d=el('div','rc');
+   d.appendChild(el('h4','',(j.bookTitle||'')+(j.number!=null?' — حديث رقم '+j.number:'')));
+   d.appendChild(el('div','big','«'+(j.text||j.fullText||'')+'»'));
+   var m=el('div','meta');
+   if(j.grade&&j.grade.label)m.appendChild(pill(j.grade.label));
+   if(j.grade&&j.grade.basis)m.appendChild(pill(j.grade.basis,'warn'));
+   d.appendChild(m);
+   if(j.citation)d.appendChild(el('div','sub',j.citation));
+   if(j.chapter)d.appendChild(el('div','sub',j.chapter));
+   var a=el('a','link','افتح الحديث على موقع البيان');a.href='https://bayan.alwa7i.com/hadith/'+(j.book||'')+'/'+(j.seq||'');a.target='_blank';a.rel='noopener noreferrer';d.appendChild(a);
+   if(j.chain){var dt=el('details','more');dt.appendChild(el('summary','','السند'));dt.appendChild(el('div','sub',j.chain));d.appendChild(dt)}
+   out.appendChild(d);
+  }).catch(function(){ if(++tries<4) go(); else failOut(out,'معرفتش أجيب حديث دلوقتي — جرّب تاني.') });
+ })();
+}
+function showPrices(out,q){
+ busy(out);
+ fetch('https://arkhasfeen.com/api/v1/search?limit=3&q='+encodeURIComponent(q)).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+  out.textContent='';
+  var ps=(j.products||[]).filter(function(p){return p.matches_search!==false});
+  if(!ps.length)ps=j.products||[];
+  if(!ps.length){out.appendChild(msgCard('مفيش نتايج للاسم ده. جرّب اسم تاني زي «iPhone 15» أو «تكييف شارب».','warn'));return}
+  ps.slice(0,3).forEach(function(p){
+   var d=el('div','rc');
+   d.appendChild(el('h4','',p.matches_search===false?'منتج قريب من اللي كتبته':'المنتج'));
+   d.appendChild(el('div','big',p.name||''));
+   if(p.cheapest_in_stock&&p.cheapest_in_stock.price_egp!=null){
+    var kv=el('div','kv');kv.appendChild(el('span','','أرخص سعر'));kv.appendChild(el('b','',money(p.cheapest_in_stock.price_egp)));d.appendChild(kv);
+    d.appendChild(el('div','sub','في '+(p.cheapest_in_stock.store||'')+(p.store_count?' · متاح في '+p.store_count+' متجر':'')));
+   }
+   (p.offers||[]).slice(0,4).forEach(function(o){
+    var kv=el('div','kv');kv.appendChild(el('span','',(o.store||'')+(o.in_stock===false?' (مش متوفر)':'')));kv.appendChild(el('b','',money(o.price_egp)));d.appendChild(kv);
+   });
+   if(p.page_url){var a=el('a','link','افتح المنتج على أرخص فين');a.href=p.page_url;a.target='_blank';a.rel='noopener noreferrer';d.appendChild(a)}
+   out.appendChild(d);
+  });
+  out.appendChild(el('div','sub','الأسعار من أرخص فين (arkhasfeen.com) وبتتحدّث كل شوية.'));
+ }).catch(function(){failOut(out,'أرخص فين مش بيرد من المتصفح دلوقتي — جرّب تاني.')});
+}
+function showFact(out){
+ busy(out);
+ fetch('https://uselessfacts.jsph.pl/api/v2/facts/random').then(function(r){return r.json()}).then(function(j){
+  var en=j.text||'';
+  return fetch('https://api.mymemory.translated.net/get?langpair=en%7Car&q='+encodeURIComponent(en)).then(function(r){return r.json()}).then(function(t){
+   var ar=t&&t.responseData&&t.responseData.translatedText;
+   if(ar&&/MYMEMORY WARNING/i.test(ar))ar='';
+   out.textContent='';
+   var d=el('div','rc');
+   d.appendChild(el('h4','','معلومة غريبة'));
+   d.appendChild(el('div','big',ar||en));
+   if(ar)d.appendChild(el('div','sub','الأصل: '+en));
+   d.appendChild(el('div','sub','الترجمة آلية · المصدر '+(j.source||'uselessfacts')));
+   out.appendChild(d);
+  }).catch(function(){
+   out.textContent='';
+   var d=el('div','rc');d.appendChild(el('h4','','معلومة غريبة'));d.appendChild(el('div','big',en));d.appendChild(el('div','sub','المعلومة بالإنجليزي — الترجمة مش شغالة دلوقتي.'));out.appendChild(d);
+  });
+ }).catch(function(){failOut(out,'الخدمة مش بترد دلوقتي — جرّب تاني.')});
+}
+function showQuote(out,ep,pick,label){
+ busy(out);
+ fetch(ep,{headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+  var v=pick(j); out.textContent='';
+  if(!v){out.appendChild(msgCard('الخدمة ردت بس مفيش نص أظهره.','warn'));return}
+  var d=el('div','rc');d.appendChild(el('h4','',label));d.appendChild(el('div','big',v));out.appendChild(d);
+ }).catch(function(){failOut(out)});
+}
+function showImage(out,ep,pick,title){
+ busy(out);
+ fetch(ep,{headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+  var u=pick(j); out.textContent='';
+  if(!u){out.appendChild(msgCard('مفيش صورة في الرد.','warn'));return}
+  var d=el('div','rc');d.appendChild(el('h4','',title));var im=el('img');im.src=u;im.alt=title;d.appendChild(im);out.appendChild(d);
+ }).catch(function(){failOut(out)});
+}
+function showWeather(out){
+ busy(out);
+ fetch('https://api.open-meteo.com/v1/forecast?latitude=33.31&longitude=44.36&current=temperature_2m,wind_speed_10m,relative_humidity_2m').then(function(r){return r.json()}).then(function(j){
+  var c=j.current||{}; out.textContent='';
+  var d=el('div','rc');d.appendChild(el('h4','','الجو في بغداد دلوقتي'));
+  d.appendChild(el('div','big',(c.temperature_2m!=null?c.temperature_2m+'°':'—')));
+  var kv=el('div','kv');kv.appendChild(el('span','','الريح'));kv.appendChild(el('b','',(c.wind_speed_10m!=null?c.wind_speed_10m+' كم/س':'—')));d.appendChild(kv);
+  var k2=el('div','kv');k2.appendChild(el('span','','الرطوبة'));k2.appendChild(el('b','',(c.relative_humidity_2m!=null?c.relative_humidity_2m+'%':'—')));d.appendChild(k2);
+  d.appendChild(el('div','sub','من Open-Meteo — بيانات حيّة دلوقتي.'));
+  out.appendChild(d);
+ }).catch(function(){failOut(out)});
+}
+function showFx(out){
+ busy(out);
+ fetch('https://api.frankfurter.dev/v1/latest?base=USD').then(function(r){return r.json()}).then(function(j){
+  out.textContent='';var r=j.rates||{};
+  var d=el('div','rc');d.appendChild(el('h4','','سعر الدولار النهاردة ('+(j.date||'')+')'));
+  [['EGP','الجنيه المصري'],['IQD','الدينار العراقي'],['EUR','اليورو'],['GBP','الجنيه الإسترليني'],['SAR','الريال السعودي']].forEach(function(x){
+   if(r[x[0]]==null)return;var kv=el('div','kv');kv.appendChild(el('span','',x[1]+' ('+x[0]+')'));kv.appendChild(el('b','',String(r[x[0]])));d.appendChild(kv);
+  });
+  d.appendChild(el('div','sub','1 دولار = الأرقام اللي فوق · من Frankfurter (بيانات البنك المركزي الأوروبي).'));
+  out.appendChild(d);
+ }).catch(function(){failOut(out)});
+}
+function showCoin(out){
+ busy(out);
+ fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd,egp').then(function(r){return r.json()}).then(function(j){
+  out.textContent='';
+  var d=el('div','rc');d.appendChild(el('h4','','العملات الرقمية دلوقتي'));
+  [['bitcoin','بيتكوين'],['ethereum','إيثيريوم']].forEach(function(x){
+   var o=j[x[0]]||{};
+   if(o.usd==null)return;
+   var kv=el('div','kv');kv.appendChild(el('span','',x[1]));kv.appendChild(el('b','',Math.round(o.usd).toLocaleString('en-US')+' دولار'));d.appendChild(kv);
+   if(o.egp!=null){var k2=el('div','kv');k2.appendChild(el('span','','بالجنيه'));k2.appendChild(el('b','',Math.round(o.egp).toLocaleString('en-US')+' ج.م'));d.appendChild(k2)}
+  });
+  d.appendChild(el('div','sub','من CoinGecko.'));
+  out.appendChild(d);
+ }).catch(function(){failOut(out)});
+}
+function showHolidays(out){
+ busy(out);
+ fetch('https://date.nager.at/api/v3/PublicHolidays/2027/EG').then(function(r){return r.json()}).then(function(j){
+  out.textContent='';if(!Array.isArray(j)||!j.length){out.appendChild(msgCard('مفيش أجازات ظاهرة.','warn'));return}
+  var d=el('div','rc');d.appendChild(el('h4','','أجازات مصر الرسمية 2027'));
+  j.slice(0,7).forEach(function(h){
+   var kv=el('div','kv');kv.appendChild(el('span','',h.date));kv.appendChild(el('b','',h.localName||h.name||''));d.appendChild(kv);
+  });
+  d.appendChild(el('div','sub','من Nager.Date.'));
+  out.appendChild(d);
+ }).catch(function(){failOut(out)});
+}
+function showAyah(out){
+ busy(out);
+ var s=1+Math.floor(Math.random()*114);
+ fetch('https://api.alquran.cloud/v1/surah/'+s+'/ar.alafasy').then(function(r){return r.json()}).then(function(j){
+  var d0=j&&j.data; if(!d0||!d0.ayahs||!d0.ayahs.length)throw 0;
+  var a=d0.ayahs[Math.floor(Math.random()*Math.min(d0.ayahs.length,20))];
+  out.textContent='';
+  var d=el('div','rc');d.appendChild(el('h4','',(d0.name||'')+' — الآية '+a.numberInSurah));
+  d.appendChild(el('div','big','«'+a.text+'»'));
+  d.appendChild(el('div','sub','من Quran Cloud · النص من Tanzil.'));
+  out.appendChild(d);
+ }).catch(function(){failOut(out)});
+}
+function showPoke(out){
+ busy(out);
+ var ids=[25,1,4,7,39,133,143,150];var id=ids[Math.floor(Math.random()*ids.length)];
+ fetch('https://pokeapi.co/api/v2/pokemon/'+id).then(function(r){return r.json()}).then(function(j){
+  out.textContent='';
+  var d=el('div','rc');d.appendChild(el('h4','','بوكيمون'));
+  d.appendChild(el('div','big',j.name));
+  var sp=j.sprites||{};var u=sp.front_default||(sp.other&&sp.other['official-artwork']&&sp.other['official-artwork'].front_default);
+  if(u){var im=el('img');im.src=u;im.alt=j.name;d.appendChild(im)}
+  d.appendChild(el('div','sub','الطول '+(j.height/10)+' م · الوزن '+(j.weight/10)+' كجم'));
+  out.appendChild(d);
+ }).catch(function(){failOut(out)});
+}
+function showGeneric(out,ep){
+ busy(out);
+ fetch(ep,{headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+  out.textContent='';
+  var d=el('div','rc');
+  d.appendChild(el('h4','','الخدمة ردّت فعلًا'));
+  var rows=[];
+  function add(k,v){if(rows.length<4&&v!=null&&v!==''&&typeof v!=='object')rows.push([k,String(v).slice(0,90)])}
+  if(Array.isArray(j)){d.appendChild(el('div','big','رجّعت '+j.length+' عنصر'));var f=j[0];if(f&&typeof f==='object'){Object.keys(f).forEach(function(k){add(k,f[k])})}else if(f!=null)add('أول عنصر',f)}
+  else if(j&&typeof j==='object'){d.appendChild(el('div','big','ردّت ببيانات شغالة'));Object.keys(j).forEach(function(k){add(k,j[k])})}
+  else d.appendChild(el('div','big',String(j)));
+  rows.forEach(function(r){var kv=el('div','kv');kv.appendChild(el('span','',r[0]));kv.appendChild(el('b','',r[1]));d.appendChild(kv)});
+  d.appendChild(el('div','sub','ده ملخص بشري لأول حقول في الرد. التفاصيل الكاملة في «للمتقدمين» تحت.'));
+  out.appendChild(d);
+ }).catch(function(){failOut(out,'الخدمة مش بترد من المتصفح — يا إما CORS مقفول يا إما مش شغالة.')});
+}
+
+/* --- يختار التجربة المناسبة للعنصر --- */
+function trialFor(it){
+ var h=host(it.url||''), nm=(it.name||'').toLowerCase();
+ if(!it.known){
+  if(NAME_NOTE[nm])return {kind:'note',text:NAME_NOTE[nm]};
+  return {kind:'blocked',text:'العنصر ده مش من قايمة Public APIs اللي الصفحة بتقرا منها، فمعرفش تفاصيله ولا نوع المصادقة. لو عندك رابط إندبوينت جرّبه من «للمتقدمين» تحت.'};
+ }
+ var g=group(it.auth);
+ if(g!=='no')return {kind:'key',example:KEY_EXAMPLE[h]||KEY_EXAMPLE_DEFAULT,oauth:(g==='oauth')};
+ if(h==='bayan.alwa7i.com')return {kind:'action',label:'وريني حديث',again:'حديث تاني',run:showHadith};
+ if(h==='arkhasfeen.com')return {kind:'input',placeholder:'اكتب اسم موبايل أو جهاز… مثال: iPhone 15',label:'دوّر على الأسعار',run:showPrices};
+ if(h==='uselessfacts.jsph.pl')return {kind:'action',label:'معلومة غريبة',again:'واحدة تانية',run:showFact};
+ if(h==='excuser.herokuapp.com')return {kind:'blocked',text:'الخدمة دي واقفة خلاص — سيرفرها مش بيرد من زمان (كانت مجانية على Heroku واتقفلت). مش هينفع تجربها.'};
+ if(h==='content.mofeed.org')return {kind:'blocked',text:'السيرفر بيرفض الطلبات اللي جاية من المتصفح، فالتجربة من هنا مش ممكنة — الـAPI نفسها شغالة لو استخدمتها من سيرفر.'};
+ if(h==='openwhyd.org')return {kind:'blocked',text:'الموقع مش بيسمح للمتصفح يطلب بياناته من صفحة تانية، فالتجربة من هنا مش ممكنة.'};
+ var q=QUOTES[h];
+ if(q)return {kind:'action',label:q.label,again:'واحدة تانية',run:function(o){showQuote(o,q.ep,q.pick,q.label)}};
+ if(h==='dog.ceo')return {kind:'action',label:'صورة كلب',again:'كلب تاني',run:function(o){showImage(o,'https://dog.ceo/api/breeds/image/random',function(j){return j.message},'كلب عشوائي')}};
+ if(h==='random.dog')return {kind:'action',label:'صورة كلب',again:'كلب تاني',run:function(o){showImage(o,'https://random.dog/woof.json',function(j){return j.url},'كلب عشوائي')}};
+ if(h==='open-meteo.com')return {kind:'action',label:'الجو في بغداد',again:'حدّث',run:showWeather};
+ if(h==='frankfurter.dev')return {kind:'action',label:'أسعار العملات',again:'حدّث',run:showFx};
+ if(h==='coingecko.com')return {kind:'action',label:'العملات الرقمية',again:'حدّث',run:showCoin};
+ if(h==='date.nager.at')return {kind:'action',label:'أجازات مصر',again:'حدّث',run:showHolidays};
+ if(h==='alquran.cloud')return {kind:'action',label:'آية',again:'آية تانية',run:showAyah};
+ if(h==='pokeapi.co')return {kind:'action',label:'بوكيمون',again:'واحد تاني',run:showPoke};
+ var ep=endpointFor(it);
+ if(ep)return {kind:'action',label:'وريني مثال',again:'مثال تاني',run:function(o){showGeneric(o,ep)}};
+ return {kind:'none',text:'مفيش مثال جاهز للعنصر ده، بس تقدر تجربه من «للمتقدمين» تحت لو عندك رابط إندبوينت.'};
+}
+
+function renderTrial(it){
+ var T=$('tryCtl'), O=$('tryOut'); T.textContent=''; O.textContent='';
+ var t=trialFor(it);
+ if(t.kind==='key'){
+  var d=el('div','rc');
+  d.appendChild(el('h4','',t.oauth?'محتاج تسجيل دخول (OAuth)':'محتاج تسجيل ومفتاح'));
+  d.appendChild(el('div','note1','الـAPI دي مش هتشتغل من غير '+(t.oauth?'تسجيل دخول بحساب':'مفتاح (API key)')+'. عشان كده مفيش زرار تجربة هنا — وده مش عيب في الصفحة.'));
+  d.appendChild(el('div','sub','شكل النتيجة اللي هتطلع منها: '+t.example));
+  T.appendChild(d); return;
+ }
+ if(t.kind==='blocked'||t.kind==='note'||t.kind==='none'){ T.appendChild(msgCard(t.text,'warn')); return; }
+ if(t.kind==='input'){
+  var row=el('div','ctlrow2');
+  var inp=el('input'); inp.type='text'; inp.placeholder=t.placeholder||'';
+  var b=el('button','',t.label); b.type='button';
+  var go=function(){var q=(inp.value||'').trim(); if(q.length<2){inp.focus();toast('اكتب اسم المنتج الأول');return} t.run(O,q)};
+  b.onclick=go; inp.onkeydown=function(e){if(e.key==='Enter')go()};
+  row.appendChild(inp); row.appendChild(b); T.appendChild(row);
+  T.appendChild(el('p','tryhint','دي تجربة حقيقية: الاسم اللي بتكتبه بيروح لخدمة «أرخص فين» وترجع أسعار المتاجر المصرية دلوقتي.'));
+  return;
+ }
+ var row2=el('div','ctlrow2');
+ var b2=el('button','',t.label); b2.type='button';
+ b2.onclick=function(){ if(t.again)b2.textContent=t.again; t.run(O) };
+ row2.appendChild(b2); T.appendChild(row2);
+ T.appendChild(el('p','tryhint','زرار واحد: بيطلب البيانات الحقيقية من الخدمة ويوريك النتيجة بشكل مفهوم — مش كود.'));
+}
+
 function openItem(p){
  var it=itemFromPin(p); CUR=it;
  $('viewList').hidden=true; $('viewItem').hidden=false;
@@ -374,10 +667,10 @@ function openItem(p){
   if(it.https)B.appendChild(el('span','badge'+(it.https==='Yes'?' ok':' bad'),'HTTPS '+(it.https==='Yes'?'✓':'✗')));
   if(it.transport)B.appendChild(el('span','badge',it.transport));
  } else {
-  B.appendChild(el('span','badge','مش موجود في قائمة Public APIs'));
+  B.appendChild(el('span','badge','مش موجود في قايمة Public APIs'));
  }
  var ar=(it.desc&&ARD[it.desc])||'';
- $('iDesc').textContent=ar||it.desc||'مفيش وصف في القائمة — افتح صفحة الـAPI.';
+ $('iDesc').textContent=ar||it.desc||'مفيش وصف في القايمة — افتح صفحة الـAPI.';
  $('iDesc').className=ar?'':'en';
  $('iEn').hidden=!(ar&&it.desc);
  $('iEn').textContent='EN';
@@ -388,32 +681,7 @@ function openItem(p){
  };
  $('iSite').href=it.url||'#';
 
- var g=group(it.auth), ep=endpointFor(it);
- var TB=$('tryBtn'), why=$('tryWhy');
- $('tryOut').textContent=''; $('epUrl').value='';
- TB.disabled=false;
- if(!it.known){
-  why.textContent='العنصر ده مش في قائمة Public APIs، فمعرفش نوع المصادقة بتاعته. تقدر تجرّب إندبوينت بنفسك من تحت.';
-  TB.textContent='جرّب إندبوينت بنفسك'; TB.disabled=false;
- } else if(g==='key'){
-  TB.disabled=true; TB.textContent='مش هيتجرب من غير مفتاح';
-  why.textContent='الـAPI دي محتاجة مفتاح (API key) وتسجيل. التجربة المباشرة من غير مفتاح مش ممكنة، فهنحتاج نسجّل وناخد مفتاح الأول لو قررت نطوّر فيها.';
- } else if(g==='oauth'){
-  TB.disabled=true; TB.textContent='محتاجة تسجيل OAuth';
-  why.textContent='الـAPI دي بتستخدم تسجيل OAuth (تسجيل دخول بحساب)، فالتجربة المباشرة محتاجة تسجيل الأول.';
- } else if(ep){
-  TB.disabled=false; TB.textContent='جرّب دلوقتي — طلب حقيقي';
-  why.textContent='من غير مفتاح وCORS مفتوح، فالطلب هيتبعت من متصفحك للسيرفر مباشرة والنتيجة هتظهر تحت زي ما هي.';
- } else {
-  TB.disabled=false; TB.textContent='جرّب إندبوينت بنفسك';
-  why.textContent='الـAPI دي من غير مفتاح، بس مفيش عندي إندبوينت جاهز لها. افتح صفحة التوثيق، خد رابط الإندبوينت، والصقه تحت.';
- }
- TB.onclick=function(){
-  if(ep){runFetch(ep)} else {
-   var d=document.querySelector('details.more'); d.open=true; $('epUrl').focus();
-   toast('الصق رابط الإندبوينت تحت');
-  }
- };
+ renderTrial(it);
 
  var d=dec(p)||{v:null,note:''};
  $('note').value=d.note||'';
@@ -424,39 +692,6 @@ function openItem(p){
  $('btnNo').onclick=function(){decide(p,'no')};
  $('backBtn').onclick=function(){location.hash=''};
  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function runFetch(url){
- var O=$('tryOut'); O.textContent='';
- var head=el('div','head'); head.appendChild(el('span','badge','بيجرّب…')); O.appendChild(head);
- var t0=performance.now(), done=false;
- var ctl=(typeof AbortController!=='undefined')?new AbortController():null;
- var timer=setTimeout(function(){if(!done&&ctl){try{ctl.abort()}catch(e){}}},14000);
- function fin(html){done=true;clearTimeout(timer);O.textContent='';O.appendChild(html)}
- var opts={headers:{'Accept':'application/json'}};
- if(ctl)opts.signal=ctl.signal;
- fetch(url,opts).then(function(r){
-  return r.text().then(function(tx){
-   var ms=Math.round(performance.now()-t0);
-   var head=el('div','head');
-   head.appendChild(el('span','badge '+(r.ok?'ok':'bad'),'HTTP '+r.status));
-   head.appendChild(el('span','badge',ms+' ms'));
-   var body=tx;
-   try{body=JSON.stringify(JSON.parse(tx),null,2)}catch(e){}
-   if(body.length>3000)body=body.slice(0,3000)+'\n… (اتقص)';
-   var box=el('div'); box.appendChild(head);
-   var pre=el('pre','',body||'(رد فاضي)'); box.appendChild(pre);
-   fin(box);
-  });
- }).catch(function(e){
-  var ms=Math.round(performance.now()-t0), m=String((e&&e.message)||e);
-  var box=el('div');
-  var head=el('div','head'); head.appendChild(el('span','badge bad','فشل')); head.appendChild(el('span','badge',ms+' ms')); box.appendChild(head);
-  var txt=(m.indexOf('abort')>-1||m.indexOf('aborted')>-1)?'الطلب عدّى ١٤ ثانية واتقطع.':
-          (m==='Failed to fetch')?'المتصفح رفض الطلب — يا إما الـAPI قافل CORS، يا إما مش شغالة، يا إما الرابط غلط. ده مش خطأ في الصفحة.':m;
-  box.appendChild(el('div','err',txt));
-  fin(box);
- });
 }
 
 function decide(p,v){
@@ -504,7 +739,15 @@ $('themeBtn').onclick=function(){
 $('epGo').onclick=function(){
  var u=($('epUrl').value||'').trim();
  if(!/^https?:\/\//i.test(u)){toast('اكتب رابط كامل يبدأ بـhttps://');return}
- runFetch(u);
+ var O=$('tryOut'); busy(O);
+ fetch(u,{headers:{'Accept':'application/json'}}).then(function(r){return r.text().then(function(tx){
+  O.textContent='';
+  var d=el('div','rc');
+  d.appendChild(el('h4','','الرد الخام (للمتقدمين)'));
+  d.appendChild(el('div','sub','HTTP '+r.status));
+  d.appendChild(el('pre','',(tx||'').slice(0,1500)||'(رد فاضي)'));
+  O.appendChild(d);
+ })}).catch(function(){failOut(O,'الطلب فشل — يا إما CORS مقفول يا إما الرابط غلط.')});
 };
 $('note').addEventListener('input',function(){clearTimeout(saveNote._t);saveNote._t=setTimeout(saveNote,500)});
 $('note').addEventListener('blur',saveNote);
