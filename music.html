@@ -263,6 +263,7 @@ footer{margin-top:26px;font-size:10px;color:var(--dim);text-align:center;line-he
       <a class="pbtn sec" id="pdz" href="#" target="_blank" rel="noopener" aria-label="افتح على Audius" title="افتح على Audius">
         <svg viewBox="0 0 24 24"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"></path></svg>
       </a>
+      <button class="pbtn sec" id="pcont" aria-label="تشغيل متواصل" title="تشغيل متواصل"><svg viewBox="0 0 24 24"><path d="M4 9h6l4 6h6"></path><path d="M17 5l4 4-4 4"></path><path d="M7 19l-4-4 4-4"></path></svg></button>
       <button class="pbtn sec" id="pqueue" aria-label="قائمة التشغيل"><svg viewBox="0 0 24 24"><path d="M4 7h11M4 12h11M4 17h7"></path><path d="M17 15v5"></path><circle cx="19.5" cy="20" r="1.6"></circle></svg><span class="qbadge" id="qcount">0</span></button>
     </div>
   </div>
@@ -288,7 +289,7 @@ var view = $("view"), audio = new Audio();
 audio.preload = "none";
 var APP = "app_name=KhaledPortal";
 var API = "https://api.audius.co";
-var S = { mode:"lists", scope:"all", query:"", queue:[], qi:-1, playing:false, map:{}, req:0 };
+var S = { mode:"lists", scope:"all", query:"", queue:[], qi:-1, playing:false, map:{}, req:0, ctx:null, cont:true };
 
 /* ---------- حفظ الحالة عشان المشغل المصغر في باقي الصفحات ---------- */
 var MKEY = "kp-music", mlast = 0;
@@ -474,6 +475,7 @@ function loadLists(){
     var tracks = (r[0] || []).map(normTrack);
     var pls = (r[1] || []).map(normPlaylist);
     var ug = (r[2] || []).map(normTrack);
+    S.ctx = {type:"trending", label:"الأكثر استماعًا"};
     setView(
       section("الأكثر استماعًا دلوقتي", rowsHTML(tracks), "من Audius — أغاني كاملة") +
       section("قوائم مختارة", gridHTML(pls)) +
@@ -530,6 +532,7 @@ function loadArtistsRoot(){
 function loadGenre(en){
   var tok = ++S.req;
   var g = GENRES.filter(function(x){ return x.en === en; })[0] || {en: en, ar: en};
+  S.ctx = {type:"genre", value:en, label:g.ar};
   setView(section(g.ar + " — " + g.en, skeletons(8)));
   api("/v1/tracks/trending", {genre: en, limit: 30}).then(function(list){
     if(tok !== S.req) return;
@@ -551,6 +554,7 @@ function loadArtist(id){
   ]).then(function(r){
     if(tok !== S.req) return;
     var u = r[0], tracks = (r[1] || []).map(normTrack), albums = (r[2] || []).map(normPlaylist);
+    S.ctx = {type:"artist", value:id, label:u.name};
     var pic = art(u);
     var head = '<section class="sec"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">' +
       (pic ? '<img src="' + esc(pic) + '" alt="" style="width:88px;height:88px;border-radius:50%;object-fit:cover">' : "") +
@@ -662,6 +666,7 @@ function loadMixes(){
 /* ---------- search ---------- */
 function loadSearch(q){
   var tok = ++S.req;
+  S.ctx = {type:"search", value:q, label:q};
   setView(section("بيدوّر على «" + q + "»…", skeletons(8)));
   var sc = S.scope, jobs = [];
   if(sc === "all" || sc === "track") jobs.push(api("/v1/tracks/search", {query: q, limit: 25}).then(function(d){ return {k:"tracks", v: d || []}; }));
@@ -754,7 +759,7 @@ Array.prototype.forEach.call($("modes").children, function(b){
 /* ---------- clicks ---------- */
 view.addEventListener("click", function(e){
   var playBtn = e.target.closest("[data-play]");
-  if(playBtn){ e.stopPropagation(); playById(playBtn.getAttribute("data-play")); return; }
+  if(playBtn){ e.stopPropagation(); playFromList(playBtn.getAttribute("data-play")); return; }
   var addBtn = e.target.closest("[data-add]");
   if(addBtn){
     e.stopPropagation();
@@ -766,7 +771,7 @@ view.addEventListener("click", function(e){
   var card = e.target.closest("[data-href]");
   if(card){ location.hash = card.getAttribute("data-href"); return; }
   var row = e.target.closest(".row[data-tid]");
-  if(row) playById(row.getAttribute("data-tid"));
+  if(row) playFromList(row.getAttribute("data-tid"));
 });
 view.addEventListener("keydown", function(e){
   if(e.key !== "Enter") return;
@@ -775,6 +780,44 @@ view.addEventListener("keydown", function(e){
 });
 
 /* ---------- player ---------- */
+/* شغّل تراك وابنِ القائمة من اللي حواليه — عشان يكمّل لوحده */
+function playFromList(id){
+  var t = S.map[id];
+  if(!t){ return; }
+  var row = view.querySelector('.row[data-tid="' + id + '"]');
+  var box = row && row.parentNode;
+  var list = [];
+  if(box && box.classList && box.classList.contains("rows")){
+    list = Array.prototype.map.call(box.querySelectorAll(".row[data-tid]"), function(r){ return S.map[r.getAttribute("data-tid")]; }).filter(Boolean);
+  }
+  var i = -1;
+  for(var k = 0; k < list.length; k++){ if(list[k].id === id){ i = k; break; } }
+  if(i < 0){ list = [t]; i = 0; }
+  S.queue = list.slice(i);
+  S.qi = 0;
+  playCurrent();
+}
+
+/* هات تراكات إضافية من نفس النوع/الفنان/البحث لما القائمة تخلص */
+function fetchMore(){
+  var ctx = S.ctx || {type:"trending"};
+  var have = {};
+  S.queue.forEach(function(t){ have[t.id] = 1; });
+  var p;
+  if(ctx.type === "genre") p = api("/v1/tracks/trending", {genre: ctx.value, limit: 30});
+  else if(ctx.type === "artist") p = api("/v1/users/" + ctx.value + "/tracks", {sort:"plays", limit: 30});
+  else if(ctx.type === "search") p = api("/v1/tracks/search", {query: ctx.value, limit: 30});
+  else p = api("/v1/tracks/trending", {limit: 30});
+  return p.then(function(list){
+    var add = (list || []).map(normTrack).filter(function(t){ return !have[t.id]; });
+    if(!add.length) return false;
+    S.queue = S.queue.concat(add.slice(0, 20));
+    renderQueue();
+    toast("كمّل من نفس " + (ctx.type === "artist" ? "الفنان" : ctx.type === "search" ? "البحث" : ctx.type === "genre" ? "النوع" : "القوائم"));
+    return true;
+  }).catch(function(){ return false; });
+}
+
 function playById(id){
   var t = S.map[id];
   if(!t) return;
@@ -835,8 +878,16 @@ audio.addEventListener("timeupdate", function(){
   $("ptime").textContent = mmss(audio.currentTime) + " / " + mmss(d);
 });
 audio.addEventListener("ended", function(){
-  if(S.qi + 1 < S.queue.length){ S.qi++; playCurrent(); }
-  else { setPlayIcon(false); $("pfill").style.width = "100%"; msave(false); }
+  if(S.qi + 1 < S.queue.length){ S.qi++; playCurrent(); return; }
+  if(S.cont){
+    toast("بجيب اللي بعده…");
+    fetchMore().then(function(ok){
+      if(ok && S.qi + 1 < S.queue.length){ S.qi++; playCurrent(); }
+      else { setPlayIcon(false); $("pfill").style.width = "100%"; msave(false); }
+    });
+    return;
+  }
+  setPlayIcon(false); $("pfill").style.width = "100%"; msave(false);
 });
 audio.addEventListener("error", function(){
   if(audio.currentSrc || audio.src){
@@ -914,6 +965,18 @@ function openSheet(on){
   $("scrim").classList.toggle("on", on);
   $("sheet").setAttribute("aria-hidden", on ? "false" : "true");
 }
+function paintCont(){
+  var b = $("pcont");
+  if(!b) return;
+  b.style.color = S.cont ? "var(--acc2)" : "var(--muted)";
+  b.setAttribute("aria-pressed", S.cont ? "true" : "false");
+}
+$("pcont").addEventListener("click", function(){
+  S.cont = !S.cont;
+  paintCont();
+  toast(S.cont ? "التشغيل المتواصل شغال — هيكمّل لوحده" : "التشغيل المتواصل اتقفل");
+});
+
 $("pqueue").addEventListener("click", function(){ renderQueue(); openSheet(!$("sheet").classList.contains("on")); });
 $("qclose").addEventListener("click", function(){ openSheet(false); });
 $("scrim").addEventListener("click", function(){ openSheet(false); });
@@ -955,10 +1018,12 @@ document.addEventListener("error", function(e){
 }, true);
 renderQueue();
 setPlayIcon(false);
+paintCont();
 mrestore();
 window.addEventListener("hashchange", route);
 route();
 })();
 </script>
+<script src="kp-player.js?v=1" defer></script>
 </body>
 </html>
