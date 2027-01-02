@@ -680,8 +680,8 @@
       remove:'Remove', checkToday:'Check today', savedEmptyT:'Nothing saved yet', savedEmptyP:'Open a product and tap ☆ Save to keep it here.',
       savedNote:'Kept in this browser only. Prices are the ones captured when you saved the item.',
       savedWhen:'saved', whenSaved:'when saved',
-      specs:'Specifications', specsSub:'from the store page', noSpecs:'No verified specs for this model yet.',
-      specsNote:'We only list what the store page states. Nothing is guessed or copied from another model.',
+      specs:'Specifications', specsSub:'from GSMArena', noSpecs:'No verified specs for this model yet.',
+      specsNote:'Only the official spec table, matched to this exact model. If the model name did not match exactly, nothing is shown.',
       photosCredit:'Photos', noPhotos:'No photos for this model yet.',
       noPhotosNote:'Photos come from the store page of this model and are only shown when we could verify them.',
       photoOf:'Photo', photosCount:'photos',
@@ -719,8 +719,8 @@
       remove:'شيل', checkToday:'شوف النهارده', savedEmptyT:'مفيش محفوظات', savedEmptyP:'افتح منتج ودوس ☆ حفظ عشان يتحفظ هنا.',
       savedNote:'محفوظ في المتصفح ده بس. السعر هو اللي كان وقت الحفظ.',
       savedWhen:'اتحفظ', whenSaved:'وقت الحفظ',
-      specs:'المواصفات', specsSub:'من صفحة المحل', noSpecs:'مفيش مواصفات متأكدين منها للموديل ده لسه.',
-      specsNote:'بنكتب بس اللي صفحة المحل بتقوله. مفيش تخمين ولا نسخ من موديل تاني.',
+      specs:'المواصفات', specsSub:'من GSMArena', noSpecs:'مفيش مواصفات متأكدين منها للموديل ده لسه.',
+      specsNote:'بنكتب بس جدول المواصفات الرسمي، ومطابق للموديل ده بالاسم. لو الاسم ما اتطابقش بالظبط، مبنكتبش حاجة.',
       photosCredit:'الصور من', noPhotos:'مفيش صور للموديل ده لسه.',
       noPhotosNote:'الصور بتتجاب من صفحة المحل، وبنعرضها بس لما نتأكد إنها للموديل ده.',
       photoOf:'صورة', photosCount:'صور',
@@ -980,7 +980,8 @@
       return '<div class="specs"><div class="sh2">' + t('specs') + '</div><div class="row"><span>' + t('noSpecs') + '</span></div></div>';
     }
     var rows = specs.map(function(s){
-      return '<div class="row"><b>' + AF.esc(s.k) + '</b><span>' + AF.esc(s.v) + '</span></div>';
+      var lbl = (state.lang === 'ar' && s.k_ar) ? s.k_ar : s.k;
+      return '<div class="row"><b>' + AF.esc(lbl) + '</b><span>' + AF.esc(s.v) + '</span></div>';
     }).join('');
     var src = m.spec_source ? '<div class="src">' + AF.esc(m.spec_source) + (m.fetched ? ' · ' + AF.dateOnly(m.fetched) : '') + ' · ' + t('specsNote') + '</div>' : '';
     return '<div class="specs"><div class="sh2">' + t('specs') + '<span>' + t('specsSub') + '</span></div>' + rows + src + '</div>';
