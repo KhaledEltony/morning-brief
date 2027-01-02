@@ -975,7 +975,8 @@
 
   function specsHTML(p){
     var m = AF.mediaFor(p);
-    var specs = (m && m.specs && m.specs.length) ? m.specs : null;
+    var specs = (m && m.specs && m.specs.length) ? m.specs.filter(function(s){ return s.k !== 'Storage'; }) : null;
+    if(specs && !specs.length) specs = null;
     if(!specs){
       return '<div class="specs"><div class="sh2">' + t('specs') + '</div><div class="row"><span>' + t('noSpecs') + '</span></div></div>';
     }
