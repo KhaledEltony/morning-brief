@@ -73,11 +73,11 @@ h1 svg{width:20px;height:20px;stroke:var(--acc2);fill:none;stroke-width:1.9;stro
 .shead .cnt{font-size:11px;color:var(--dim);font-weight:700}
 .shead .more{margin-inline-start:auto;font-size:11.5px;color:var(--blue);font-weight:800;text-decoration:none}
 .hrow{display:grid;grid-auto-flow:column;grid-auto-columns:132px;gap:12px;overflow-x:auto;padding-bottom:6px;
-  scrollbar-width:none;-ms-overflow-style:none;scroll-snap-type:x proximity}
+  scrollbar-width:none;-ms-overflow-style:none}
 .hrow::-webkit-scrollbar{display:none}
 .hrow.art{grid-auto-columns:112px}
 .card{text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:7px;scroll-snap-align:start;
-  cursor:pointer;border:0;background:none;padding:0;text-align:start;font-family:inherit}
+  cursor:pointer;border:0;background:none;padding:0;text-align:start;font-family:inherit;scroll-snap-align:none}
 .card .cv{position:relative;width:100%;aspect-ratio:1;border-radius:15px;overflow:hidden;background:var(--card3);
   border:1px solid var(--border);box-shadow:0 6px 18px rgba(0,0,0,.22)}
 .card .cv img{width:100%;height:100%;object-fit:cover;display:block}
@@ -88,6 +88,7 @@ h1 svg{width:20px;height:20px;stroke:var(--acc2);fill:none;stroke-width:1.9;stro
 .card .cv .pl svg{width:14px;height:14px;fill:#fff;stroke:none}
 .card:hover .cv{transform:translateY(-2px)}
 .card:hover .cv .pl{opacity:1}
+.card .ct[dir="ltr"],.card .cs[dir="ltr"],.tr .t[dir="ltr"],.tr .a[dir="ltr"],.qit .t[dir="ltr"],.qit .a[dir="ltr"]{text-align:left}
 .card .ct{font-size:12.5px;font-weight:800;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card .cs{font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px}
@@ -160,8 +161,8 @@ h1 svg{width:20px;height:20px;stroke:var(--acc2);fill:none;stroke-width:1.9;stro
 .scrim.on{opacity:1;pointer-events:auto}
 .sheet{position:fixed;inset-inline:0;bottom:0;z-index:76;background:var(--card);border-top:1px solid var(--border2);
   border-radius:20px 20px 0 0;max-height:72vh;display:flex;flex-direction:column;transform:translateY(102%);
-  transition:transform .26s ease;box-shadow:0 -10px 40px rgba(0,0,0,.4)}
-.sheet.on{transform:translateY(0)}
+  transition:transform .26s ease,visibility .26s ease;box-shadow:0 -10px 40px rgba(0,0,0,.4);visibility:hidden}
+.sheet.on{transform:translateY(0);visibility:visible}
 .sh{display:flex;align-items:center;gap:8px;padding:13px 14px 9px;border-bottom:1px solid var(--border)}
 .sh h3{margin:0;font-size:14px;font-weight:800}
 .sh .cnt{font-size:11px;color:var(--dim);font-weight:700}
@@ -256,7 +257,7 @@ footer a{color:var(--muted)}
   <p class="note">المصدر <b>Deezer</b> — بتسمع <b>معاينة ٣٠ ثانية</b> من كل أغنية جوه الصفحة، والزرار اللي جانب كل أغنية بيفتحها كاملة على Deezer.
   مفيش أي حاجة بتشتغل لوحدها لما تفتح الصفحة، ومفيش أي بيانات شخصية بتتخزن (بس اختيارك دارك/لايت).</p>
 
-  <footer>مزيكا · خالد بورتال — <a href="index.html">رجوع للرئيسية</a> · <a href="music-audius.html">الصفحة القديمة (راديو وأصوات وكتب صوتية)</a></footer>
+  <footer>مزيكا · خالد بورتال — <a href="index.html">رجوع للرئيسية</a> · <a href="sounds.html">الصفحة القديمة (راديو وأصوات وكتب صوتية)</a></footer>
 </div>
 
 <div class="player" id="player" aria-hidden="true">
@@ -388,6 +389,7 @@ function nItTrack(r){
 function tracksOf(list){ var o=[]; (list||[]).forEach(function(t){var n=nTrack(t); if(n) o.push(n)}); return o }
 function itTracksOf(list){ var o=[]; (list||[]).forEach(function(t){var n=nItTrack(t); if(n) o.push(n)}); return o }
 function mmss(s){ s=Math.max(0,Math.round(s||0)); var m=Math.floor(s/60), x=s%60; return m+":"+(x<10?"0":"")+x }
+function da(s){ return /[\u0600-\u06FF]/.test(String(s==null?"":s)) ? "" : " dir=\"ltr\"" }
 
 /* ---------- المشغل ---------- */
 var S={queue:[], qi:-1, playing:false, cont:true, tab:"home", scope:"all", q:"", fallback:false};
@@ -412,7 +414,9 @@ function loadTrack(i, autoplay){
   S.qi=i;
   var t=S.queue[i];
   $("ptitle").textContent=t.title||"—";
+  $("ptitle").setAttribute("dir", da(t.title)?"ltr":"rtl");
   $("partist").textContent=t.artist+(t.album?" · "+t.album:"");
+  $("partist").setAttribute("dir", da(t.artist)?"ltr":"rtl");
   var cv=$("pcover"); cv.src=t.cover||PH; cv.alt=t.title||"";
   var lk=$("plink"); lk.href=t.link||"#";
   var lbl=t.src==="it"?"افتح على Apple Music":"افتح على Deezer";
@@ -497,7 +501,7 @@ function renderQueue(){
     var t=S.queue[i];
     h+='<div class="qit'+(i===S.qi?" on":"")+'" data-q="'+i+'">'+
        '<img src="'+esc(t.cover||PH)+'" alt="" loading="lazy">'+
-       '<div class="m"><div class="t">'+esc(t.title)+'</div><div class="a">'+esc(t.artist)+'</div></div>'+
+       '<div class="m"><div class="t"'+da(t.title)+'>'+esc(t.title)+'</div><div class="a"'+da(t.artist)+'>'+esc(t.artist)+'</div></div>'+
        '<button class="mv" data-up="'+i+'" aria-label="اطلع">▲</button>'+
        '<button class="mv" data-down="'+i+'" aria-label="انزل">▼</button>'+
        '<button class="mv" data-del="'+i+'" aria-label="شيل">✕</button></div>';
@@ -565,12 +569,12 @@ function trackCard(t, id, i){
   return '<button class="card" data-play="'+id+'" data-i="'+i+'">'+
     '<div class="cv"><img src="'+esc(t.cover||PH)+'" alt="" loading="lazy">'+
     '<span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span></div>'+
-    '<div class="ct">'+esc(t.title)+'</div><div class="cs">'+esc(t.artist)+'</div></button>';
+    '<div class="ct"'+da(t.title)+'>'+esc(t.title)+'</div><div class="cs"'+da(t.artist)+'>'+esc(t.artist)+'</div></button>';
 }
 function navCard(href, cover, title, sub, round){
   return '<a class="card'+(round?" rd":"")+'" href="'+esc(href)+'">'+
     '<div class="cv"><img src="'+esc(cover||PH)+'" alt="" loading="lazy"></div>'+
-    '<div class="ct">'+esc(title)+'</div>'+(sub?'<div class="cs">'+esc(sub)+'</div>':'')+'</a>';
+    '<div class="ct"'+da(title)+'>'+esc(title)+'</div>'+(sub?'<div class="cs"'+da(sub)+'>'+esc(sub)+'</div>':'')+'</a>';
 }
 var EXT='<svg viewBox="0 0 24 24"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"></path></svg>';
 var PLUS='<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>';
@@ -578,7 +582,7 @@ function rowHtml(t,i){
   return '<div class="tr" data-k="'+esc(t.k)+'" data-i="'+i+'">'+
     '<div class="n">'+(i+1)+'</div>'+
     '<div class="th"><img src="'+esc(t.cover||PH)+'" alt="" loading="lazy"></div>'+
-    '<div class="m"><div class="t">'+esc(t.title)+'</div><div class="a">'+esc(t.artist)+'</div></div>'+
+    '<div class="m"><div class="t"'+da(t.title)+'>'+esc(t.title)+'</div><div class="a"'+da(t.artist)+'>'+esc(t.artist)+'</div></div>'+
     '<div class="d">'+mmss(t.dur)+'</div>'+
     '<div class="acts"><button class="ib" data-add="'+i+'" aria-label="ضيف للقائمة" title="ضيف للقائمة">'+PLUS+'</button>'+
     '<a class="ib" href="'+esc(t.link||"#")+'" target="_blank" rel="noopener" aria-label="افتح على Deezer" title="افتح على Deezer">'+EXT+'</a></div></div>';
@@ -718,7 +722,7 @@ function artistView(id){
     var fans=a.nb_fan?Number(a.nb_fan).toLocaleString("en-US")+" معجب":"";
     var b=$("abody"); if(!b) return;
     b.innerHTML='<div class="hero"><img src="'+esc(a.picture_xl||a.picture_big||a.picture_medium||PH)+'" alt="">'+
-      '<div class="hm"><div class="k">فنان</div><h2>'+esc(a.name)+'</h2><p>'+esc(fans)+(a.nb_album?" · "+a.nb_album+" ألبوم":"")+'</p></div></div>'+
+      '<div class="hm"><div class="k">فنان</div><h2'+da(a.name)+'>'+esc(a.name)+'</h2><p>'+esc(fans)+(a.nb_album?" · "+a.nb_album+" ألبوم":"")+'</p></div></div>'+
       '<div id="atop"><div class="skrow" style="margin-top:14px"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></div>'+
       '<section class="shelf" id="aal"><div class="shead"><h2>ألبوماته</h2></div><div class="hrow"></div></section>'+
       '<section class="shelf" id="arel"><div class="shead"><h2>فنانين قريبين</h2></div><div class="hrow art"></div></section>';
@@ -751,7 +755,7 @@ function albumView(id){
     var tr=tracksOf((al.tracks&&al.tracks.data)||[]);
     var artist=(al.artist&&al.artist.name)||"";
     b.innerHTML='<div class="hero"><img src="'+esc(al.cover_xl||al.cover_big||al.cover_medium||PH)+'" alt="">'+
-      '<div class="hm"><div class="k">ألبوم</div><h2>'+esc(al.title)+'</h2><p>'+esc(artist)+(al.release_date?" · "+esc(al.release_date.slice(0,4)):"")+(al.nb_tracks?" · "+al.nb_tracks+" أغنية":"")+'</p>'+
+      '<div class="hm"><div class="k">ألبوم</div><h2'+da(al.title)+'>'+esc(al.title)+'</h2><p>'+esc(artist)+(al.release_date?" · "+esc(al.release_date.slice(0,4)):"")+(al.nb_tracks?" · "+al.nb_tracks+" أغنية":"")+'</p>'+
       (al.artist&&al.artist.id?'<p><a href="#/a/'+al.artist.id+'" style="color:var(--blue);font-weight:800;text-decoration:none">كل أغاني '+esc(artist)+' ←</a></p>':'')+
       '</div></div>'+
       (tr.length? playAllBtn(tr)+tlHtml(tr) : '<div class="qempty">مفيش معاينات متاحة للألبوم ده</div>');
@@ -768,7 +772,7 @@ function playlistView(id){
     var tr=tracksOf((pl.tracks&&pl.tracks.data)||[]);
     var by=(pl.creator&&pl.creator.name)||"";
     b.innerHTML='<div class="hero"><img src="'+esc(pl.picture_xl||pl.picture_big||pl.picture_medium||PH)+'" alt="">'+
-      '<div class="hm"><div class="k">قائمة</div><h2>'+esc(pl.title)+'</h2><p>'+esc(by)+(pl.nb_tracks?" · "+pl.nb_tracks+" أغنية":"")+'</p></div></div>'+
+      '<div class="hm"><div class="k">قائمة</div><h2'+da(pl.title)+'>'+esc(pl.title)+'</h2><p>'+esc(by)+(pl.nb_tracks?" · "+pl.nb_tracks+" أغنية":"")+'</p></div></div>'+
       (tr.length? playAllBtn(tr)+tlHtml(tr) : '<div class="qempty">مفيش معاينات متاحة للقائمة دي</div>');
     document.title=pl.title+" — مزيكا";
     markRows();
